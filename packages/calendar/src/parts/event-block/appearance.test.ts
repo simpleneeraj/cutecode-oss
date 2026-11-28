@@ -3,7 +3,7 @@ import { layoutTimedColumns } from "../../layout/timed";
 import { makeCalendar, makeEvent, makeOccurrence, makeSettings, instantAt, testZones } from "../../testing";
 import { daySpan } from "../../time";
 import { Attendance, CalendarTone, EventStatus, type CalendarEvent, type PlainDate, type TimedBox } from "../../types";
-import { blockAppearance, BlockCorners, BlockSize, BlockStatus, blockStatus, type BlockView } from "./appearance";
+import { blockAppearance, BlockCorners, BlockDensity, BlockSize, BlockStatus, blockStatus, type BlockView } from "./appearance";
 
 const settings = makeSettings();
 const work = makeCalendar();
@@ -71,6 +71,15 @@ describe("blockAppearance", () => {
     const quarter = firstBox({ end: "2026-11-18T10:15:00-08:00" });
     expect(blockAppearance(quarter, work, view).size).toBe(BlockSize.Short);
     expect(blockAppearance(quarter, work, { ...view, hourHeight: 192 }).size).toBe(BlockSize.Tall);
+  });
+
+  it("gives long blocks more room only in a roomy view", () => {
+    const hour = firstBox({});
+    const twoHours = firstBox({ end: "2026-11-18T12:00:00-08:00" });
+    const roomy = { ...view, density: BlockDensity.Roomy };
+    expect(blockAppearance(twoHours, work, view).size).toBe(BlockSize.Tall);
+    expect(blockAppearance(twoHours, work, roomy).size).toBe(BlockSize.Roomy);
+    expect(blockAppearance(hour, work, roomy).size).toBe(BlockSize.Tall);
   });
 
   it("squares the cut corners of a block crossing midnight", () => {

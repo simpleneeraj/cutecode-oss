@@ -1,6 +1,7 @@
 "use client";
 
 import { draggable, dropTargetForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+import { autoScrollForElements } from "@atlaskit/pragmatic-drag-and-drop-auto-scroll/element";
 import { disableNativeDragPreview } from "@atlaskit/pragmatic-drag-and-drop/element/disable-native-drag-preview";
 import type { DropTargetRecord } from "@atlaskit/pragmatic-drag-and-drop/types";
 import { useCallback } from "react";
@@ -93,6 +94,18 @@ export function useLanesDropRef(gridId: string | null) {
         getData: () => ({ gridId }),
         canDrop: ({ source }) => source.data.gridId === gridId,
       });
+    },
+    [gridId],
+  );
+}
+
+export function useScrollAreaRef(gridId: string | null) {
+  return useCallback(
+    (element: HTMLElement | null) => {
+      if (element === null || gridId === null) {
+        return undefined;
+      }
+      return autoScrollForElements({ element, canScroll: ({ source }) => source.data.gridId === gridId });
     },
     [gridId],
   );

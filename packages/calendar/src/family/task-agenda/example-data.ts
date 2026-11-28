@@ -1,24 +1,7 @@
 import { testZones } from "../../testing";
 import type { TaskAgendaOptions } from "./props";
 import { TaskGlyph, TaskPeriod, TaskStatus, type Task } from "./task";
-
-export enum TaskExampleState {
-  Ready = "ready",
-  Completed = "completed",
-  Loading = "loading",
-  AllDone = "allDone",
-}
-
-export const taskExampleChoices = [
-  { kind: TaskExampleState.Ready, label: "Today" },
-  { kind: TaskExampleState.Completed, label: "Completed" },
-  { kind: TaskExampleState.Loading, label: "Loading" },
-  { kind: TaskExampleState.AllDone, label: "All done" },
-];
-
-export const taskExampleCopy = {
-  states: "Task agenda state",
-};
+import { TaskExampleState } from "./example-variants";
 
 export const taskExampleDate = "2026-11-18";
 

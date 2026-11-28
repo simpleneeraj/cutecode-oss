@@ -111,7 +111,7 @@ function HeatFoot({ model, settings }: HeatFootProps) {
 
 function WeekdayHeader({ week, settings }: WeekdayHeaderProps) {
   return (
-    <div className={styles.row()} role="row">
+    <div className={styles.weekdays()} role="row">
       {week.map((tile) => (
         <span key={tile.date} className={styles.weekday()} role="columnheader">
           <span aria-hidden="true">{formatPlainDate(tile.date, settings, { weekday: "narrow" })}</span>
@@ -195,7 +195,9 @@ function HeatMonth(props: HeatMonthProps) {
         title={formatPlainDate(view.month, view.settings, { month: "long", year: "numeric" })}
         total={total}
       />
-      <HeatStage isLoading={isLoading} view={view} />
+      <div className={styles.body()}>
+        <HeatStage isLoading={isLoading} view={view} />
+      </div>
       {!isLoading && <HeatFoot model={view.model} settings={view.settings} />}
       {view.message && <LiveRegion message={view.message} />}
     </div>

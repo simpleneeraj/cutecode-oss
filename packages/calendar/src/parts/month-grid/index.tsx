@@ -1,9 +1,11 @@
 "use client";
 
-import type { Ref } from "react";
+import { use, type Ref } from "react";
 
 import { formatPlainDate } from "../../locale";
 import type { PlainDate, ViewSettings } from "../../types";
+import { DragContext } from "../drag/context";
+import { useScrollAreaRef } from "../drag/source";
 import { weeksStyle } from "./geometry";
 import { MonthCell } from "./month-cell";
 import type { MonthWeek } from "./model";
@@ -51,6 +53,7 @@ function WeekdayRow({ week, settings }: WeekdayRowProps) {
 function MonthGrid({ month, keyboard, actions, gridRef, rowRef }: MonthGridProps) {
   const { weeks } = month.model;
   const context = { view: month.view, calendars: month.calendars, activeDate: keyboard.activeDate };
+  const scrollAreaRef = useScrollAreaRef(use(DragContext)?.gridId ?? null);
 
   return (
     <div
@@ -64,14 +67,16 @@ function MonthGrid({ month, keyboard, actions, gridRef, rowRef }: MonthGridProps
       role="grid"
     >
       <WeekdayRow settings={month.settings} week={weeks[0]} />
-      <div className={styles.weeks()} role="rowgroup" style={weeksStyle(weeks.length)}>
-        {weeks.map((week, index) => (
-          <div key={week.key} ref={index === 0 ? rowRef : undefined} className={styles.week()} role="row">
-            {week.days.map((day) => (
-              <MonthCell key={day.date} actions={actions} context={context} day={day} lanes={week.laneCount} />
-            ))}
-          </div>
-        ))}
+      <div ref={scrollAreaRef} className={styles.scrollArea()}>
+        <div className={styles.weeks()} role="rowgroup" style={weeksStyle(weeks.length)}>
+          {weeks.map((week, index) => (
+            <div key={week.key} ref={index === 0 ? rowRef : undefined} className={styles.week()} role="row">
+              {week.days.map((day) => (
+                <MonthCell key={day.date} actions={actions} context={context} day={day} lanes={week.laneCount} />
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

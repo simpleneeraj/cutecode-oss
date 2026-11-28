@@ -1,4 +1,4 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 import { SlotLook } from "./store";
 
@@ -7,15 +7,15 @@ const lookVariants = {
   [SlotLook.Lifted]: "z-40 cursor-grabbing shadow-raised",
   [SlotLook.Locked]: "z-40 cursor-not-allowed",
   [SlotLook.Refused]:
-    "z-40 cursor-not-allowed shadow-raised ring-2 ring-foreground/40 after:pointer-events-none after:absolute after:inset-0 after:rounded-field after:hatch",
+    "z-40 cursor-not-allowed shadow-raised ring-2 ring-foreground/40 after:pointer-events-none after:absolute after:inset-0 after:rounded-chip after:hatch",
 };
 
 export const dragSlotStyles = tv(
   {
     slots: {
-      root: "group/slot absolute min-h-4.5 rounded-field",
+      root: "group/slot absolute min-h-4.5 rounded-chip",
       origin:
-        "pointer-events-none absolute rounded-field outline-1.5 outline-foreground/25 outline-dashed -outline-offset-1",
+        "pointer-events-none absolute rounded-chip outline-1.5 outline-foreground/25 outline-dashed -outline-offset-1",
     },
     variants: {
       look: {
@@ -31,7 +31,7 @@ export const dragSlotStyles = tv(
 
 export const dragItemStyles = tv(
   {
-    base: "rounded-field",
+    base: "rounded-chip",
     variants: {
       look: lookVariants,
     },
@@ -52,7 +52,7 @@ export const resizeGripStyles = tv(
 export const dragTipStyles = tv(
   {
     slots: {
-      root: "pointer-events-none absolute start-0 z-50 flex h-6.5 items-center gap-1.5 whitespace-nowrap rounded-full bg-foreground px-2.5 font-semibold text-background text-caption1 tabular-nums shadow-raised",
+      root: "pointer-events-none absolute start-0 z-50 flex h-6.5 items-center gap-1.5 whitespace-nowrap rounded-control bg-foreground px-2.5 font-semibold text-background text-caption1 tabular-nums shadow-raised",
       icon: "size-3.5 shrink-0",
     },
     variants: {
@@ -68,7 +68,7 @@ export const dragTipStyles = tv(
 export const draftGhostStyles = tv(
   {
     slots: {
-      root: "pointer-events-none absolute inset-x-0.5 z-30 flex min-h-4.5 flex-col overflow-hidden rounded-field px-2 py-1 font-semibold text-caption1 ring-1.5 ring-inset",
+      root: "pointer-events-none absolute inset-x-0.5 z-30 flex min-h-4.5 flex-col overflow-hidden rounded-chip px-2 py-1 font-semibold text-caption1 ring-1.5 ring-inset",
       time: "font-normal tabular-nums opacity-80",
     },
     variants: {

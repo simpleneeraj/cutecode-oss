@@ -1,4 +1,4 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 export const calendarToolbarStyles = tv(
   {
@@ -10,7 +10,7 @@ export const calendarToolbarStyles = tv(
       stepper: "flex items-center gap-1",
       arrow: "rtl:-scale-x-100",
       fullLabel: "@max-xl:hidden",
-      letter: "@xl:hidden",
+      icon: "size-4.5 @xl:hidden",
     },
   },
   { twMerge: false },

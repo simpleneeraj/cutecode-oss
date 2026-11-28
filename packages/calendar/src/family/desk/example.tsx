@@ -3,52 +3,41 @@
 import { useState } from "react";
 
 import { familyExampleOptions } from "../../parts/family-options/example-options";
-import { StateSwitch } from "../../parts/family-options/state-switch";
 import { familyExampleStyles } from "../../parts/family-options/style";
 import { monthEvents } from "../../parts/month-grid/example-data";
 import { exampleDate } from "../../parts/time-grid/example-data";
+import { DeskVariant } from "./example-variants";
 import { DeskCalendar } from "./index";
 
-enum DeskState {
-  Today = "today",
-  NextDay = "nextDay",
-  NothingPlanned = "nothingPlanned",
-}
+type DeskCalendarExampleProps = {
+  variant?: DeskVariant;
+};
 
-const choices = [
-  { kind: DeskState.Today, label: "Today" },
-  { kind: DeskState.NextDay, label: "Next day" },
-  { kind: DeskState.NothingPlanned, label: "Nothing planned" },
-];
-
-const stateDates: Record<DeskState, string> = {
-  [DeskState.Today]: exampleDate,
-  [DeskState.NextDay]: "2026-11-19",
-  [DeskState.NothingPlanned]: "2026-11-08",
+const variantDates: Record<DeskVariant, string> = {
+  [DeskVariant.Today]: exampleDate,
+  [DeskVariant.NextDay]: "2026-11-19",
+  [DeskVariant.NothingPlanned]: "2026-11-08",
 };
 
 const exampleCopy = {
-  states: "Desk calendar states",
   added: "Add to",
 };
 
 const styles = familyExampleStyles();
 
-function DeskCalendarExample() {
-  const [shown, setShown] = useState({ kind: DeskState.Today, date: exampleDate });
+function DeskCalendarExample({ variant = DeskVariant.Today }: DeskCalendarExampleProps) {
+  const [date, setDate] = useState(variantDates[variant]);
   const [result, setResult] = useState("");
-  const choose = (kind: DeskState) => setShown({ kind, date: stateDates[kind] });
 
   return (
     <div className={styles.root()}>
-      <StateSwitch choices={choices} label={exampleCopy.states} onValueChange={choose} value={shown.kind} />
       <div className={styles.stage()}>
         <DeskCalendar
           events={monthEvents}
-          onAdd={(date) => setResult(`${exampleCopy.added} ${date}`)}
-          onValueChange={(date) => setShown({ ...shown, date })}
+          onAdd={(added) => setResult(`${exampleCopy.added} ${added}`)}
+          onValueChange={setDate}
           options={familyExampleOptions}
-          value={shown.date}
+          value={date}
         />
         <p aria-live="polite" className={styles.result()}>
           {result}

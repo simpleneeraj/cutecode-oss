@@ -1,8 +1,10 @@
 "use client";
 
 import { Kbd, KbdGroup } from "@cutecode/ui/components/kbd";
+import { use } from "react";
 
 import { platformOf, shortcutGroups, type ShortcutGroup } from "../../keyboard";
+import { PluginRuntimeContext } from "../../plugins/runtime-context";
 import type { TextDirection } from "../../types";
 import { ResponsiveDialog, type DialogCopy } from "../overlay/responsive-dialog";
 import { shortcutSheetStyles } from "./style";
@@ -51,7 +53,9 @@ function ShortcutGroupList({ group }: ShortcutGroupListProps) {
 }
 
 function ShortcutList({ direction }: Pick<ShortcutSheetProps, "direction">) {
-  const groups = shortcutGroups(platformOf(navigator.userAgent), direction);
+  const runtime = use(PluginRuntimeContext);
+  const platform = platformOf(navigator.userAgent);
+  const groups = shortcutGroups(platform, direction, runtime.shortcutGroupsOf(platform));
   return (
     <div className={styles.body()}>
       {groups.map((group) => (

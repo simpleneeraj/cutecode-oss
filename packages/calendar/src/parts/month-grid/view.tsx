@@ -67,8 +67,8 @@ function MonthGridView({ calendar }: MonthGridViewProps) {
           >
             <MonthBody view={view} />
           </ViewSwitch>
+          {isEmpty && <p className={styles.empty()}>{monthCopy.empty}</p>}
         </div>
-        {isEmpty && <p className={styles.empty()}>{monthCopy.empty}</p>}
         {message && <LiveRegion message={message} />}
         <ViewOverlays settings={month.settings} shortcuts={shortcuts} status={status} />
       </div>

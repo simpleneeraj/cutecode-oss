@@ -2,20 +2,7 @@ import { testZones } from "../../testing";
 import { Frequency } from "../../types";
 import { PaymentGlyph, PaymentKind, type Payment } from "./payment";
 import type { MoneyOptions } from "./props";
-
-export enum MoneyExampleState {
-  Payment = "payment",
-  NothingDue = "nothingDue",
-}
-
-export const moneyExampleChoices = [
-  { kind: MoneyExampleState.Payment, label: "Day with a payment" },
-  { kind: MoneyExampleState.NothingDue, label: "Nothing due" },
-];
-
-export const moneyExampleCopy = {
-  states: "Money calendar state",
-};
+import { MoneyExampleState } from "./example-variants";
 
 export const moneyExampleDates: Record<MoneyExampleState, string> = {
   [MoneyExampleState.Payment]: "2026-11-20",

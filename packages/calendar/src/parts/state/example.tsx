@@ -1,6 +1,5 @@
 "use client";
 
-import { ToggleGroup, ToggleGroupItem } from "@cutecode/ui/components/toggle-group";
 import { useState } from "react";
 
 import { makeEvent } from "../../testing";
@@ -12,14 +11,8 @@ import { ReadOnlyHint } from "./read-only-hint";
 import { CalendarStatusKind, type CalendarStatus } from "./status";
 import { stateExampleStyles } from "./style";
 
-const shownKinds = [CalendarStatusKind.Ready, CalendarStatusKind.Offline, CalendarStatusKind.Conflict];
-
-const kindLabels: Record<CalendarStatusKind, string> = {
-  [CalendarStatusKind.Ready]: "Ready",
-  [CalendarStatusKind.Loading]: "Loading",
-  [CalendarStatusKind.Failed]: "Failed",
-  [CalendarStatusKind.Offline]: "Offline",
-  [CalendarStatusKind.Conflict]: "Conflict",
+type CalendarStatesExampleProps = {
+  variant?: CalendarStatusKind;
 };
 
 const yours = makeEvent({
@@ -32,7 +25,6 @@ const yours = makeEvent({
 const theirs = { ...yours, start: "2026-11-19T14:00:00-08:00", end: "2026-11-19T15:00:00-08:00", version: 2 };
 
 const exampleCopy = {
-  status: "Status",
   readOnlyCalendar: "US holidays",
 };
 
@@ -43,10 +35,6 @@ function ignoreOpen() {
 }
 
 const exampleActions = { onEventOpen: ignoreOpen };
-
-function isShownKind(value: unknown): value is CalendarStatusKind {
-  return shownKinds.some((kind) => kind === value);
-}
 
 function statusFor(kind: CalendarStatusKind, onSettle: () => void): CalendarStatus {
   if (kind === CalendarStatusKind.Offline) {
@@ -59,29 +47,16 @@ function statusFor(kind: CalendarStatusKind, onSettle: () => void): CalendarStat
   return { kind: CalendarStatusKind.Ready };
 }
 
-function CalendarStatesExample() {
+function CalendarStatesExample({ variant = CalendarStatusKind.Offline }: CalendarStatesExampleProps) {
   const [date, setDate] = useState(exampleDate);
   const [view, setView] = useState<ViewKind>(ViewKind.Week);
-  const [kind, setKind] = useState(CalendarStatusKind.Offline);
+  const [kind, setKind] = useState(variant);
   const navigation = { date, onDateChange: setDate, view, onViewChange: setView, views: [ViewKind.Week] };
-  const selectKind = (values: unknown[]) => {
-    const [next] = values;
-    if (isShownKind(next)) {
-      setKind(next);
-    }
-  };
 
   return (
     <CalendarAnnouncer>
       <div className={styles.root()}>
         <div className={styles.controls()}>
-          <ToggleGroup aria-label={exampleCopy.status} onValueChange={selectKind} value={[kind]}>
-            {shownKinds.map((shown) => (
-              <ToggleGroupItem key={shown} value={shown}>
-                {kindLabels[shown]}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
           <ReadOnlyHint calendarName={exampleCopy.readOnlyCalendar} />
         </div>
         <WeekView

@@ -31,8 +31,8 @@ const timeGridCopy = {
 const styles = timeGridViewStyles();
 
 function TimeGridView({ calendar, kind, dayCount }: TimeGridViewProps) {
-  const { model, message, navigation, gridRef, keyboard, status, actions, drag, shortcuts, isEmpty } =
-    useTimeGridView(calendar, kind, dayCount);
+  const view = useTimeGridView(calendar, kind, dayCount);
+  const { model, message, navigation, status, drag, shortcuts, isEmpty } = view;
 
   return (
     <DragProvider value={drag}>
@@ -54,17 +54,11 @@ function TimeGridView({ calendar, kind, dayCount }: TimeGridViewProps) {
             {status.kind === CalendarStatusKind.Failed ? (
               <CalendarError onRetry={status.onRetry} />
             ) : (
-              <TimeGrid
-                actions={actions}
-                gridRef={gridRef}
-                isBusy={status.kind === CalendarStatusKind.Loading}
-                keyboard={keyboard}
-                model={model}
-              />
+              <TimeGrid view={view} />
             )}
           </ViewSwitch>
+          {isEmpty && <p className={styles.empty()}>{timeGridCopy.empty[kind]}</p>}
         </div>
-        {isEmpty && <p className={styles.empty()}>{timeGridCopy.empty[kind]}</p>}
         {message && <LiveRegion message={message} />}
         <ViewOverlays settings={model.settings} shortcuts={shortcuts} status={status} />
       </div>

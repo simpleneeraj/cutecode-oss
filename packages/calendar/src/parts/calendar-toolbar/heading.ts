@@ -1,20 +1,11 @@
-import { dateTimeFormat, formatPlainDate } from "../../locale";
-import { addDays, startOfMonth, toUtcDate } from "../../time";
-import { ViewKind, type PlainDate, type ViewRange, type ViewSettings } from "../../types";
+import { formatDateRange, formatPlainDate } from "../../locale";
+import { addDays, startOfMonth } from "../../time";
+import { ViewKind, type ViewRange, type ViewSettings } from "../../types";
 
 export type ToolbarHeading = {
   title: string;
   subtitle: string;
 };
-
-function formatDateRange(
-  start: PlainDate,
-  end: PlainDate,
-  settings: ViewSettings,
-  options: Intl.DateTimeFormatOptions,
-) {
-  return dateTimeFormat(settings.locale, { ...options, timeZone: "UTC" }).formatRange(toUtcDate(start), toUtcDate(end));
-}
 
 function weekHeading(range: ViewRange, settings: ViewSettings): ToolbarHeading {
   const first = range.dates.start;

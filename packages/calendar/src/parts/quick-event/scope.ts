@@ -1,5 +1,3 @@
-import { z } from "zod";
-
 import { isRecurring } from "../../event";
 import type { ChangeProposal } from "../../drag";
 import { ChangeScope, type EventOccurrence } from "../../types";
@@ -15,16 +13,6 @@ export type ScopeRequest =
   | { kind: ScopeRequestKind.Save; draft: QuickEventDraft }
   | { kind: ScopeRequestKind.Delete; occurrence: EventOccurrence }
   | { kind: ScopeRequestKind.Move; proposal: ChangeProposal };
-
-export const scopeSchema = z.object({
-  scope: z.enum(ChangeScope),
-});
-
-export type ScopeValues = z.infer<typeof scopeSchema>;
-
-export const scopeDefaults: ScopeValues = {
-  scope: ChangeScope.Following,
-};
 
 export const scopeOptions = [
   { scope: ChangeScope.This, label: "This event", detail: "Only this one changes." },

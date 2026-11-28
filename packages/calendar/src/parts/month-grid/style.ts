@@ -1,10 +1,11 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 export const monthGridStyles = tv(
   {
     slots: {
-      root: "relative flex min-w-0 flex-col outline-none",
-      head: "grid grid-cols-7 border-foreground/8 border-b pt-3 pb-2",
+      root: "relative flex min-h-0 min-w-0 flex-col outline-none",
+      scrollArea: "min-h-0 overflow-y-auto overscroll-contain",
+      head: "grid shrink-0 grid-cols-7 border-foreground/8 border-b pt-3 pb-2",
       weekday: "text-center font-semibold text-caption2 text-muted-foreground uppercase tracking-wide",
       weekdayShort: "@max-md:hidden",
       weekdayNarrow: "@md:hidden",
@@ -26,7 +27,7 @@ export const monthCellStyles = tv(
       chipItem: "relative flex min-w-0 flex-col",
       dots: "flex justify-center gap-0.5 @md:hidden",
       dot: "size-1.5 rounded-full bg-foreground/40",
-      more: "press flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-field px-1.5 text-start font-semibold text-caption1 text-muted-foreground outline-none hover:bg-foreground/6 focus-visible:shadow-focus",
+      more: "press flex h-6 shrink-0 cursor-pointer items-center gap-1 rounded-chip px-1.5 text-start font-semibold text-caption1 text-muted-foreground outline-none hover:bg-foreground/6 focus-visible:shadow-focus",
     },
     variants: {
       inMonth: {
@@ -53,7 +54,7 @@ export const monthCellStyles = tv(
 export const monthChipStyles = tv(
   {
     slots: {
-      root: "press flex h-6 min-w-0 shrink-0 cursor-pointer items-center gap-1.5 rounded-field px-1.5 text-start text-caption1 text-foreground outline-none hover:bg-foreground/6 focus-visible:shadow-focus",
+      root: "press flex h-6 min-w-0 shrink-0 cursor-pointer items-center gap-1.5 rounded-chip px-1.5 text-start text-caption1 text-foreground outline-none hover:bg-foreground/6 focus-visible:shadow-focus",
       dot: "size-1.5 shrink-0 rounded-full",
       title: "min-w-0 truncate font-medium",
       time: "ms-auto shrink-0 text-muted-foreground tabular-nums",

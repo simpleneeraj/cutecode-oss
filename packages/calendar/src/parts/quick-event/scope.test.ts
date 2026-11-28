@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { occurrenceOf } from "../../event";
 import { makeEvent, makeOccurrence } from "../../testing";
 import { ChangeScope, ChangeSource, Frequency } from "../../types";
-import { ScopeRequestKind, needsScope, scopeDefaults, scopeDialogCopy, scopeSchema } from "./scope";
+import { ScopeRequestKind, needsScope, scopeDialogCopy } from "./scope";
+import { scopeDefaults, scopeSchema } from "./scope-schema";
 
 describe("change scope", () => {
   it("asks only for repeating events", () => {

@@ -1,20 +1,11 @@
-import { tv } from "tailwind-variants";
-
-export const stateSwitchStyles = tv(
-  {
-    slots: {
-      strip: "-mx-4 flex max-w-dvw shrink-0 overflow-x-auto px-4",
-    },
-  },
-  { twMerge: false },
-);
+import { tv } from "tailwind-variants/lite";
 
 export const familyExampleStyles = tv(
   {
     slots: {
-      root: "flex min-h-dvh w-full flex-col items-center gap-5 wallpaper px-4 py-6 text-foreground",
-      stage: "flex w-full max-w-md flex-col items-center gap-4",
-      result: "text-footnote text-muted-foreground tabular-nums",
+      root: "flex min-h-full w-full flex-col items-center gap-5 rounded-density-overlay squircle wallpaper px-4 py-6 text-foreground",
+      stage: "flex min-h-0 w-full max-w-md flex-col items-center gap-4",
+      result: "shrink-0 text-footnote text-muted-foreground tabular-nums",
     },
   },
   { twMerge: false },

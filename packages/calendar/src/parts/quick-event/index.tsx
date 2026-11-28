@@ -38,13 +38,21 @@ function useAnnouncedActions(actions: QuickEventActions, context: QuickEventCont
   return { announced, message };
 }
 
-function QuickEvent({ session, context, actions, repeat }: QuickEventProps) {
+function useQuickEventOverlay(session: QuickEventSession) {
   const overlay = useOverlay(session.target, { isSaving: session.isSaving, onClose: session.onClose });
-  const { announced, message } = useAnnouncedActions(actions, context);
   const { shown } = overlay;
-  const label = shown === null ? quickEventCopy.newEvent : targetLabel(shown);
-  const returnFocus = () => shown?.anchor ?? true;
-  const handlers = { onOpenChange: overlay.changeOpen, onOpenChangeComplete: overlay.release };
+  return {
+    overlay,
+    shown,
+    label: shown === null ? quickEventCopy.newEvent : targetLabel(shown),
+    returnFocus: () => shown?.anchor ?? true,
+    handlers: { onOpenChange: overlay.changeOpen, onOpenChangeComplete: overlay.release },
+  };
+}
+
+function QuickEvent({ session, context, actions, repeat }: QuickEventProps) {
+  const { overlay, shown, label, returnFocus, handlers } = useQuickEventOverlay(session);
+  const { announced, message } = useAnnouncedActions(actions, context);
   const content = shown && (
     <QuickEventContent
       key={targetKey(shown)}
@@ -87,6 +95,7 @@ export { QuickEvent };
 export {
   QuickEventMode,
   type NewEventSlot,
+  type QuickEventAccess,
   type QuickEventActions,
   type QuickEventContext,
   type QuickEventDraft,

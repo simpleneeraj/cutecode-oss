@@ -30,6 +30,12 @@ export enum BlockCorners {
 export enum BlockSize {
   Short = "short",
   Tall = "tall",
+  Roomy = "roomy",
+}
+
+export enum BlockDensity {
+  Compact = "compact",
+  Roomy = "roomy",
 }
 
 export type BlockView = {
@@ -38,6 +44,7 @@ export type BlockView = {
   hourHeight: number;
   viewerId?: string;
   pendingEventIds?: ReadonlySet<string>;
+  density?: BlockDensity;
 };
 
 export type OccurrenceAppearance = {
@@ -58,6 +65,7 @@ const pendingWords = ", waiting to sync";
 
 const blockLimits = {
   tallHeight: 40,
+  roomyHeight: 84,
 };
 
 export const statusWords: Record<BlockStatus, string> = {
@@ -104,8 +112,12 @@ export function blockCorners(box: TimedBox): BlockCorners {
   return BlockCorners.Round;
 }
 
-export function blockSize(box: TimedBox, hourHeight: number): BlockSize {
-  const height = ((box.endMinute - box.startMinute) * hourHeight) / minutes.hour;
+export function blockSize(box: TimedBox, view: BlockView): BlockSize {
+  const height = ((box.endMinute - box.startMinute) * view.hourHeight) / minutes.hour;
+  const isRoomy = view.density === BlockDensity.Roomy && height >= blockLimits.roomyHeight;
+  if (isRoomy) {
+    return BlockSize.Roomy;
+  }
   return height >= blockLimits.tallHeight ? BlockSize.Tall : BlockSize.Short;
 }
 
@@ -150,6 +162,6 @@ export function blockAppearance(box: TimedBox, calendar: Calendar | undefined, v
   return {
     ...occurrenceAppearance(box.occurrence, calendar, view, box.marker),
     corners: blockCorners(box),
-    size: blockSize(box, view.hourHeight),
+    size: blockSize(box, view),
   };
 }

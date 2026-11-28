@@ -2,9 +2,9 @@
 
 import { use, useMemo, type ReactNode } from "react";
 
-import { ScopeAsk } from "../quick-event/scope-ask";
 import { ScopeRequestKind, type ScopeRequest } from "../quick-event/scope";
 import { DragContext, inertDragStore, type DragBinding } from "./context";
+import { LazyScopeAsk } from "./lazy-scope-ask";
 import { askedProposalOf, useDragState } from "./store";
 import { dragHintStyles } from "./style";
 
@@ -18,7 +18,7 @@ function DragScopeAsk() {
   if (drag === null) {
     return null;
   }
-  return <ScopeAsk isSaving={false} onCancel={drag.scope.cancel} onChoose={drag.scope.choose} request={request} />;
+  return <LazyScopeAsk onCancel={drag.scope.cancel} onChoose={drag.scope.choose} request={request} />;
 }
 
 function DeleteScopeAsk() {
@@ -31,7 +31,7 @@ function DeleteScopeAsk() {
   if (drag === null) {
     return null;
   }
-  return <ScopeAsk isSaving={false} onCancel={drag.deleteAsk.cancel} onChoose={drag.deleteAsk.choose} request={request} />;
+  return <LazyScopeAsk onCancel={drag.deleteAsk.cancel} onChoose={drag.deleteAsk.choose} request={request} />;
 }
 
 type DragProviderProps = {

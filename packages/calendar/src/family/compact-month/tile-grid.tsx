@@ -83,7 +83,7 @@ function TileCell({ tile, settings, focus, isLoading, onSelect }: TileCellProps)
 
 function WeekdayHeader({ week, settings }: WeekdayHeaderProps) {
   return (
-    <div className={styles.row()} role="row">
+    <div className={styles.weekdays()} role="row">
       {week.map((tile) => (
         <span key={tile.day.date} className={styles.weekday()} role="columnheader">
           <span aria-hidden="true">{formatPlainDate(tile.day.date, settings, { weekday: "narrow" })}</span>

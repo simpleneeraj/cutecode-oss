@@ -1,4 +1,4 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 export const eventDetailsStyles = tv(
   {
@@ -11,6 +11,7 @@ export const eventDetailsStyles = tv(
       row: "flex min-h-10 min-w-0 items-center gap-3 text-subheadline",
       rowIcon: "size-4.75 shrink-0 text-muted-foreground",
       rowText: "min-w-0 flex-1 truncate",
+      link: "min-w-0 flex-1 truncate rounded-chip font-semibold text-brand-ink underline-offset-2 outline-none hover:underline focus-visible:shadow-focus",
       tick: "size-3 shrink-0 rounded-full",
       people: "flex min-w-0 flex-1 flex-col",
       person: "flex min-h-8 min-w-0 items-center justify-between gap-2",

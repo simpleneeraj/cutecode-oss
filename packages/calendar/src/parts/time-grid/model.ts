@@ -37,6 +37,11 @@ export type GridModelInput = {
   resources?: Resource[];
 };
 
+export enum GridLayout {
+  Columns = "columns",
+  FocusDay = "focusDay",
+}
+
 export type SecondaryGutter = {
   labels: GutterLabel[];
   names: { primary: string; secondary: string } | null;
@@ -54,6 +59,8 @@ export type GridModel = {
   gutter: GutterLabel[];
   secondary: SecondaryGutter | null;
   nowLabel: GutterLabel | null;
+  gridLayout: GridLayout;
+  scrollStart: number | null;
   pills: FoldPill[];
   calendars: Calendar[];
   resources: Resource[];
@@ -172,6 +179,8 @@ export function buildGridModel(input: GridModelInput): GridModel {
     gutter: gutterLabels(axis, visible, settings),
     secondary: secondaryOf(input, visible, columns),
     nowLabel: nowLabelOf(columns, input.now, settings),
+    gridLayout: GridLayout.Columns,
+    scrollStart: null,
     pills: foldPills({
       days,
       shownHours,

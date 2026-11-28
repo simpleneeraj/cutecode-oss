@@ -4,17 +4,26 @@ import memoizeOne from "memoize-one";
 import { useState } from "react";
 
 import { hiddenCalendarIdsOf, occurrencesInRange } from "../../event";
-import { createLayoutRange } from "../../layout";
-import { timedColumnLimits } from "../../layout/timed";
+import { columnDescriptorsOf, createLayoutRange } from "../../layout";
+import { lanesThatFit, timedColumnLimits } from "../../layout/timed";
 import { resolveSettings } from "../../locale";
 import { daysRange, viewRange } from "../../range";
-import { parseDateTime } from "../../time";
-import { ViewKind, type CalendarEvent, type Instant, type OccurrenceExpander, type PlainDate } from "../../types";
+import { eachDate, parseDateTime } from "../../time";
+import {
+  ViewKind,
+  type CalendarEvent,
+  type ColumnSource,
+  type Instant,
+  type OccurrenceExpander,
+  type PlainDate,
+  type ViewRange,
+} from "../../types";
 import { useMinuteClock } from "../now-line/clock";
 import { pendingEventIdsOf, readyStatus } from "../state/status";
 import type { FoldControl, FoldOpen } from "./axis";
 import { buildGridModel, hourHeightOf, minimumMinutesOf } from "./model";
 import type { CalendarViewProps } from "./props";
+import { useColumnsWidth } from "./use-columns-width";
 
 export type GridKind = ViewKind.Day | ViewKind.Week;
 
@@ -54,6 +63,18 @@ function maxColumnsOf(kind: GridKind): number {
   return kind === ViewKind.Day ? timedColumnLimits.day : timedColumnLimits.week;
 }
 
+function columnWidthOf(
+  columnsWidth: number | null,
+  range: ViewRange,
+  columns: ColumnSource | undefined,
+): number | null {
+  const isUnmeasured = columnsWidth === null;
+  if (isUnmeasured) {
+    return null;
+  }
+  return columnsWidth / columnDescriptorsOf(eachDate(range.dates), columns).length;
+}
+
 function useFoldControl(options: CalendarViewProps["options"]): FoldControl {
   const [localOpen, setLocalOpen] = useState(closedFolds);
   return {
@@ -70,6 +91,7 @@ export function useTimeGridModel(calendar: CalendarViewProps, kind: GridKind, da
   const [layoutRange] = useState(createLayoutRange);
   const [expandRange] = useState(createExpandRange);
   const fold = useFoldControl(options);
+  const { width, columnsRef } = useColumnsWidth();
   const { open } = fold;
   const settings = resolveSettings(options);
   const pinnedNow = options.now === undefined ? undefined : parseDateTime(options.now, settings.timeZone);
@@ -84,7 +106,7 @@ export function useTimeGridModel(calendar: CalendarViewProps, kind: GridKind, da
   const { timeZone } = settings;
   const occurrences = expandRange(data.events, data.expand, { start, end, firstDate, endDate, timeZone });
   const layout = layoutRange(occurrences, range, {
-    maxColumns: maxColumnsOf(kind),
+    maxColumns: lanesThatFit(columnWidthOf(width, range, data.columns), maxColumnsOf(kind)),
     minimumMinutes: minimumMinutesOf(hourHeightOf(options)),
     hiddenCalendarIds: hiddenCalendarIdsOf(data.calendars),
     columns: data.columns,
@@ -102,5 +124,5 @@ export function useTimeGridModel(calendar: CalendarViewProps, kind: GridKind, da
     pendingEventIds: pendingEventIdsOf(calendar.status ?? readyStatus),
     resources: data.resources,
   });
-  return { model, now, fold };
+  return { model, now, fold, columnsRef };
 }

@@ -75,7 +75,7 @@ function AllDayRow({ view, bars }: AllDayRowProps) {
 }
 
 function PhoneTimeline({ view, zoom }: PhoneTimelineProps) {
-  const { model, keyboard, actions, gridRef, status } = view;
+  const { model, keyboard, actions, gridRef, columnsRef, status } = view;
   const pinchRef = usePinchZoom(zoom);
   const [earlier, later] = model.pills;
   const bars = shownBars(model);
@@ -99,7 +99,13 @@ function PhoneTimeline({ view, zoom }: PhoneTimelineProps) {
       {bars.length > 0 && <AllDayRow bars={bars} view={view} />}
       <div role="rowgroup">
         {earlier && <FoldPill columnCount={columnCount} onToggle={actions.onToggleFold} pill={earlier} />}
-        <BodyRow focus={keyboard.focus} isBusy={isBusy} model={model} onOpen={actions.onOpen} />
+        <BodyRow
+          columnsRef={columnsRef}
+          focus={keyboard.focus}
+          isBusy={isBusy}
+          model={model}
+          onOpen={actions.onOpen}
+        />
         {later && <FoldPill columnCount={columnCount} onToggle={actions.onToggleFold} pill={later} />}
       </div>
     </div>

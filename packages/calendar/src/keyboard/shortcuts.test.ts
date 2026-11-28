@@ -34,4 +34,11 @@ describe("shortcutGroups", () => {
     expect(rows.find((row) => row.label === "Previous or next day")?.keys).toEqual(["→", "←"]);
     expect(rows.find((row) => row.label === "Move a week")?.keys).toEqual(["⇧", "→", "←"]);
   });
+
+  it("adds plugin groups after the built-in ones", () => {
+    const extra = [{ title: "Weather", rows: [{ label: "Toggle forecast", keys: ["⌘", "⇧", "W"] }] }];
+    const groups = shortcutGroups(KeyPlatform.Mac, TextDirection.LeftToRight, extra);
+    expect(groups.at(-1)).toEqual(extra[0]);
+    expect(groups).toHaveLength(5);
+  });
 });

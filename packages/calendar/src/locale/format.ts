@@ -79,6 +79,15 @@ export function formatPlainDate(date: PlainDate, settings: ViewSettings, options
   return dateTimeFormat(settings.locale, { ...options, timeZone: "UTC" }).format(toUtcDate(date));
 }
 
+export function formatDateRange(
+  start: PlainDate,
+  end: PlainDate,
+  settings: ViewSettings,
+  options: Intl.DateTimeFormatOptions,
+): string {
+  return dateTimeFormat(settings.locale, { ...options, timeZone: "UTC" }).formatRange(toUtcDate(start), toUtcDate(end));
+}
+
 export function formatDayLabel(date: PlainDate, settings: ViewSettings): string {
   return formatPlainDate(date, settings, { weekday: "long", month: "long", day: "numeric" });
 }

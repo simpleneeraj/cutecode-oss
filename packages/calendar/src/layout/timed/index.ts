@@ -17,6 +17,20 @@ export const timedColumnLimits = {
   day: 4,
 };
 
+const laneFit = {
+  minimumWidth: 72,
+  columnInset: 32,
+};
+
+export function lanesThatFit(columnWidth: number | null, maxColumns: number): number {
+  const isUnmeasured = columnWidth === null;
+  if (isUnmeasured) {
+    return maxColumns;
+  }
+  const fitting = Math.floor((columnWidth - laneFit.columnInset) / laneFit.minimumWidth);
+  return Math.min(maxColumns, Math.max(1, fitting));
+}
+
 export type TimedLayoutOptions = {
   maxColumns: number;
   minimumMinutes: number;

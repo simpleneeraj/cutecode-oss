@@ -3,7 +3,7 @@
 import { Fragment, useState } from "react";
 
 import { resolveSettings } from "../../locale";
-import { QuickEvent } from "../../parts/quick-event";
+import { LazyQuickEvent } from "../../parts/quick-event/lazy";
 import { draftOf } from "../../parts/quick-event/session";
 import { useQuickEvent } from "../../parts/quick-event/use-session";
 import { HourZoom } from "../../parts/time-grid/props";
@@ -33,7 +33,7 @@ function PhoneView(props: PhoneViewProps) {
   return (
     <Fragment>
       <PhoneScreen phone={phone} quickEvent={quickEvent} zoom={{ value: hourZoom, onChange: setHourZoom }} />
-      <QuickEvent
+      <LazyQuickEvent
         actions={quickEvent.actions}
         context={context}
         repeat={props.features.repeat}

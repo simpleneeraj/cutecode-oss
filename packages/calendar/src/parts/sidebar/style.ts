@@ -1,4 +1,4 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 export const sidebarStyles = tv(
   {
@@ -6,7 +6,7 @@ export const sidebarStyles = tv(
       root: "relative flex min-w-0 flex-col gap-4.5",
       search: "relative flex items-center gap-1.5",
       field: "min-w-0 flex-1",
-      upNext: "glass flex flex-col gap-1 rounded-surface p-3 shadow-glass",
+      upNext: "glass flex flex-col gap-1 rounded-density-surface p-3 shadow-glass",
       upNextLabel: "flex items-center gap-1.5 font-semibold text-caption1 text-muted-foreground",
       upNextIcon: "size-3.5",
       upNextTitle: "truncate font-semibold text-footnote text-foreground",

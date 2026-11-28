@@ -2,36 +2,22 @@
 
 import { useState } from "react";
 
-import { StateSwitch } from "../../parts/family-options/state-switch";
-import {
-  examplePayments,
-  MoneyExampleState,
-  moneyExampleCopy,
-  moneyExampleDates,
-  moneyExampleOptions,
-  moneyExampleChoices,
-} from "./example-data";
+import { examplePayments, moneyExampleDates, moneyExampleOptions } from "./example-data";
+import { MoneyExampleState } from "./example-variants";
 import { MoneyCalendar } from "./index";
 import { moneyExampleStyles } from "./style";
 
+type MoneyCalendarExampleProps = {
+  variant?: MoneyExampleState;
+};
+
 const styles = moneyExampleStyles();
 
-function MoneyCalendarExample() {
-  const [state, setState] = useState(MoneyExampleState.Payment);
-  const [date, setDate] = useState(moneyExampleDates[MoneyExampleState.Payment]);
-  const chooseState = (next: MoneyExampleState) => {
-    setState(next);
-    setDate(moneyExampleDates[next]);
-  };
+function MoneyCalendarExample({ variant = MoneyExampleState.Payment }: MoneyCalendarExampleProps) {
+  const [date, setDate] = useState(moneyExampleDates[variant]);
 
   return (
     <div className={styles.root()}>
-      <StateSwitch
-        choices={moneyExampleChoices}
-        label={moneyExampleCopy.states}
-        onValueChange={chooseState}
-        value={state}
-      />
       <div className={styles.stage()}>
         <MoneyCalendar
           options={moneyExampleOptions}

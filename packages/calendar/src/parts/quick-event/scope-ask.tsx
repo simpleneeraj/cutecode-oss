@@ -10,13 +10,11 @@ import { ResponsiveDialog } from "../overlay/responsive-dialog";
 import {
   ScopeRequestKind,
   scopeCopy,
-  scopeDefaults,
   scopeDialogCopy,
   scopeOptions,
-  scopeSchema,
   type ScopeRequest,
-  type ScopeValues,
 } from "./scope";
+import { scopeDefaults, scopeSchema, type ScopeValues } from "./scope-schema";
 import { scopeStyles } from "./style";
 import type { ChangeScope } from "../../types";
 

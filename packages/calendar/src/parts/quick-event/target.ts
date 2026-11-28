@@ -4,6 +4,8 @@ import type {
   Calendar,
   ChangeScope,
   EventDraft,
+  EventField,
+  EventMeta,
   EventOccurrence,
   Instant,
   IsoDateTime,
@@ -30,6 +32,7 @@ export type QuickEventTarget =
 
 export type QuickEventDraft = EventDraft & {
   eventId?: string;
+  meta?: EventMeta;
   originalStart?: IsoDateTime;
   scope?: ChangeScope;
 };
@@ -40,9 +43,21 @@ export type QuickEventSession = {
   onClose: () => void;
 };
 
+export type QuickEventFields = {
+  list: EventField[];
+  valuesOf: (eventId: string | null) => EventMeta;
+};
+
+export type QuickEventAccess = {
+  canDelete: boolean;
+  canEdit: (occurrence: EventOccurrence) => boolean;
+};
+
 export type QuickEventContext = {
   calendars: Calendar[];
   settings: ViewSettings;
+  fields?: QuickEventFields;
+  access?: QuickEventAccess;
 };
 
 export type RepeatFieldProps = {

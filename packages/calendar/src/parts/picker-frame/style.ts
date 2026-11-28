@@ -1,4 +1,4 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 import { FrameTone, RangeBand } from "./choices";
 
@@ -8,7 +8,7 @@ export const pickerFrameStyles = tv(
       root: "flex w-full max-w-85 flex-col rounded-overlay px-1.5 pb-1.5 shadow-raised",
       header: "flex h-11 items-center justify-between px-3 font-semibold text-subheadline",
       headerIcon: "size-4.5",
-      body: "flex flex-col gap-2.5 rounded-surface bg-card p-3 text-foreground",
+      body: "flex flex-col gap-2.5 rounded-overlay-inner bg-card p-3 text-foreground",
       footer: "flex items-center gap-2",
       summary: "min-w-0 flex-1 text-footnote text-muted-foreground",
     },

@@ -7,6 +7,8 @@ import {
   editedEventValues,
   newEventValues,
   occurrenceTiming,
+  quickEventErrors,
+  quickEventLimits,
   quickEventSchema,
   slotTiming,
   writableCalendars,
@@ -22,9 +24,16 @@ const slot = { start: instantAt("2026-11-19", "13:00"), end: instantAt("2026-11-
 
 describe("quickEventSchema", () => {
   it("needs a title and trims it", () => {
-    const values = { title: "  ", calendarId: "work", place: "", invitees: [], recurrence: null };
+    const values = { title: "  ", calendarId: "work", place: "", invitees: [], recurrence: null, meta: {} };
     expect(quickEventSchema.safeParse(values).success).toBe(false);
     expect(quickEventSchema.parse({ ...values, title: " Lunch " }).title).toBe("Lunch");
+  });
+
+  it("names the error for a title over the limit", () => {
+    const title = "a".repeat(quickEventLimits.title + 1);
+    const values = { title, calendarId: "work", place: "", invitees: [], recurrence: null, meta: {} };
+    const result = quickEventSchema.safeParse(values);
+    expect(result.error?.issues[0]?.message).toBe(quickEventErrors.titleTooLong);
   });
 });
 
@@ -68,7 +77,7 @@ describe("attendeesOf", () => {
 
 describe("draftOf", () => {
   it("builds a new event draft without empty fields", () => {
-    const values = { title: "Lunch", calendarId: "work", place: "", invitees: [], recurrence: null };
+    const values = { title: "Lunch", calendarId: "work", place: "", invitees: [], recurrence: null, meta: {} };
     expect(draftOf(values, slotTiming(slot, settings), null)).toEqual({
       eventId: undefined,
       originalStart: undefined,
@@ -95,5 +104,10 @@ describe("draftOf", () => {
       location: "Atlas",
       start: occurrence.event.start,
     });
+  });
+
+  it("carries extra field values as meta", () => {
+    const values = { title: "Lunch", calendarId: "work", place: "", invitees: [], recurrence: null, meta: { room: "4B" } };
+    expect(draftOf(values, slotTiming(slot, settings), null).meta).toEqual({ room: "4B" });
   });
 });

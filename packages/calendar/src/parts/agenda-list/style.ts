@@ -1,9 +1,10 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 export const agendaListStyles = tv(
   {
     slots: {
-      scroller: "relative h-160 max-h-dvh overflow-y-auto overscroll-contain outline-none focus-visible:shadow-focus",
+      scroller:
+        "relative h-160 max-h-dvh min-h-0 overflow-y-auto overscroll-contain outline-none focus-visible:shadow-focus",
       track: "relative w-full",
       slot: "inset-x-0 top-0",
       rowInset: "flex px-3",

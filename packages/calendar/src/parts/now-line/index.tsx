@@ -4,9 +4,10 @@ import { nowLineStyles } from "./style";
 type NowLineProps = {
   offset: number;
   emphasis: NowEmphasis;
+  label?: string;
 };
 
-function NowLine({ offset, emphasis }: NowLineProps) {
+function NowLine({ offset, emphasis, label }: NowLineProps) {
   const styles = nowLineStyles({ emphasis });
 
   return (
@@ -16,7 +17,7 @@ function NowLine({ offset, emphasis }: NowLineProps) {
       data-slot="now-line"
       style={{ insetBlockStart: `calc(var(--hour-height) * ${offset})` }}
     >
-      <span className={styles.dot()} />
+      {label === undefined ? <span className={styles.dot()} /> : <span className={styles.pill()}>{label}</span>}
       <span className={styles.line()} />
     </div>
   );

@@ -1,7 +1,8 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, use, useState } from "react";
 
+import { PluginRuntimeContext } from "../../plugins/runtime-context";
 import { EventDetails } from "../event-details";
 import type { EventOccurrence } from "../../types";
 import { QuickEventForm } from "./form";
@@ -10,6 +11,7 @@ import { ScopeAsk } from "./scope-ask";
 import { quickEventCopy } from "./session";
 import {
   QuickEventMode,
+  type QuickEventAccess,
   type QuickEventActions,
   type QuickEventContext,
   type QuickEventTarget,
@@ -25,6 +27,11 @@ type QuickEventContentProps = {
   repeat?: RepeatSlot;
 };
 
+const fullAccess: QuickEventAccess = {
+  canDelete: true,
+  canEdit: () => true,
+};
+
 type OccurrenceContentProps = Omit<QuickEventContentProps, "target"> & {
   occurrence: EventOccurrence;
 };
@@ -32,7 +39,8 @@ type OccurrenceContentProps = Omit<QuickEventContentProps, "target"> & {
 function EditForm({ occurrence, isSaving, context, actions, repeat }: OccurrenceContentProps) {
   const timing = occurrenceTiming(occurrence, context.settings);
   const isSeriesException = occurrence.event.seriesId !== undefined;
-  const defaults = editedEventValues(occurrence);
+  const eventId = occurrence.event.seriesId ?? occurrence.event.id;
+  const defaults = { ...editedEventValues(occurrence), meta: context.fields?.valuesOf(eventId) ?? {} };
   const setup = { defaults, timing, submitLabel: quickEventCopy.save, isSaving, isSeriesException };
 
   return (
@@ -48,7 +56,11 @@ function EditForm({ occurrence, isSaving, context, actions, repeat }: Occurrence
 function OccurrenceContent({ occurrence, isSaving, context, actions, repeat }: OccurrenceContentProps) {
   const [isEditing, setIsEditing] = useState(false);
   const scope = useScopeAsk(actions, occurrence);
-  const detailActions = { onEdit: () => setIsEditing(true), onDelete: () => scope.actions.onDelete(occurrence) };
+  const access = context.access ?? fullAccess;
+  const detailActions = {
+    onEdit: access.canEdit(occurrence) ? () => setIsEditing(true) : undefined,
+    onDelete: access.canDelete ? () => scope.actions.onDelete(occurrence) : undefined,
+  };
 
   return (
     <Fragment>
@@ -69,6 +81,7 @@ function OccurrenceContent({ occurrence, isSaving, context, actions, repeat }: O
 }
 
 function QuickEventContent({ target, isSaving, context, actions, repeat }: QuickEventContentProps) {
+  const runtime = use(PluginRuntimeContext);
   if (target.mode === QuickEventMode.Read) {
     return (
       <OccurrenceContent
@@ -81,15 +94,18 @@ function QuickEventContent({ target, isSaving, context, actions, repeat }: Quick
     );
   }
   const timing = slotTiming(target.slot, context.settings);
-  const defaults = newEventValues(target.slot, context.calendars);
+  const defaults = { ...newEventValues(target.slot, context.calendars), meta: context.fields?.valuesOf(null) ?? {} };
   const setup = { defaults, timing, submitLabel: quickEventCopy.add, isSaving };
   return (
-    <QuickEventForm
-      context={context}
-      onSubmit={(values) => actions.onSave(draftOf(values, timing, null))}
-      repeat={repeat}
-      setup={setup}
-    />
+    <Fragment>
+      <QuickEventForm
+        context={context}
+        onSubmit={(values) => actions.onSave(draftOf(values, timing, null))}
+        repeat={repeat}
+        setup={setup}
+      />
+      {runtime.renderSlotActions(target.slot)}
+    </Fragment>
   );
 }
 

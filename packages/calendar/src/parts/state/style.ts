@@ -1,9 +1,9 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 export const bannerStyles = tv(
   {
     slots: {
-      root: "glass flex items-center gap-3 rounded-surface px-3.5 py-2.5 shadow-glass",
+      root: "glass flex items-center gap-3 rounded-density-surface px-3.5 py-2.5 shadow-glass",
       icon: "size-5 shrink-0 text-muted-foreground",
       text: "flex min-w-0 flex-1 flex-col",
       title: "font-semibold text-footnote",

@@ -1,21 +1,21 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 import { TaskStatus } from "./task";
 
 export const taskAgendaStyles = tv(
   {
     slots: {
-      root: "relative flex w-full min-w-0 max-w-100 flex-col gap-3.5 rounded-overlay bg-card p-4 text-foreground shadow-raised edge",
+      root: "relative flex min-h-0 w-full min-w-0 max-w-100 flex-col gap-3.5 rounded-density-overlay bg-card p-4 text-foreground shadow-raised edge",
       head: "flex min-h-8.5 flex-col",
       date: "text-footnote text-muted-foreground",
       title: "font-semibold text-2xl tracking-tight",
       filter: "w-full",
       filterItem: "flex-1",
-      body: "flex min-h-0 flex-col gap-1",
+      body: "-m-1 flex min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain p-1",
       skeletons: "flex flex-col gap-3.5 py-1",
-      skeleton: "h-4.5 rounded-lg bg-foreground/7 first:w-4/5 nth-2:w-3/5 nth-3:w-7/10",
+      skeleton: "h-4.5 rounded-chip bg-foreground/7 first:w-4/5 nth-2:w-3/5 nth-3:w-7/10",
       spoken: "sr-only",
-      empty: "flex flex-col items-center gap-1 rounded-2xl bg-foreground/4 px-4 py-5.5 text-center",
+      empty: "flex flex-col items-center gap-1 rounded-field bg-foreground/4 px-4 py-5.5 text-center",
       emptyTitle: "font-semibold text-subheadline",
       emptyText: "text-footnote text-muted-foreground",
     },
@@ -26,10 +26,10 @@ export const taskAgendaStyles = tv(
 export const weekStripStyles = tv(
   {
     slots: {
-      root: "rounded-3xl bg-foreground/5 p-1",
+      root: "rounded-surface bg-foreground/5 p-1",
       row: "grid grid-cols-7 gap-0.5",
-      day: "hit-area press relative isolate flex min-h-14 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-2xl font-semibold text-caption2 text-muted-foreground outline-none focus-visible:shadow-focus aria-selected:text-foreground",
-      thumb: "-z-10 absolute inset-0 rounded-2xl bg-card shadow-thumb",
+      day: "hit-area press relative isolate flex min-h-14 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-surface-inner font-semibold text-caption2 text-muted-foreground outline-none focus-visible:shadow-focus aria-selected:text-foreground",
+      thumb: "-z-10 absolute inset-0 rounded-surface-inner bg-card shadow-thumb",
       number: "font-medium text-body tabular-nums",
     },
     variants: {
@@ -63,12 +63,12 @@ export const taskRowStyles = tv(
   {
     slots: {
       root: "press flex min-h-11 w-full items-center gap-3 rounded-field ps-5.5 pe-1 text-start text-body outline-none focus-visible:shadow-focus",
-      box: "grid size-5.5 shrink-0 place-items-center rounded-md ring-2 ring-foreground/20 ring-inset transition-colors",
+      box: "grid size-5.5 shrink-0 place-items-center rounded-chip ring-2 ring-foreground/20 ring-inset transition-colors",
       check: "size-3.5",
       title: "min-w-0 flex-1 truncate",
       time: "text-footnote text-muted-foreground tabular-nums",
       glyph:
-        "grid size-6.5 shrink-0 place-items-center rounded-lg bg-linear-to-b from-icon-top to-icon-bottom text-foreground shadow-icon",
+        "grid size-6.5 shrink-0 place-items-center rounded-icon squircle bg-linear-to-b from-icon-top to-icon-bottom text-foreground shadow-icon",
       glyphIcon: "size-3.75",
       spoken: "sr-only",
     },
@@ -97,8 +97,8 @@ export const agendaBarStyles = tv(
 export const taskExampleStyles = tv(
   {
     slots: {
-      root: "flex min-w-0 flex-col gap-4 p-4",
-      stage: "wallpaper flex min-w-0 justify-center rounded-overlay p-4 sm:p-7",
+      root: "flex min-h-0 min-w-0 flex-col gap-4 p-4",
+      stage: "wallpaper flex min-h-0 min-w-0 justify-center rounded-overlay p-4 sm:p-7",
     },
   },
   { twMerge: false },

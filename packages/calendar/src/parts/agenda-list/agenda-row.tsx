@@ -2,7 +2,10 @@
 
 import { LockKeyholeMinimalisticIcon } from "@solar-icons/react/linear/lock-keyhole-minimalistic";
 
+import { use } from "react";
+
 import type { AgendaRow as AgendaRowModel } from "../../agenda";
+import { PluginRuntimeContext } from "../../plugins/runtime-context";
 import type { Calendar, EventOccurrence } from "../../types";
 import { BlockStatus, occurrenceAppearance, type BlockView } from "../event-block/appearance";
 import { toneStyles } from "../tone/style";
@@ -19,6 +22,7 @@ type AgendaRowProps = {
 const struckStatuses = new Set([BlockStatus.Declined, BlockStatus.Cancelled]);
 
 function AgendaRow({ row, calendar, view, onOpen }: AgendaRowProps) {
+  const runtime = use(PluginRuntimeContext);
   const appearance = occurrenceAppearance(row.occurrence, calendar, view, false);
   const tone = toneStyles({ tone: appearance.tone });
   const styles = agendaRowStyles({ isPast: row.past, isStruck: struckStatuses.has(appearance.status) });
@@ -41,6 +45,7 @@ function AgendaRow({ row, calendar, view, onOpen }: AgendaRowProps) {
       <span aria-hidden="true" className={styles.bar({ class: tone.bar() })} />
       <span aria-hidden="true" className={styles.text()}>
         <span className={styles.title()}>{row.occurrence.event.title}</span>
+        {runtime.renderDecorations(row.occurrence.event)}
         {meta && <span className={styles.meta()}>{meta}</span>}
       </span>
       {appearance.isReadOnly && <LockKeyholeMinimalisticIcon aria-hidden="true" className={styles.lock()} />}

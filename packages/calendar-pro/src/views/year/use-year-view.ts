@@ -77,6 +77,7 @@ export function useYearView(props: YearViewProps) {
     navigation,
     status,
     list,
+    placeScroller: list.placeScroller,
     focus,
     cellEvents,
     readoutDate: hovered ?? focus.active,

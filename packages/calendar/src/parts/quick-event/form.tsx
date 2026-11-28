@@ -7,6 +7,7 @@ import { Controller, useForm, type Control } from "react-hook-form";
 
 import type { ViewSettings } from "../../types";
 import { datesWhen, timedWhen } from "../event-details/when";
+import { ExtraFields } from "./extra-fields";
 import { CalendarRow, InviteeRow, PlaceRow } from "./form-fields";
 import { LockedRepeat } from "./repeat-field";
 import { FormRow, TitleField, WhenRow } from "./rows";
@@ -89,6 +90,7 @@ function QuickEventForm({ setup, context, repeat, onSubmit }: QuickEventFormProp
       <CalendarRow calendars={calendars} control={control} error={formState.errors.calendarId?.message} />
       <InviteeRow control={control} />
       <PlaceRow registration={register("place")} />
+      {context.fields && <ExtraFields control={control} fields={context.fields.list} register={register} />}
       <div aria-hidden="true" className={styles.separator()} />
       <div className={styles.actions()}>
         <Button className={styles.submit()} disabled={!canSave} size="sm" type="submit">

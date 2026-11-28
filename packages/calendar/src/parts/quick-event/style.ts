@@ -1,4 +1,4 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 export const quickEventStyles = tv(
   {
@@ -17,6 +17,8 @@ export const quickEventStyles = tv(
       rowSecondary: "truncate text-footnote text-muted-foreground tabular-nums",
       rowValue: "shrink-0 text-footnote text-muted-foreground tabular-nums",
       field: "min-w-0 flex-1",
+      switchRow: "flex min-h-11 min-w-0 flex-1 cursor-pointer items-center justify-between gap-3",
+      switchLabel: "truncate text-subheadline",
       separator: "mx-1.5 my-1 h-px bg-border",
       actions: "flex justify-end gap-2 pt-2",
       submit: "max-sm:flex-1",

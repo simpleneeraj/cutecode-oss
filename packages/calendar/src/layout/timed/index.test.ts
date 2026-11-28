@@ -3,7 +3,7 @@ import { instantAt, makeEvent, testZones } from "../../testing";
 import { occurrenceOf } from "../../event";
 import { daySpan } from "../../time";
 import { OccurrenceKind, type DayColumn, type Instant, type TimedOccurrence } from "../../types";
-import { layoutDayColumn, layoutTimedColumns, timedColumnLimits, type TimedLayoutOptions } from ".";
+import { lanesThatFit, layoutDayColumn, layoutTimedColumns, timedColumnLimits, type TimedLayoutOptions } from ".";
 
 const day = daySpan("2026-11-18", testZones.losAngeles);
 
@@ -46,7 +46,42 @@ describe("timedColumnLimits", () => {
   });
 });
 
+describe("lanesThatFit", () => {
+  it("keeps the view cap before the column is measured", () => {
+    expect(lanesThatFit(null, timedColumnLimits.week)).toBe(3);
+    expect(lanesThatFit(null, timedColumnLimits.day)).toBe(4);
+  });
+
+  it("drops lanes that would be narrower than the readable minimum", () => {
+    expect(lanesThatFit(185, timedColumnLimits.week)).toBe(2);
+    expect(lanesThatFit(140, timedColumnLimits.week)).toBe(1);
+  });
+
+  it("never goes past the view cap on wide columns", () => {
+    expect(lanesThatFit(260, timedColumnLimits.week)).toBe(3);
+    expect(lanesThatFit(1200, timedColumnLimits.day)).toBe(4);
+  });
+
+  it("always shows at least one lane", () => {
+    expect(lanesThatFit(40, timedColumnLimits.week)).toBe(1);
+  });
+});
+
 describe("layoutDayColumn", () => {
+  it.each([
+    { columnWidth: 140, shown: 1 },
+    { columnWidth: 185, shown: 2 },
+    { columnWidth: 233, shown: 2 },
+    { columnWidth: 300, shown: 3 },
+  ])("shows $shown of six overlapping events in a $columnWidth px column", ({ columnWidth, shown }) => {
+    const sixOverlapping = [...fiveOverlapping, onDay("f", "10:50", "11:40")];
+    const maxColumns = lanesThatFit(columnWidth, timedColumnLimits.week);
+    const column = layoutDayColumn(sixOverlapping, day, { ...weekOptions, maxColumns });
+    expect(column.boxes).toHaveLength(shown);
+    expect(column.boxes.every((box) => box.columnCount === shown)).toBe(true);
+    expect(column.overflow.flatMap((chip) => chip.keys)).toHaveLength(6 - shown);
+  });
+
   it("returns an empty column with its day and key", () => {
     expect(layoutDayColumn([], day, weekOptions)).toEqual({ day, columnKey: "week", boxes: [], overflow: [] });
   });

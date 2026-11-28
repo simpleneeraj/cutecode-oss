@@ -14,7 +14,7 @@ import type { GridColumn } from "./columns";
 import { DraftGhost } from "./draft-ghost";
 import { columnOfFocus } from "./focus";
 import { rowsLength } from "./geometry";
-import type { GridModel } from "./model";
+import { GridLayout, type GridModel } from "./model";
 import { dayColumnStyles } from "./style";
 
 export type ColumnFocus = {
@@ -32,6 +32,17 @@ type DayColumnProps = {
 function focusRingOffset(column: GridColumn, model: GridModel, focus: GridFocus): number | null {
   const isHere = focus.target === FocusTarget.Slot && columnOfFocus(focus, model) === column;
   return isHere ? offsetAt(column.track, focus.minute, model.visible) : null;
+}
+
+function NowMark({ column, model }: Pick<DayColumnProps, "column" | "model">) {
+  if (column.nowOffset === null) {
+    return null;
+  }
+  const isFocusDay = model.gridLayout === GridLayout.FocusDay;
+  if (isFocusDay) {
+    return <NowLine emphasis={NowEmphasis.Focus} label={model.nowLabel?.text} offset={column.nowOffset} />;
+  }
+  return <NowLine emphasis={NowEmphasis.Today} offset={column.nowOffset} />;
 }
 
 function DayColumn({ column, model, focus, onOpen }: DayColumnProps) {
@@ -58,7 +69,7 @@ function DayColumn({ column, model, focus, onOpen }: DayColumnProps) {
       <ColumnShading column={column} ringOffset={focusRingOffset(column, model, focus.activeFocus)} />
       <ColumnEvents column={column} focusPropsFor={focus.focusPropsFor} model={model} onOpen={onOpen} />
       <DraftGhost column={column} model={model} />
-      {column.nowOffset !== null && <NowLine emphasis={NowEmphasis.Today} offset={column.nowOffset} />}
+      <NowMark column={column} model={model} />
     </div>
   );
 }

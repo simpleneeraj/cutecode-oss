@@ -33,6 +33,10 @@ function belongsToColumn(occurrence: EventOccurrence, descriptor: ColumnDescript
   return occurrence.event.resourceIds?.includes(descriptor.resourceId) ?? false;
 }
 
+export function columnDescriptorsOf(dates: PlainDate[], columns: RangeLayoutOptions["columns"]): ColumnDescriptor[] {
+  return columns?.(dates) ?? dates.map((date) => ({ key: date, date }));
+}
+
 function layoutColumns(
   occurrences: EventOccurrence[],
   dates: PlainDate[],
@@ -40,7 +44,7 @@ function layoutColumns(
   options: RangeLayoutOptions,
 ): DayColumn[] {
   const timedOptions = { maxColumns: options.maxColumns, minimumMinutes: options.minimumMinutes };
-  const descriptors: ColumnDescriptor[] = options.columns?.(dates) ?? dates.map((date) => ({ key: date, date }));
+  const descriptors = columnDescriptorsOf(dates, options.columns);
   return descriptors.flatMap((descriptor) => {
     const columns = layoutTimedColumns(
       occurrences.filter((occurrence) => belongsToColumn(occurrence, descriptor)),

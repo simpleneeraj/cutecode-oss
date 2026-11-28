@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 import { occurrenceInterval } from "../../event";
 import { dateOf, formatDateTime } from "../../time";
@@ -7,6 +7,7 @@ import {
   ChangeSource,
   type Attendee,
   type Calendar,
+  type EventMeta,
   type EventOccurrence,
   type InstantRange,
   type Recurrence,
@@ -22,16 +23,24 @@ export const quickEventLimits = {
 
 export const quickEventErrors = {
   titleMissing: "Add a title",
+  titleTooLong: `Keep the title under ${quickEventLimits.title} characters`,
   calendarMissing: "Pick a calendar",
   noCalendar: "No calendar can take new events. Turn one on in the sidebar.",
 };
 
 export const quickEventSchema = z.object({
-  title: z.string().trim().min(1, quickEventErrors.titleMissing).max(quickEventLimits.title),
-  calendarId: z.string().min(1, quickEventErrors.calendarMissing),
-  place: z.string().trim().max(quickEventLimits.place),
-  invitees: z.array(z.string().trim().min(1)).max(quickEventLimits.invitees),
-  recurrence: z.custom<Recurrence>().nullable(),
+  title: z
+    .string()
+    .check(
+      z.trim(),
+      z.minLength(1, quickEventErrors.titleMissing),
+      z.maxLength(quickEventLimits.title, quickEventErrors.titleTooLong),
+    ),
+  calendarId: z.string().check(z.minLength(1, quickEventErrors.calendarMissing)),
+  place: z.string().check(z.trim(), z.maxLength(quickEventLimits.place)),
+  invitees: z.array(z.string().check(z.trim(), z.minLength(1))).check(z.maxLength(quickEventLimits.invitees)),
+  recurrence: z.nullable(z.custom<Recurrence>()),
+  meta: z.record(z.string(), z.string()),
 });
 
 export type QuickEventValues = z.infer<typeof quickEventSchema>;
@@ -67,14 +76,14 @@ export function occurrenceTiming(occurrence: EventOccurrence, settings: ViewSett
 export function newEventValues(slot: NewEventSlot, calendars: Calendar[]): QuickEventValues {
   const [first] = writableCalendars(calendars);
   const calendarId = slot.calendarId ?? first?.id ?? "";
-  return { title: "", calendarId, place: "", invitees: [], recurrence: null };
+  return { title: "", calendarId, place: "", invitees: [], recurrence: null, meta: {} };
 }
 
 export function editedEventValues(occurrence: EventOccurrence): QuickEventValues {
   const { event } = occurrence;
   const invitees = (event.attendees ?? []).filter((attendee) => !attendee.organizer).map((attendee) => attendee.name);
   const recurrence = event.recurrence ?? null;
-  return { title: event.title, calendarId: event.calendarId, place: event.location ?? "", invitees, recurrence };
+  return { title: event.title, calendarId: event.calendarId, place: event.location ?? "", invitees, recurrence, meta: {} };
 }
 
 function inviteeId(name: string): string {
@@ -88,6 +97,11 @@ export function attendeesOf(invitees: string[], existing: Attendee[]): Attendee[
     (name) => known.get(name) ?? { id: inviteeId(name), name, attendance: Attendance.Pending },
   );
   return [...organizers, ...invited];
+}
+
+function metaOf(meta: EventMeta): Pick<QuickEventDraft, "meta"> {
+  const hasMeta = Object.keys(meta).length > 0;
+  return hasMeta ? { meta } : {};
 }
 
 export function draftOf(
@@ -111,5 +125,6 @@ export function draftOf(
     attendees: attendees.length === 0 ? undefined : attendees,
     recurrence: values.recurrence ?? undefined,
     source: ChangeSource.Form,
+    ...metaOf(values.meta),
   };
 }

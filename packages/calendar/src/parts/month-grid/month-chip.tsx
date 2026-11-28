@@ -1,8 +1,9 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import { use, type MouseEvent } from "react";
 
 import { formatTime } from "../../locale";
+import { PluginRuntimeContext } from "../../plugins/runtime-context";
 import { OccurrenceKind, type Calendar, type EventOccurrence } from "../../types";
 import { BlockStatus, occurrenceAppearance, type BlockView } from "../event-block/appearance";
 import { toneStyles } from "../tone/style";
@@ -31,6 +32,7 @@ function MonthChip({ occurrence, calendar, view, tabIndex, onOpen }: MonthChipPr
     isHatched: appearance.status === BlockStatus.Tentative,
   });
   const isTimed = occurrence.kind === OccurrenceKind.Timed;
+  const runtime = use(PluginRuntimeContext);
 
   const open = (event: MouseEvent) => {
     event.stopPropagation();
@@ -51,6 +53,7 @@ function MonthChip({ occurrence, calendar, view, tabIndex, onOpen }: MonthChipPr
       <span aria-hidden="true" className={styles.title()}>
         {occurrence.event.title}
       </span>
+      {runtime.renderDecorations(occurrence.event)}
       {isTimed && (
         <span aria-hidden="true" className={styles.time()}>
           {formatTime(occurrence.start, view.settings)}

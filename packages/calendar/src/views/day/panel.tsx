@@ -1,0 +1,99 @@
+"use client";
+
+import type { AgendaRow as AgendaRowModel } from "../../agenda";
+import { calendarOf } from "../../event";
+import { AgendaRow } from "../../parts/agenda-list/agenda-row";
+import { EventDetails } from "../../parts/event-details";
+import { MiniMonth, type MiniMonthSource } from "../../parts/sidebar/mini-month";
+import type { GridModel } from "../../parts/time-grid/model";
+import type { CalendarActions } from "../../parts/time-grid/props";
+import type { PlainDate } from "../../types";
+import { dayCopy, spotlightWords, type Spotlight } from "./model";
+import { dayPanelStyles } from "./style";
+
+export type DayPanelState = {
+  rows: AgendaRowModel[];
+  spotlight: Spotlight | null;
+  source: MiniMonthSource;
+};
+
+type DayPanelProps = {
+  model: GridModel;
+  panel: DayPanelState;
+  actions: CalendarActions;
+  onPick: (date: PlainDate) => void;
+};
+
+type SpotlightCardProps = {
+  spotlight: Spotlight;
+  model: GridModel;
+  actions: CalendarActions;
+};
+
+type ScheduleProps = {
+  rows: AgendaRowModel[];
+  model: GridModel;
+  actions: CalendarActions;
+};
+
+const styles = dayPanelStyles();
+
+function SpotlightCard({ spotlight, model, actions }: SpotlightCardProps) {
+  const { occurrence } = spotlight;
+  const onDelete = actions.onEventDelete;
+  const detailActions = {
+    onEdit: () => actions.onEventOpen(occurrence),
+    onDelete: onDelete === undefined ? undefined : () => onDelete(occurrence),
+  };
+
+  return (
+    <section aria-label={spotlightWords[spotlight.kind]} className={styles.spotlight()}>
+      <span className={styles.spotlightLabel()}>{spotlightWords[spotlight.kind]}</span>
+      <EventDetails
+        actions={detailActions}
+        context={{ calendars: model.calendars, settings: model.settings }}
+        occurrence={occurrence}
+      />
+    </section>
+  );
+}
+
+function Schedule({ rows, model, actions }: ScheduleProps) {
+  return (
+    <section aria-label={dayCopy.schedule} className={styles.section()}>
+      <div className={styles.head()}>
+        <h3 className={styles.title()}>{dayCopy.schedule}</h3>
+        {rows.length > 0 && <span className={styles.count()}>{dayCopy.events(rows.length)}</span>}
+      </div>
+      {rows.length === 0 ? (
+        <p className={styles.quiet()}>{dayCopy.nothingPlanned}</p>
+      ) : (
+        <div className={styles.rows()}>
+          {rows.map((row) => (
+            <AgendaRow
+              key={row.key}
+              calendar={calendarOf(row.occurrence.event, model.calendars)}
+              onOpen={actions.onEventOpen}
+              row={row}
+              view={model.blockView}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function DayPanel({ model, panel, actions, onPick }: DayPanelProps) {
+  const navigation = { date: model.range.anchor, onDateChange: onPick };
+
+  return (
+    <aside className={styles.root()} data-slot="day-panel">
+      <MiniMonth navigation={navigation} settings={model.settings} source={panel.source} />
+      {panel.spotlight && <SpotlightCard actions={actions} model={model} spotlight={panel.spotlight} />}
+      <Schedule actions={actions} model={model} rows={panel.rows} />
+    </aside>
+  );
+}
+
+export { DayPanel };

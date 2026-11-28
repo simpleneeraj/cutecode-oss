@@ -4,24 +4,7 @@ import { CalendarTone, Weekday, type Calendar, type CalendarEvent, type PlainDat
 
 import { HeatLook } from "./model";
 import type { HeatMonthOptions } from "./props";
-
-export enum HeatExampleState {
-  Count = "count",
-  Heat = "heat",
-  Quiet = "quiet",
-  Loading = "loading",
-}
-
-export const heatExampleStates = [
-  { kind: HeatExampleState.Count, label: "Count" },
-  { kind: HeatExampleState.Heat, label: "Heat" },
-  { kind: HeatExampleState.Quiet, label: "Quiet month" },
-  { kind: HeatExampleState.Loading, label: "Loading" },
-];
-
-export const heatExampleCopy = {
-  states: "Heat month state",
-};
+import { HeatExampleState } from "./example-variants";
 
 export const heatExampleDate = "2026-11-18";
 

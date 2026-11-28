@@ -18,7 +18,7 @@ function toggledFold(open: FoldOpen, edge: FoldEdge): FoldOpen {
 }
 
 export function useTimeGridView(calendar: CalendarViewProps, kind: GridKind, dayCount?: number) {
-  const { model, now, fold } = useTimeGridModel(calendar, kind, dayCount);
+  const { model, now, fold, columnsRef } = useTimeGridModel(calendar, kind, dayCount);
   const { message, announce } = useAnnouncer(model.settings);
   const timeZone = model.settings.timeZone;
   const navigation = useGridNavigation({ navigation: calendar.navigation, kind, timeZone, announce });
@@ -50,6 +50,7 @@ export function useTimeGridView(calendar: CalendarViewProps, kind: GridKind, day
     message,
     navigation,
     gridRef,
+    columnsRef,
     keyboard,
     status,
     actions,

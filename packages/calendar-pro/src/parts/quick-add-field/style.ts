@@ -1,11 +1,11 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 export const quickAddStyles = tv(
   {
     slots: {
       root: "flex min-w-0 flex-col gap-2.5",
       field:
-        "flex min-h-12 items-center gap-2.5 rounded-full bg-card ps-3.5 pe-1.5 shadow-rest transition-shadow focus-within:shadow-focus",
+        "flex min-h-12 items-center gap-2.5 rounded-field bg-card ps-3.5 pe-1.5 shadow-rest transition-shadow focus-within:shadow-focus",
       icon: "size-5 shrink-0 text-muted-foreground",
       input: "h-11 min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-muted-foreground",
       chips: "flex min-h-7 flex-wrap gap-1.5",
@@ -19,7 +19,7 @@ export const quickAddStyles = tv(
 export const chipStyles = tv(
   {
     slots: {
-      root: "hit-area press relative flex min-h-7 max-w-full items-center gap-1.5 rounded-full px-3 font-semibold text-footnote outline-none transition-colors focus-visible:shadow-focus",
+      root: "hit-area press relative flex min-h-7 max-w-full items-center gap-1.5 rounded-control px-3 font-semibold text-footnote outline-none transition-colors focus-visible:shadow-focus",
       name: "shrink-0 font-medium opacity-70",
       value: "truncate",
     },
@@ -54,7 +54,7 @@ export const fixPanelStyles = tv(
 
 export const fixOptionStyles = tv(
   {
-    base: "press flex min-h-11 shrink-0 snap-start items-center rounded-full px-4 font-semibold text-subheadline outline-none transition-colors focus-visible:shadow-focus",
+    base: "press flex min-h-11 shrink-0 snap-start items-center rounded-control px-4 font-semibold text-subheadline outline-none transition-colors focus-visible:shadow-focus",
     variants: {
       isSelected: {
         true: "bg-brand-soft text-brand-ink",

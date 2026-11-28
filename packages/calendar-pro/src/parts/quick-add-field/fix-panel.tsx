@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@cutecode/ui/components/button";
 import { Input } from "@cutecode/ui/components/input";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
+import * as z from "zod/mini";
 
 import { FixKind, fixCopy, fixKindOf, textPhrase, type EditedChip } from "./fix";
 import { choiceOptions, currentKeyOf, type FixContext } from "./options";
@@ -17,7 +17,7 @@ type FixPanelProps = {
 };
 
 const textFixSchema = z.object({
-  value: z.string().max(200),
+  value: z.string().check(z.maxLength(200)),
 });
 
 type TextFixValues = z.infer<typeof textFixSchema>;

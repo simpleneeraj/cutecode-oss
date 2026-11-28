@@ -5,7 +5,7 @@ import { dateOf } from "@cutecode/calendar/time";
 import { QuickAddField, type EventDraft, type QuickAddContext, type QuickAddParser } from "@cutecode/calendar/types";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { z } from "zod";
+import * as z from "zod/mini";
 
 import { loadQuickAddParser } from "../../quick-add/parse";
 import { editedChipsOf, replaceSpan, type EditedChip } from "./fix";
@@ -34,7 +34,7 @@ const quickAddLimits = {
 };
 
 const quickAddSchema = z.object({
-  text: z.string().max(quickAddLimits.text),
+  text: z.string().check(z.maxLength(quickAddLimits.text)),
 });
 
 type QuickAddValues = z.infer<typeof quickAddSchema>;

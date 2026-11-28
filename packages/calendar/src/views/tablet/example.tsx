@@ -11,6 +11,7 @@ import { QuickEvent } from "../../parts/quick-event";
 import { draftOf } from "../../parts/quick-event/session";
 import { useQuickEvent } from "../../parts/quick-event/use-session";
 import { exampleCalendars, exampleDate, exampleEvents, exampleOptions } from "../../parts/time-grid/example-data";
+import { timeGridExampleStyles } from "../../parts/time-grid/view-style";
 import { toneStyles } from "../../parts/tone/style";
 import { ViewKind, type EventOccurrence } from "../../types";
 import { TabletView } from "./index";
@@ -57,7 +58,7 @@ function TabletExample() {
   return (
     <CalendarAnnouncer>
       <ToastProvider>
-        <div ref={rootRef}>
+        <div ref={rootRef} className={timeGridExampleStyles()}>
           <TabletView calendar={calendar} sidebar={<ExampleSidebar />} />
         </div>
         <QuickEvent

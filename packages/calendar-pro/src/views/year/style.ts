@@ -1,4 +1,4 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 import { HeatLevel } from "../../heat/aggregate";
 
@@ -13,8 +13,9 @@ const heatFills = {
 export const yearViewStyles = tv(
   {
     slots: {
-      root: "@container flex min-w-0 flex-col gap-3.5",
-      surface: "glass flex min-w-0 flex-col rounded-overlay shadow-glass",
+      root: "@container flex min-h-0 min-w-0 flex-col gap-3.5",
+      surface: "glass flex min-h-0 min-w-0 flex-col overflow-clip rounded-density-overlay shadow-glass",
+      scrollArea: "relative min-h-0 overflow-y-auto overscroll-contain",
       months: "grid grid-cols-2 gap-x-4.5 gap-y-5 px-4 py-2 @md:gap-x-8 @md:gap-y-7 @md:px-7 @md:pt-6 @md:pb-4 @3xl:grid-cols-3 @5xl:grid-cols-4",
       list: "relative my-2",
       item: "absolute inset-x-4 top-0 grid grid-cols-2 gap-x-4.5 pb-5",
@@ -47,7 +48,7 @@ export const yearMonthStyles = tv(
 
 export const heatCellStyles = tv(
   {
-    base: "aspect-square cursor-pointer rounded-sm outline-none transition-shadow focus-visible:shadow-focus",
+    base: "aspect-square cursor-pointer rounded-chip-half outline-none transition-shadow focus-visible:shadow-focus",
     variants: {
       level: heatFills,
       isToday: {
@@ -70,7 +71,7 @@ export const heatLegendStyles = tv(
 
 export const heatSwatchStyles = tv(
   {
-    base: "size-3 rounded-xs",
+    base: "size-3 rounded-chip-half",
     variants: {
       level: heatFills,
     },

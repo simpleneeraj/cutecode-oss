@@ -4,11 +4,16 @@ import { AltArrowLeftIcon } from "@solar-icons/react/linear/alt-arrow-left";
 import { AltArrowRightIcon } from "@solar-icons/react/linear/alt-arrow-right";
 import { Button } from "@cutecode/ui/components/button";
 import { ToggleGroup, ToggleGroupItem } from "@cutecode/ui/components/toggle-group";
+import { Tooltip, TooltipPopup, TooltipTrigger } from "@cutecode/ui/components/tooltip";
 
+import { use } from "react";
+
+import { PluginRuntimeContext } from "../../plugins/runtime-context";
+import type { ViewKey } from "../../plugins/view-key";
 import type { ViewKind } from "../../types";
 import type { ToolbarHeading } from "./heading";
 import { calendarToolbarStyles } from "./style";
-import { isViewKind, stepLabels, toolbarCopy, viewOptions } from "./view-options";
+import { isViewKind, stepLabelsOf, toolbarCopy, viewOptions } from "./view-options";
 
 export type ToolbarSteps = {
   onPrevious: () => void;
@@ -18,23 +23,49 @@ export type ToolbarSteps = {
 
 type CalendarToolbarProps = {
   heading: ToolbarHeading;
-  view: ViewKind;
+  view: ViewKey;
   onViewChange: (view: ViewKind) => void;
   steps: ToolbarSteps;
   views: ViewKind[];
 };
 
+type ViewToggleProps = Pick<CalendarToolbarProps, "view" | "onViewChange" | "views">;
+
 const styles = calendarToolbarStyles();
 
-function CalendarToolbar({ heading, view, onViewChange, steps, views }: CalendarToolbarProps) {
-  const labels = stepLabels[view];
-  const options = viewOptions.filter((option) => views.includes(option.view));
+function ViewToggle({ view, onViewChange, views }: ViewToggleProps) {
+  const runtime = use(PluginRuntimeContext);
+  const builtIn = viewOptions.filter((option) => views.includes(option.view));
+  const options = [...builtIn.map((option) => ({ ...option, key: option.view })), ...runtime.views];
   const selectView = (values: unknown[]) => {
     const [next] = values;
+    const plugin = runtime.views.find((option) => option.key === next);
     if (isViewKind(next)) {
       onViewChange(next);
     }
+    if (plugin !== undefined) {
+      runtime.onPluginView(plugin.key);
+    }
   };
+
+  return (
+    <ToggleGroup aria-label={toolbarCopy.viewGroup} onValueChange={selectView} value={[view]}>
+      {options.map((option) => (
+        <Tooltip key={option.key}>
+          <TooltipTrigger render={<ToggleGroupItem aria-label={option.label} value={option.key} />}>
+            <option.icon aria-hidden="true" className={styles.icon()} />
+            <span className={styles.fullLabel()}>{option.label}</span>
+          </TooltipTrigger>
+          <TooltipPopup>{option.label}</TooltipPopup>
+        </Tooltip>
+      ))}
+    </ToggleGroup>
+  );
+}
+
+function CalendarToolbar({ heading, view, onViewChange, steps, views }: CalendarToolbarProps) {
+  const labels = stepLabelsOf(view);
+  const runtime = use(PluginRuntimeContext);
 
   return (
     <div className={styles.root()} data-slot="calendar-toolbar">
@@ -53,16 +84,8 @@ function CalendarToolbar({ heading, view, onViewChange, steps, views }: Calendar
           <AltArrowRightIcon aria-hidden="true" className={styles.arrow()} />
         </Button>
       </div>
-      <ToggleGroup aria-label={toolbarCopy.viewGroup} onValueChange={selectView} value={[view]}>
-        {options.map((option) => (
-          <ToggleGroupItem key={option.view} aria-label={option.label} value={option.view}>
-            <span className={styles.fullLabel()}>{option.label}</span>
-            <span aria-hidden="true" className={styles.letter()}>
-              {option.letter}
-            </span>
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
+      {runtime.renderToolbar()}
+      <ViewToggle onViewChange={onViewChange} view={view} views={views} />
     </div>
   );
 }

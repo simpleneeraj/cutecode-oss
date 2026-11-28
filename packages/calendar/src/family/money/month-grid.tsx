@@ -82,7 +82,7 @@ function MoneyGrid({ weeks, byDate, settings, direction, onSelect }: MoneyGridPr
 
   return (
     <div ref={gridRef} aria-label={title} className={styles.grid()} onKeyDown={onKeyDown} role="grid">
-      <div className={styles.row()} role="row">
+      <div className={styles.weekdays()} role="row">
         {weeks[0]?.map((day) => (
           <span key={day.date} className={styles.weekday()} role="columnheader">
             <span aria-hidden="true">{formatPlainDate(day.date, settings, { weekday: "narrow" })}</span>

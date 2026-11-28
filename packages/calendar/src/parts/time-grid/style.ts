@@ -1,10 +1,11 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 export const timeGridStyles = tv(
   {
     slots: {
-      root: "relative flex min-w-0 flex-col outline-none",
-      sticky: "glass sticky top-0 z-30 flex flex-col",
+      root: "relative flex min-h-0 min-w-0 flex-col outline-none",
+      sticky: "sticky top-0 z-30 flex shrink-0 flex-col bg-glass-solid",
+      scrollArea: "min-h-0 overflow-y-auto overscroll-contain",
       headerRow: "flex border-foreground/8 border-b pt-3 pb-2",
       corner: "flex shrink-0 items-end justify-around pb-0.5 font-semibold text-caption2 text-muted-foreground",
       headers: "grid min-w-0 flex-1",
@@ -18,6 +19,9 @@ export const timeGridStyles = tv(
       hasSecondaryZone: {
         true: { corner: "w-26" },
         false: { corner: "w-14 @max-md:w-11" },
+      },
+      hasDayHeaders: {
+        true: { sticky: "rounded-t-density-overlay" },
       },
     },
   },
@@ -62,7 +66,7 @@ export const allDayStyles = tv(
   {
     slots: {
       root: "flex min-h-8 border-foreground/8 border-b py-1.5",
-      label: "flex shrink-0 items-center justify-end pe-2.5 text-caption2 text-muted-foreground",
+      label: "flex shrink-0 items-center justify-end whitespace-nowrap pe-2.5 text-caption2 text-muted-foreground @max-md:pe-1.5",
       lanes: "grid min-w-0 flex-1 auto-rows-min gap-y-0.5",
       item: "flex min-w-0 flex-col",
     },
@@ -79,7 +83,7 @@ export const allDayStyles = tv(
 export const spanBarStyles = tv(
   {
     slots: {
-      root: "hit-area press relative mx-0.5 flex h-6 min-w-0 items-center gap-1.5 overflow-hidden rounded-field px-2.5 text-start font-semibold text-caption1 outline-none focus-visible:z-10 focus-visible:shadow-focus",
+      root: "hit-area press relative mx-0.5 flex h-6 min-w-0 items-center gap-1.5 overflow-hidden rounded-chip px-2.5 text-start font-semibold text-caption1 outline-none focus-visible:z-10 focus-visible:shadow-focus",
       title: "min-w-0 truncate",
       lock: "size-3 shrink-0 opacity-70",
       status: "shrink-0 font-normal opacity-80",
@@ -88,10 +92,10 @@ export const spanBarStyles = tv(
     },
     variants: {
       continuesBefore: {
-        true: { root: "ms-0 rounded-s-xs" },
+        true: { root: "ms-0 rounded-s-chip-half" },
       },
       continuesAfter: {
-        true: { root: "me-0 rounded-e-xs" },
+        true: { root: "me-0 rounded-e-chip-half" },
       },
       isStruck: {
         true: { title: "line-through" },
@@ -118,7 +122,7 @@ export const gutterStyles = tv(
       zone: "relative flex-1",
       label:
         "absolute end-2 flex -translate-y-1/2 flex-col items-end whitespace-nowrap text-caption2 text-muted-foreground leading-tight tabular-nums @max-md:end-1",
-      now: "absolute end-1 z-10 -translate-y-1/2 whitespace-nowrap rounded-control bg-glass-solid px-1 font-semibold text-caption2 text-destructive tabular-nums",
+      now: "absolute end-1 z-10 @max-md:start-0.5 @max-md:end-auto -translate-y-1/2 whitespace-nowrap rounded-control bg-glass-solid px-1 font-semibold text-caption2 text-destructive tabular-nums",
     },
     variants: {
       hasSecondaryZone: {
@@ -141,7 +145,7 @@ export const dayColumnStyles = tv(
       missing: "hatch pointer-events-none absolute inset-x-0 text-foreground/40",
       gap: "hatch pointer-events-none absolute inset-x-0 h-1.5 -translate-y-1/2 rounded-control text-foreground",
       focusRing:
-        "pointer-events-none absolute inset-x-0.5 z-30 hidden rounded-field shadow-focus group-focus-visible:block",
+        "pointer-events-none absolute inset-x-0.5 z-30 hidden rounded-chip shadow-focus group-focus-visible:block",
     },
     variants: {
       isWeekend: {
@@ -156,7 +160,7 @@ export const overflowStyles = tv(
   {
     slots: {
       trigger:
-        "hit-area press absolute end-0.5 z-10 grid h-7.5 w-6.5 cursor-pointer place-items-center rounded-field bg-tone-ink font-bold text-caption1 text-foreground tabular-nums outline-none focus-visible:shadow-focus",
+        "hit-area press absolute end-0.5 z-10 grid h-7.5 w-6.5 cursor-pointer place-items-center rounded-chip bg-tone-ink font-bold text-caption1 text-foreground tabular-nums outline-none focus-visible:shadow-focus",
       popup: "w-72",
       list: "flex flex-col gap-1 pt-2",
       item: "press flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-field px-2 text-start outline-none hover:bg-muted focus-visible:shadow-focus",
@@ -174,7 +178,7 @@ export const foldPillStyles = tv(
     slots: {
       row: "flex",
       cell: "flex min-w-0 flex-1 justify-center",
-      pill: "hit-area press relative mx-2 my-1 flex h-6.5 w-full cursor-pointer items-center justify-center gap-1.5 rounded-control bg-foreground/5 font-semibold text-caption1 text-muted-foreground outline-none hover:bg-foreground/8 focus-visible:shadow-focus",
+      pill: "hit-area press relative m-1.5 flex h-6.5 w-full cursor-pointer items-center justify-center gap-1.5 rounded-overlay-inner bg-foreground/5 font-semibold text-caption1 text-muted-foreground outline-none hover:bg-foreground/8 focus-visible:shadow-focus",
       icon: "size-3.5",
     },
   },

@@ -1,12 +1,15 @@
 "use client";
 
 import { LockKeyholeMinimalisticIcon } from "@solar-icons/react/linear/lock-keyhole-minimalistic";
+import { use } from "react";
 
 import { formatTimeRange } from "../../locale";
-import type { Calendar, EventOccurrence, TimedBox } from "../../types";
+import { PluginRuntimeContext } from "../../plugins/runtime-context";
+import type { Calendar, CalendarEvent, EventOccurrence, TimedBox } from "../../types";
 import type { FocusProps } from "../roving-focus/focus-key";
 import { toneStyles } from "../tone/style";
-import { blockAppearance, statusWords, type BlockView } from "./appearance";
+import { BlockSize, blockAppearance, statusWords, type BlockView } from "./appearance";
+import { BlockDetails } from "./block-details";
 import { EventMarker } from "./marker";
 import { eventBlockStyles } from "./style";
 
@@ -18,7 +21,21 @@ type EventBlockProps = {
   onOpen: (occurrence: EventOccurrence) => void;
 };
 
+type BlockPlaceProps = {
+  event: CalendarEvent;
+  size: BlockSize;
+  styles: ReturnType<typeof eventBlockStyles>;
+};
+
+function BlockPlace({ event, size, styles }: BlockPlaceProps) {
+  if (size === BlockSize.Roomy) {
+    return <BlockDetails event={event} />;
+  }
+  return event.location ? <span className={styles.place()}>{event.location}</span> : null;
+}
+
 function EventBlock({ box, calendar, view, focusProps, onOpen }: EventBlockProps) {
+  const runtime = use(PluginRuntimeContext);
   const appearance = blockAppearance(box, calendar, view);
   if (box.marker) {
     return <EventMarker box={box} appearance={appearance} view={view} focusProps={focusProps} onOpen={onOpen} />;
@@ -44,12 +61,13 @@ function EventBlock({ box, calendar, view, focusProps, onOpen }: EventBlockProps
         <span className={styles.heading()}>
           <span className={styles.title()}>{event.title}</span>
           {appearance.isReadOnly && <LockKeyholeMinimalisticIcon aria-hidden="true" className={styles.lock()} />}
+          {runtime.renderDecorations(event)}
         </span>
         <span className={styles.meta({ class: tone.meta() })}>
-          {formatTimeRange(occurrence.start, occurrence.end, view.settings)}
-          {statusWord && <span>{statusWord}</span>}
+          <span className={styles.time()}>{formatTimeRange(occurrence.start, occurrence.end, view.settings)}</span>
+          {statusWord && <span className={styles.status()}>{statusWord}</span>}
         </span>
-        {event.location && <span className={styles.place()}>{event.location}</span>}
+        <BlockPlace event={event} size={appearance.size} styles={styles} />
       </span>
       {appearance.isPending && <span aria-hidden="true" className={styles.pending()} />}
     </button>

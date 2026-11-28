@@ -72,8 +72,8 @@ function YearFoot({ model, settings, readoutDate, isEmpty }: YearFootProps) {
 }
 
 function YearView(props: YearViewProps) {
-  const { model, settings, direction, message, navigation, status, list, focus, cellEvents, readoutDate, isBusy, isEmpty } =
-    useYearView(props);
+  const view = useYearView(props);
+  const { model, settings, direction, message, navigation, status, list, placeScroller, focus, cellEvents } = view;
 
   return (
     <div className={styles.root()} data-slot="year-view" dir={direction}>
@@ -89,12 +89,20 @@ function YearView(props: YearViewProps) {
           {status.kind === CalendarStatusKind.Failed ? (
             <CalendarError onRetry={status.onRetry} />
           ) : (
-            <div aria-busy={isBusy} aria-label={model.year} data-slot="year-months" role="group" {...cellEvents}>
+            <div
+              ref={placeScroller}
+              aria-busy={view.isBusy}
+              aria-label={model.year}
+              className={styles.scrollArea()}
+              data-slot="year-months"
+              role="group"
+              {...cellEvents}
+            >
               <YearMonths focusRef={focus.focusRef} focusedDate={focus.active} list={list} model={model} />
             </div>
           )}
         </ViewSwitch>
-        <YearFoot isEmpty={isEmpty} model={model} readoutDate={readoutDate} settings={settings} />
+        <YearFoot isEmpty={view.isEmpty} model={model} readoutDate={view.readoutDate} settings={settings} />
       </div>
       {message && <LiveRegion message={message} />}
     </div>

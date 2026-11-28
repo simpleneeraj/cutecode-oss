@@ -93,7 +93,11 @@ function generalGroup(keys: GroupKeys): ShortcutGroup {
   };
 }
 
-export function shortcutGroups(platform: KeyPlatform, direction = TextDirection.LeftToRight): ShortcutGroup[] {
+export function shortcutGroups(
+  platform: KeyPlatform,
+  direction = TextDirection.LeftToRight,
+  extra: ShortcutGroup[] = [],
+): ShortcutGroup[] {
   const keys = { ...platformKeys[platform], arrows: arrowKeys[direction] };
-  return [navigateGroup(keys), eventGroup(keys), moveGroup(keys), generalGroup(keys)];
+  return [navigateGroup(keys), eventGroup(keys), moveGroup(keys), generalGroup(keys), ...extra];
 }

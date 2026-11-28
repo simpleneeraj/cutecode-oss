@@ -6,9 +6,14 @@ import { ClockCircleIcon } from "@solar-icons/react/linear/clock-circle";
 import { MapPointIcon } from "@solar-icons/react/linear/map-point";
 import { PenIcon } from "@solar-icons/react/linear/pen";
 import { TrashBinTrashIcon } from "@solar-icons/react/linear/trash-bin-trash";
+import { VideocameraIcon } from "@solar-icons/react/linear/videocamera";
+
+import { use } from "react";
 
 import { calendarOf } from "../../event";
+import { PluginRuntimeContext } from "../../plugins/runtime-context";
 import type { EventOccurrence, ViewSettings, Calendar } from "../../types";
+import { meetingLinkOf, placeOf } from "../event-block/meeting";
 import { ReadOnlyHint } from "../state/read-only-hint";
 import { toneStyles } from "../tone/style";
 import { AttendeeList } from "./attendee-list";
@@ -21,8 +26,8 @@ export type EventDetailsContext = {
 };
 
 export type EventDetailsActions = {
-  onEdit: () => void;
-  onDelete: () => void;
+  onEdit?: () => void;
+  onDelete?: () => void;
 };
 
 type EventDetailsProps = {
@@ -34,6 +39,7 @@ type EventDetailsProps = {
 const detailsCopy = {
   edit: "Edit",
   delete: "Delete",
+  join: (provider: string) => `Join ${provider}`,
   calendarFallback: "Calendar",
 };
 
@@ -53,6 +59,8 @@ function DetailRows({ occurrence, calendar, duration }: DetailRowsProps) {
   const { event } = occurrence;
   const tone = toneStyles({ tone: calendar?.tone });
   const attendees = event.attendees ?? [];
+  const meeting = meetingLinkOf(event);
+  const place = placeOf(event, meeting);
 
   return (
     <div className={styles.rows()}>
@@ -60,10 +68,18 @@ function DetailRows({ occurrence, calendar, duration }: DetailRowsProps) {
         <ClockCircleIcon aria-hidden="true" className={styles.rowIcon()} />
         <span className={styles.rowText()}>{duration}</span>
       </div>
-      {event.location && (
+      {meeting && (
+        <div className={styles.row()}>
+          <VideocameraIcon aria-hidden="true" className={styles.rowIcon()} />
+          <a className={styles.link()} href={meeting.url} rel="noopener noreferrer" target="_blank">
+            {detailsCopy.join(meeting.provider)}
+          </a>
+        </div>
+      )}
+      {place && (
         <div className={styles.row()}>
           <MapPointIcon aria-hidden="true" className={styles.rowIcon()} />
-          <span className={styles.rowText()}>{event.location}</span>
+          <span className={styles.rowText()}>{place}</span>
         </div>
       )}
       <div className={styles.row()}>
@@ -79,14 +95,18 @@ function DetailRows({ occurrence, calendar, duration }: DetailRowsProps) {
 function DetailActions({ actions }: DetailActionsProps) {
   return (
     <div className={styles.actions()}>
-      <Button className={styles.action()} onClick={actions.onEdit} variant="gray">
-        <PenIcon aria-hidden="true" />
-        {detailsCopy.edit}
-      </Button>
-      <Button className={styles.action()} onClick={actions.onDelete} variant="destructive">
-        <TrashBinTrashIcon aria-hidden="true" />
-        {detailsCopy.delete}
-      </Button>
+      {actions.onEdit && (
+        <Button className={styles.action()} onClick={actions.onEdit} variant="gray">
+          <PenIcon aria-hidden="true" />
+          {detailsCopy.edit}
+        </Button>
+      )}
+      {actions.onDelete && (
+        <Button className={styles.action()} onClick={actions.onDelete} variant="destructive">
+          <TrashBinTrashIcon aria-hidden="true" />
+          {detailsCopy.delete}
+        </Button>
+      )}
     </div>
   );
 }
@@ -95,7 +115,9 @@ function EventDetails({ occurrence, context, actions }: EventDetailsProps) {
   const { event } = occurrence;
   const calendar = calendarOf(event, context.calendars);
   const isReadOnly = calendar?.readOnly ?? true;
+  const hasActions = actions.onEdit !== undefined || actions.onDelete !== undefined;
   const when = occurrenceWhen(occurrence, context.settings);
+  const runtime = use(PluginRuntimeContext);
 
   return (
     <div className={styles.root()} data-slot="event-details">
@@ -108,8 +130,9 @@ function EventDetails({ occurrence, context, actions }: EventDetailsProps) {
       {isReadOnly ? (
         <ReadOnlyHint calendarName={calendar?.name ?? detailsCopy.calendarFallback} />
       ) : (
-        <DetailActions actions={actions} />
+        hasActions && <DetailActions actions={actions} />
       )}
+      {runtime.renderEventActions(occurrence)}
     </div>
   );
 }

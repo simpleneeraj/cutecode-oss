@@ -124,19 +124,21 @@ function MoneyCalendar({ payments, selection, options }: MoneyCalendarProps) {
       <MonthNav onStep={step} title={formatPlainDate(month, settings, { month: "long", year: "numeric" })} />
       <Totals total={money(totals.totalCents)} upcoming={money(totals.upcomingCents)} />
       <FilterStrip filter={filter} onFilterChange={setFilter} />
-      <MoneyGrid
-        byDate={byDate}
-        direction={textDirectionOf(settings.locale)}
-        onSelect={select}
-        settings={settings}
-        weeks={weeks}
-      />
-      <DayDetail
-        currency={options.currency}
-        date={selection.value}
-        payments={byDate.get(selection.value) ?? []}
-        settings={settings}
-      />
+      <div className={styles.body()}>
+        <MoneyGrid
+          byDate={byDate}
+          direction={textDirectionOf(settings.locale)}
+          onSelect={select}
+          settings={settings}
+          weeks={weeks}
+        />
+        <DayDetail
+          currency={options.currency}
+          date={selection.value}
+          payments={byDate.get(selection.value) ?? []}
+          settings={settings}
+        />
+      </div>
       <LiveRegion message={live.message} />
     </div>
   );

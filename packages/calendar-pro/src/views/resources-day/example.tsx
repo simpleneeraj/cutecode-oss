@@ -12,9 +12,12 @@ import { ToastProvider } from "@cutecode/ui/components/toast";
 import { useRef, useState } from "react";
 
 import { ResourcesDayView } from "./index";
+import { resourcesDayStyles } from "./style";
 import { exampleCalendars, exampleDate, exampleEvents, exampleOptions, exampleResources } from "./example-data";
 
 const exampleViews = [ViewKind.Day];
+
+const styles = resourcesDayStyles();
 
 const exampleContext = { calendars: exampleCalendars, settings: resolveSettings(exampleOptions) };
 
@@ -44,7 +47,7 @@ function ResourcesDayExample() {
   return (
     <CalendarAnnouncer>
       <ToastProvider>
-        <div ref={rootRef}>
+        <div ref={rootRef} className={styles.example()}>
           <ResourcesDayView {...props} />
         </div>
         <QuickEvent actions={quickEvent.actions} context={exampleContext} session={quickEvent.session} />
