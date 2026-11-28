@@ -111,3 +111,4 @@ export function instantAt(date: PlainDate, clock: ClockTime, timeZone: string = 
 export function makeOccurrence(overrides: Partial<CalendarEvent> = {}): EventOccurrence {
   return occurrenceOf(makeEvent(overrides));
 }
+export { createTestContext, type TestContext, type TestContextOptions } from "./plugin-context";

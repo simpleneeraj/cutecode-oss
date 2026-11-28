@@ -1,0 +1,105 @@
+"use client";
+
+import { Skeleton } from "@cutecode/ui/components/skeleton";
+import { Suspense, use } from "react";
+
+import { visibleRangeOf } from "../calendar/get-visible-range";
+import type { CalendarEventChange, CalendarEventData, CalendarEventInput, VisibleRange } from "../calendar/props";
+import { todayIn } from "../calendar/settings";
+import { CalendarToolbar } from "../parts/calendar-toolbar";
+import { rangeHeading } from "../parts/calendar-toolbar/heading";
+import type { CalendarStatus } from "../parts/state/status";
+import { StatusBanners } from "../parts/state/status-banners";
+import type { PlainDate, ViewKind, ViewSettings } from "../types";
+import { PluginCapability } from "./capabilities";
+import { ContributionBoundary } from "./contribution-boundary";
+import type { LazySlot } from "./lazy-contribution";
+import { PluginRuntimeContext } from "./runtime-context";
+import { pluginViewStyles } from "./style";
+import type { ActivePlugin, PluginViewProps, ViewContribution } from "./types";
+import { eventsInRange } from "./view-events";
+import { ruleRange, ruleStep, type ViewKey } from "./view-key";
+
+export type ActiveView = {
+  key: ViewKey;
+  contribution: ViewContribution;
+  active: ActivePlugin;
+  Component: LazySlot<PluginViewProps>;
+};
+
+export type PluginViewNavigation = {
+  date: PlainDate;
+  onDateChange: (date: PlainDate) => void;
+  onViewChange: (view: ViewKind) => void;
+  views: ViewKind[];
+};
+
+export type PluginViewData = {
+  events: CalendarEventInput[];
+  status: CalendarStatus;
+  onEventClick: (event: CalendarEventData) => void;
+  onEventChange?: (change: CalendarEventChange) => void;
+  onRangeChange: (range: VisibleRange) => void;
+};
+
+type PluginViewHostProps = {
+  view: ActiveView;
+  navigation: PluginViewNavigation;
+  settings: ViewSettings;
+  data: PluginViewData;
+};
+
+const styles = pluginViewStyles();
+
+function stepsOf(rule: ViewContribution["range"], navigation: PluginViewNavigation, timeZone: string) {
+  return {
+    onPrevious: () => navigation.onDateChange(ruleStep(rule, navigation.date, -1)),
+    onNext: () => navigation.onDateChange(ruleStep(rule, navigation.date, 1)),
+    onToday: () => navigation.onDateChange(todayIn(timeZone)),
+  };
+}
+
+function rangeReporterOf(range: VisibleRange, onRangeChange: PluginViewData["onRangeChange"]) {
+  return (node: HTMLDivElement | null) => {
+    const isAttached = node !== null;
+    if (isAttached) {
+      onRangeChange(range);
+    }
+  };
+}
+
+function PluginViewHost({ view, navigation, settings, data }: PluginViewHostProps) {
+  const { contribution, active, Component } = view;
+  const range = ruleRange(contribution.range, navigation.date, settings);
+  const visible = { ...visibleRangeOf(range), view: view.key };
+  const canWrite = active.capabilities.has(PluginCapability.EventsWrite);
+  const { engine } = use(PluginRuntimeContext);
+
+  return (
+    <div ref={rangeReporterOf(visible, data.onRangeChange)} className={styles.root()} data-slot="plugin-view">
+      <CalendarToolbar
+        heading={rangeHeading(range, settings)}
+        onViewChange={navigation.onViewChange}
+        steps={stepsOf(contribution.range, navigation, settings.timeZone)}
+        view={view.key}
+        views={navigation.views}
+      />
+      <StatusBanners status={data.status} />
+      <div className={styles.surface()}>
+        <ContributionBoundary label={contribution.id} pluginId={active.plugin.manifest.id}>
+          <Suspense fallback={<Skeleton aria-busy="true" className={styles.fallback()} />}>
+            <Component
+              context={active.context}
+              events={eventsInRange(data.events, range, engine.expand)}
+              onEventChange={canWrite ? data.onEventChange : undefined}
+              onEventClick={data.onEventClick}
+              range={visible}
+            />
+          </Suspense>
+        </ContributionBoundary>
+      </div>
+    </div>
+  );
+}
+
+export { PluginViewHost };

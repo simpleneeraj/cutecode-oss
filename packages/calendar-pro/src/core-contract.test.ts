@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { occurrencesInRange } from "@cutecode/calendar/event";
 import { makeEvent, testZones } from "@cutecode/calendar/testing";
@@ -32,5 +34,28 @@ describe("free core contract", () => {
     expect(occurrencesInRange([makeEvent()], context, expandTwice).map((occurrence) => occurrence.key)).toEqual([
       "design-crit@1",
     ]);
+  });
+});
+
+const calendarImport = /from "(@cutecode\/calendar\/[^"]+)"/g;
+
+function sourceFilesIn(folder: string): string[] {
+  return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(folder, entry.name);
+    return entry.isDirectory() ? sourceFilesIn(full) : [full];
+  });
+}
+
+describe("pro plugins", () => {
+  it("import only public calendar entries", () => {
+    const manifest: { exports: Record<string, string> } = JSON.parse(
+      readFileSync(path.join(import.meta.dirname, "../../calendar/package.json"), "utf8"),
+    );
+    const publicEntries = new Set(Object.keys(manifest.exports).map((key) => key.replace(/^\./, "@cutecode/calendar")));
+    const imports = sourceFilesIn(path.join(import.meta.dirname, "plugins")).flatMap((file) =>
+      [...readFileSync(file, "utf8").matchAll(calendarImport)].map((match) => match[1]),
+    );
+    expect(imports.length).toBeGreaterThan(0);
+    expect(imports.filter((entry) => entry === undefined || !publicEntries.has(entry))).toEqual([]);
   });
 });

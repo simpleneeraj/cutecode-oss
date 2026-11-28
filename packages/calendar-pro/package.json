@@ -26,7 +26,13 @@
     "./repeat-field": "./src/parts/repeat-field/index.tsx",
     "./recurring/example": "./src/views/recurring/example.tsx",
     "./heat-month": "./src/views/heat-month/index.tsx",
-    "./heat-month/example": "./src/views/heat-month/example.tsx"
+    "./heat-month/example": "./src/views/heat-month/example.tsx",
+    "./heat-month/example-variants": "./src/views/heat-month/example-variants.ts",
+    "./plugins/time-zones": "./src/plugins/time-zones/index.ts",
+    "./plugins/time-zones/example": "./src/plugins/time-zones/example.tsx",
+    "./plugins/time-zones/example-variants": "./src/plugins/time-zones/example-variants.ts",
+    "./plugins/repeat-rules": "./src/plugins/repeat-rules/index.ts",
+    "./plugins/repeat-rules/example": "./src/plugins/repeat-rules/example.tsx"
   },
   "scripts": {
     "typecheck": "node ../../node_modules/typescript-7/bin/tsc --noEmit",

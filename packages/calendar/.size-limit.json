@@ -25,7 +25,7 @@
   {
     "name": "week",
     "path": "src/views/week/index.tsx",
-    "limit": "186 kB",
+    "limit": "85 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -42,7 +42,7 @@
   {
     "name": "day",
     "path": "src/views/day/index.tsx",
-    "limit": "186 kB",
+    "limit": "92 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -59,7 +59,7 @@
   {
     "name": "month",
     "path": "src/views/month/index.tsx",
-    "limit": "177 kB",
+    "limit": "74 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -76,7 +76,7 @@
   {
     "name": "agenda",
     "path": "src/views/agenda/index.tsx",
-    "limit": "47 kB",
+    "limit": "36 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -93,7 +93,7 @@
   {
     "name": "date-picker",
     "path": "src/family/date-picker/index.tsx",
-    "limit": "30 kB",
+    "limit": "18 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -110,7 +110,7 @@
   {
     "name": "range-picker",
     "path": "src/family/range-picker/index.tsx",
-    "limit": "30 kB",
+    "limit": "18 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -127,7 +127,7 @@
   {
     "name": "widget-small",
     "path": "src/family/widgets/small/index.tsx",
-    "limit": "28 kB",
+    "limit": "16 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -144,7 +144,7 @@
   {
     "name": "widget-medium",
     "path": "src/family/widgets/medium/index.tsx",
-    "limit": "28 kB",
+    "limit": "16 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -161,7 +161,7 @@
   {
     "name": "widget-medium-notch",
     "path": "src/family/widgets/medium-notch/index.tsx",
-    "limit": "28 kB",
+    "limit": "17 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -178,7 +178,92 @@
   {
     "name": "widget-large",
     "path": "src/family/widgets/large/index.tsx",
-    "limit": "29 kB",
+    "limit": "17 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "widget-date",
+    "path": "src/family/widgets/date/index.tsx",
+    "limit": "15 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "widget-month",
+    "path": "src/family/widgets/month/index.tsx",
+    "limit": "16 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "widget-up-next",
+    "path": "src/family/widgets/up-next/index.tsx",
+    "limit": "17 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "widget-countdown",
+    "path": "src/family/widgets/countdown/index.tsx",
+    "limit": "17 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "widget-week-glance",
+    "path": "src/family/widgets/week-glance/index.tsx",
+    "limit": "17 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -223,7 +308,7 @@
       "@base-ui/react",
       "@base-ui/react/*"
     ],
-    "limit": "33 kB",
+    "limit": "20 kB",
     "gzip": true
   },
   {
@@ -240,7 +325,7 @@
       "@base-ui/react",
       "@base-ui/react/*"
     ],
-    "limit": "223 kB",
+    "limit": "120 kB",
     "gzip": true
   },
   {
@@ -257,7 +342,7 @@
       "@base-ui/react",
       "@base-ui/react/*"
     ],
-    "limit": "191 kB",
+    "limit": "85 kB",
     "gzip": true
   },
   {
@@ -274,7 +359,7 @@
       "@base-ui/react",
       "@base-ui/react/*"
     ],
-    "limit": "150 kB",
+    "limit": "44 kB",
     "gzip": true
   },
   {
@@ -291,7 +376,7 @@
       "@base-ui/react",
       "@base-ui/react/*"
     ],
-    "limit": "34 kB",
+    "limit": "21 kB",
     "gzip": true
   },
   {
@@ -308,7 +393,7 @@
       "@base-ui/react",
       "@base-ui/react/*"
     ],
-    "limit": "29 kB",
+    "limit": "16 kB",
     "gzip": true
   },
   {
@@ -325,7 +410,7 @@
       "@base-ui/react",
       "@base-ui/react/*"
     ],
-    "limit": "28 kB",
+    "limit": "15 kB",
     "gzip": true
   },
   {
@@ -342,7 +427,7 @@
       "@base-ui/react",
       "@base-ui/react/*"
     ],
-    "limit": "32 kB",
+    "limit": "19 kB",
     "gzip": true
   },
   {
@@ -359,7 +444,92 @@
       "@base-ui/react",
       "@base-ui/react/*"
     ],
+    "limit": "19 kB",
+    "gzip": true
+  },
+  {
+    "name": "calendar",
+    "path": "src/calendar/index.tsx",
+    "limit": "122 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "plugins",
+    "path": "src/plugins/index.ts",
+    "limit": "26 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "plugin-holidays",
+    "path": "src/plugins/holidays/index.ts",
     "limit": "32 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "plugin-ics",
+    "path": "src/plugins/ics/index.ts",
+    "limit": "56 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "plugin-ics-parser",
+    "path": "src/plugins/ics/parse.ts",
+    "limit": "25 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
     "gzip": true
   }
 ]

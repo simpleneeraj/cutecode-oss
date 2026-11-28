@@ -1,0 +1,52 @@
+const lines = (rows: string[]) => `${rows.join("\r\n")}\r\n`;
+
+const newYorkZone = [
+  "BEGIN:VTIMEZONE",
+  "TZID:America/New_York",
+  "BEGIN:DAYLIGHT",
+  "TZOFFSETFROM:-0500",
+  "TZOFFSETTO:-0400",
+  "TZNAME:EDT",
+  "DTSTART:19700308T020000",
+  "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU",
+  "END:DAYLIGHT",
+  "BEGIN:STANDARD",
+  "TZOFFSETFROM:-0400",
+  "TZOFFSETTO:-0500",
+  "TZNAME:EST",
+  "DTSTART:19701101T020000",
+  "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU",
+  "END:STANDARD",
+  "END:VTIMEZONE",
+];
+
+export const sampleFeed = lines([
+  "BEGIN:VCALENDAR",
+  "VERSION:2.0",
+  "PRODID:-//cutecode//sample feed//EN",
+  ...newYorkZone,
+  "BEGIN:VEVENT",
+  "UID:team-sync",
+  "SUMMARY:Team sync",
+  "LOCATION:Studio",
+  "DTSTART;TZID=America/New_York:20260105T100000",
+  "DTEND;TZID=America/New_York:20260105T103000",
+  "RRULE:FREQ=WEEKLY;BYDAY=MO,WE",
+  "END:VEVENT",
+  "BEGIN:VEVENT",
+  "UID:retro",
+  "SUMMARY:Sprint retro",
+  "DTSTART:20260109T200000Z",
+  "DTEND:20260109T210000Z",
+  "RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=FR",
+  "END:VEVENT",
+  "BEGIN:VEVENT",
+  "UID:offsite",
+  "SUMMARY:Team offsite",
+  "DTSTART;VALUE=DATE:20261203",
+  "DTEND;VALUE=DATE:20261205",
+  "END:VEVENT",
+  "END:VCALENDAR",
+]);
+
+export const emptyFeed = lines(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//cutecode//empty feed//EN", "END:VCALENDAR"]);

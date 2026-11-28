@@ -2,7 +2,7 @@
   {
     "name": "year",
     "path": "src/views/year/index.tsx",
-    "limit": "35 kB",
+    "limit": "23 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -53,7 +53,7 @@
       "@cutecode/calendar",
       "@cutecode/calendar/*"
     ],
-    "limit": "19 kB",
+    "limit": "18 kB",
     "gzip": true
   },
   {
@@ -91,7 +91,7 @@
       "@cutecode/calendar",
       "@cutecode/calendar/*"
     ],
-    "limit": "22 kB",
+    "limit": "9 kB",
     "gzip": true
   },
   {
@@ -110,7 +110,7 @@
       "@cutecode/calendar",
       "@cutecode/calendar/*"
     ],
-    "limit": "24 kB",
+    "limit": "11 kB",
     "gzip": true
   },
   {
@@ -129,7 +129,7 @@
       "@cutecode/calendar",
       "@cutecode/calendar/*"
     ],
-    "limit": "159 kB",
+    "limit": "50 kB",
     "gzip": true
   },
   {
@@ -167,7 +167,7 @@
       "@cutecode/calendar",
       "@cutecode/calendar/*"
     ],
-    "limit": "21 kB",
+    "limit": "8 kB",
     "gzip": true
   },
   {
@@ -187,6 +187,44 @@
       "@cutecode/calendar/*"
     ],
     "limit": "2 kB",
+    "gzip": true
+  },
+  {
+    "name": "plugin-time-zones",
+    "path": "src/plugins/time-zones/index.ts",
+    "limit": "14 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*",
+      "@cutecode/calendar",
+      "@cutecode/calendar/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "plugin-repeat-rules",
+    "path": "src/plugins/repeat-rules/index.ts",
+    "limit": "20 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*",
+      "@cutecode/calendar",
+      "@cutecode/calendar/*"
+    ],
     "gzip": true
   }
 ]
