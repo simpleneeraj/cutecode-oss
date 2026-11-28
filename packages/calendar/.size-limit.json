@@ -25,7 +25,7 @@
   {
     "name": "week",
     "path": "src/views/week/index.tsx",
-    "limit": "85 kB",
+    "limit": "64 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -42,7 +42,7 @@
   {
     "name": "day",
     "path": "src/views/day/index.tsx",
-    "limit": "92 kB",
+    "limit": "71 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -59,7 +59,7 @@
   {
     "name": "month",
     "path": "src/views/month/index.tsx",
-    "limit": "74 kB",
+    "limit": "53 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -325,7 +325,7 @@
       "@base-ui/react",
       "@base-ui/react/*"
     ],
-    "limit": "120 kB",
+    "limit": "97 kB",
     "gzip": true
   },
   {
@@ -342,7 +342,7 @@
       "@base-ui/react",
       "@base-ui/react/*"
     ],
-    "limit": "85 kB",
+    "limit": "65 kB",
     "gzip": true
   },
   {
@@ -359,7 +359,7 @@
       "@base-ui/react",
       "@base-ui/react/*"
     ],
-    "limit": "44 kB",
+    "limit": "21 kB",
     "gzip": true
   },
   {
@@ -450,7 +450,7 @@
   {
     "name": "calendar",
     "path": "src/calendar/index.tsx",
-    "limit": "122 kB",
+    "limit": "99 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -484,7 +484,7 @@
   {
     "name": "plugin-holidays",
     "path": "src/plugins/holidays/index.ts",
-    "limit": "32 kB",
+    "limit": "28 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -501,7 +501,7 @@
   {
     "name": "plugin-ics",
     "path": "src/plugins/ics/index.ts",
-    "limit": "56 kB",
+    "limit": "52 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -519,6 +519,57 @@
     "name": "plugin-ics-parser",
     "path": "src/plugins/ics/parse.ts",
     "limit": "25 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "quick-event-editor",
+    "path": "src/parts/quick-event/form.tsx",
+    "limit": "13.2 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "scope-ask",
+    "path": "src/parts/quick-event/scope-ask.tsx",
+    "limit": "8.7 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "validate",
+    "path": "src/validate/index.ts",
+    "limit": "900 B",
     "ignore": [
       "react",
       "react-dom",

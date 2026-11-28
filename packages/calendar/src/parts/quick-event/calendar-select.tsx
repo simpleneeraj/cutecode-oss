@@ -8,8 +8,8 @@ import { calendarOptionStyles } from "./style";
 
 type CalendarSelectProps = {
   calendars: Calendar[];
-  value: string;
-  onValueChange: (calendarId: string) => void;
+  name: string;
+  defaultValue: string;
 };
 
 type CalendarOptionProps = {
@@ -33,16 +33,11 @@ function CalendarOption({ calendar }: CalendarOptionProps) {
   );
 }
 
-function CalendarSelect({ calendars, value, onValueChange }: CalendarSelectProps) {
+function CalendarSelect({ calendars, name, defaultValue }: CalendarSelectProps) {
   const items = Object.fromEntries(calendars.map((calendar) => [calendar.id, <CalendarOption calendar={calendar} />]));
-  const selectCalendar = (calendarId: string | null) => {
-    if (calendarId !== null) {
-      onValueChange(calendarId);
-    }
-  };
 
   return (
-    <Select items={items} onValueChange={selectCalendar} value={value}>
+    <Select defaultValue={defaultValue} items={items} name={name}>
       <SelectTrigger aria-label={selectCopy.label} size="sm">
         <SelectValue />
       </SelectTrigger>

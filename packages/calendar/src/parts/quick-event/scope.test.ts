@@ -17,8 +17,8 @@ describe("change scope", () => {
 
   it("defaults to this and following and accepts only known scopes", () => {
     expect(scopeDefaults.scope).toBe(ChangeScope.Following);
-    expect(scopeSchema.safeParse({ scope: ChangeScope.All }).success).toBe(true);
-    expect(scopeSchema.safeParse({ scope: "every" }).success).toBe(false);
+    expect(scopeSchema["~standard"].validate({ scope: ChangeScope.All })).toEqual({ value: { scope: ChangeScope.All } });
+    expect(scopeSchema["~standard"].validate({ scope: "every" }).issues).toHaveLength(1);
   });
 
   it("titles the ask by what it does", () => {

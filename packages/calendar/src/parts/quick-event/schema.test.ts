@@ -22,18 +22,35 @@ const calendars = [
 ];
 const slot = { start: instantAt("2026-11-19", "13:00"), end: instantAt("2026-11-19", "14:00"), allDay: false };
 
+const validFields = { title: "Lunch", calendarId: "work", place: "", invitees: [], meta: {} };
+
+function issuesOf(input: unknown) {
+  return quickEventSchema["~standard"].validate(input).issues ?? [];
+}
+
 describe("quickEventSchema", () => {
   it("needs a title and trims it", () => {
-    const values = { title: "  ", calendarId: "work", place: "", invitees: [], recurrence: null, meta: {} };
-    expect(quickEventSchema.safeParse(values).success).toBe(false);
-    expect(quickEventSchema.parse({ ...values, title: " Lunch " }).title).toBe("Lunch");
+    expect(issuesOf({ ...validFields, title: "  " })[0]?.message).toBe(quickEventErrors.titleMissing);
+    expect(quickEventSchema["~standard"].validate({ ...validFields, title: " Lunch " })).toEqual({ value: validFields });
   });
 
   it("names the error for a title over the limit", () => {
     const title = "a".repeat(quickEventLimits.title + 1);
-    const values = { title, calendarId: "work", place: "", invitees: [], recurrence: null, meta: {} };
-    const result = quickEventSchema.safeParse(values);
-    expect(result.error?.issues[0]?.message).toBe(quickEventErrors.titleTooLong);
+    expect(issuesOf({ ...validFields, title })[0]?.message).toBe(quickEventErrors.titleTooLong);
+  });
+
+  it("needs a calendar", () => {
+    expect(issuesOf({ ...validFields, calendarId: "" })[0]).toEqual({
+      message: quickEventErrors.calendarMissing,
+      path: ["calendarId"],
+    });
+  });
+
+  it("limits the place and the invitees", () => {
+    expect(issuesOf({ ...validFields, place: "a".repeat(quickEventLimits.place + 1) })[0]?.path).toEqual(["place"]);
+    const invitees = Array.from({ length: quickEventLimits.invitees + 1 }, (_, index) => `Guest ${index}`);
+    expect(issuesOf({ ...validFields, invitees })[0]?.path).toEqual(["invitees"]);
+    expect(issuesOf({ ...validFields, invitees: ["Ana", " "] })[0]?.path).toEqual(["invitees", 1]);
   });
 });
 

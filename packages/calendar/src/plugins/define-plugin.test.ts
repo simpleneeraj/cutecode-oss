@@ -1,13 +1,13 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import * as z from "zod/mini";
 
+import { object, oneOf, type InferOutput } from "../validate";
 import { PluginCapability } from "./capabilities";
 import { definePlugin } from "./define-plugin";
 import type { EmptySettings, PluginContext } from "./types";
 
-const schema = z.object({ unit: z.enum(["celsius", "fahrenheit"]) });
+const schema = object({ unit: oneOf({ celsius: "celsius", fahrenheit: "fahrenheit" }) });
 
-const defaults: z.infer<typeof schema> = { unit: "celsius" };
+const defaults: InferOutput<typeof schema> = { unit: "celsius" };
 
 const weatherLike = definePlugin((options: { unit?: "celsius" | "fahrenheit" } = {}) => ({
   manifest: { id: "acme.weather", name: "Weather", version: "1.0.0", apiVersion: 1, capabilities: [PluginCapability.UiToolbar] },

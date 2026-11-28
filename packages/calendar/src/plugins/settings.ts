@@ -9,7 +9,7 @@ export const settingsCopy = {
   asyncSchema: "Settings schemas must validate synchronously. The defaults are used instead.",
 };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 

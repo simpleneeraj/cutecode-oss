@@ -1,8 +1,7 @@
-import * as z from "zod/mini";
-
 import type { CalendarEventInput, VisibleRange } from "../../calendar/props";
 import { addDays, dateOf } from "../../time";
 import { CalendarTone } from "../../types";
+import { object, oneOf, optional, text, type InferOutput } from "../../validate";
 import { PluginCapability } from "../capabilities";
 import { definePlugin } from "../define-plugin";
 import { calendarVersion, pluginApiVersion } from "../version";
@@ -13,12 +12,12 @@ export type HolidaysOptions = {
   calendar?: string;
 };
 
-export const holidaysSettingsSchema = z.object({
-  region: z.enum(HolidayRegion),
-  calendar: z.optional(z.string()),
+export const holidaysSettingsSchema = object({
+  region: oneOf(HolidayRegion),
+  calendar: optional(text()),
 });
 
-export type HolidaysSettings = z.infer<typeof holidaysSettingsSchema>;
+export type HolidaysSettings = InferOutput<typeof holidaysSettingsSchema>;
 
 export const holidaysDefaults: HolidaysSettings = { region: HolidayRegion.UnitedStates };
 

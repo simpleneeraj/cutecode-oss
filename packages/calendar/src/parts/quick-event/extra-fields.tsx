@@ -4,48 +4,50 @@ import { Input } from "@cutecode/ui/components/input";
 import { Switch } from "@cutecode/ui/components/switch";
 import { Textarea } from "@cutecode/ui/components/textarea";
 import { NotesIcon } from "@solar-icons/react/linear/notes";
-import { Fragment } from "react";
-import { Controller, type Control, type UseFormRegister } from "react-hook-form";
+import { Fragment, useState } from "react";
 
-import { EventFieldKind, switchValues, type EventField } from "../../types";
+import { EventFieldKind, switchValues, type EventField, type EventMeta } from "../../types";
+import { metaName } from "./form-data";
 import { FormRow } from "./rows";
-import type { QuickEventValues } from "./schema";
 import { quickEventStyles } from "./style";
 
 type ExtraFieldsProps = {
   fields: EventField[];
-  register: UseFormRegister<QuickEventValues>;
-  control: Control<QuickEventValues>;
+  values: EventMeta;
 };
 
 type ExtraFieldProps = {
   field: EventField;
-  register: UseFormRegister<QuickEventValues>;
-  control: Control<QuickEventValues>;
+  defaultValue: string | undefined;
 };
 
 const styles = quickEventStyles();
 
-function SwitchField({ field, control }: Omit<ExtraFieldProps, "register">) {
+function SwitchField({ field, defaultValue }: ExtraFieldProps) {
+  const [isToggled, setToggled] = useState(false);
+  const hasValue = isToggled || defaultValue !== undefined;
+
   return (
     <label className={styles.switchRow()}>
       <span className={styles.switchLabel()}>{field.label}</span>
-      <Controller
-        control={control}
-        name={`meta.${field.name}`}
-        render={({ field: input }) => (
-          <Switch
-            checked={input.value === switchValues.on}
-            onCheckedChange={(checked) => input.onChange(checked ? switchValues.on : switchValues.off)}
-          />
-        )}
+      <Switch
+        defaultChecked={defaultValue === switchValues.on}
+        name={metaName(field)}
+        onCheckedChange={() => setToggled(true)}
+        uncheckedValue={hasValue ? switchValues.off : undefined}
+        value={switchValues.on}
       />
     </label>
   );
 }
 
-function TextField({ field, register }: Omit<ExtraFieldProps, "control">) {
-  const inputProps = { ...register(`meta.${field.name}`), "aria-label": field.label, placeholder: field.placeholder ?? field.label };
+function TextField({ field, defaultValue }: ExtraFieldProps) {
+  const inputProps = {
+    "aria-label": field.label,
+    defaultValue,
+    name: metaName(field),
+    placeholder: field.placeholder ?? field.label,
+  };
   const isLongText = field.kind === EventFieldKind.LongText;
   if (isLongText) {
     return <Textarea {...inputProps} className={styles.field()} size="sm" />;
@@ -53,21 +55,25 @@ function TextField({ field, register }: Omit<ExtraFieldProps, "control">) {
   return <Input {...inputProps} className={styles.field()} nativeInput size="sm" />;
 }
 
-function ExtraField({ field, register, control }: ExtraFieldProps) {
+function ExtraField({ field, defaultValue }: ExtraFieldProps) {
   const isSwitch = field.kind === EventFieldKind.Switch;
 
   return (
     <FormRow icon={NotesIcon}>
-      {isSwitch ? <SwitchField control={control} field={field} /> : <TextField field={field} register={register} />}
+      {isSwitch ? (
+        <SwitchField defaultValue={defaultValue} field={field} />
+      ) : (
+        <TextField defaultValue={defaultValue} field={field} />
+      )}
     </FormRow>
   );
 }
 
-function ExtraFields({ fields, register, control }: ExtraFieldsProps) {
+function ExtraFields({ fields, values }: ExtraFieldsProps) {
   return (
     <Fragment>
       {fields.map((field) => (
-        <ExtraField key={field.name} control={control} field={field} register={register} />
+        <ExtraField key={field.name} defaultValue={values[field.name]} field={field} />
       ))}
     </Fragment>
   );

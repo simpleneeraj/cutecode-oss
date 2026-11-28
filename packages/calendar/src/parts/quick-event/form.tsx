@@ -1,13 +1,15 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@cutecode/ui/components/button";
+import { Form } from "@cutecode/ui/components/form";
 import { RepeatIcon } from "@solar-icons/react/linear/repeat";
-import { Controller, useForm, type Control } from "react-hook-form";
+import { useActionState, useState } from "react";
 
-import type { ViewSettings } from "../../types";
+import type { Recurrence, ViewSettings } from "../../types";
+import { fieldErrors } from "../../validate";
 import { datesWhen, timedWhen } from "../event-details/when";
 import { ExtraFields } from "./extra-fields";
+import { readQuickEvent } from "./form-data";
 import { CalendarRow, InviteeRow, PlaceRow } from "./form-fields";
 import { LockedRepeat } from "./repeat-field";
 import { FormRow, TitleField, WhenRow } from "./rows";
@@ -39,65 +41,75 @@ function timingWhen(timing: EventTiming, settings: ViewSettings) {
   return timedWhen(timing.range, settings);
 }
 
-type RepeatRowProps = {
-  repeat?: RepeatSlot;
-  control: Control<QuickEventValues>;
-  start: string;
-  settings: ViewSettings;
-  isSeriesException?: boolean;
+type EditorState = {
+  errors: Record<string, string>;
+  values: QuickEventValues;
+  submitCount: number;
 };
 
-function RepeatRow({ repeat, control, start, settings, isSeriesException }: RepeatRowProps) {
+type RepeatRowProps = {
+  repeat?: RepeatSlot;
+  value: Recurrence | null;
+  onValueChange: (value: Recurrence | null) => void;
+  setup: QuickEventFormSetup;
+  settings: ViewSettings;
+};
+
+function RepeatRow({ repeat, value, onValueChange, setup, settings }: RepeatRowProps) {
+  const field = { value, onValueChange, start: setup.timing.start, settings, isSeriesException: setup.isSeriesException };
+
   return (
     <FormRow icon={RepeatIcon}>
-      <div className={styles.field()}>
-        {repeat ? (
-          <Controller
-            control={control}
-            name="recurrence"
-            render={({ field }) =>
-              repeat({ value: field.value, onValueChange: field.onChange, start, settings, isSeriesException })
-            }
-          />
-        ) : (
-          <LockedRepeat />
-        )}
-      </div>
+      <div className={styles.field()}>{repeat ? repeat(field) : <LockedRepeat />}</div>
     </FormRow>
   );
 }
 
+function useEditorAction({ setup, context, onSubmit }: Omit<QuickEventFormProps, "repeat">) {
+  const [recurrence, setRecurrence] = useState(setup.defaults.recurrence);
+  const save = (previous: EditorState, formData: FormData): EditorState => {
+    const input = readQuickEvent(formData, context.fields?.list);
+    const result = quickEventSchema["~standard"].validate(input);
+    const submitCount = previous.submitCount + 1;
+    if (result.issues !== undefined) {
+      return { errors: fieldErrors(result.issues), values: { ...input, recurrence }, submitCount };
+    }
+    const values = { ...result.value, recurrence };
+    onSubmit(values);
+    return { errors: {}, values, submitCount };
+  };
+  const [state, formAction] = useActionState(save, { errors: {}, values: setup.defaults, submitCount: 0 });
+  return { state, formAction, recurrence, setRecurrence };
+}
+
 function QuickEventForm({ setup, context, repeat, onSubmit }: QuickEventFormProps) {
-  const { register, control, handleSubmit, formState } = useForm<QuickEventValues>({
-    resolver: zodResolver(quickEventSchema),
-    defaultValues: setup.defaults,
-    mode: "onChange",
-  });
+  const { state, formAction, recurrence, setRecurrence } = useEditorAction({ setup, context, onSubmit });
   const calendars = writableCalendars(context.calendars);
   const canSave = !setup.isSaving && calendars.length > 0;
+  const { values } = state;
 
   return (
-    <form className={styles.form()} noValidate onSubmit={handleSubmit(onSubmit)}>
-      <TitleField error={formState.errors.title?.message} registration={register("title")} />
+    <Form key={state.submitCount} action={formAction} className={styles.form()} errors={state.errors}>
+      <TitleField defaultValue={values.title} />
       <WhenRow when={timingWhen(setup.timing, context.settings)} />
       <RepeatRow
-        control={control}
-        isSeriesException={setup.isSeriesException}
+        onValueChange={setRecurrence}
         repeat={repeat}
         settings={context.settings}
-        start={setup.timing.start}
+        setup={setup}
+        value={recurrence}
       />
-      <CalendarRow calendars={calendars} control={control} error={formState.errors.calendarId?.message} />
-      <InviteeRow control={control} />
-      <PlaceRow registration={register("place")} />
-      {context.fields && <ExtraFields control={control} fields={context.fields.list} register={register} />}
+      <CalendarRow calendars={calendars} defaultValue={values.calendarId} error={state.errors.calendarId} />
+      <InviteeRow defaultValue={values.invitees} />
+      <PlaceRow defaultValue={values.place} />
+      {context.fields && <ExtraFields fields={context.fields.list} values={values.meta} />}
       <div aria-hidden="true" className={styles.separator()} />
       <div className={styles.actions()}>
         <Button className={styles.submit()} disabled={!canSave} size="sm" type="submit">
           {setup.submitLabel}
         </Button>
       </div>
-    </form>
+    </Form>
   );
 }
 

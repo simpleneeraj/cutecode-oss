@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import * as z from "zod/mini";
 
+import { object, oneOf, text } from "../validate";
 import { settingsCopy, validateSettings } from "./settings";
 import type { StandardSchemaV1 } from "./standard-schema";
 
-const zodSchema = z.object({ unit: z.enum(["celsius", "fahrenheit"]), days: z.number() });
+const unitSchema = object({ unit: oneOf({ celsius: "celsius", fahrenheit: "fahrenheit" }), label: text() });
 
 const handWritten: StandardSchemaV1<unknown, { name: string }> = {
   "~standard": {
@@ -23,13 +23,13 @@ const asyncSchema: StandardSchemaV1<unknown, { name: string }> = {
 
 describe("validateSettings", () => {
   it("merges defaults under the given options", () => {
-    const result = validateSettings(zodSchema, { unit: "celsius", days: 3 }, { days: 5 });
-    expect(result).toEqual({ value: { unit: "celsius", days: 5 }, issues: [] });
+    const result = validateSettings(unitSchema, { unit: "celsius", label: "home" }, { label: "work" });
+    expect(result).toEqual({ value: { unit: "celsius", label: "work" }, issues: [] });
   });
 
   it("falls back to defaults and keeps the issues when invalid", () => {
-    const result = validateSettings(zodSchema, { unit: "celsius", days: 3 }, { unit: "kelvin" });
-    expect(result.value).toEqual({ unit: "celsius", days: 3 });
+    const result = validateSettings(unitSchema, { unit: "celsius", label: "home" }, { unit: "kelvin" });
+    expect(result.value).toEqual({ unit: "celsius", label: "home" });
     expect(result.issues.length).toBeGreaterThan(0);
   });
 
@@ -45,6 +45,6 @@ describe("validateSettings", () => {
   });
 
   it("uses defaults when no options are given", () => {
-    expect(validateSettings(zodSchema, { unit: "fahrenheit", days: 1 }, undefined).value).toEqual({ unit: "fahrenheit", days: 1 });
+    expect(validateSettings(unitSchema, { unit: "fahrenheit", label: "home" }, undefined).value).toEqual({ unit: "fahrenheit", label: "home" });
   });
 });

@@ -1,12 +1,18 @@
 import { describe, expect, it } from "vitest";
 
 import { InviteeKey, inviteeKeyOf, withInvitee } from "./invitees";
+import { quickEventLimits } from "./schema";
 
 describe("invitees", () => {
   it("adds a trimmed new name once", () => {
     expect(withInvitee(["Maya"], " Leo ")).toEqual(["Maya", "Leo"]);
     expect(withInvitee(["Maya"], "Maya")).toEqual(["Maya"]);
     expect(withInvitee(["Maya"], "  ")).toEqual(["Maya"]);
+  });
+
+  it("stops at the invitee limit", () => {
+    const full = Array.from({ length: quickEventLimits.invitees }, (_, index) => `Guest ${index}`);
+    expect(withInvitee(full, "Leo")).toBe(full);
   });
 
   it("maps keys to what they do", () => {

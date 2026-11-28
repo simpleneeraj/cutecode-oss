@@ -129,7 +129,7 @@
       "@cutecode/calendar",
       "@cutecode/calendar/*"
     ],
-    "limit": "50 kB",
+    "limit": "30 kB",
     "gzip": true
   },
   {
@@ -192,7 +192,7 @@
   {
     "name": "plugin-time-zones",
     "path": "src/plugins/time-zones/index.ts",
-    "limit": "14 kB",
+    "limit": "8.9 kB",
     "ignore": [
       "react",
       "react-dom",

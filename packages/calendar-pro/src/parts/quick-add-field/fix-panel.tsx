@@ -1,10 +1,8 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
+import { text } from "@cutecode/calendar/validate";
 import { Button } from "@cutecode/ui/components/button";
 import { Input } from "@cutecode/ui/components/input";
-import { useForm } from "react-hook-form";
-import * as z from "zod/mini";
 
 import { FixKind, fixCopy, fixKindOf, textPhrase, type EditedChip } from "./fix";
 import { choiceOptions, currentKeyOf, type FixContext } from "./options";
@@ -16,11 +14,11 @@ type FixPanelProps = {
   onFix: (chip: EditedChip, phrase: string) => void;
 };
 
-const textFixSchema = z.object({
-  value: z.string().check(z.maxLength(200)),
-});
+const fixLimits = {
+  text: 200,
+};
 
-type TextFixValues = z.infer<typeof textFixSchema>;
+const textFixSchema = text({ max: { length: fixLimits.text } });
 
 const panelCopy = {
   done: "Done",
@@ -53,15 +51,26 @@ function ChoiceStrip({ chip, source, onFix }: FixPanelProps) {
 }
 
 function TextFix({ chip, onFix }: Omit<FixPanelProps, "source">) {
-  const { register, handleSubmit } = useForm<TextFixValues>({
-    resolver: zodResolver(textFixSchema),
-    defaultValues: { value: chip.label },
-  });
   const label = panelCopy.edit(fixCopy.fields[chip.field]);
+  const fixText = (formData: FormData) => {
+    const result = textFixSchema["~standard"].validate(formData.get("value"));
+    const isValid = result.issues === undefined;
+    if (isValid) {
+      onFix(chip, textPhrase(chip.field, result.value));
+    }
+  };
 
   return (
-    <form className={styles.form()} onSubmit={handleSubmit(({ value }) => onFix(chip, textPhrase(chip.field, value)))}>
-      <Input aria-label={label} autoFocus className={styles.input()} {...register("value")} />
+    <form action={fixText} className={styles.form()}>
+      <Input
+        aria-label={label}
+        autoFocus
+        className={styles.input()}
+        defaultValue={chip.label}
+        maxLength={fixLimits.text}
+        name="value"
+        type="text"
+      />
       <Button size="sm" type="submit" variant="tinted">
         {panelCopy.done}
       </Button>

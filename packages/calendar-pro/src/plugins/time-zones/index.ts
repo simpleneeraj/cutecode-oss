@@ -1,5 +1,5 @@
 import { PluginCapability, ToolbarPlacement, definePlugin, pluginApiVersion } from "@cutecode/calendar/plugins";
-import * as z from "zod/mini";
+import { boolean, guard, object, optional, text, validateCopy, type InferOutput } from "@cutecode/calendar/validate";
 
 import { zoneColumnOf } from "../../parts/zone-column";
 
@@ -13,13 +13,13 @@ export type TimeZonesOptions = {
 
 const isTimeZoneChange = (value: unknown): value is TimeZoneChange => typeof value === "function";
 
-export const timeZonesSettingsSchema = z.object({
-  secondaryTimeZone: z.optional(z.string()),
-  showBanner: z.boolean(),
-  onTimeZoneChange: z.optional(z.custom<TimeZoneChange>(isTimeZoneChange)),
+export const timeZonesSettingsSchema = object({
+  secondaryTimeZone: optional(text()),
+  showBanner: boolean(),
+  onTimeZoneChange: optional(guard(isTimeZoneChange, validateCopy.invalid)),
 });
 
-export type TimeZonesSettings = z.infer<typeof timeZonesSettingsSchema>;
+export type TimeZonesSettings = InferOutput<typeof timeZonesSettingsSchema>;
 
 export const timeZonesDefaults: TimeZonesSettings = { showBanner: true };
 

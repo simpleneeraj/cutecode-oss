@@ -1,11 +1,9 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { dateOf } from "@cutecode/calendar/time";
 import { QuickAddField, type EventDraft, type QuickAddContext, type QuickAddParser } from "@cutecode/calendar/types";
+import { object, text as textSchema } from "@cutecode/calendar/validate";
 import { useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
-import * as z from "zod/mini";
 
 import { loadQuickAddParser } from "../../quick-add/parse";
 import { editedChipsOf, replaceSpan, type EditedChip } from "./fix";
@@ -29,15 +27,17 @@ export type QuickAddSetup = {
   onEventCreate: (draft: EventDraft) => void;
 };
 
-const quickAddLimits = {
+export const quickAddLimits = {
   text: 300,
 };
 
-const quickAddSchema = z.object({
-  text: z.string().check(z.maxLength(quickAddLimits.text)),
+const quickAddSchema = object({
+  text: textSchema({ max: { length: quickAddLimits.text } }),
 });
 
-type QuickAddValues = z.infer<typeof quickAddSchema>;
+export function isTextValid(text: string): boolean {
+  return quickAddSchema["~standard"].validate({ text }).issues === undefined;
+}
 
 function useQuickAddParser() {
   const [state, setState] = useState<ParserState>({ status: ParserStatus.Idle });
@@ -57,37 +57,40 @@ function useQuickAddParser() {
 
 export function useQuickAdd({ context, onEventCreate }: QuickAddSetup) {
   const parser = useQuickAddParser();
-  const form = useForm<QuickAddValues>({ resolver: zodResolver(quickAddSchema), defaultValues: { text: "" } });
-  const text = useWatch({ control: form.control, name: "text" });
+  const [text, setText] = useState("");
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const { settings } = context;
   const result = parser.state.status === ParserStatus.Ready ? parser.state.parse(text, context) : null;
   const chips = result === null ? [] : editedChipsOf(result, text, settings);
   const editing = chips.find((chip) => chip.key === editingKey) ?? null;
-  const hasFailed = parser.state.status === ParserStatus.Failed;
   const draft = result?.draft ?? null;
   const isTitled = result !== null && !result.missing.includes(QuickAddField.Title);
-  const create = form.handleSubmit(() => {
-    if (draft === null || !isTitled) {
+  const canCreate = draft !== null && isTitled && isTextValid(text);
+  const create = () => {
+    if (!canCreate) {
       return;
     }
     onEventCreate(draft);
-    form.reset();
+    setText("");
     setEditingKey(null);
-  });
+  };
   const fix = (chip: EditedChip, phrase: string) => {
-    form.setValue("text", replaceSpan(text, chip.span, phrase), { shouldDirty: true });
+    setText(replaceSpan(text, chip.span, phrase));
     setEditingKey(null);
+  };
+  const change = (value: string) => {
+    setText(value);
+    parser.load();
   };
   const toggle = (chip: EditedChip) => setEditingKey(chip.key === editingKey ? null : chip.key);
   return {
-    form,
+    text,
     result,
     chips,
     editing,
-    hint: hintOf({ text, result, hasFailed, settings }),
-    canCreate: draft !== null && isTitled,
+    hint: hintOf({ text, result, hasFailed: parser.state.status === ParserStatus.Failed, settings }),
+    canCreate,
     today: dateOf(context.now, settings.timeZone),
-    actions: { load: parser.load, create, fix, toggle, close: () => setEditingKey(null) },
+    actions: { load: parser.load, change, create, fix, toggle, close: () => setEditingKey(null) },
   };
 }

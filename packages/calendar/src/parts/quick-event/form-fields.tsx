@@ -4,28 +4,27 @@ import { Input } from "@cutecode/ui/components/input";
 import { CalendarIcon } from "@solar-icons/react/linear/calendar";
 import { MapPointIcon } from "@solar-icons/react/linear/map-point";
 import { UsersGroupRoundedIcon } from "@solar-icons/react/linear/users-group-rounded";
-import { Fragment } from "react";
-import { Controller, type Control, type UseFormRegisterReturn } from "react-hook-form";
+import { Fragment, useState } from "react";
 
 import type { Calendar } from "../../types";
 import { CalendarSelect } from "./calendar-select";
 import { InviteeField } from "./invitee-field";
 import { FormRow } from "./rows";
-import { quickEventErrors, type QuickEventValues } from "./schema";
+import { quickEventErrors, quickEventLimits } from "./schema";
 import { quickEventStyles } from "./style";
 
 type CalendarRowProps = {
-  control: Control<QuickEventValues>;
   calendars: Calendar[];
+  defaultValue: string;
   error: string | undefined;
 };
 
 type InviteeRowProps = {
-  control: Control<QuickEventValues>;
+  defaultValue: string[];
 };
 
 type PlaceRowProps = {
-  registration: UseFormRegisterReturn<"place">;
+  defaultValue: string;
 };
 
 const placeCopy = {
@@ -35,46 +34,43 @@ const placeCopy = {
 
 const styles = quickEventStyles();
 
-function CalendarRow({ control, calendars, error }: CalendarRowProps) {
+function CalendarRow({ calendars, defaultValue, error }: CalendarRowProps) {
   const hint = calendars.length === 0 ? quickEventErrors.noCalendar : error;
 
   return (
     <Fragment>
       <FormRow icon={CalendarIcon}>
-        <Controller
-          control={control}
-          name="calendarId"
-          render={({ field }) => (
-            <div className={styles.field()}>
-              <CalendarSelect calendars={calendars} onValueChange={field.onChange} value={field.value} />
-            </div>
-          )}
-        />
+        <div className={styles.field()}>
+          <CalendarSelect calendars={calendars} defaultValue={defaultValue} name="calendarId" />
+        </div>
       </FormRow>
       {hint && <p className={styles.hint()}>{hint}</p>}
     </Fragment>
   );
 }
 
-function InviteeRow({ control }: InviteeRowProps) {
+function InviteeRow({ defaultValue }: InviteeRowProps) {
+  const [invitees, setInvitees] = useState(defaultValue);
+
   return (
     <FormRow icon={UsersGroupRoundedIcon}>
-      <Controller
-        control={control}
-        name="invitees"
-        render={({ field }) => <InviteeField invitees={field.value} onInviteesChange={field.onChange} />}
-      />
+      <InviteeField invitees={invitees} onInviteesChange={setInvitees} />
+      {invitees.map((name) => (
+        <input key={name} name="invitees" type="hidden" value={name} />
+      ))}
     </FormRow>
   );
 }
 
-function PlaceRow({ registration }: PlaceRowProps) {
+function PlaceRow({ defaultValue }: PlaceRowProps) {
   return (
     <FormRow icon={MapPointIcon}>
       <Input
-        {...registration}
         aria-label={placeCopy.label}
         className={styles.field()}
+        defaultValue={defaultValue}
+        maxLength={quickEventLimits.place}
+        name="place"
         nativeInput
         placeholder={placeCopy.placeholder}
         size="sm"

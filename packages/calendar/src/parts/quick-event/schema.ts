@@ -1,5 +1,3 @@
-import * as z from "zod/mini";
-
 import { occurrenceInterval } from "../../event";
 import { dateOf, formatDateTime } from "../../time";
 import {
@@ -13,6 +11,7 @@ import {
   type Recurrence,
   type ViewSettings,
 } from "../../types";
+import { array, object, record, text, type InferOutput } from "../../validate";
 import type { NewEventSlot, QuickEventDraft } from "./target";
 
 export const quickEventLimits = {
@@ -28,22 +27,21 @@ export const quickEventErrors = {
   noCalendar: "No calendar can take new events. Turn one on in the sidebar.",
 };
 
-export const quickEventSchema = z.object({
-  title: z
-    .string()
-    .check(
-      z.trim(),
-      z.minLength(1, quickEventErrors.titleMissing),
-      z.maxLength(quickEventLimits.title, quickEventErrors.titleTooLong),
-    ),
-  calendarId: z.string().check(z.minLength(1, quickEventErrors.calendarMissing)),
-  place: z.string().check(z.trim(), z.maxLength(quickEventLimits.place)),
-  invitees: z.array(z.string().check(z.trim(), z.minLength(1))).check(z.maxLength(quickEventLimits.invitees)),
-  recurrence: z.nullable(z.custom<Recurrence>()),
-  meta: z.record(z.string(), z.string()),
+export const quickEventSchema = object({
+  title: text({
+    trim: true,
+    min: { length: 1, message: quickEventErrors.titleMissing },
+    max: { length: quickEventLimits.title, message: quickEventErrors.titleTooLong },
+  }),
+  calendarId: text({ min: { length: 1, message: quickEventErrors.calendarMissing } }),
+  place: text({ trim: true, max: { length: quickEventLimits.place } }),
+  invitees: array(text({ trim: true, min: { length: 1 } }), { max: { length: quickEventLimits.invitees } }),
+  meta: record(text()),
 });
 
-export type QuickEventValues = z.infer<typeof quickEventSchema>;
+export type QuickEventInput = InferOutput<typeof quickEventSchema>;
+
+export type QuickEventValues = QuickEventInput & { recurrence: Recurrence | null };
 
 export type EventTiming = {
   start: string;

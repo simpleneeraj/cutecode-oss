@@ -125,7 +125,8 @@
     "./plugins/ics": "./src/plugins/ics/index.ts",
     "./plugins/ics/parse": "./src/plugins/ics/parse.ts",
     "./plugins/ics/example": "./src/plugins/ics/example.tsx",
-    "./plugins/ics/example-variants": "./src/plugins/ics/example-variants.ts"
+    "./plugins/ics/example-variants": "./src/plugins/ics/example-variants.ts",
+    "./validate": "./src/validate/index.ts"
   },
   "scripts": {
     "typecheck": "node ../../node_modules/typescript-7/bin/tsc --noEmit",
@@ -138,15 +139,12 @@
     "@atlaskit/pragmatic-drag-and-drop-auto-scroll": "^3.2.1",
     "@date-fns/tz": "^1.5.0",
     "@date-fns/utc": "^2.1.1",
-    "@hookform/resolvers": "^6.0.2",
     "@tanstack/react-virtual": "^3.14.26",
     "@tanstack/virtual-core": "^3.19.11",
     "date-fns": "^4.4.0",
     "ical.js": "^2.2.1",
     "memoize-one": "^6.0.0",
-    "react-hook-form": "^7.91.0",
-    "tailwind-variants": "4.0.2",
-    "zod": "^4.6.7"
+    "tailwind-variants": "4.0.2"
   },
   "devDependencies": {
     "@cutecode/config": "*",

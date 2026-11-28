@@ -1,5 +1,4 @@
-import * as z from "zod/mini";
-
+import { object, optional, text, type InferOutput } from "../../validate";
 import { PluginCapability } from "../capabilities";
 import { definePlugin } from "../define-plugin";
 import { calendarVersion, pluginApiVersion } from "../version";
@@ -10,13 +9,13 @@ export type IcsOptions = {
   calendar?: string;
 };
 
-export const icsSettingsSchema = z.object({
-  id: z.string().check(z.minLength(1)),
-  url: z.string().check(z.minLength(1)),
-  calendar: z.optional(z.string()),
+export const icsSettingsSchema = object({
+  id: text({ min: { length: 1 } }),
+  url: text({ min: { length: 1 } }),
+  calendar: optional(text()),
 });
 
-export type IcsSettings = z.infer<typeof icsSettingsSchema>;
+export type IcsSettings = InferOutput<typeof icsSettingsSchema>;
 
 export const icsDefaults: IcsSettings = { id: "", url: "" };
 

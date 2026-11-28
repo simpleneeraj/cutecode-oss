@@ -7,6 +7,7 @@ export const quickEventStyles = tv(
         "w-86 data-ending-style:scale-94 data-starting-style:scale-94 motion-reduce:transition-opacity motion-reduce:data-ending-style:scale-100 motion-reduce:data-starting-style:scale-100",
       drawerBody: "flex flex-col gap-3 pt-8 pb-4",
       form: "flex min-w-0 flex-col gap-1",
+      titleField: "items-stretch gap-1",
       title:
         "h-11 w-full min-w-0 rounded-field font-semibold text-title3 tracking-tight has-focus-visible:shadow-focus has-aria-invalid:inset-ring-2 has-aria-invalid:inset-ring-destructive-foreground",
       hint: "px-1.5 pb-1 text-destructive-foreground text-footnote",

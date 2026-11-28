@@ -1,10 +1,8 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@cutecode/ui/components/button";
 import { Label } from "@cutecode/ui/components/label";
 import { Radio, RadioGroup } from "@cutecode/ui/components/radio-group";
-import { Controller, useForm } from "react-hook-form";
 
 import { ResponsiveDialog } from "../overlay/responsive-dialog";
 import {
@@ -14,7 +12,7 @@ import {
   scopeOptions,
   type ScopeRequest,
 } from "./scope";
-import { scopeDefaults, scopeSchema, type ScopeValues } from "./scope-schema";
+import { scopeDefaults, scopeSchema } from "./scope-schema";
 import { scopeStyles } from "./style";
 import type { ChangeScope } from "../../types";
 
@@ -33,14 +31,14 @@ type ScopeFormProps = {
 
 const styles = scopeStyles();
 
-type ScopeCardsProps = {
-  value: ChangeScope;
-  onChange: (scope: ChangeScope) => void;
-};
-
-function ScopeCards({ value, onChange }: ScopeCardsProps) {
+function ScopeCards() {
   return (
-    <RadioGroup aria-label={scopeCopy.description} className={styles.options()} onValueChange={onChange} value={value}>
+    <RadioGroup
+      aria-label={scopeCopy.description}
+      className={styles.options()}
+      defaultValue={scopeDefaults.scope}
+      name="scope"
+    >
       {scopeOptions.map((option) => (
         <Label key={option.scope} className={styles.card()}>
           <Radio value={option.scope} />
@@ -55,19 +53,18 @@ function ScopeCards({ value, onChange }: ScopeCardsProps) {
 }
 
 function ScopeForm({ request, isSaving, onChoose }: ScopeFormProps) {
-  const { control, handleSubmit } = useForm<ScopeValues>({
-    resolver: zodResolver(scopeSchema),
-    defaultValues: scopeDefaults,
-  });
   const isDelete = request.kind === ScopeRequestKind.Delete;
+  const choose = (formData: FormData) => {
+    const result = scopeSchema["~standard"].validate({ scope: formData.get("scope") });
+    const isChosen = result.issues === undefined;
+    if (isChosen) {
+      onChoose(result.value.scope);
+    }
+  };
 
   return (
-    <form className={styles.form()} onSubmit={handleSubmit((values) => onChoose(values.scope))}>
-      <Controller
-        control={control}
-        name="scope"
-        render={({ field }) => <ScopeCards onChange={field.onChange} value={field.value} />}
-      />
+    <form action={choose} className={styles.form()}>
+      <ScopeCards />
       <div className={styles.actions()}>
         <Button
           className={styles.action()}

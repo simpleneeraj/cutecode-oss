@@ -1,7 +1,7 @@
 import { PluginCapability, ToolbarPlacement } from "@cutecode/calendar/plugins";
 import { describe, expect, it } from "vitest";
 
-import { timeZones } from "./index";
+import { timeZones, timeZonesSettingsSchema } from "./index";
 
 describe("time zones plugin", () => {
   it("adds the second zone column through the engine", () => {
@@ -19,5 +19,14 @@ describe("time zones plugin", () => {
   it("validates settings", () => {
     const onTimeZoneChange = () => undefined;
     expect(timeZones({ onTimeZoneChange }).settings).toMatchObject({ showBanner: true, onTimeZoneChange });
+  });
+
+  it("passes zone names and rejects a zone that is not text or a change that is not a function", () => {
+    const validate = timeZonesSettingsSchema["~standard"].validate;
+    expect(validate({ secondaryTimeZone: "Asia/Kolkata", showBanner: true })).toEqual({
+      value: { secondaryTimeZone: "Asia/Kolkata", showBanner: true },
+    });
+    expect(validate({ secondaryTimeZone: 5, showBanner: true }).issues?.[0]?.path).toEqual(["secondaryTimeZone"]);
+    expect(validate({ showBanner: true, onTimeZoneChange: "Asia/Kolkata" }).issues?.[0]?.path).toEqual(["onTimeZoneChange"]);
   });
 });

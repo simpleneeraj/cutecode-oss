@@ -13,7 +13,7 @@ import { FixPanel } from "./fix-panel";
 import { hintCopy } from "./hint";
 import type { FixContext } from "./options";
 import { chipStyles, quickAddStyles } from "./style";
-import { useQuickAdd, type QuickAddSetup } from "./use-quick-add";
+import { quickAddLimits, useQuickAdd, type QuickAddSetup } from "./use-quick-add";
 
 type ChipListProps = {
   chips: EditedChip[];
@@ -102,7 +102,7 @@ function FixArea({ panelId, chip, source, onFix }: FixAreaProps) {
 }
 
 function QuickAddField(setup: QuickAddSetup) {
-  const { form, result, chips, editing, hint, canCreate, today, actions } = useQuickAdd(setup);
+  const { text, result, chips, editing, hint, canCreate, today, actions } = useQuickAdd(setup);
   const panelId = useId();
   const hintId = useId();
   const draft = result?.draft ?? null;
@@ -110,7 +110,7 @@ function QuickAddField(setup: QuickAddSetup) {
 
   return (
     <div className={styles.root()} data-slot="quick-add-field">
-      <form className={styles.field()} noValidate onSubmit={actions.create}>
+      <form action={actions.create} className={styles.field()} noValidate>
         <CalendarAddIcon aria-hidden="true" className={styles.icon()} />
         <input
           aria-describedby={hintId}
@@ -118,9 +118,12 @@ function QuickAddField(setup: QuickAddSetup) {
           autoComplete="off"
           className={styles.input()}
           enterKeyHint="done"
+          maxLength={quickAddLimits.text}
+          name="text"
+          onChange={(event) => actions.change(event.target.value)}
           onFocus={actions.load}
           placeholder={hintCopy.placeholder}
-          {...form.register("text", { onChange: actions.load })}
+          value={text}
         />
         <Button disabled={!canCreate} size="sm" type="submit">
           {fieldCopy.add}

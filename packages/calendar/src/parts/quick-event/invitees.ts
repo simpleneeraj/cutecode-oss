@@ -1,3 +1,5 @@
+import { quickEventLimits } from "./schema";
+
 export enum InviteeKey {
   Add = "add",
   RemoveLast = "removeLast",
@@ -8,7 +10,8 @@ const addKeys = ["Enter", ","];
 
 export function withInvitee(invitees: string[], entry: string): string[] {
   const name = entry.trim();
-  const isNew = name !== "" && !invitees.includes(name);
+  const hasRoom = invitees.length < quickEventLimits.invitees;
+  const isNew = hasRoom && name !== "" && !invitees.includes(name);
   return isNew ? [...invitees, name] : invitees;
 }
 

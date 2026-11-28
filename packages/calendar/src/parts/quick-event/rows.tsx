@@ -1,12 +1,14 @@
 "use client";
 
+import { Field, FieldError } from "@cutecode/ui/components/field";
 import { Input } from "@cutecode/ui/components/input";
 import type { Icon } from "@solar-icons/react/lib/types";
 import { ClockCircleIcon } from "@solar-icons/react/linear/clock-circle";
-import { Fragment, useId, type ReactNode } from "react";
-import type { UseFormRegisterReturn } from "react-hook-form";
+import type { ReactNode } from "react";
 
+import { messageOf } from "../../validate";
 import type { EventWhen } from "../event-details/when";
+import { quickEventSchema } from "./schema";
 import { quickEventStyles } from "./style";
 
 type FormRowProps = {
@@ -15,8 +17,7 @@ type FormRowProps = {
 };
 
 type TitleFieldProps = {
-  registration: UseFormRegisterReturn<"title">;
-  error: string | undefined;
+  defaultValue: string;
 };
 
 type WhenRowProps = {
@@ -30,6 +31,8 @@ const titleCopy = {
 
 const styles = quickEventStyles();
 
+const validateTitle = messageOf(quickEventSchema.shape.title);
+
 function FormRow({ icon: RowIcon, children }: FormRowProps) {
   return (
     <div className={styles.row()}>
@@ -39,28 +42,20 @@ function FormRow({ icon: RowIcon, children }: FormRowProps) {
   );
 }
 
-function TitleField({ registration, error }: TitleFieldProps) {
-  const hintId = useId();
-
+function TitleField({ defaultValue }: TitleFieldProps) {
   return (
-    <Fragment>
+    <Field className={styles.titleField()} name="title" validate={validateTitle} validationMode="onChange">
       <Input
-        {...registration}
-        aria-describedby={error ? hintId : undefined}
-        aria-invalid={error !== undefined}
         aria-label={titleCopy.label}
         autoFocus
         className={styles.title()}
-        nativeInput
+        defaultValue={defaultValue}
         placeholder={titleCopy.placeholder}
+        type="text"
         unstyled
       />
-      {error && (
-        <p className={styles.hint()} id={hintId}>
-          {error}
-        </p>
-      )}
-    </Fragment>
+      <FieldError className={styles.hint()} />
+    </Field>
   );
 }
 
