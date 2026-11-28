@@ -61,7 +61,7 @@ const weather = definePlugin((options: WeatherOptions = {}) => ({
 - Every UI contribution is lazy. `load` runs the first time the slot shows.
 - Each contribution renders in its own error boundary. A throwing hook, command, source or `when` is logged with the plugin id and skipped.
 - Plugins see only a stable context: the visible range, settings, the selected event, `announce`, `toast`, `on` and `off`, scoped storage, and the event and network helpers their capabilities allow.
-- In development the Calendar warns about duplicate ids, an `apiVersion` mismatch, a missing `requires`, `conflicts`, capability misuse, reserved shortcuts, field name clashes and invalid settings. The checks are stripped from production builds.
+- In development the Calendar warns about duplicate ids, an `apiVersion` mismatch, a missing `requires`, `conflicts`, capability misuse, reserved shortcuts, field name clashes, invalid settings, and a `secondaryTimeZone` or RRULE string with no plugin to serve it. The checks are stripped from production builds.
 - Plugin text comes from `messages` and follows the Calendar `locale`.
 
 ## Size

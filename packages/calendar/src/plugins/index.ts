@@ -40,6 +40,7 @@ export {
   type PluginToast,
   type PluginViewNavigation,
   type PluginViewProps,
+  type RuleText,
   type SlotActionContribution,
   type SourceRequest,
   type ToolbarContribution,

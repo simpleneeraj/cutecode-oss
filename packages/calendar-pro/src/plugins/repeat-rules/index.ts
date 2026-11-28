@@ -1,6 +1,7 @@
 import { PluginCapability, definePlugin, pluginApiVersion } from "@cutecode/calendar/plugins";
 
 import { applyRecurringChange, expandRecurrences } from "../../recurrence";
+import { recurrenceOfText, textOfRecurrence } from "../../recurrence/rule-text";
 
 export const repeatRules = definePlugin(() => ({
   manifest: {
@@ -15,6 +16,7 @@ export const repeatRules = definePlugin(() => ({
     engine: {
       expand: expandRecurrences,
       applyChange: applyRecurringChange,
+      rule: { parse: recurrenceOfText, format: textOfRecurrence },
       repeatField: () => import("./field").then((module) => ({ default: module.RepeatField })),
     },
   },

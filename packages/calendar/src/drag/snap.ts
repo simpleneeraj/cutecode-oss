@@ -8,6 +8,14 @@ export const defaultDragSettings: DragSettings = {
   minimumDurationMinutes: 15,
 };
 
+export function dragSettingsOf(step: number | undefined): DragSettings {
+  const isStep = step !== undefined && Number.isInteger(step) && step > 0;
+  if (!isStep) {
+    return defaultDragSettings;
+  }
+  return { ...defaultDragSettings, snapMinutes: step, createSnapMinutes: step };
+}
+
 export function snapMinute(minute: number, step: number): number {
   if (step <= 0) {
     return minute;

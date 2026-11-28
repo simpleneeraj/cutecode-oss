@@ -137,7 +137,7 @@ export type EventChange = {
 };
 
 export type EventDraft = {
-  calendarId: string;
+  calendarId?: string;
   title: string;
   start: string;
   end: string;

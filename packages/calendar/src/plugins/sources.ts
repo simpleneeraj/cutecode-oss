@@ -78,6 +78,10 @@ export function snapshotOf(entries: SourceEntry[]): SourceSnapshot {
   return { state: overallState(entries), entries, events: entries.flatMap((entry) => entry.events) };
 }
 
+export function isEveryFeedFailed(entries: SourceEntry[]): boolean {
+  return entries.length > 0 && entries.every((entry) => entry.state === SourceState.Failed);
+}
+
 export function feedSnapshotOf(entries: SourceEntry[] | undefined, isLoading: boolean): SourceSnapshot {
   const snapshot = snapshotOf(entries ?? []);
   return isLoading ? { ...snapshot, state: SourceState.Loading } : snapshot;

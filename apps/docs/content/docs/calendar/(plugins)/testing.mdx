@@ -22,6 +22,6 @@ describe("holidays", () => {
 });
 ```
 
-Options: `range`, `events` (what `events.list` returns), `locale` and `allowlist`. The context honours the manifest capabilities, so a test also proves a helper is absent without its capability.
+Options: `range`, `events` (what `events.list` returns), `locale`, `settings` (the `context.viewSettings`) and `allowlist`. The context honours the manifest capabilities, so a test also proves a helper is absent without its capability.
 
 Test hooks by calling `plugin.hooks.beforeChange(change, context)` directly. Test components the way you test any React component in your app.

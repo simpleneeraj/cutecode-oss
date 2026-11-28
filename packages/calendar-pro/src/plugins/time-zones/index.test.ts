@@ -11,10 +11,14 @@ describe("time zones plugin", () => {
     expect(plugin.manifest.capabilities).toEqual([PluginCapability.UiToolbar, PluginCapability.Engine]);
   });
 
+  it("builds a column for the calendar secondaryTimeZone prop", () => {
+    expect(timeZones().contributes.engine?.secondaryZoneOf?.("Asia/Kolkata").timeZone).toBe("Asia/Kolkata");
+  });
+
   it("puts the banner below the toolbar unless turned off", () => {
     expect(timeZones().contributes.toolbar?.[0]?.placement).toBe(ToolbarPlacement.Below);
     expect(timeZones({ showBanner: false }).contributes.toolbar).toBeUndefined();
-    expect(timeZones().contributes.engine).toBeUndefined();
+    expect(timeZones().contributes.engine?.secondaryZone).toBeUndefined();
   });
 
   it("validates settings and hands them to the context", () => {

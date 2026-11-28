@@ -4,7 +4,8 @@ import {
   type QuickEventDraft,
   type QuickEventTarget,
 } from "../parts/quick-event/target";
-import type { EventField, EventMeta, EventOccurrence } from "../types";
+import type { RuleText } from "../plugins/types";
+import type { EventField, EventMeta, EventOccurrence, Recurrence } from "../types";
 import { baseCalendarIdOf, dataOfEvent, publicCalendarIdOf, slotOutput, type EventLookup } from "./lookup";
 import { EventEditorMode, type CalendarProps, type EventEditorDraft, type NewCalendarEvent } from "./props";
 
@@ -31,7 +32,7 @@ export function fieldValuesOf(fields: EventField[], lookup: EventLookup, eventId
 export function editorAccessOf(props: CalendarProps, lookup: EventLookup): QuickEventAccess {
   return {
     canDelete: props.onEventDelete !== undefined,
-    canEdit: (occurrence) => dataOfEvent(occurrence.event, lookup).editable !== false,
+    canEdit: (occurrence) => props.onEventChange !== undefined && dataOfEvent(occurrence.event, lookup).editable !== false,
   };
 }
 
@@ -50,7 +51,28 @@ export function withBaseCalendar(occurrence: EventOccurrence): EventOccurrence {
   return { ...occurrence, event: { ...occurrence.event, calendarId: baseCalendarIdOf(occurrence.event.calendarId) } };
 }
 
-export function fromQuickDraft(draft: QuickEventDraft, base: EventEditorDraft): EventEditorDraft {
+export type RuleEditing = {
+  format?: RuleText["format"];
+  previousRecurrence?: Recurrence;
+};
+
+export function ruleOutput(
+  recurrence: Recurrence | undefined,
+  previous: EventEditorDraft["rrule"],
+  editing: RuleEditing = {},
+): EventEditorDraft["rrule"] {
+  const isText = typeof previous === "string";
+  if (recurrence === undefined) {
+    const isUnreadText = isText && editing.previousRecurrence === undefined;
+    return isUnreadText ? previous : undefined;
+  }
+  if (!isText || editing.format === undefined) {
+    return recurrence;
+  }
+  return editing.format(recurrence);
+}
+
+export function fromQuickDraft(draft: QuickEventDraft, base: EventEditorDraft, rule?: RuleEditing): EventEditorDraft {
   return {
     ...base,
     title: draft.title,
@@ -59,12 +81,14 @@ export function fromQuickDraft(draft: QuickEventDraft, base: EventEditorDraft): 
     allDay: draft.allDay,
     calendarId: publicCalendarIdOf(draft.calendarId),
     location: draft.location,
-    rrule: draft.recurrence,
+    attendees: draft.attendees,
+    rrule: ruleOutput(draft.recurrence, base.rrule, rule),
     meta: draft.meta ?? base.meta,
   };
 }
 
 export function newEventOf(event: EventEditorDraft): NewCalendarEvent {
-  const { title, start, end, allDay, calendarId, color, rrule, resourceId, location, description, editable, meta } = event;
-  return { title, start, end, allDay, calendarId, color, rrule, resourceId, location, description, editable, meta };
+  const { title, start, end, allDay, calendarId, color, rrule, resourceId, location, description, attendees, status, editable, meta } =
+    event;
+  return { title, start, end, allDay, calendarId, color, rrule, resourceId, location, description, attendees, status, editable, meta };
 }

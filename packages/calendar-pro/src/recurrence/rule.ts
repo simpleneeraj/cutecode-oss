@@ -16,14 +16,14 @@ import { Frequency, Weekday, type CalendarEvent, type WallClock } from "@cutecod
 
 type EventTimes = Pick<CalendarEvent, "start" | "end" | "allDay">;
 
-const ruleFrequencies: Record<Frequency, RuleFrequency> = {
+export const ruleFrequencies: Record<Frequency, RuleFrequency> = {
   [Frequency.Daily]: RuleFrequency.DAILY,
   [Frequency.Weekly]: RuleFrequency.WEEKLY,
   [Frequency.Monthly]: RuleFrequency.MONTHLY,
   [Frequency.Yearly]: RuleFrequency.YEARLY,
 };
 
-const ruleWeekdays: Record<Weekday, RuleWeekday> = {
+export const ruleWeekdays: Record<Weekday, RuleWeekday> = {
   [Weekday.Monday]: RRule.MO,
   [Weekday.Tuesday]: RRule.TU,
   [Weekday.Wednesday]: RRule.WE,
@@ -64,7 +64,7 @@ export function slotOrder(value: string, series: CalendarEvent): number {
   return floatingDate(wallClockOfValue(value, series.timeZone)).getTime();
 }
 
-function untilOf(until: string, timeZone: string): Date {
+export function untilOf(until: string, timeZone: string): Date {
   if (!isPlainDate(until)) {
     return floatingDate(wallClockOfValue(until, timeZone));
   }

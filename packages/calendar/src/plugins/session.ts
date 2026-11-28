@@ -12,8 +12,10 @@ import { createEmitter, type PluginEmitter } from "./emitter";
 import { runAfterChange, runBeforeChange, runRangeLoad } from "./hooks";
 import { reportDevIssues } from "./report-dev-issues";
 import { safeCall } from "./safe-call";
+import type { EngineNeeds } from "./dev-checks";
 import type { BoundSource, SourceEntry } from "./sources";
-import { PluginToastKind, type ActivePlugin, type CalendarPlugin, type PluginToast } from "./types";
+import type { ViewSettings } from "../types";
+import { PluginToastKind, type ActivePlugin, type CalendarPlugin, type PluginEvents, type PluginToast } from "./types";
 import { calendarVersion } from "./version";
 import type { ViewKey } from "./view-key";
 
@@ -32,7 +34,7 @@ export type PluginSession = {
   notifyFailed: (entry: SourceEntry) => void;
   on: PluginEmitter["on"];
   start: () => () => void;
-  sync: (latest: SessionLatest, locale: string) => void;
+  sync: (latest: SessionLatest, settings: ViewSettings) => void;
   range: () => VisibleRange | null;
   rangeChanged: (range: VisibleRange) => void;
   viewChanged: (view: ViewKey) => void;
@@ -69,6 +71,24 @@ function rangeKeyOf(range: VisibleRange | null): string | null {
   return range === null ? null : `${range.startStr}|${range.endStr}|${range.view}|${range.timeZone}`;
 }
 
+function eventsOf(holder: SessionHolder): () => PluginEvents {
+  const helpers: Required<PluginEvents> = {
+    list: () => holder.latest.events,
+    update: (change) => void holder.change(change),
+    create: (event) => void holder.latest.props.onEventCreate?.(event),
+    remove: (deletion) => holder.latest.props.onEventDelete?.(deletion),
+  };
+  return () => {
+    const { onEventChange, onEventCreate, onEventDelete } = holder.latest.props;
+    return {
+      list: helpers.list,
+      update: onEventChange === undefined ? undefined : helpers.update,
+      create: onEventCreate === undefined ? undefined : helpers.create,
+      remove: onEventDelete === undefined ? undefined : helpers.remove,
+    };
+  };
+}
+
 function bridgeOf(holder: SessionHolder, state: PluginState): PluginBridge {
   return {
     state,
@@ -76,12 +96,7 @@ function bridgeOf(holder: SessionHolder, state: PluginState): PluginBridge {
     announce: (text) => holder.latest.speak(text),
     toast: (toast) => holder.latest.toast(toast),
     signal: () => holder.controller.signal,
-    events: {
-      list: () => holder.latest.events,
-      update: (change) => void holder.change(change),
-      create: (event) => void holder.latest.props.onEventCreate?.(event),
-      remove: (deletion) => holder.latest.props.onEventDelete?.(deletion),
-    },
+    events: eventsOf(holder),
   };
 }
 
@@ -182,19 +197,29 @@ function rangeChangerOf(active: ActivePlugin[], holder: SessionHolder, bridge: P
 export type SessionInput = {
   plugins: CalendarPlugin[];
   latest: SessionLatest;
-  locale: string;
+  settings: ViewSettings;
   range: VisibleRange | null;
 };
 
-export function createPluginSession({ plugins, latest, locale, range }: SessionInput): PluginSession {
+function engineNeedsOf(props: CalendarProps): EngineNeeds {
+  return {
+    secondaryZoneOf: props.secondaryTimeZone !== undefined,
+    rule: props.events.some((event) => typeof event.rrule === "string"),
+  };
+}
+
+export function createPluginSession({ plugins, latest, settings, range }: SessionInput): PluginSession {
   const allowlist = latest.props.pluginCapabilities;
   const holder: SessionHolder = { latest, controller: new AbortController(), change: () => undefined };
-  const state: PluginState = { range, selectedEvent: null, locale };
+  const state: PluginState = { range, selectedEvent: null, viewSettings: settings };
   const bridge = bridgeOf(holder, state);
   const { emitter } = bridge;
   const active = activePluginsOf(plugins, allowlist, bridge);
   holder.change = changeRunnerOf(active, holder);
-  const report = () => reportDevIssues({ plugins, calendarVersion, appFields: holder.latest.props.eventFields, allowlist });
+  const report = () => {
+    const { props } = holder.latest;
+    reportDevIssues({ plugins, calendarVersion, appFields: props.eventFields, allowlist, needs: engineNeedsOf(props) });
+  };
   return {
     key: sessionKeyOf(plugins, allowlist),
     active,
@@ -203,11 +228,12 @@ export function createPluginSession({ plugins, latest, locale, range }: SessionI
     notifyFailed: failureNotifier(plugins, holder),
     on: emitter.on,
     start: starterOf(active, holder, report),
-    sync: (next, nextLocale) => {
+    sync: (next, nextSettings) => {
       holder.latest = next;
-      if (state.locale !== nextLocale) {
-        state.locale = nextLocale;
-        emitter.emit("localeChange", nextLocale);
+      const isNewLocale = state.viewSettings.locale !== nextSettings.locale;
+      state.viewSettings = nextSettings;
+      if (isNewLocale) {
+        emitter.emit("localeChange", nextSettings.locale);
       }
     },
     range: () => state.range,

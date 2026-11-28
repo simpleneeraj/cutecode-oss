@@ -467,7 +467,7 @@
   {
     "name": "plugins",
     "path": "src/plugins/index.ts",
-    "limit": "26.2 kB",
+    "limit": "27 kB",
     "ignore": [
       "react",
       "react-dom",

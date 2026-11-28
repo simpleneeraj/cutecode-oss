@@ -1,5 +1,6 @@
 import { PluginCapability, RangeRuleKind, type PluginViewProps } from "@cutecode/calendar/plugins";
 import { createTestContext, makeSettings } from "@cutecode/calendar/testing";
+import { CalendarStatusKind, type CalendarStatus } from "@cutecode/calendar/parts/state/status";
 import { ViewKind } from "@cutecode/calendar/types";
 import { describe, expect, it } from "vitest";
 
@@ -25,7 +26,8 @@ function viewPropsOf(look: HeatLook): PluginViewProps<HeatSettings> {
     views: [ViewKind.Day, ViewKind.Month],
   };
   const data = { events: [], calendars: [] };
-  return { context, range, events: [], data, navigation, settings, onEventClick: () => undefined };
+  const status: CalendarStatus = { kind: CalendarStatusKind.Ready };
+  return { context, range, events: [], data, navigation, settings, status, onEventClick: () => undefined };
 }
 
 describe("heat plugin", () => {
@@ -66,5 +68,14 @@ describe("heat plugin", () => {
     expect(year.navigation).toEqual({ ...props.navigation, view: ViewKind.Year });
     expect(year.options).toBe(props.settings);
     expect(year.data).toBe(props.data);
+  });
+
+  it("stays unsettled while the calendar loads or fails", () => {
+    const props = viewPropsOf(HeatLook.Heat);
+    expect(heatMonthPropsOf(props).isSettled).toBe(true);
+    const status: CalendarStatus = { kind: CalendarStatusKind.Loading };
+    const loading = { ...props, status };
+    expect(heatMonthPropsOf(loading).isSettled).toBe(false);
+    expect(yearPropsOf(loading).isSettled).toBe(false);
   });
 });

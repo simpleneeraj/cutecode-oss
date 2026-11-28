@@ -13,8 +13,9 @@ import type {
 } from "../calendar/props";
 import type { RepeatFieldProps } from "../parts/quick-event/target";
 import type { SecondaryZone } from "../parts/time-grid/gutter-labels";
+import type { CalendarStatus } from "../parts/state/status";
 import type { CalendarData, CalendarViewProps } from "../parts/time-grid/props";
-import type { CalendarExtensions, EventField, EventMeta, PlainDate, ViewKind, ViewSettings } from "../types";
+import type { CalendarExtensions, EventField, EventMeta, PlainDate, Recurrence, ViewKind, ViewSettings } from "../types";
 import type { PluginCapability } from "./capabilities";
 import type { StandardIssue, StandardSchemaV1 } from "./standard-schema";
 import type { ViewKey, ViewRangeRule } from "./view-key";
@@ -114,6 +115,7 @@ export type PluginContext<Settings = unknown> = {
   readonly settings: Settings;
   readonly selectedEvent: CalendarEventData | null;
   readonly locale: string;
+  readonly viewSettings: ViewSettings;
   readonly t: (key: string, values?: MessageValues) => string;
   readonly announce: (text: string) => void;
   readonly toast: (toast: PluginToast) => void;
@@ -145,6 +147,7 @@ export type PluginViewProps<Settings = unknown> = PluginSlotProps<Settings> & {
   data: CalendarData;
   navigation: PluginViewNavigation;
   settings: ViewSettings;
+  status: CalendarStatus;
   onEventClick: (event: CalendarEventData) => void;
   onEventChange?: (change: CalendarEventChange) => void;
 };
@@ -229,8 +232,15 @@ export type PluginSource<Settings = unknown> = {
 
 export type PluginMessages = Record<string, Record<string, string>>;
 
+export type RuleText = {
+  parse(text: string): Recurrence | undefined;
+  format(recurrence: Recurrence): string;
+};
+
 export type PluginEngine = Pick<CalendarExtensions, "expand" | "applyChange" | "constraints" | "columns"> & {
   secondaryZone?: SecondaryZone;
+  secondaryZoneOf?: (timeZone: string) => SecondaryZone;
+  rule?: RuleText;
   repeatField?: ContributionLoader<RepeatFieldProps>;
   dayView?: ContributionLoader<CalendarViewProps>;
 };

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { occurrenceOf } from "../event";
 import { daysRange } from "../range";
 import { makeSettings } from "../testing";
-import type { OccurrenceExpander } from "../types";
+import { Frequency, type OccurrenceExpander } from "../types";
 import { eventsInRange, viewCalendarDataOf } from "./view-events";
 
 const range = daysRange("2026-11-16", 7, makeSettings({ timeZone: "UTC" }));
@@ -32,12 +32,23 @@ describe("eventsInRange", () => {
     const events = eventsInRange(
       [{ id: "standup", title: "Standup", start: "2026-11-10T09:00", end: "2026-11-10T10:00" }],
       range,
-      repeatDaily,
+      { expand: repeatDaily },
     );
     expect(events.map((event) => [event.id, event.start])).toEqual([
       ["standup", "2026-11-17T09:00:00Z"],
       ["standup", "2026-11-19T09:00:00Z"],
     ]);
+  });
+});
+
+describe("eventsInRange rules", () => {
+  it("parses a text rule through the engine", () => {
+    const rule = { parse: () => ({ frequency: Frequency.Daily, interval: 1 }), format: () => "FREQ=DAILY" };
+    const expand: OccurrenceExpander = (events) => events.map((event) => occurrenceOf(event));
+    const input = { id: "a", title: "A", start: "2026-11-18T09:00", end: "2026-11-18T10:00", rrule: "FREQ=DAILY" };
+    const data = viewCalendarDataOf({ events: [input] }, "UTC", { expand, rule });
+    expect(data.events[0]?.recurrence).toEqual({ frequency: Frequency.Daily, interval: 1 });
+    expect(viewCalendarDataOf({ events: [input] }, "UTC").events[0]?.recurrence).toBeUndefined();
   });
 });
 
@@ -54,7 +65,7 @@ describe("viewCalendarDataOf", () => {
         calendars: [{ id: "work", name: "Work" }, { id: "team", name: "Team" }],
       },
       "UTC",
-      expand,
+      { expand },
     );
     expect(data.events.map((event) => [event.id, event.calendarId])).toEqual([
       ["plain", "work"],

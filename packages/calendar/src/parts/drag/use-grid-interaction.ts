@@ -142,6 +142,7 @@ export function useGridInteraction({ model, options, actions, announce, constrai
     settings: model.settings,
     calendars: model.calendars,
     allowedHours: options.allowedHours,
+    step: options.step,
     resources: model.resources,
     constraints,
     actions,

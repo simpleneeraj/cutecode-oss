@@ -1,5 +1,6 @@
 export {
   defaultDragSettings,
+  dragSettingsOf,
   edgeScrollVelocity,
   slotInstant,
   slotPointAt,

@@ -92,7 +92,7 @@ export function useMonthInteraction({ month, calendar, announce }: MonthDragOpti
   const [store] = useState(createDragStore);
   const { settings, calendars } = month;
   const { options, actions } = calendar;
-  const flow = useDropFlow({ store, settings, calendars, allowedHours: options.allowedHours, actions, announce });
+  const flow = useDropFlow({ store, settings, calendars, allowedHours: options.allowedHours, step: options.step, actions, announce });
   const isEditable = actions.onEventChange !== undefined;
   const context: MonthContext = { model: month.model, timeZone: settings.timeZone, flow, gridId };
   const deleteAsk = useDeleteAsk(actions.onEventDelete, announce);

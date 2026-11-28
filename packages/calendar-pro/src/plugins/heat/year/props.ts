@@ -10,4 +10,5 @@ export type YearViewProps = {
   data: CalendarData;
   navigation: CalendarNavigation;
   options: YearOptions;
+  isSettled: boolean;
 };

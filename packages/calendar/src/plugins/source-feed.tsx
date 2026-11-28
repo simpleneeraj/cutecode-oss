@@ -6,13 +6,22 @@ import useSWR, { SWRConfig } from "swr";
 import type { VisibleRange } from "../calendar/props";
 import { PluginHostBody, type PluginHostBodyProps } from "./plugin-host-body";
 import type { PluginSession } from "./session";
-import { feedSnapshotOf, fetchEntries, sourceFeedConfig, sourceKeyOf, type SourceEntry } from "./sources";
+import { feedSnapshotOf, fetchEntries, isEveryFeedFailed, sourceFeedConfig, sourceKeyOf, type SourceEntry } from "./sources";
 
 type SourcedHostProps = Omit<PluginHostBodyProps, "snapshot">;
 
 type SessionEntries = { sessionKey: string; entries: SourceEntry[] };
 
 type Inflight = Set<AbortController>;
+
+class FeedFailure extends Error {
+  readonly result: SessionEntries;
+
+  constructor(result: SessionEntries) {
+    super("Every source failed");
+    this.result = result;
+  }
+}
 
 const isolatedConfig = () => ({ provider: () => new Map(), ...sourceFeedConfig });
 
@@ -24,7 +33,14 @@ function useFeedFetcher(session: PluginSession) {
     const entries = await fetchEntries(session.bounds, range, controller.signal, session.notifyFailed).finally(() =>
       inflight.delete(controller),
     );
-    return entries === undefined ? undefined : { sessionKey: session.key, entries };
+    if (entries === undefined) {
+      return undefined;
+    }
+    const result = { sessionKey: session.key, entries };
+    if (isEveryFeedFailed(entries)) {
+      throw new FeedFailure(result);
+    }
+    return result;
   };
   return { inflight, fetchRange };
 }
@@ -51,9 +67,10 @@ function SourceFeed({ core, ...body }: SourcedHostProps) {
   const { inflight, fetchRange } = useFeedFetcher(session);
   const key = range === null ? null : sourceKeyOf(session.key, range);
   const fetcher = range === null ? null : () => fetchRange(range);
-  const { data, isLoading, mutate } = useSWR(key, fetcher, sourceFeedConfig);
+  const { data, error, isLoading, mutate } = useSWR(key, fetcher, sourceFeedConfig);
   useAbortOnUnmount(inflight, mutate);
-  const entries = data?.sessionKey === session.key ? data.entries : undefined;
+  const result = error instanceof FeedFailure ? error.result : data;
+  const entries = result?.sessionKey === session.key ? result.entries : undefined;
   const snapshot = useMemo(() => feedSnapshotOf(entries, isLoading), [entries, isLoading]);
   return <PluginHostBody {...body} core={core} snapshot={snapshot} />;
 }

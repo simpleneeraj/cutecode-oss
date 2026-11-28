@@ -11,10 +11,18 @@ import {
   type DropConstraint,
   type EventOccurrence,
   type PlainDate,
+  type Recurrence,
 } from "../types";
+import type { RuleText } from "../plugins/types";
 import type { CalendarEventData, CalendarEventInput, CalendarEventOccurrence, CalendarInput, DateInput } from "./props";
 
 type EventTimes = Pick<CalendarEvent, "start" | "end" | "allDay">;
+
+export type NormalizeContext = {
+  timeZone: string;
+  primaryCalendarId: string;
+  parseRule?: RuleText["parse"];
+};
 
 const zoneAnnotationPattern = /\[[^\]]*\]$/;
 
@@ -72,18 +80,27 @@ function calendarKeyOf(calendarId: string, color: CalendarTone | undefined): str
   return `${calendarId}${eventDefaults.colorSeparator}${color}`;
 }
 
-export function normalizeEvent(input: CalendarEventInput, timeZone: string, primaryCalendarId: string): CalendarEvent {
+export function recurrenceOf(rule: CalendarEventInput["rrule"], parseRule: NormalizeContext["parseRule"]): Recurrence | undefined {
+  if (typeof rule !== "string") {
+    return rule;
+  }
+  return parseRule?.(rule);
+}
+
+export function normalizeEvent(input: CalendarEventInput, context: NormalizeContext): CalendarEvent {
+  const { timeZone } = context;
   return {
     id: input.id,
-    calendarId: calendarKeyOf(input.calendarId ?? primaryCalendarId, input.color),
+    calendarId: calendarKeyOf(input.calendarId ?? context.primaryCalendarId, input.color),
     title: input.title,
     ...eventTimesOf(input, timeZone),
     timeZone,
     location: input.location,
     notes: input.description,
     resourceIds: input.resourceId === undefined ? undefined : [input.resourceId],
-    recurrence: input.rrule,
-    status: EventStatus.Confirmed,
+    attendees: input.attendees,
+    recurrence: recurrenceOf(input.rrule, context.parseRule),
+    status: input.status ?? EventStatus.Confirmed,
     version: eventDefaults.version,
     updatedAt: eventDefaults.updatedAt,
   };

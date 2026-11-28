@@ -6,6 +6,7 @@ import type { CalendarPlugin } from "../plugins/types";
 import type { ViewKey } from "../plugins/view-key";
 import type { CalendarStatus } from "../parts/state/status";
 import type {
+  Attendee,
   CalendarTone,
   ChangeScope,
   ChangeSource,
@@ -13,6 +14,7 @@ import type {
   ClockTime,
   EventField,
   EventMeta,
+  EventStatus,
   HourCycle,
   PlainDate,
   Recurrence,
@@ -33,10 +35,12 @@ export type CalendarEventInput = {
   allDay?: boolean;
   calendarId?: string;
   color?: CalendarTone;
-  rrule?: Recurrence;
+  rrule?: Recurrence | string;
   resourceId?: string;
   location?: string;
   description?: string;
+  attendees?: Attendee[];
+  status?: EventStatus;
   editable?: boolean;
   meta?: EventMeta;
 };
@@ -136,8 +140,10 @@ export type CalendarProps<View extends ViewKey = ViewKey> = {
   endTime?: ClockTime;
   businessHours?: ClockRange;
   hourZoom?: HourZoom;
+  step?: number;
   locale?: string;
   timeZone?: string;
+  secondaryTimeZone?: string;
   weekStartsOn?: number;
   hourCycle?: HourCycle;
   now?: DateInput;

@@ -66,6 +66,7 @@ export type TimeGridOptions = SettingsInput & {
   fold?: FoldState;
   now?: IsoDateTime;
   allowedHours?: ClockRange;
+  step?: number;
   draft?: DraftRange | null;
 };
 

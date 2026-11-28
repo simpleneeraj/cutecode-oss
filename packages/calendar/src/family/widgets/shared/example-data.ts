@@ -1,6 +1,6 @@
 import type { CalendarEventInput, CalendarInput } from "../../../calendar/props";
 import { testZones } from "../../../testing";
-import { CalendarTone } from "../../../types";
+import { Attendance, CalendarTone } from "../../../types";
 import { TaskGlyph, TaskPeriod, TaskStatus, type Task } from "../../task-agenda/task";
 import { WidgetExampleState } from "./example-variants";
 import type { WidgetProps } from "./props";
@@ -21,10 +21,17 @@ function timed(
   return { id, title, start: `${start}-08:00`, end: `${end}-08:00`, ...overrides };
 }
 
+const people = [
+  { id: "ana", name: "Ana Novak", attendance: Attendance.Accepted, organizer: true },
+  { id: "sam", name: "Sam Lee", attendance: Attendance.Accepted },
+  { id: "mia", name: "Mia Rose", attendance: Attendance.Tentative },
+];
+
 const day = [
   timed("crit", "Design crit", "2026-11-18T10:00:00", "2026-11-18T11:00:00", {
     location: "Atlas",
     description: "Join at https://meet.google.com/abc-defg-hij",
+    attendees: people,
   }),
   timed("sam", "1:1 with Sam", "2026-11-18T10:30:00", "2026-11-18T11:30:00", {
     calendarId: "team",

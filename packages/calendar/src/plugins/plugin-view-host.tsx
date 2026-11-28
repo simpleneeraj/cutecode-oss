@@ -10,14 +10,14 @@ import { CalendarToolbar } from "../parts/calendar-toolbar";
 import { rangeHeading } from "../parts/calendar-toolbar/heading";
 import type { CalendarStatus } from "../parts/state/status";
 import { StatusBanners } from "../parts/state/status-banners";
-import type { OccurrenceExpander, ViewSettings } from "../types";
+import type { ViewSettings } from "../types";
 import { PluginCapability } from "./capabilities";
 import { ContributionBoundary } from "./contribution-boundary";
 import type { LazySlot } from "./lazy-contribution";
 import { PluginRuntimeContext } from "./runtime-context";
 import { pluginViewStyles } from "./style";
 import type { ActivePlugin, PluginViewNavigation, PluginViewProps, ViewContribution } from "./types";
-import { eventsInRange, viewCalendarDataOf } from "./view-events";
+import { eventsInRange, viewCalendarDataOf, type ViewEngine } from "./view-events";
 import { ruleRange, ruleStep, type ViewKey } from "./view-key";
 
 export type ActiveView = {
@@ -62,8 +62,12 @@ function rangeReporterOf(range: VisibleRange, onRangeChange: PluginViewData["onR
   };
 }
 
-function useViewCalendarData({ events, calendars }: PluginViewData, timeZone: string, expand?: OccurrenceExpander) {
-  return useMemo(() => viewCalendarDataOf({ events, calendars }, timeZone, expand), [events, calendars, timeZone, expand]);
+function useViewCalendarData({ events, calendars }: PluginViewData, timeZone: string, engine: ViewEngine) {
+  const { expand, rule } = engine;
+  return useMemo(
+    () => viewCalendarDataOf({ events, calendars }, timeZone, { expand, rule }),
+    [events, calendars, timeZone, expand, rule],
+  );
 }
 
 function PluginViewHost({ view, navigation, settings, data }: PluginViewHostProps) {
@@ -72,7 +76,7 @@ function PluginViewHost({ view, navigation, settings, data }: PluginViewHostProp
   const visible = { ...visibleRangeOf(range), view: view.key };
   const canWrite = active.capabilities.has(PluginCapability.EventsWrite);
   const { engine } = use(PluginRuntimeContext);
-  const calendarData = useViewCalendarData(data, settings.timeZone, engine.expand);
+  const calendarData = useViewCalendarData(data, settings.timeZone, engine);
 
   return (
     <div ref={rangeReporterOf(visible, data.onRangeChange)} className={styles.root()} data-slot="plugin-view">
@@ -90,12 +94,13 @@ function PluginViewHost({ view, navigation, settings, data }: PluginViewHostProp
             <Component
               context={active.context}
               data={calendarData}
-              events={eventsInRange(data.events, range, engine.expand)}
+              events={eventsInRange(data.events, range, engine)}
               onEventChange={canWrite ? data.onEventChange : undefined}
               onEventClick={data.onEventClick}
               navigation={navigation}
               range={visible}
               settings={settings}
+              status={data.status}
             />
           </Suspense>
         </ContributionBoundary>

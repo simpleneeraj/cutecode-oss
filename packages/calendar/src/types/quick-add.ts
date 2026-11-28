@@ -25,7 +25,7 @@ export type QuickAddChip = {
 export type QuickAddContext = {
   now: Instant;
   settings: ViewSettings;
-  calendarId: string;
+  calendarId?: string;
 };
 
 export type QuickAddResult = {

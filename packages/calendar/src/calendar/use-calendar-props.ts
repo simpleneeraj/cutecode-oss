@@ -22,22 +22,36 @@ import {
 import { editorAccessOf, fieldValuesOf, withBaseCalendar } from "./editor";
 import { visibleRangeOf } from "./get-visible-range";
 import { changeOutput, createLookup, dataOfEvent, occurrenceOutput, slotOutput, type EventLookup } from "./lookup";
-import { lockedEventConstraint, plainDateOrUndefined, toIsoString } from "./normalize-event";
-import { dropChange, eventsWithChanges, pendingChange, settleChange, shownChanges, type OptimisticChange } from "./optimistic-changes";
+import { lockedEventConstraint, plainDateOrUndefined, primaryCalendarIdOf, toIsoString } from "./normalize-event";
+import {
+  OptimisticKind,
+  createdInputsOf,
+  dropChange,
+  eventsWithChanges,
+  pendingChange,
+  settleChange,
+  shownChanges,
+  type OptimisticChange,
+} from "./optimistic-changes";
 import type { CalendarEventInput, CalendarProps, VisibleRange } from "./props";
 import { todayIn, useZoneSettings, weekdayOfIndex, type SystemSettings } from "./settings";
 import { useControllableState } from "./use-controllable-state";
-import { deleteEvent, editorBindingOf, useEventEditor, type EditorBinding, type EditorSetup, type EventEditor } from "./use-event-editor";
+import {
+  deleteEvent,
+  editorBindingOf,
+  useEventEditor,
+  type EditorBinding,
+  type EditorSetup,
+  type EventEditor,
+  type TrackChange,
+} from "./use-event-editor";
 
 export type CalendarBinding = { view: CalendarViewProps; editor: EditorBinding; renderDay: RuntimeEngine["renderDay"] };
-
-type TrackChange = (change: EventChange, saving: Promise<unknown>) => void;
 
 type ActionSetup = EditorSetup & {
   editor: EventEditor;
   root: RefObject<HTMLElement | null>;
   events: CalendarEvent[];
-  track: TrackChange;
 };
 
 const calendarDefaults = {
@@ -79,8 +93,8 @@ function useCalendarNavigation(props: CalendarProps, timeZone: string): Calendar
 function useOptimisticChanges(inputs: CalendarEventInput[]) {
   const [changes, setChanges] = useState<OptimisticChange[]>([]);
   const shown = useMemo(() => shownChanges(changes, inputs), [changes, inputs]);
-  const track: TrackChange = (change, saving) => {
-    const added = pendingChange(crypto.randomUUID(), change, inputs, Date.now());
+  const track: TrackChange = (edit, saving) => {
+    const added = pendingChange(crypto.randomUUID(), edit, inputs, Date.now());
     setChanges((current) => [...shownChanges(current, inputs), added]);
     saving.then(
       () => setChanges((current) => settleChange(current, added.id)),
@@ -92,11 +106,12 @@ function useOptimisticChanges(inputs: CalendarEventInput[]) {
 
 function useCalendarData(props: CalendarProps, timeZone: string, engine: RuntimeEngine) {
   const { events: inputs, resources } = props;
-  const { events: baseEvents, calendars, baseCalendars } = useFlatEvents(props, timeZone);
-  const lookup = useMemo(() => createLookup(inputs, timeZone), [inputs, timeZone]);
-  const { expand, columns, applyChange, constraints: extraConstraints = noConstraints } = engine;
-  const constraints = useMemo(() => [lockedEventConstraint(inputs), ...extraConstraints], [inputs, extraConstraints]);
+  const { events: baseEvents, calendars, baseCalendars } = useFlatEvents(props, timeZone, engine.rule?.parse);
   const optimistic = useOptimisticChanges(inputs);
+  const known = useMemo(() => [...inputs, ...createdInputsOf(optimistic.shown)], [inputs, optimistic.shown]);
+  const lookup = useMemo(() => createLookup(known, timeZone), [known, timeZone]);
+  const { expand, columns, applyChange, constraints: extraConstraints = noConstraints } = engine;
+  const constraints = useMemo(() => [lockedEventConstraint(known), ...extraConstraints], [known, extraConstraints]);
   const events = useMemo(
     () => eventsWithChanges(baseEvents, optimistic.shown, applyChange),
     [baseEvents, optimistic.shown, applyChange],
@@ -120,13 +135,21 @@ function shownHoursOf(props: CalendarProps) {
   return { start: props.startTime ?? calendarDefaults.dayStart, end: props.endTime ?? calendarDefaults.dayEnd };
 }
 
+function secondaryZoneOf(secondaryTimeZone: string | undefined, engine: RuntimeEngine): TimeGridOptions["secondaryZone"] {
+  if (secondaryTimeZone === undefined || engine.secondaryZoneOf === undefined) {
+    return engine.secondaryZone;
+  }
+  return engine.secondaryZoneOf(secondaryTimeZone);
+}
+
 function optionsOf(props: CalendarProps, settings: ViewSettings, editor: EventEditor, engine: RuntimeEngine): TimeGridOptions {
   const target = editor.state.isOpen ? editor.state.target : null;
   return {
     ...settings,
-    secondaryZone: engine.secondaryZone,
+    secondaryZone: secondaryZoneOf(props.secondaryTimeZone, engine),
     shownHours: shownHoursOf(props),
     hourZoom: props.hourZoom,
+    step: props.step,
     now: props.now === undefined ? undefined : toIsoString(props.now),
     draft: draftOf(target),
   };
@@ -178,7 +201,7 @@ function changeHandlerOf(setup: ActionSetup): CalendarActions["onEventChange"] {
     const saving = onEventChange(changeOutput(change, dataOfEvent(event, setup.lookup)));
     const isSaving = saving instanceof Promise;
     if (isSaving) {
-      setup.track(change, saving);
+      setup.track({ kind: OptimisticKind.Move, change }, saving);
     }
   };
 }
@@ -212,7 +235,9 @@ export function useCalendarProps(props: CalendarProps, root: RefObject<HTMLEleme
   const editor = useEventEditor();
   useRangeChange(visibleRangeOf(viewRange(navigation.view, navigation.date, settings)), props.onRangeChange);
   const context = editorContextOf(props, settings, baseCalendars, lookup);
-  const setup: ActionSetup = { props, lookup, context, editor, root, events: data.events, track };
+  const normalize = { timeZone: zone.timeZone, primaryCalendarId: primaryCalendarIdOf(props.calendars), parseRule: engine.rule?.parse };
+  const editing = { props, lookup, context, track, normalize, formatRule: engine.rule?.format };
+  const setup: ActionSetup = { ...editing, editor, root, events: data.events };
   const isLoading = props.loading === true;
   const view = {
     data,

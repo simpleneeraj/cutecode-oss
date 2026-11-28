@@ -17,6 +17,7 @@ type YearFootProps = {
   settings: ViewSettings;
   readoutDate: PlainDate;
   isEmpty: boolean;
+  isSettled: boolean;
 };
 
 const footCopy = {
@@ -53,13 +54,21 @@ function summaryOf(model: YearModel, settings: ViewSettings): string {
   return `${footCopy.summary(model.year, total)}${busiest}`;
 }
 
-function YearFoot({ model, settings, readoutDate, isEmpty }: YearFootProps) {
+function footSummaryOf({ model, settings, isEmpty, isSettled }: YearFootProps): string {
+  if (!isSettled) {
+    return "";
+  }
+  return isEmpty ? footCopy.empty : summaryOf(model, settings);
+}
+
+function YearFoot(props: YearFootProps) {
+  const { model, settings, readoutDate } = props;
   const count = model.days.get(readoutDate)?.count ?? 0;
   const day = formatPlainDate(readoutDate, settings, { weekday: "short", month: "short", day: "numeric" });
 
   return (
     <div className={styles.foot()} data-slot="year-foot">
-      <span>{isEmpty ? footCopy.empty : summaryOf(model, settings)}</span>
+      <span>{footSummaryOf(props)}</span>
       <span aria-hidden="true" className={styles.readout()}>
         {`${day}: ${eventCountLabel(count)}`}
       </span>
@@ -86,7 +95,13 @@ function YearView(props: YearViewProps) {
           <YearMonths focusRef={focus.focusRef} focusedDate={focus.active} list={list} model={model} />
         </div>
       </ViewSwitch>
-      <YearFoot isEmpty={view.isEmpty} model={model} readoutDate={view.readoutDate} settings={settings} />
+      <YearFoot
+        isEmpty={view.isEmpty}
+        isSettled={props.isSettled}
+        model={model}
+        readoutDate={view.readoutDate}
+        settings={settings}
+      />
       {message && <LiveRegion message={message} />}
     </div>
   );

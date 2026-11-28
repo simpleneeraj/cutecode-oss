@@ -63,7 +63,7 @@ describe("widgetDay from flat events", () => {
     const calendarInputs = [{ id: "work", name: "Work" }, { id: "home", name: "Home", visible: false }];
     const primaryCalendarId = primaryCalendarIdOf(calendarInputs);
     const flat = {
-      events: inputs.map((input) => normalizeEvent(input, zone, primaryCalendarId)),
+      events: inputs.map((input) => normalizeEvent(input, { timeZone: zone, primaryCalendarId })),
       calendars: normalizeCalendars(baseCalendarsOf(calendarInputs), inputs),
     };
     const day = widgetDay(flat, instantAt("2026-11-18", "09:30"), zone);

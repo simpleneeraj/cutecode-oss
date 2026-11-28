@@ -21,6 +21,12 @@ const [plugins] = useState(() => [timeZones({ secondaryTimeZone: "America/Los_An
 <Calendar events={events} plugins={plugins} timeZone={timeZone} />;
 ```
 
+You can also set the second zone on the Calendar with `secondaryTimeZone`, which wins over the setting:
+
+```tsx
+<Calendar events={events} plugins={[timeZones()]} secondaryTimeZone="Asia/Kolkata" />
+```
+
 ## Settings
 
 | Setting | Type | Default | Notes |

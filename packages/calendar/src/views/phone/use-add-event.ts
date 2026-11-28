@@ -10,5 +10,5 @@ export function usePhoneAddEvent(phone: PhoneViewProps, quickEvent: QuickEventCo
   const now = useMinuteClock();
   const settings = resolveSettings(phone.options);
   return (anchor: HTMLElement) =>
-    quickEvent.openNew({ ...newEventRange(phone.navigation.date, settings, now), allDay: false }, anchor);
+    quickEvent.openNew({ ...newEventRange(phone.navigation.date, settings, now, phone.options.step), allDay: false }, anchor);
 }

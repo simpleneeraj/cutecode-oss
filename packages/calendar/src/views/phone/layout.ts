@@ -1,3 +1,4 @@
+import { dragSettingsOf } from "../../drag";
 import { weekInfo } from "../../locale";
 import { isWeekend } from "../../range";
 import { addDays, dateOf, milliseconds, parseClockTime, startOfWeek, toInstant, toWallClock } from "../../time";
@@ -24,7 +25,6 @@ const swipeThreshold = {
 };
 
 const newEventDefaults = {
-  snapMinutes: 30,
   durationMinutes: 60,
   clock: "09:00",
 };
@@ -60,16 +60,16 @@ export function swipeStep(offset: number, velocity: number, direction: TextDirec
   return direction === TextDirection.RightToLeft ? -towardStart : towardStart;
 }
 
-function nextSnap(now: Instant, timeZone: string): Instant {
+function nextSnap(now: Instant, timeZone: string, step: number): Instant {
   const wall = toWallClock(now, timeZone);
-  const step = newEventDefaults.snapMinutes;
   return toInstant({ date: wall.date, minute: Math.ceil(wall.minute / step) * step }, timeZone);
 }
 
-export function newEventRange(date: PlainDate, settings: ViewSettings, now: Instant | null): InstantRange {
+export function newEventRange(date: PlainDate, settings: ViewSettings, now: Instant | null, step?: number): InstantRange {
   const isToday = now !== null && dateOf(now, settings.timeZone) === date;
   const clock = parseClockTime(settings.workingHours?.start ?? newEventDefaults.clock);
-  const start = isToday ? nextSnap(now, settings.timeZone) : toInstant({ date, minute: clock }, settings.timeZone);
+  const snapMinutes = dragSettingsOf(step).createSnapMinutes;
+  const start = isToday ? nextSnap(now, settings.timeZone, snapMinutes) : toInstant({ date, minute: clock }, settings.timeZone);
   return { start, end: start + newEventDefaults.durationMinutes * milliseconds.minute };
 }
 

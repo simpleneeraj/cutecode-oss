@@ -71,4 +71,17 @@ describe("checkPlugins", () => {
     }))();
     expect(checkPlugins({ plugins: [invalid], calendarVersion }).map((found) => found.kind)).toEqual([PluginIssueKind.InvalidSettings]);
   });
+
+  it("warns when a calendar prop needs an engine hook no plugin gives", () => {
+    const needs = { secondaryZoneOf: true, rule: true };
+    const found = checkPlugins({ plugins: [make({})], calendarVersion, needs });
+    expect(found.map((issue) => [issue.kind, issue.pluginId])).toEqual([
+      [PluginIssueKind.MissingPlugin, "calendar"],
+      [PluginIssueKind.MissingPlugin, "calendar"],
+    ]);
+    const engine = { secondaryZoneOf: (timeZone: string) => ({ timeZone, marksOf: () => [] }), rule: { parse: () => undefined, format: () => "" } };
+    const served = make({ id: "cutecode.e", capabilities: [PluginCapability.Engine] }, { engine });
+    expect(checkPlugins({ plugins: [served], calendarVersion, needs })).toEqual([]);
+  });
 });
+

@@ -1,5 +1,6 @@
 import { PluginCapability } from "@cutecode/calendar/plugins";
 import { createTestContext } from "@cutecode/calendar/testing";
+import { Frequency } from "@cutecode/calendar/types";
 import { describe, expect, it } from "vitest";
 
 import { applyRecurringChange, expandRecurrences } from "../../recurrence";
@@ -10,6 +11,8 @@ describe("repeat rules plugin", () => {
     const { engine } = repeatRules().contributes;
     expect(engine?.expand).toBe(expandRecurrences);
     expect(engine?.applyChange).toBe(applyRecurringChange);
+    expect(engine?.rule?.parse("FREQ=DAILY")?.frequency).toBe(Frequency.Daily);
+    expect(engine?.rule?.format({ frequency: Frequency.Daily, interval: 1 })).toBe("RRULE:FREQ=DAILY;INTERVAL=1");
     const field = await engine?.repeatField?.();
     expect(field?.default).toBeTypeOf("function");
   });

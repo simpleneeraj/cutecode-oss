@@ -1,13 +1,15 @@
 import { PluginCapability, ToolbarPlacement } from "@cutecode/calendar/plugins";
 import { createTestContext } from "@cutecode/calendar/testing";
-import { ChangeSource, Frequency } from "@cutecode/calendar/types";
+import { Attendance, ChangeSource, Frequency } from "@cutecode/calendar/types";
 import { describe, expect, it } from "vitest";
 
 import { eventOfDraft } from "./draft";
 import { quickAdd, quickAddPluginId } from "./index";
 
+const attendees = [{ id: "sam", name: "Sam Lee", attendance: Attendance.Accepted }];
+
 const draft = {
-  calendarId: "",
+  calendarId: "team",
   title: "Lunch with Sam",
   start: "2026-11-19T12:00",
   end: "2026-11-19T13:00",
@@ -16,6 +18,7 @@ const draft = {
   location: "Cafe",
   notes: "Bring the deck",
   resourceIds: ["atlas"],
+  attendees,
   recurrence: { frequency: Frequency.Weekly, interval: 1 },
   source: ChangeSource.QuickAdd,
 };
@@ -44,7 +47,7 @@ describe("quick add plugin", () => {
   });
 
   it("maps a parsed draft to a new calendar event", () => {
-    expect(eventOfDraft(draft, "team")).toEqual({
+    expect(eventOfDraft(draft)).toEqual({
       title: "Lunch with Sam",
       start: "2026-11-19T12:00",
       end: "2026-11-19T13:00",
@@ -54,7 +57,8 @@ describe("quick add plugin", () => {
       description: "Bring the deck",
       rrule: { frequency: Frequency.Weekly, interval: 1 },
       resourceId: "atlas",
+      attendees,
     });
-    expect(eventOfDraft(draft, undefined).calendarId).toBeUndefined();
+    expect(eventOfDraft({ ...draft, calendarId: undefined }).calendarId).toBeUndefined();
   });
 });

@@ -16,6 +16,7 @@ export enum PluginIssueKind {
   ReservedShortcut = "reservedShortcut",
   FieldCollision = "fieldCollision",
   InvalidSettings = "invalidSettings",
+  MissingPlugin = "missingPlugin",
 }
 
 export type PluginIssue = {
@@ -24,11 +25,24 @@ export type PluginIssue = {
   detail: string;
 };
 
+export type EngineNeeds = {
+  secondaryZoneOf: boolean;
+  rule: boolean;
+};
+
 export type PluginCheckInput = {
   plugins: CalendarPlugin[];
   calendarVersion: string;
   appFields?: EventField[];
   allowlist?: PluginAllowlist;
+  needs?: EngineNeeds;
+};
+
+const calendarIssueId = "calendar";
+
+const missingPluginCopy = {
+  secondaryZoneOf: "secondaryTimeZone needs a plugin with engine.secondaryZoneOf, such as timeZones()",
+  rule: "a text rrule needs a plugin with engine.rule, such as repeatRules()",
 };
 
 type ContributionIds = Partial<Record<ContributionKind, string[]>>;
@@ -108,10 +122,25 @@ function settingsIssues(plugin: CalendarPlugin): PluginIssue[] {
   return plugin.settingsIssues.map((found) => issue(PluginIssueKind.InvalidSettings, plugin.manifest.id, found.message));
 }
 
+function engineIssues(input: PluginCheckInput): PluginIssue[] {
+  const { needs } = input;
+  if (needs === undefined) {
+    return [];
+  }
+  const engines = input.plugins.flatMap((plugin) => (plugin.contributes.engine === undefined ? [] : [plugin.contributes.engine]));
+  const hasZones = engines.some((engine) => engine.secondaryZoneOf !== undefined);
+  const hasRule = engines.some((engine) => engine.rule !== undefined);
+  const missing = [
+    needs.secondaryZoneOf && !hasZones ? [missingPluginCopy.secondaryZoneOf] : [],
+    needs.rule && !hasRule ? [missingPluginCopy.rule] : [],
+  ];
+  return missing.flat().map((detail) => issue(PluginIssueKind.MissingPlugin, calendarIssueId, detail));
+}
+
 export function checkPlugins(input: PluginCheckInput): PluginIssue[] {
   const ids = input.plugins.map((plugin) => plugin.manifest.id);
   const taken = new Set((input.appFields ?? []).map((field) => field.name));
-  const issues = duplicates(ids).map((id) => issue(PluginIssueKind.DuplicateId, id, id));
+  const issues = [...duplicates(ids).map((id) => issue(PluginIssueKind.DuplicateId, id, id)), ...engineIssues(input)];
   for (const plugin of input.plugins) {
     issues.push(
       ...manifestIssues(plugin, input),

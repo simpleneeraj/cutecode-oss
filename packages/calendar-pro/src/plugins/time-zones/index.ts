@@ -36,7 +36,10 @@ export const timeZones = definePlugin((options: TimeZonesOptions = {}) => ({
   },
   settings: { schema: timeZonesSettingsSchema, defaults: timeZonesDefaults },
   contributes: {
-    engine: options.secondaryTimeZone === undefined ? undefined : { secondaryZone: zoneColumnOf(options.secondaryTimeZone) },
+    engine: {
+      secondaryZone: options.secondaryTimeZone === undefined ? undefined : zoneColumnOf(options.secondaryTimeZone),
+      secondaryZoneOf: zoneColumnOf,
+    },
     toolbar:
       options.showBanner === false
         ? undefined

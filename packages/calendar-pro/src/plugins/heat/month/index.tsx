@@ -31,6 +31,7 @@ type WeekdayHeaderProps = {
 type HeatFootProps = {
   model: HeatMonthModel;
   settings: ViewSettings;
+  isSettled: boolean;
 };
 
 const heatCopy = {
@@ -61,12 +62,19 @@ function HeatHead({ total, title }: HeatHeadProps) {
   );
 }
 
-function HeatFoot({ model, settings }: HeatFootProps) {
+function monthSummaryOf({ model, settings, isSettled }: HeatFootProps): string {
+  if (!isSettled) {
+    return "";
+  }
   const busiest = model.busiest;
-  const summary =
-    busiest === null
-      ? heatCopy.quiet
-      : heatCopy.busiest(formatPlainDate(busiest, settings, { weekday: "short", month: "short", day: "numeric" }));
+  if (busiest === null) {
+    return heatCopy.quiet;
+  }
+  return heatCopy.busiest(formatPlainDate(busiest, settings, { weekday: "short", month: "short", day: "numeric" }));
+}
+
+function HeatFoot(props: HeatFootProps) {
+  const summary = monthSummaryOf(props);
 
   return (
     <div className={styles.foot()} data-slot="heat-month-foot">
@@ -152,7 +160,7 @@ function HeatMonth(props: HeatMonthProps) {
       <div className={styles.body()}>
         <HeatStage view={view} />
       </div>
-      <HeatFoot model={view.model} settings={view.settings} />
+      <HeatFoot isSettled={props.isSettled} model={view.model} settings={view.settings} />
       {view.message && <LiveRegion message={view.message} />}
     </div>
   );

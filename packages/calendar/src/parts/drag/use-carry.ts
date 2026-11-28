@@ -2,7 +2,7 @@
 
 import { useRef, type FocusEvent, type KeyboardEvent, type RefObject } from "react";
 
-import { defaultDragSettings, nudgeIntent } from "../../drag";
+import { nudgeIntent } from "../../drag";
 import { commandFor } from "../../keyboard";
 import { AnnouncementKind, KeyboardMode, KeyCommand, type Announcement, type TextDirection } from "../../types";
 import { readOnlyAnnouncement } from "./feedback";
@@ -43,7 +43,7 @@ function start(context: CarryContext, carry: Carry): boolean {
 function step(context: CarryContext, carry: Carry, command: KeyCommand) {
   const { flow, timeZone } = context;
   const { session } = carry;
-  const next = carry.nudge?.(carry.intent, command) ?? nudgeIntent(carry.intent, command, defaultDragSettings, timeZone);
+  const next = carry.nudge?.(carry.intent, command) ?? nudgeIntent(carry.intent, command, flow.dragSettings, timeZone);
   if (!carry.canReach(next)) {
     return;
   }

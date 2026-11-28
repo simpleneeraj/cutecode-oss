@@ -18,4 +18,5 @@ export type HeatMonthProps = {
   data: CalendarData;
   selection: HeatMonthSelection;
   options: HeatMonthOptions;
+  isSettled: boolean;
 };

@@ -5,7 +5,7 @@ import { useReducedMotion } from "motion/react";
 import { useRef, type RefObject } from "react";
 import { flushSync } from "react-dom";
 
-import { defaultDragSettings, isChangeProposal, resolveDrop, toEventChange, type ChangeProposal } from "../../drag";
+import { dragSettingsOf, isChangeProposal, resolveDrop, toEventChange, type ChangeProposal } from "../../drag";
 import {
   ChangeScope,
   DragKind,
@@ -54,6 +54,7 @@ export type DropFlowOptions = {
   settings: ViewSettings;
   calendars: Calendar[];
   allowedHours?: ClockRange;
+  step?: number;
   resources?: Resource[];
   constraints?: DropConstraint[];
   actions: CalendarActions;
@@ -157,7 +158,7 @@ export function useDropFlow(options: DropFlowOptions) {
   const { store, settings, calendars, allowedHours, actions, announce } = options;
   const sessionRef = useRef<DragSession | null>(null);
   const isReducedMotion = useReducedMotion() ?? false;
-  const dragSettings = { ...defaultDragSettings, allowedHours };
+  const dragSettings = { ...dragSettingsOf(options.step), allowedHours };
   const context = { calendars, resources: options.resources ?? [], timeZone: settings.timeZone };
   const constraints = options.constraints ?? noConstraints;
   const flow: FlowContext = { sessionRef, store, actions, announce, isReducedMotion };
@@ -165,6 +166,7 @@ export function useDropFlow(options: DropFlowOptions) {
   return {
     sessionRef,
     isReducedMotion,
+    dragSettings,
     resolve: (intent: DragIntent) => resolveDrop(intent, dragSettings, context, constraints),
     begin: (session: DragSession) => beginDrag(flow, session),
     show: (session: DragSession) => showResult(store, session.source.key, session.source.date, session.result),

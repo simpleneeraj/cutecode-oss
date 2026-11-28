@@ -52,6 +52,10 @@ describe("newEventRange", () => {
     expect(range).toEqual({ start: instantAt("2026-11-18", "10:30"), end: instantAt("2026-11-18", "11:30") });
   });
 
+  it("rounds today's start to the calendar step", () => {
+    expect(newEventRange("2026-11-18", settings, instantAt("2026-11-18", "10:10"), 15).start).toBe(instantAt("2026-11-18", "10:15"));
+  });
+
   it("starts at the working day start on another day", () => {
     const working = makeSettings({ workingHours: { start: "08:30", end: "17:00" } });
     expect(newEventRange("2026-11-20", working, instantAt("2026-11-18", "10:10")).start).toBe(

@@ -19,7 +19,7 @@ const plugins = [repeatRules()];
 <Calendar events={events} onEventChange={saveChange} plugins={plugins} />;
 ```
 
-Events repeat through `rrule` on the event input. The plugin expands them for the visible range, applies moves with the series rules, and swaps the locked repeat row in the editor for the real picker. Moving one occurrence asks This, Following or All, and the choice comes back as `change.scope`.
+Events repeat through `rrule` on the event input, as a `Recurrence` object or an RRULE string such as `"FREQ=WEEKLY;BYDAY=MO,WE;COUNT=5"` (an `RRULE:` prefix is fine, `DTSTART` and `EXDATE` lines are skipped because the event start anchors the series). A string you pass in comes back as a string in `onEventChange`. A rule with parts the picker cannot show, such as `BYHOUR`, does not repeat, and a save keeps it as it was. Without the plugin, a text `rrule` on `events` does not repeat and a dev warning says so; rules that arrive through plugin sources are not checked. The plugin expands them for the visible range, applies moves with the series rules, and swaps the locked repeat row in the editor for the real picker. Moving one occurrence asks This, Following or All, and the choice comes back as `change.scope`.
 
 To expand a series outside the calendar, such as for a server export, import the expander from the same entry:
 

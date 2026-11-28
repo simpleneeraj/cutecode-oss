@@ -1,4 +1,5 @@
 import type { CalendarEventData, VisibleRange } from "../calendar/props";
+import type { ViewSettings } from "../types";
 import { PluginCapability } from "./capabilities";
 import type { PluginEmitter } from "./emitter";
 import { messageOf } from "./messages";
@@ -8,7 +9,7 @@ import type { CalendarPlugin, PluginContext, PluginEvents, PluginToast } from ".
 export type PluginState = {
   range: VisibleRange | null;
   selectedEvent: CalendarEventData | null;
-  locale: string;
+  viewSettings: ViewSettings;
 };
 
 export type PluginBridge = {
@@ -16,21 +17,36 @@ export type PluginBridge = {
   emitter: PluginEmitter;
   announce: (text: string) => void;
   toast: (toast: PluginToast) => void;
-  events: PluginEvents;
+  events: () => PluginEvents;
   signal: () => AbortSignal;
 };
 
 type ContextExtras = Pick<PluginContext, "storage" | "events" | "fetch">;
 
-function eventsHelper(capabilities: ReadonlySet<PluginCapability>, events: PluginEvents): PluginEvents | undefined {
+const noEvents = (): PluginEvents => ({});
+
+function eventsHelper(capabilities: ReadonlySet<PluginCapability>, events: () => PluginEvents): PluginEvents | undefined {
   const canRead = capabilities.has(PluginCapability.EventsRead);
   const canWrite = capabilities.has(PluginCapability.EventsWrite);
   if (!canRead && !canWrite) {
     return undefined;
   }
-  const read = canRead ? { list: events.list } : {};
-  const write = canWrite ? { update: events.update, create: events.create, remove: events.remove } : {};
-  return Object.freeze({ ...read, ...write });
+  const readable = canRead ? events : noEvents;
+  const writable = canWrite ? events : noEvents;
+  return Object.freeze({
+    get list() {
+      return readable().list;
+    },
+    get update() {
+      return writable().update;
+    },
+    get create() {
+      return writable().create;
+    },
+    get remove() {
+      return writable().remove;
+    },
+  });
 }
 
 function fetchHelper(signalOf: () => AbortSignal): PluginContext["fetch"] {
@@ -67,9 +83,12 @@ export function createPluginContext<Settings>(
       return state.selectedEvent;
     },
     get locale() {
-      return state.locale;
+      return state.viewSettings.locale;
     },
-    t: (key, values) => messageOf(messages, state.locale, key, values),
+    get viewSettings() {
+      return state.viewSettings;
+    },
+    t: (key, values) => messageOf(messages, state.viewSettings.locale, key, values),
     announce: bridge.announce,
     toast: bridge.toast,
     on: emitter.on,

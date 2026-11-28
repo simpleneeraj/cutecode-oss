@@ -8,6 +8,7 @@ import {
   SourceState,
   feedSnapshotOf,
   fetchEntries,
+  isEveryFeedFailed,
   snapshotOf,
   sourceFeedConfig,
   sourceKeyOf,
@@ -143,5 +144,12 @@ describe("snapshots", () => {
     expect(snapshot.state).toBe(SourceState.Loading);
     expect(snapshot.events).toEqual([event]);
     expect(feedSnapshotOf(undefined, false).state).toBe(SourceState.Idle);
+  });
+
+  it("marks a range as failed only when every feed failed", () => {
+    const failed = entryOf(SourceState.Failed);
+    expect(isEveryFeedFailed([failed, entryOf(SourceState.Failed)])).toBe(true);
+    expect(isEveryFeedFailed([failed, entryOf(SourceState.Ready, [event])])).toBe(false);
+    expect(isEveryFeedFailed([])).toBe(false);
   });
 });

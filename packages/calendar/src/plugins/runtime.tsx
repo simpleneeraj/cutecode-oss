@@ -95,6 +95,8 @@ export function engineOf(active: ActivePlugin[]): RuntimeEngine {
     applyChange: engines.find((engine) => engine.applyChange)?.applyChange,
     columns: engines.find((engine) => engine.columns)?.columns,
     secondaryZone: engines.find((engine) => engine.secondaryZone)?.secondaryZone,
+    secondaryZoneOf: engines.find((engine) => engine.secondaryZoneOf)?.secondaryZoneOf,
+    rule: engines.find((engine) => engine.rule)?.rule,
     constraints: constraints.length > 0 ? constraints : undefined,
     repeat: repeatOf(active),
     renderDay: dayViewOf(active),

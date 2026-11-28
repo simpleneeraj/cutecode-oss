@@ -2,7 +2,7 @@
 
 import { flushSync } from "react-dom";
 
-import { defaultDragSettings, nudgeIntent } from "../../drag";
+import { nudgeIntent } from "../../drag";
 import { moveFocus } from "../../keyboard";
 import {
   AnnouncementKind,
@@ -93,12 +93,12 @@ function hasColumnsPerDate(model: GridModel): boolean {
   return model.columns.length > new Set(model.columns.map((column) => column.column.day.date)).size;
 }
 
-function columnNudge(model: GridModel) {
+function columnNudge(model: GridModel, flow: DropFlow) {
   const { timeZone } = model.settings;
   return (intent: MoveIntent, command: KeyCommand): MoveIntent => {
     const isAcross = columnCommands.has(command) && hasColumnsPerDate(model);
     if (!isAcross) {
-      return nudgeIntent(intent, command, defaultDragSettings, timeZone);
+      return nudgeIntent(intent, command, flow.dragSettings, timeZone);
     }
     const { date, minute, columnKey } = intent.target;
     const focus: SlotFocus = { target: FocusTarget.Slot, date, minute, columnKey };
@@ -117,7 +117,7 @@ function timedCarry(occurrence: EventOccurrence, element: HTMLElement, gridId: s
   const { model } = options;
   const intent = carryIntentAt(occurrence, origin.date, model.settings.timeZone, originColumnPoint(model, origin));
   const session = carrySessionOf({ occurrence, element: slot, origin, gridId, flow: options.flow }, intent);
-  return { intent, session, nudge: columnNudge(model), poseOf: (moved: DragSession) => snappedPose(moved, model) };
+  return { intent, session, nudge: columnNudge(model, options.flow), poseOf: (moved: DragSession) => snappedPose(moved, model) };
 }
 
 function firstShownDate(occurrence: AllDayOccurrence, model: GridModel): string | undefined {

@@ -23,7 +23,7 @@ The calendar stays read only until you pass a handler.
 
 - `onSelectSlot` turns on click and drag on empty time and hands you the range.
 - `onEventCreate` opens the add event editor on a slot and hands you the new event.
-- `onEventChange` turns on drag, resize and edit. Return a Promise and the move shows at once and goes back if it rejects.
+- `onEventChange` turns on drag, resize and edit. Without it the editor has no Edit button. Return a Promise and the move shows at once and goes back if it rejects.
 - `onEventDelete` and `onEventDuplicate` turn on delete and duplicate, from the editor and the keyboard.
 
 <CalendarDemo id="calendar-controlled" canResize />
@@ -62,11 +62,23 @@ Or replace the editor with `eventEditor`. Your component gets `open`, `mode` (cr
 
 The built-in editor and its form code load the first time someone opens it, not with the calendar.
 
+Saves from the built-in editor show at once. A new event appears with a temporary id until your `events` change; an edit shows right away and goes back if the Promise from `onEventChange` rejects. Edits to "this" or "following" of a repeating event wait for your handler.
+
+## Snapping, second zone and rule text
+
+- `step` sets the minutes that drag, resize, keyboard moves, slot selection and the phone new-event start snap to. It defaults to 15 for moves and 30 for new slots. The grid lines stay the same.
+- `secondaryTimeZone` shows a second time column. It needs the `timeZones()` plugin; without it the prop is ignored and a dev warning says so.
+- `rrule` takes a `Recurrence` object or an RRULE string such as `"FREQ=WEEKLY;BYDAY=MO,WE"`. Strings need the `repeatRules()` plugin. A string you pass in comes back as a string in `onEventChange`.
+
+```tsx
+<Calendar events={events} plugins={[timeZones(), repeatRules()]} secondaryTimeZone="Asia/Kolkata" step={30} />
+```
+
 ## Props
 
 | Prop | Type | Notes |
 |---|---|---|
-| `events` | `CalendarEventInput[]` | `{ id, title, start, end }` plus optional `allDay`, `calendarId`, `color`, `rrule`, `resourceId`, `location`, `description`, `editable`, `meta`. |
+| `events` | `CalendarEventInput[]` | `{ id, title, start, end }` plus optional `allDay`, `calendarId`, `color`, `rrule` (`Recurrence` or RRULE string), `resourceId`, `location`, `description`, `attendees`, `status` (`EventStatus`), `editable`, `meta`. |
 | `calendars` | `CalendarInput[]` | Optional. `{ id, name, color?, readOnly?, visible? }`. |
 | `resources` | `Resource[]` | Optional rooms, people or equipment. |
 | `date`, `defaultDate`, `onDateChange` | `DateInput`, `string` | Controlled or not. Defaults to today. |
@@ -75,6 +87,8 @@ The built-in editor and its form code load the first time someone opens it, not 
 | `onEventClick`, `onSelectSlot`, `onEventCreate`, `onEventChange`, `onEventDelete`, `onEventDuplicate`, `onUndo` | functions | Each one turns its interaction on. |
 | `eventFields`, `eventEditor` | `EventField[]`, component | Extend or replace the editor. |
 | `startTime`, `endTime`, `businessHours`, `hourZoom` | `"HH:mm"`, `HourZoom` | Shown hours and working hours. |
+| `step` | `number` | Minutes that drag, resize and selection snap to. Defaults to 15 for moves and 30 for new slots. |
+| `secondaryTimeZone` | `string` | IANA zone for a second time column. Needs `timeZones()`. |
 | `locale`, `timeZone`, `weekStartsOn`, `hourCycle` | `string`, `0` to `6`, `HourCycle` | Default from the browser and the locale. `0` is Sunday. |
 | `now`, `loading`, `status` | `DateInput`, `boolean`, `CalendarStatus` | Pin now, show the loading state, or pass offline and conflict states. |
 

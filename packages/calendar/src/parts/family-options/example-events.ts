@@ -4,8 +4,8 @@ import { monthEvents } from "../month-grid/example-data";
 import { exampleCalendars } from "../time-grid/example-data";
 
 function eventInputOf(event: CalendarEvent): CalendarEventInput {
-  const { id, title, start, end, allDay, calendarId, location, notes, recurrence } = event;
-  return { id, title, start, end, allDay, calendarId, location, description: notes, rrule: recurrence };
+  const { id, title, start, end, allDay, calendarId, location, notes, recurrence, attendees, status } = event;
+  return { id, title, start, end, allDay, calendarId, location, description: notes, rrule: recurrence, attendees, status };
 }
 
 function calendarInputOf(calendar: Calendar): CalendarInput {

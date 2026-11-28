@@ -7,10 +7,13 @@ import {
   type QuickEventTarget,
   type RepeatSlot,
 } from "../parts/quick-event/target";
+import type { RuleText } from "../plugins/types";
 import { ChangeScope, ChangeSource, type EventOccurrence } from "../types";
 import { closedEditor, editorDraftOf, editorModeOf, fromQuickDraft, newEventOf, type EditorState } from "./editor";
 import { dataOfEvent, occurrenceOutput, type EventLookup } from "./lookup";
-import type { CalendarProps, EventEditorDraft, EventEditorProps } from "./props";
+import { normalizeEvent, type NormalizeContext } from "./normalize-event";
+import { OptimisticKind, type OptimisticEdit } from "./optimistic-changes";
+import type { CalendarEventChange, CalendarProps, EventEditorDraft, EventEditorProps } from "./props";
 
 export enum EditorKind {
   None = "none",
@@ -18,10 +21,15 @@ export enum EditorKind {
   Custom = "custom",
 }
 
+export type TrackChange = (edit: OptimisticEdit, saving: Promise<unknown>) => void;
+
 export type EditorSetup = {
   props: CalendarProps;
   lookup: EventLookup;
   context: QuickEventContext;
+  track: TrackChange;
+  normalize: NormalizeContext;
+  formatRule?: RuleText["format"];
 };
 
 export type BuiltInEditorBinding = {
@@ -54,15 +62,38 @@ export function deleteEvent(setup: EditorSetup, occurrence: EventOccurrence, sco
   setup.props.onEventDelete?.({ ...occurrenceOutput(occurrence, setup.lookup), scope });
 }
 
-function saveEvent(setup: EditorSetup, target: QuickEventTarget, event: EventEditorDraft, scope: ChangeScope) {
-  const { props, lookup } = setup;
-  if (target.mode === QuickEventMode.Create) {
-    props.onEventCreate?.(newEventOf(event));
+function createEvent(setup: EditorSetup, event: EventEditorDraft) {
+  const { onEventCreate } = setup.props;
+  if (onEventCreate === undefined) {
     return;
   }
-  const previous = dataOfEvent(target.occurrence.event, lookup);
+  const input = { ...event, id: crypto.randomUUID(), editable: false };
+  const shown = normalizeEvent(input, setup.normalize);
+  setup.track({ kind: OptimisticKind.Create, event: shown, input }, Promise.resolve(onEventCreate(newEventOf(event))));
+}
+
+function changeEvent(setup: EditorSetup, change: CalendarEventChange) {
+  const { onEventChange } = setup.props;
+  if (onEventChange === undefined) {
+    return;
+  }
+  const isRepeating = change.previous.rrule !== undefined;
+  if (isRepeating) {
+    onEventChange(change);
+    return;
+  }
+  const shown = normalizeEvent(change.event, setup.normalize);
+  setup.track({ kind: OptimisticKind.Edit, event: shown }, Promise.resolve(onEventChange(change)));
+}
+
+function saveEvent(setup: EditorSetup, target: QuickEventTarget, event: EventEditorDraft, scope: ChangeScope) {
+  if (target.mode === QuickEventMode.Create) {
+    createEvent(setup, event);
+    return;
+  }
+  const previous = dataOfEvent(target.occurrence.event, setup.lookup);
   const { originalStart } = target.occurrence;
-  props.onEventChange?.({ event: { ...event, id: previous.id }, previous, originalStart, scope, source: ChangeSource.Form });
+  changeEvent(setup, { event: { ...event, id: previous.id }, previous, originalStart, scope, source: ChangeSource.Form });
 }
 
 function deleteHandlerOf(setup: EditorSetup, target: QuickEventTarget, close: () => void) {
@@ -94,9 +125,11 @@ function customPropsOf(editor: EventEditor, target: QuickEventTarget, setup: Edi
 
 function builtInActionsOf(editor: EventEditor, target: QuickEventTarget, setup: EditorSetup): QuickEventActions {
   const base = editorDraftOf(target, setup.lookup, setup.props.eventFields ?? []);
+  const previousRecurrence = target.mode === QuickEventMode.Read ? target.occurrence.event.recurrence : undefined;
+  const rule = { format: setup.formatRule, previousRecurrence };
   return {
     onSave: (draft) => {
-      saveEvent(setup, target, fromQuickDraft(draft, base), draft.scope ?? ChangeScope.All);
+      saveEvent(setup, target, fromQuickDraft(draft, base, rule), draft.scope ?? ChangeScope.All);
       editor.close();
     },
     onDelete: (occurrence, scope = ChangeScope.All) => {

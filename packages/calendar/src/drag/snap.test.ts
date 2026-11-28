@@ -3,6 +3,7 @@ import { dstTransitions2026, instantAt, testZones } from "../testing";
 import { daySpan } from "../time";
 import {
   defaultDragSettings,
+  dragSettingsOf,
   edgeScrollVelocity,
   slotInstant,
   slotPointAt,
@@ -117,5 +118,17 @@ describe("edgeScrollVelocity", () => {
 
   it("is still without an edge", () => {
     expect(edgeScrollVelocity(0, 0, 20)).toBe(0);
+  });
+});
+
+describe("dragSettingsOf", () => {
+  it("snaps moves and creates to the step", () => {
+    expect(dragSettingsOf(30)).toEqual({ ...defaultDragSettings, snapMinutes: 30, createSnapMinutes: 30 });
+  });
+
+  it("keeps the defaults for a missing or invalid step", () => {
+    expect(dragSettingsOf(undefined)).toBe(defaultDragSettings);
+    expect(dragSettingsOf(0)).toBe(defaultDragSettings);
+    expect(dragSettingsOf(7.5)).toBe(defaultDragSettings);
   });
 });

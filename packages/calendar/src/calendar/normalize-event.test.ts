@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { testZones } from "../testing";
-import { CalendarTone, EventStatus } from "../types";
+import { Attendance, CalendarTone, EventStatus, Frequency } from "../types";
 import {
   baseCalendarsOf,
   eventDefaults,
@@ -9,6 +9,7 @@ import {
   normalizeEvent,
   plainDateOrUndefined,
   primaryCalendarIdOf,
+  recurrenceOf,
   toIsoString,
   toPlainDate,
 } from "./normalize-event";
@@ -36,7 +37,10 @@ describe("toIsoString", () => {
 
 describe("normalizeEvent", () => {
   it("fills the internal fields from the short input", () => {
-    const event = normalizeEvent({ id: "1", title: "Standup", start: "2026-11-23T09:00", end: "2026-11-23T09:15" }, zone, "default");
+    const event = normalizeEvent(
+      { id: "1", title: "Standup", start: "2026-11-23T09:00", end: "2026-11-23T09:15" },
+      { timeZone: zone, primaryCalendarId: "default" },
+    );
     expect(event).toEqual({
       id: "1",
       calendarId: "default",
@@ -48,6 +52,7 @@ describe("normalizeEvent", () => {
       location: undefined,
       notes: undefined,
       resourceIds: undefined,
+      attendees: undefined,
       recurrence: undefined,
       status: EventStatus.Confirmed,
       version: eventDefaults.version,
@@ -57,12 +62,12 @@ describe("normalizeEvent", () => {
 
   it("infers all day from plain dates and maps the optional fields", () => {
     const input = { id: "2", title: "Trip", start: "2026-11-20", end: "2026-11-23", description: "Pack", resourceId: "room" };
-    expect(normalizeEvent(input, zone, "work")).toMatchObject({ allDay: true, notes: "Pack", resourceIds: ["room"] });
+    expect(normalizeEvent(input, { timeZone: zone, primaryCalendarId: "work" })).toMatchObject({ allDay: true, notes: "Pack", resourceIds: ["room"] });
   });
 
   it("keys a colored event to a derived calendar", () => {
     const input = { id: "3", title: "Gym", start: "2026-11-23T07:00", end: "2026-11-23T08:00", color: CalendarTone.Ink };
-    const event = normalizeEvent(input, zone, "default");
+    const event = normalizeEvent(input, { timeZone: zone, primaryCalendarId: "default" });
     const calendars = normalizeCalendars(baseCalendarsOf(undefined), [input]);
     expect(calendars.find((calendar) => calendar.id === event.calendarId)).toMatchObject({ tone: CalendarTone.Ink, readOnly: false });
   });
@@ -70,8 +75,22 @@ describe("normalizeEvent", () => {
   it("files events without a calendar under the first calendar, or the default one", () => {
     const input = { id: "4", title: "Plan", start: "2026-11-23T09:00", end: "2026-11-23T10:00" };
     const listed = [{ id: "home", name: "Home" }];
-    expect(normalizeEvent(input, zone, primaryCalendarIdOf(listed)).calendarId).toBe("home");
-    expect(normalizeEvent(input, zone, primaryCalendarIdOf(undefined)).calendarId).toBe(eventDefaults.calendar.id);
+    expect(normalizeEvent(input, { timeZone: zone, primaryCalendarId: primaryCalendarIdOf(listed) }).calendarId).toBe("home");
+    expect(normalizeEvent(input, { timeZone: zone, primaryCalendarId: primaryCalendarIdOf(undefined) }).calendarId).toBe(eventDefaults.calendar.id);
     expect(baseCalendarsOf([])).toMatchObject([{ id: eventDefaults.calendar.id, tone: CalendarTone.Accent, visible: true }]);
+  });
+
+  it("maps attendees and status, and keeps confirmed as the default", () => {
+    const attendees = [{ id: "ana", name: "Ana", attendance: Attendance.Accepted }];
+    const input = { id: "5", title: "Crit", start: "2026-11-23T09:00", end: "2026-11-23T10:00", attendees, status: EventStatus.Cancelled };
+    expect(normalizeEvent(input, { timeZone: zone, primaryCalendarId: "default" })).toMatchObject({ attendees, status: EventStatus.Cancelled });
+  });
+
+  it("parses a text rule only with a parser", () => {
+    const input = { id: "6", title: "Gym", start: "2026-11-23T07:00", end: "2026-11-23T08:00", rrule: "FREQ=DAILY" };
+    const daily = { frequency: Frequency.Daily, interval: 1 };
+    expect(normalizeEvent(input, { timeZone: zone, primaryCalendarId: "default" }).recurrence).toBeUndefined();
+    expect(normalizeEvent(input, { timeZone: zone, primaryCalendarId: "default", parseRule: () => daily }).recurrence).toEqual(daily);
+    expect(recurrenceOf(daily, undefined)).toBe(daily);
   });
 });
