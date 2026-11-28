@@ -49,3 +49,6 @@ export {
 export type { InferInput, InferOutput, StandardSchemaV1 } from "./standard-schema";
 export { EventFieldKind, switchValues, type EventField, type EventMeta } from "../types";
 export type { CalendarEventChange, CalendarEventData, CalendarEventInput, CalendarSlot, VisibleRange } from "../calendar/props";
+export type { CalendarData, CalendarNavigation, CalendarViewProps, TimeGridOptions } from "../parts/time-grid/props";
+export type { RepeatFieldProps, RepeatSlot } from "../parts/quick-event/target";
+export type { SecondaryZone } from "../parts/time-grid/gutter-labels";

@@ -23,32 +23,8 @@ type ExampleSource = {
 const exampleSources: Record<ExampleId, ExampleSource[]> = {
   [ExampleId.Calendar]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
   [ExampleId.CalendarControlled]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
-  [ExampleId.Week]: [
-    { file: "calendar/src/views/week/example.tsx", title: "@cutecode/calendar/week/example" },
-    { file: "calendar/src/parts/time-grid/example.tsx", title: "demo helper: parts/time-grid/example.tsx" },
-  ],
-  [ExampleId.Day]: [
-    { file: "calendar/src/views/day/example.tsx", title: "@cutecode/calendar/day/example" },
-    { file: "calendar/src/parts/time-grid/example.tsx", title: "demo helper: parts/time-grid/example.tsx" },
-  ],
-  [ExampleId.Month]: [
-    { file: "calendar/src/views/month/example.tsx", title: "@cutecode/calendar/month/example" },
-  ],
-  [ExampleId.Agenda]: [
-    { file: "calendar/src/views/agenda/example.tsx", title: "@cutecode/calendar/agenda/example" },
-  ],
-  [ExampleId.Sidebar]: [
-    { file: "calendar/src/views/sidebar/example.tsx", title: "@cutecode/calendar/sidebar/example" },
-  ],
-  [ExampleId.Phone]: [
-    { file: "calendar/src/views/phone/example.tsx", title: "@cutecode/calendar/phone/example" },
-  ],
-  [ExampleId.Tablet]: [
-    { file: "calendar/src/views/tablet/example.tsx", title: "@cutecode/calendar/tablet/example" },
-  ],
-  [ExampleId.QuickEvent]: [
-    { file: "calendar/src/parts/quick-event/example.tsx", title: "@cutecode/calendar/quick-event/example" },
-  ],
+  [ExampleId.CalendarViews]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
+  [ExampleId.CalendarEditor]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
   [ExampleId.States]: [
     { file: "calendar/src/parts/state/example.tsx", title: "@cutecode/calendar/parts/state/example" },
   ],

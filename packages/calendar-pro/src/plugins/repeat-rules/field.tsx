@@ -1,6 +1,6 @@
 "use client";
 
-import type { RepeatFieldProps } from "@cutecode/calendar/quick-event";
+import type { RepeatFieldProps } from "@cutecode/calendar/plugins";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "@cutecode/ui/components/select";
 
 import {

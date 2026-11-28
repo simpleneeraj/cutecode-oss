@@ -1,4 +1,4 @@
-import type { CalendarData } from "@cutecode/calendar/day";
+import type { CalendarData } from "@cutecode/calendar/plugins";
 import type { SettingsInput } from "@cutecode/calendar/locale";
 import type { IsoDateTime, PlainDate } from "@cutecode/calendar/types";
 

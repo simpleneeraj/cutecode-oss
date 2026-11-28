@@ -1,5 +1,6 @@
 "use client";
 
+import { calendarViewVariants } from "@cutecode/calendar/calendar/example-variants";
 import { compactMonthVariants } from "@cutecode/calendar/compact-month/example-variants";
 import { datePickerVariants } from "@cutecode/calendar/date-picker/example-variants";
 import { deskVariants } from "@cutecode/calendar/desk/example-variants";
@@ -60,14 +61,8 @@ export const examplePreviews: Record<ExampleId, ComponentType<ExampleProps>> = {
   [ExampleId.CalendarControlled]: loadExample(() =>
     import("@cutecode/calendar/calendar/example").then((m) => m.CalendarControlledExample),
   ),
-  [ExampleId.Week]: loadExample(() => import("@cutecode/calendar/week/example").then((m) => m.WeekExample)),
-  [ExampleId.Day]: loadExample(() => import("@cutecode/calendar/day/example").then((m) => m.DayExample)),
-  [ExampleId.Month]: loadExample(() => import("@cutecode/calendar/month/example").then((m) => m.MonthExample)),
-  [ExampleId.Agenda]: loadExample(() => import("@cutecode/calendar/agenda/example").then((m) => m.AgendaExample)),
-  [ExampleId.Sidebar]: loadExample(() => import("@cutecode/calendar/sidebar/example").then((m) => m.SidebarExample)),
-  [ExampleId.Phone]: loadExample(() => import("@cutecode/calendar/phone/example").then((m) => m.PhoneExample)),
-  [ExampleId.Tablet]: loadExample(() => import("@cutecode/calendar/tablet/example").then((m) => m.TabletExample)),
-  [ExampleId.QuickEvent]: loadExample(() => import("@cutecode/calendar/quick-event/example").then((m) => m.QuickEventExample)),
+  [ExampleId.CalendarViews]: loadVariantExample(() => import("@cutecode/calendar/calendar/example").then((m) => m.CalendarViewsExample), calendarViewVariants),
+  [ExampleId.CalendarEditor]: loadExample(() => import("@cutecode/calendar/calendar/example").then((m) => m.CalendarEditorExample)),
   [ExampleId.States]: loadVariantExample(() => import("@cutecode/calendar/parts/state/example").then((m) => m.CalendarStatesExample), calendarStatesVariants),
   [ExampleId.CompactMonth]: loadVariantExample(() => import("@cutecode/calendar/compact-month/example").then((m) => m.CompactMonthExample), compactMonthVariants),
   [ExampleId.WeekStrip]: loadVariantExample(() => import("@cutecode/calendar/week-strip/example").then((m) => m.WeekStripExample), weekStripVariants),

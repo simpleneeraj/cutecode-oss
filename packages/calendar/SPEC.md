@@ -226,7 +226,8 @@ Each is its own entry, light and dark, phone and desktop. All take `events`, `va
 ### 9.1 Layers and entries
 
 - `core`: headless and pure. Date math on a Temporal-shaped API, recurrence expansion, overlap layout, lane packing for bars, DST and zone handling, the keyboard grid model, the quick-add parser (separate entry). No React, no DOM.
-- Views: one entry each. `week`, `day`, `month`, `agenda`.
+- Views: one entry, `calendar` (`<Calendar>`), with day, week, month and agenda views. Phone and tablet are the same component at a smaller width. The view code under `src/views` and `src/parts` is internal.
+- Plugin author parts: the `parts/*` entries that Pro uses stay exported and are unstable (named on the docs authoring page). The types a plugin view needs come from `plugins`.
 - Family: `picker`, `range-picker`, `week-strip`, `compact-month`, `desk`, `widgets/*`, `task-agenda`, `money`. They import `core`, never a view.
 - Pro (`@cutecode/calendar-pro`) exports only plugins, one entry each: `plugins/time-zones`, `plugins/repeat-rules`, `plugins/resources`, `plugins/heat` (heat month and year views) and `plugins/quick-add`. Each also has an `example` entry, and `time-zones` and `heat` an `example-variants` entry. Pure logic (`recurrence`, `zones`, `resources`, `heat`, `quick-add`) stays internal.
 - Package proposal: `@cutecode/calendar` with subpath `exports`, `sideEffects: false` except CSS. Apps import leaf entries only.
@@ -238,9 +239,7 @@ The budgets below are goals. Most are missed today. `.size-limit.json` holds the
 | Entry | Budget | Measured | Status |
 |---|---|---|---|
 | core | 6 kB | 5.3 kB | met |
-| week or day | 14 kB | 177.0 kB / 177.0 kB | missed |
-| month | 9 kB | 168.2 kB | missed |
-| agenda, virtualized | 8 kB | 44.9 kB (virtual core 1.2 kB) | missed |
+| calendar (day, week, month, agenda) | 14 kB | 94.6 kB (agenda lazy; virtual core 1.2 kB) | missed |
 | picker or range-picker | 6 kB | 28.4 kB / 28.6 kB | missed |
 | each widget | 3 kB | 26.2 kB to 27.1 kB | missed |
 
@@ -278,6 +277,23 @@ Plugin sources (ICS, holidays) fetch through SWR in the `plugin-sources` chunk, 
 | `/quick-add` | `quickAdd()` from `plugins/quick-add` |
 | `/quick-add-field(/example)` | `quickAdd()`, toolbar button and dialog |
 
+### 9.2.2 #53 phase 3: core view entries to `<Calendar>`
+
+Each path starts with `@cutecode/calendar/`. The docs migration page has the before and after code and the prop renames.
+
+| Removed subpath | Replacement |
+|---|---|
+| `week`, `day`, `month`, `agenda` | `calendar` with `defaultView` or `view` |
+| `phone`, `tablet` | `calendar`; it fits phone and tablet widths. Phone tab bar, swipe, pinch zoom, day strip and the tablet sidebar overlay are dropped |
+| `sidebar` | None; `calendars[].visible` hides a calendar |
+| `quick-event` | The built-in editor: `onEventCreate`, `onEventChange`, `eventFields`, `eventEditor` |
+| `*/example` of the above, `quick-event/example` | `calendar/example` |
+| Types from `day` and `quick-event` | `plugins` |
+| `widgets` (`upNext`, `dayStatus`, `DayStatus`, `weekStrip`, `WeekStripDay`, `busyDayLines`, `BusyDay`) | None; internal now |
+| `parts/state/empty`, `error`, `offline-banner`, `sync-conflict`, `read-only-hint`, `status-banners`, `parts/skeleton` | `<Calendar loading status>` |
+| `parts/event-details`, `parts/quick-event/use-session`, `anchor`, `session`, `example-events` | `onEventClick`, the built-in editor or `eventEditor` |
+| `parts/tone`, `parts/event-block(/appearance)`, `parts/now-line(/emphasis)`, `parts/live-region/announcer`, `parts/view-motion/use-view-switch`, `parts/calendar-toolbar` | Internal |
+
 No heavy dependencies: no moment, no date-fns locale bundles, no drag library. Base UI for overlays, Solar icons one import per icon.
 
 ### 9.3 Rendering
@@ -313,25 +329,27 @@ Support is not claimed here; each is feature-detected and has a fallback. Check 
 
 Roles, names, live region, roving focus and keyboard drag ship in phase 1, not later. Each phase adds its own announcements and tests.
 
-## 10. API sketch (proposal, not a shipped API)
+## 10. API
 
 ```tsx
-import { Calendar } from "@cutecode/calendar/week";
+import { Calendar, ViewKind } from "@cutecode/calendar/calendar";
+import { timeZones } from "@cutecode/calendar-pro/plugins/time-zones";
 
 <Calendar
   events={events}
-  view="week"
+  defaultView={ViewKind.Week}
   timeZone="America/Los_Angeles"
   secondaryTimeZone="Europe/London"
-  workingHours={{ start: "09:00", end: "17:00" }}
+  businessHours={{ start: "09:00", end: "17:00" }}
+  plugins={[timeZones()]}
   onEventChange={(change) => save(change)}
-  onEventCreate={(draft) => create(draft)}
+  onEventCreate={(event) => create(event)}
 />
 ```
 
-`onEventChange` receives an `EventChange`. For repeating events the calendar asks for the scope first, then calls once. `onEventCreate` receives a draft with start, end, calendar and any quick-add fields.
+`onEventChange` receives a `CalendarEventChange` with `event` and `previous`. For repeating events the calendar asks for the scope first, then calls once. `onEventCreate` receives a draft with start, end, calendar and any quick-add fields.
 
-The views never keep history. Keyboard Delete, Cmd + D and Cmd + Z call `onEventDelete`, `onEventDuplicate` and `onUndo` (which returns whether anything was undone); the app owns the undo stack, as the examples do with `recordChange` and `undoChange` from `event`. Cmd + K calls `onQuickAdd` (the Pro natural-language field) and falls back to `onSlotCreate`.
+The views never keep history. Keyboard Delete, Cmd + D and Cmd + Z call `onEventDelete`, `onEventDuplicate` and `onUndo` (which returns whether anything was undone); the app owns the undo stack, as the examples do with `recordChange` and `undoChange` from `event`. Cmd + K starts the same add flow as a click on an empty slot (`onEventCreate` or `onSelectSlot`).
 
 ## 11. Phased build plan
 

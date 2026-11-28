@@ -38,6 +38,8 @@ The free package never imports Pro. Every Pro feature is a plugin passed to `<Ca
 
 The old Pro subpaths (`/recurrence`, `/zones`, `/resources`, `/quick-add`, `/heat` and the view and part entries) are gone; SPEC section 9.2.1 maps each one to its plugin.
 
+The React views are one component, `<Calendar>` from `@cutecode/calendar/calendar`, with day, week, month and agenda views. The old view entries (`/week`, `/day`, `/month`, `/agenda`, `/sidebar`, `/phone`, `/tablet`, `/quick-event` and their examples), `/widgets` and the `parts/*` entries Pro does not use are gone; SPEC section 9.2.2 and the docs migration page map each one.
+
 ## Install
 
 ```sh
@@ -196,12 +198,12 @@ announce({ kind: AnnouncementKind.ViewChanged, view: ViewKind.Week }, settings);
 eventAccessibleName(occurrence, calendar, settings); // "Design crit, Wednesday, November 18, 10 AM to 11 AM"
 ```
 
-### `@cutecode/calendar/agenda`
+### `@cutecode/calendar/agenda/core`
 
 The agenda list: events grouped by day, in order, with "continues" flags.
 
 ```ts
-import { groupAgenda } from "@cutecode/calendar/agenda";
+import { groupAgenda } from "@cutecode/calendar/agenda/core";
 
 const days = groupAgenda(occurrences, view.dates, Date.now(), settings.timeZone);
 ```
@@ -229,18 +231,6 @@ const rules = { min: "2026-11-01", disabledDates: ["2026-11-26"] };
 let selection: DateSelection = { mode: SelectionMode.Range, start: null, end: null };
 selection = selectDate(selection, "2026-11-18", rules);
 const grid = pickerMonth("2026-11-01", settings, selection, rules, "2026-11-21");
-```
-
-### `@cutecode/calendar/widgets`
-
-Data for small widgets: up next, a week strip and a compact month.
-
-```ts
-import { busyDayLines, upNext, weekStrip } from "@cutecode/calendar/widgets";
-
-upNext(occurrences, Date.now(), 3, settings.timeZone);
-weekStrip("2026-11-18", settings, "2026-11-21");
-busyDayLines(occurrences, weeks, settings.timeZone, 3); // Map of date to { lines, hiddenCount }
 ```
 
 ### `@cutecode/calendar/types` and `@cutecode/calendar/testing`

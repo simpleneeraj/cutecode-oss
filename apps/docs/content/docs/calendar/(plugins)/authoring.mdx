@@ -69,3 +69,31 @@ export default function HelloButton({ context }: PluginSlotProps<Settings>) {
 ## Ids
 
 Use reverse DNS for `manifest.id`. Ids starting `cutecode.` are first party and may use the `engine` capability.
+
+## Types for views
+
+The types a plugin view needs come from `@cutecode/calendar/plugins`: `CalendarData`, `CalendarNavigation`, `CalendarViewProps`, `TimeGridOptions`, `RepeatFieldProps`, `RepeatSlot` and `SecondaryZone`.
+
+```ts
+import type { CalendarViewProps } from "@cutecode/calendar/plugins";
+```
+
+## Unstable parts
+
+The Pro plugins build their views from these parts. You can import them too, but they are unstable: names, props and paths can change in any release, with no migration note.
+
+| Subpath | What it is |
+|---|---|
+| `parts/time-grid/view` | The hour grid that week and day use. |
+| `parts/time-grid/columns`, `parts/time-grid/column-header` | Custom grid columns and their headers. |
+| `parts/time-grid/gutter-labels` | Time gutter labels and the second zone types. |
+| `parts/time-grid/use-grid-navigation` | Arrow key navigation for a grid. |
+| `parts/live-region`, `parts/live-region/use-announcer`, `parts/live-region/speak-context` | The polite live region and how to speak into it. |
+| `parts/roving-focus/focus-key`, `parts/roving-focus/use-grid-focus` | One tab stop with arrow key focus. |
+| `parts/now-line/clock` | A minute clock for now lines. |
+| `parts/view-motion` | The view switch motion. |
+| `parts/viewport/use-is-phone` | Whether the window is phone sized. |
+| `parts/overlay/responsive-dialog` | Dialog on desktop, drawer on phone. |
+| `parts/state/status` | `CalendarStatus` helpers. |
+
+Each path starts with `@cutecode/calendar/`.

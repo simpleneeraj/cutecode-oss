@@ -1,0 +1,216 @@
+---
+title: Migration
+description: Move to Calendar from react-big-calendar, FullCalendar or the old CuteUI view entries.
+---
+
+Everything now goes through one `<Calendar>` from `@cutecode/calendar/calendar`. Pass events and it renders. Each handler you pass turns on its interaction.
+
+No codemod ships. Most changes are changes of shape, such as grouped props to flat props or an event id to the whole event, and a codemod cannot make them safely. Each section below shows the code before and after.
+
+## From react-big-calendar
+
+Names checked against `@types/react-big-calendar` 1.16.3, for react-big-calendar 1.x.
+
+```tsx
+const DragAndDropCalendar = withDragAndDrop(BigCalendar);
+
+<DragAndDropCalendar
+  localizer={localizer}
+  culture="en-GB"
+  events={events}
+  startAccessor="start"
+  endAccessor="end"
+  defaultView="week"
+  views={["day", "week", "month", "agenda"]}
+  step={30}
+  min={new Date(2026, 0, 1, 8, 0)}
+  max={new Date(2026, 0, 1, 20, 0)}
+  selectable
+  onSelectEvent={(event) => open(event)}
+  onSelectSlot={({ start, end }) => create(start, end)}
+  onEventDrop={({ event, start, end }) => move(event, start, end)}
+  onEventResize={({ event, start, end }) => move(event, start, end)}
+  onRangeChange={(range) => load(range)}
+/>
+```
+
+```tsx
+<Calendar
+  locale="en-GB"
+  events={events}
+  defaultView={ViewKind.Week}
+  views={[ViewKind.Day, ViewKind.Week, ViewKind.Month, ViewKind.Agenda]}
+  step={30}
+  startTime="08:00"
+  endTime="20:00"
+  onEventClick={({ event }) => open(event)}
+  onSelectSlot={({ start, end }) => create(start, end)}
+  onEventChange={({ event, previous }) => move(event, previous)}
+  onRangeChange={(range) => load(range.startStr, range.endStr)}
+/>
+```
+
+| react-big-calendar | CuteUI |
+|---|---|
+| `localizer`, `culture` | `locale` and `timeZone`. No localizer to set up. |
+| `events` with `startAccessor`, `endAccessor`, `titleAccessor`, `allDayAccessor` | `events` as `{ id, title, start, end, allDay }`. Map your fields before you pass them. |
+| `date`, `defaultDate`, `onNavigate` | `date`, `defaultDate`, `onDateChange` |
+| `view`, `defaultView`, `onView`, `views` | `view`, `defaultView`, `onViewChange`, `views` with `ViewKind` |
+| `onSelectEvent` | `onEventClick` |
+| `selectable` and `onSelectSlot` | `onSelectSlot`. Passing it turns selection on. |
+| `onEventDrop`, `onEventResize` from `withDragAndDrop` | `onEventChange`. `change.source` says drag or resize. No wrapper needed. |
+| `step` | `step`. It sets the snap; the grid lines stay the same. |
+| `min`, `max` | `startTime`, `endTime` as `"HH:mm"` |
+| `onRangeChange` | `onRangeChange`. You get `{ start, end, startStr, endStr, view, timeZone }`, also on mount. |
+| `getNow` | `now` |
+| `resources` | `resources` plus `resourceId` on each event, with the `resources()` plugin. |
+
+## From FullCalendar
+
+Names checked against `@fullcalendar/core` and `@fullcalendar/interaction` 6.1.20 and `@fullcalendar/react` 7.1.5.
+
+```tsx
+<FullCalendar
+  plugins={[timeGridPlugin, interactionPlugin, rrulePlugin]}
+  initialView="timeGridWeek"
+  timeZone="America/New_York"
+  locale="en"
+  firstDay={1}
+  slotDuration="00:30:00"
+  slotMinTime="08:00:00"
+  slotMaxTime="20:00:00"
+  businessHours={{ startTime: "09:00", endTime: "17:00" }}
+  events={[{ id: "1", title: "Standup", start: "2026-11-23T09:00", rrule: "FREQ=WEEKLY;BYDAY=MO,WE" }]}
+  editable
+  selectable
+  eventClick={(info) => open(info.event)}
+  select={(info) => create(info.startStr, info.endStr)}
+  eventChange={(info) => save(info.event, info.oldEvent)}
+  datesSet={(info) => load(info.startStr, info.endStr)}
+/>
+```
+
+```tsx
+<Calendar
+  plugins={[repeatRules()]}
+  defaultView={ViewKind.Week}
+  timeZone="America/New_York"
+  locale="en"
+  weekStartsOn={1}
+  step={30}
+  startTime="08:00"
+  endTime="20:00"
+  businessHours={{ start: "09:00", end: "17:00" }}
+  events={[{ id: "1", title: "Standup", start: "2026-11-23T09:00", end: "2026-11-23T09:15", rrule: "FREQ=WEEKLY;BYDAY=MO,WE" }]}
+  onEventClick={({ event }) => open(event)}
+  onSelectSlot={({ start, end }) => create(start, end)}
+  onEventChange={({ event, previous }) => save(event, previous)}
+  onRangeChange={(range) => load(range.startStr, range.endStr)}
+/>
+```
+
+| FullCalendar | CuteUI |
+|---|---|
+| `initialView`, `initialDate` | `defaultView`, `defaultDate` |
+| `eventClick` | `onEventClick` |
+| `selectable` and `select`, `dateClick` | `onSelectSlot` |
+| `editable` and `eventChange` (`event`, `oldEvent`) | `onEventChange` (`event`, `previous`). Return a Promise instead of calling `revert`; a rejection puts the event back. |
+| `eventDrop`, `eventResize` | `onEventChange`. `change.source` says drag or resize. |
+| `datesSet` | `onRangeChange`, with the same `start`, `end`, `startStr`, `endStr` and `timeZone`. `view` is a view key, not a view object. |
+| `slotDuration`, `snapDuration` | `step` in minutes. It sets the snap; the grid lines stay the same. |
+| `slotMinTime`, `slotMaxTime` | `startTime`, `endTime` as `"HH:mm"` |
+| `businessHours` (`startTime`, `endTime`) | `businessHours` (`start`, `end`). One range, every day. |
+| `firstDay` | `weekStartsOn`. Both use `0` for Sunday. |
+| `timeZone`, `locale`, `now` | `timeZone`, `locale`, `now` |
+| `rrule` on an event, with `@fullcalendar/rrule` | `rrule` as an RRULE string, with the [repeat rules plugin](/docs/calendar/repeat-rules). FREQ, INTERVAL, BYDAY, BYMONTHDAY, BYSETPOS, COUNT, UNTIL and WKST are read. DTSTART, EXDATE and RDATE lines are skipped; the event `start` anchors the series. |
+| `editable` on an event | `editable` on an event |
+| `extendedProps` on an event | `meta`, a record of strings |
+| `color` on an event | `color` takes a `CalendarTone` (`Accent`, `Ink`, `Grey`, `Line`), not a CSS color. |
+
+## From the old CuteUI entries
+
+The grouped view entries are gone from `@cutecode/calendar`. Their code is inside `<Calendar>` now.
+
+```tsx
+import { WeekView } from "@cutecode/calendar/week";
+
+<WeekView
+  data={{ events, calendars }}
+  navigation={{ date, onDateChange: setDate, view, onViewChange: setView, views }}
+  options={{ locale, timeZone, shownHours: { start: "08:00", end: "20:00" }, workingHours: { start: "09:00", end: "17:00" } }}
+  actions={{ onEventOpen: open, onEventChange: save, onSlotCreate: create }}
+/>
+```
+
+```tsx
+import { Calendar } from "@cutecode/calendar/calendar";
+
+<Calendar
+  events={events}
+  calendars={calendars}
+  date={date}
+  onDateChange={setDate}
+  view={view}
+  onViewChange={setView}
+  views={views}
+  locale={locale}
+  timeZone={timeZone}
+  startTime="08:00"
+  endTime="20:00"
+  businessHours={{ start: "09:00", end: "17:00" }}
+  onEventClick={({ event }) => open(event)}
+  onEventChange={({ event }) => save({ eventId: event.id, start: event.start, end: event.end })}
+  onSelectSlot={({ start, end }) => create(start, end)}
+/>
+```
+
+### Subpaths
+
+Each path starts with `@cutecode/calendar/`.
+
+| Removed | Use instead |
+|---|---|
+| `week`, `day`, `month`, `agenda` | `calendar`, with `defaultView` or `view` set to `ViewKind.Week`, `Day`, `Month` or `Agenda` |
+| `phone`, `tablet` | `calendar`. It fits phone and tablet widths. The phone tab bar, swipe, pinch zoom and day strip, and the tablet sidebar overlay, are gone with no replacement. |
+| `sidebar` | No replacement. Hide a calendar with `visible: false` in `calendars`. |
+| `quick-event` | The built-in editor: `onEventCreate`, `onEventChange`, `eventFields` or your own `eventEditor` |
+| `week/example`, `day/example`, `month/example`, `agenda/example`, `sidebar/example`, `phone/example`, `tablet/example`, `quick-event/example` | `calendar/example` |
+| Types `CalendarData`, `CalendarNavigation`, `CalendarViewProps`, `TimeGridOptions` from `day` | `plugins` |
+| Types `RepeatFieldProps`, `RepeatSlot` from `quick-event` | `plugins` |
+| `CalendarStatusKind`, `CalendarStatus` from `week` | `calendar` |
+| `parts/state/empty`, `parts/state/error`, `parts/state/offline-banner`, `parts/state/sync-conflict`, `parts/state/read-only-hint`, `parts/state/status-banners`, `parts/skeleton` | `<Calendar loading status>` |
+| `parts/event-details` | `onEventClick`, or the built-in editor |
+| `parts/quick-event/use-session`, `parts/quick-event/anchor`, `parts/quick-event/session`, `parts/quick-event/example-events` | `eventEditor` |
+| `parts/tone`, `parts/event-block`, `parts/event-block/appearance`, `parts/now-line`, `parts/now-line/emphasis`, `parts/live-region/announcer`, `parts/view-motion/use-view-switch`, `parts/calendar-toolbar` | Internal now. No replacement. |
+| `widgets` (`upNext`, `dayStatus`, `DayStatus`, `weekStrip`, `WeekStripDay`, `busyDayLines`, `BusyDay`) | Internal now. No replacement. The widget components under `widgets/*` render them but do not export them. |
+
+The `parts/*` paths that stay are for plugin authors and are [unstable](/docs/calendar/authoring#unstable-parts).
+
+Pro moved to plugins too: `recurrence` and `repeat-field` are `repeatRules()`, `zones`, `zone-column` and `zone-banner` are `timeZones()`, `resources`, `resources-day` and the resource parts are `resources()`, `heat`, `heat-month` and `year` are `heat()`, and `quick-add` and `quick-add-field` are `quickAdd()`. Each comes from `@cutecode/calendar-pro/plugins/<id>`.
+
+### Renamed props
+
+| Old | New |
+|---|---|
+| `actions.onEventOpen` | `onEventClick` |
+| `actions.onSlotCreate` | `onSelectSlot`, or `onEventCreate` to open the editor |
+| `options.shownHours` | `startTime`, `endTime` |
+| `options.workingHours` | `businessHours` |
+| `options.secondaryZone` | `secondaryTimeZone`, with the `timeZones()` plugin |
+| `options.weekStartsOn` as `Weekday.Monday` | `weekStartsOn={1}`, a number from 0 to 6 where 0 is Sunday |
+| `navigation.date`, `view`, `views` and their handlers | `date`, `onDateChange`, `view`, `onViewChange`, `views` |
+| Event `notes` | `description` |
+| `EventChange` with `eventId`, `start`, `end` | `CalendarEventChange` with `event`, `previous`, `originalStart`, `scope` and `source` |
+| Picker `options` and `setup.label`, `setup.tone`, `setup.rules` | Flat `locale`, `timeZone`, `weekStartsOn`, `label`, `tone`, and `min`, `max`, `isDateDisabled` |
+| Picker `setup.rules.disabledDates`, `disabledWeekdays` | `isDateDisabled={(date) => ...}` |
+| Widget `data` and `options` | `events`, `calendars`, `locale`, `timeZone`, `now` |
+| Compact month `isLoading` | `loading` |
+| Heat month `selection` | The heat month is a view of the [heat plugin](/docs/calendar/heat). Open it with `defaultView` and pick the day with `date`. |
+
+```tsx
+<DatePicker options={{ locale }} setup={{ rules: { min: "2026-11-01", disabledWeekdays: [Weekday.Sunday] } }} value={day} onValueChange={setDay} />
+```
+
+```tsx
+<DatePicker locale={locale} min="2026-11-01" isDateDisabled={(date) => isSunday(date)} value={day} onValueChange={setDay} />
+```

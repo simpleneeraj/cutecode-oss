@@ -1,4 +1,4 @@
-import type { CalendarData } from "@cutecode/calendar/day";
+import type { CalendarData } from "@cutecode/calendar/plugins";
 import { hiddenCalendarIdsOf, isOnHiddenCalendar, occurrencesInRange } from "@cutecode/calendar/event";
 import { addYears, startOfDay } from "@cutecode/calendar/time";
 import type { DayCount, PlainDate } from "@cutecode/calendar/types";

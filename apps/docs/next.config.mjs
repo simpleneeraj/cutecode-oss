@@ -8,7 +8,33 @@ const movedCalendarPages = {
   "heat-month": "heat",
   "time-zones": "time-zones-plugin",
   recurring: "repeat-rules",
+  week: "calendar#views",
+  day: "calendar#views",
+  month: "calendar#views",
+  agenda: "calendar#views",
+  sidebar: "calendar#views",
+  phone: "calendar#phone-and-tablet",
+  tablet: "calendar#phone-and-tablet",
 };
+
+const movedPreviews = {
+  week: "calendar-views?variant=week",
+  day: "calendar-views?variant=day",
+  month: "calendar-views?variant=month",
+  agenda: "calendar-views?variant=agenda",
+  sidebar: "calendar-views",
+  phone: "calendar-views",
+  tablet: "calendar-views",
+  "quick-event": "calendar-editor",
+};
+
+function redirectsFor(moved, base) {
+  return Object.entries(moved).map(([from, to]) => ({
+    source: `${base}/${from}`,
+    destination: `${base}/${to}`,
+    permanent: true,
+  }));
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -16,11 +42,7 @@ const nextConfig = {
   poweredByHeader: false,
   transpilePackages: ["@cutecode/ui", "@cutecode/calendar", "@cutecode/calendar-pro"],
   redirects() {
-    return Object.entries(movedCalendarPages).map(([from, to]) => ({
-      source: `/docs/calendar/${from}`,
-      destination: `/docs/calendar/${to}`,
-      permanent: true,
-    }));
+    return [...redirectsFor(movedCalendarPages, "/docs/calendar"), ...redirectsFor(movedPreviews, "/preview")];
   },
 };
 

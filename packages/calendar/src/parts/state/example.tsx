@@ -2,14 +2,8 @@
 
 import { useState } from "react";
 
-import { makeEvent } from "../../testing";
-import { ViewKind } from "../../types";
-import { WeekView } from "../../views/week";
-import { CalendarAnnouncer } from "../live-region/announcer";
-import { exampleCalendars, exampleDate, exampleEvents, exampleOptions } from "../time-grid/example-data";
-import { ReadOnlyHint } from "./read-only-hint";
-import { CalendarStatusKind, type CalendarStatus } from "./status";
-import { stateExampleStyles } from "./style";
+import { Calendar, CalendarStatusKind, ViewKind, type CalendarEventInput, type CalendarStatus } from "../../calendar";
+import { makeEvent, testZones } from "../../testing";
 
 type CalendarStatesExampleProps = {
   variant?: CalendarStatusKind;
@@ -24,17 +18,13 @@ const yours = makeEvent({
 
 const theirs = { ...yours, start: "2026-11-19T14:00:00-08:00", end: "2026-11-19T15:00:00-08:00", version: 2 };
 
-const exampleCopy = {
-  readOnlyCalendar: "US holidays",
-};
+const stateEvents: CalendarEventInput[] = [
+  { id: yours.id, title: yours.title, start: yours.start, end: yours.end },
+  { id: "standup", title: "Standup", start: "2026-11-18T09:00:00-08:00", end: "2026-11-18T09:15:00-08:00" },
+  { id: "lunch", title: "Team lunch", start: "2026-11-20T12:00:00-08:00", end: "2026-11-20T13:00:00-08:00" },
+];
 
-const styles = stateExampleStyles();
-
-function ignoreOpen() {
-  return undefined;
-}
-
-const exampleActions = { onEventOpen: ignoreOpen };
+const stateViews = [ViewKind.Week];
 
 function statusFor(kind: CalendarStatusKind, onSettle: () => void): CalendarStatus {
   if (kind === CalendarStatusKind.Offline) {
@@ -48,26 +38,18 @@ function statusFor(kind: CalendarStatusKind, onSettle: () => void): CalendarStat
 }
 
 function CalendarStatesExample({ variant = CalendarStatusKind.Offline }: CalendarStatesExampleProps) {
-  const [date, setDate] = useState(exampleDate);
-  const [view, setView] = useState<ViewKind>(ViewKind.Week);
   const [kind, setKind] = useState(variant);
-  const navigation = { date, onDateChange: setDate, view, onViewChange: setView, views: [ViewKind.Week] };
 
   return (
-    <CalendarAnnouncer>
-      <div className={styles.root()}>
-        <div className={styles.controls()}>
-          <ReadOnlyHint calendarName={exampleCopy.readOnlyCalendar} />
-        </div>
-        <WeekView
-          data={{ events: exampleEvents, calendars: exampleCalendars }}
-          navigation={navigation}
-          actions={exampleActions}
-          options={exampleOptions}
-          status={statusFor(kind, () => setKind(CalendarStatusKind.Ready))}
-        />
-      </div>
-    </CalendarAnnouncer>
+    <Calendar
+      defaultDate="2026-11-18"
+      events={stateEvents}
+      locale="en-US"
+      now="2026-11-18T14:20:00-08:00"
+      status={statusFor(kind, () => setKind(CalendarStatusKind.Ready))}
+      timeZone={testZones.losAngeles}
+      views={stateViews}
+    />
   );
 }
 

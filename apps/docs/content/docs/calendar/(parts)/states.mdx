@@ -3,22 +3,24 @@ title: States
 description: Loading, failed, offline and conflict, plus the empty state.
 ---
 
-Every view takes an optional `status`. These are the shared parts it renders.
+`<Calendar>` takes `loading` and an optional `status`. These are the states it shows.
 
 <CalendarDemo id="states" />
 
-## Import
+## Use it
 
 ```tsx
-import { CalendarStatusKind } from "@cutecode/calendar/week";
-import { CalendarEmpty } from "@cutecode/calendar/parts/state/empty";
-import { CalendarError } from "@cutecode/calendar/parts/state/error";
+import { Calendar, CalendarStatusKind } from "@cutecode/calendar/calendar";
+
+<Calendar events={events} loading={isLoading} />;
+<Calendar events={events} status={{ kind: CalendarStatusKind.Offline, pendingEventIds: ["crit"] }} />;
 ```
 
 ## Props
 
 | Prop | Type | Notes |
 |---|---|---|
+| `loading` | `boolean` | Shows the loading state. Wins over `status`. |
 | `status` | `CalendarStatus` | `CalendarStatusKind` plus its detail, such as a sync conflict. |
 
 ## States
@@ -28,5 +30,4 @@ import { CalendarError } from "@cutecode/calendar/parts/state/error";
 - Failed carries `onRetry` and shows a retry button.
 - Offline carries the ids of events waiting to sync.
 - Conflict carries both versions; the viewer picks Keep mine or Use theirs.
-
-`CalendarEmpty` is a separate part, not a status. A view shows it when a range has no events.
+- A range with no events shows a short empty message. It is not a status.

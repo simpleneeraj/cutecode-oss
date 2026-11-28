@@ -11,5 +11,3 @@ export const timeGridViewStyles = tv(
   },
   { twMerge: false },
 );
-
-export const timeGridExampleStyles = tv({ base: "flex min-h-0 min-w-0 flex-col" }, { twMerge: false });

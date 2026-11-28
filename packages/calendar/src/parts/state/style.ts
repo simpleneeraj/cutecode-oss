@@ -37,13 +37,3 @@ export const readOnlyHintStyles = tv(
   },
   { twMerge: false },
 );
-
-export const stateExampleStyles = tv(
-  {
-    slots: {
-      root: "flex min-w-0 flex-col gap-3",
-      controls: "flex flex-wrap items-center gap-3",
-    },
-  },
-  { twMerge: false },
-);

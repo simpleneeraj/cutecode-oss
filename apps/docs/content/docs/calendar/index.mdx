@@ -13,8 +13,8 @@ The free package never imports Pro. Every Pro feature is a plugin you pass to `<
 
 | Part | Package |
 |---|---|
-| Week, day, month, agenda, sidebar, phone, tablet | Free |
-| Drag, resize, quick event, keyboard and screen reader support | Free |
+| `<Calendar>` with day, week, month and agenda views, on phone, tablet and desktop | Free |
+| Drag, resize, the event editor, keyboard and screen reader support | Free |
 | Compact month, week strip, date and range pickers, desk, widgets, task agenda, money | Free |
 | Resources plugin <ProBadge /> | Pro |
 | Heat plugin: heat month and year <ProBadge /> | Pro |
@@ -33,16 +33,17 @@ Pro (`@cutecode/calendar-pro`) is a paid add-on that is not out yet.
 Import from a subpath, never from a root barrel.
 
 ```tsx
-import { WeekView } from "@cutecode/calendar/week";
+import { Calendar } from "@cutecode/calendar/calendar";
 import { CompactMonth } from "@cutecode/calendar/compact-month";
 import { resources } from "@cutecode/calendar-pro/plugins/resources";
 
-<Calendar plugins={[resources()]} />;
+<Calendar events={events} plugins={[resources()]} />;
+<CompactMonth defaultValue="2026-11-18" events={events} />;
 ```
 
 Pro exports only `plugins/<id>` entries: `time-zones`, `repeat-rules`, `resources`, `heat` and `quick-add`.
 
-Every entry also has an `example` subpath, such as `@cutecode/calendar/week/example`, which is the component each page here previews. The Code tab on each page shows the demo source: the example file under its public path, plus any demo helper it imports by repo path.
+Every entry also has an `example` subpath, such as `@cutecode/calendar/calendar/example`, which is the component each page here previews. The Code tab on each page shows the demo source: the example file under its public path, plus any demo helper it imports by repo path.
 
 ## Data model
 

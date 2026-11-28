@@ -53,16 +53,6 @@ export const inviteeStyles = tv(
   { twMerge: false },
 );
 
-export const quickEventExampleStyles = tv(
-  {
-    slots: {
-      root: "flex min-w-0 flex-col gap-3",
-      add: "self-start",
-    },
-  },
-  { twMerge: false },
-);
-
 export const scopeStyles = tv(
   {
     slots: {

@@ -1,6 +1,6 @@
 "use client";
 
-import type { CalendarViewProps } from "@cutecode/calendar/day";
+import type { CalendarViewProps } from "@cutecode/calendar/plugins";
 import { ColumnHeaderContext } from "@cutecode/calendar/parts/time-grid/column-header";
 import type { GridColumn } from "@cutecode/calendar/parts/time-grid/columns";
 import { TimeGridView } from "@cutecode/calendar/parts/time-grid/view";

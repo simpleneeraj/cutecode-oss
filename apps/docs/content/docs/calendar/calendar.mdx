@@ -17,6 +17,29 @@ That is the whole minimum. It opens on this week, in the reader's locale and tim
 import { Calendar } from "@cutecode/calendar/calendar";
 ```
 
+## Views
+
+Day, week, month and agenda are views of one `<Calendar>`. Pick the first one with `defaultView`, or control it with `view` and `onViewChange`. Limit the switcher with `views`.
+
+<CalendarDemo id="calendar-views" canResize />
+
+```tsx
+<Calendar defaultView={ViewKind.Month} events={events} views={[ViewKind.Week, ViewKind.Month]} />
+```
+
+- **Week and day.** Day headers, an all-day row and an hour grid. Overlapping events sit side by side, with a +N chip after three. With `onEventChange`, drag an event to move it and drag the bottom grip to resize. With `onSelectSlot` or `onEventCreate`, click or drag on empty time to add.
+- **Month.** Seven columns, five or six rows sharing the height. Multi-day events are bars under the date. A day holds as many chips as fit, then a +N more that opens the day.
+- **Agenda.** A list grouped by day with sticky headers. All-day first, then time order. Past rows are dimmed. The list is virtualized.
+- **States.** Loading sets `aria-busy` and shows skeletons. A refused drop puts the event back and a polite message says why. Read only calendars show a lock and cannot be moved.
+
+### Phone and tablet
+
+The same `<Calendar>` fits a phone or a tablet. Use the width switch to try each size. On a phone sized window the editor and the +N list open as drawers. The old phone layout (tab bar, swipe, pinch zoom, day strip) and the tablet sidebar overlay are gone and have no replacement.
+
+<CalendarDemo id="calendar-views" canResize startWidth="phone" />
+
+The preview follows your window, not its frame. Drawers show when the window itself is phone sized.
+
 ## Turn on what you need
 
 The calendar stays read only until you pass a handler.

@@ -1,4 +1,4 @@
-import type { CalendarData } from "@cutecode/calendar/day";
+import type { CalendarData } from "@cutecode/calendar/plugins";
 import { hiddenCalendarIdsOf, isOnHiddenCalendar, occurrencesInRange } from "@cutecode/calendar/event";
 import { formatDayLabel, formatPlainDate } from "@cutecode/calendar/locale";
 import type { PickerDay } from "@cutecode/calendar/picker";

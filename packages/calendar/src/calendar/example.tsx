@@ -36,21 +36,48 @@ function createEvents(): CalendarEventInput[] {
   ];
 }
 
+type CalendarViewsExampleProps = {
+  variant?: ViewKind;
+};
+
 const events = createEvents();
+
+function useExampleEvents() {
+  const [items, setItems] = useState(createEvents);
+  const saveChange = ({ event }: CalendarEventChange) =>
+    setItems((current) => current.map((item) => (item.id === event.id ? event : item)));
+  const addEvent = (event: NewCalendarEvent) => setItems((current) => [...current, { ...event, id: crypto.randomUUID() }]);
+  const removeEvent = ({ event }: CalendarEventDelete) => setItems((current) => current.filter((item) => item.id !== event.id));
+  return { items, saveChange, addEvent, removeEvent };
+}
 
 function CalendarExample() {
   return <Calendar events={events} />;
 }
 
+function CalendarViewsExample({ variant = ViewKind.Week }: CalendarViewsExampleProps) {
+  const { items, saveChange, addEvent } = useExampleEvents();
+  return <Calendar defaultView={variant} events={items} onEventChange={saveChange} onEventCreate={addEvent} />;
+}
+
+function CalendarEditorExample() {
+  const { items, saveChange, addEvent, removeEvent } = useExampleEvents();
+  return (
+    <Calendar
+      eventFields={exampleFields}
+      events={items}
+      onEventChange={saveChange}
+      onEventCreate={addEvent}
+      onEventDelete={removeEvent}
+    />
+  );
+}
+
 function CalendarControlledExample() {
-  const [items, setItems] = useState(createEvents);
+  const { items, saveChange, addEvent, removeEvent } = useExampleEvents();
   const [date, setDate] = useState<DateInput>(() => new Date());
   const [view, setView] = useState(ViewKind.Week);
   const [range, setRange] = useState<VisibleRange | null>(null);
-  const saveChange = ({ event }: CalendarEventChange) =>
-    setItems((current) => current.map((item) => (item.id === event.id ? event : item)));
-  const addEvent = (event: NewCalendarEvent) => setItems((current) => [...current, { ...event, id: crypto.randomUUID() }]);
-  const removeEvent = ({ event }: CalendarEventDelete) => setItems((current) => current.filter((item) => item.id !== event.id));
 
   return (
     <div className={styles.root()}>
@@ -71,4 +98,4 @@ function CalendarControlledExample() {
   );
 }
 
-export { CalendarControlledExample, CalendarExample };
+export { CalendarControlledExample, CalendarEditorExample, CalendarExample, CalendarViewsExample };

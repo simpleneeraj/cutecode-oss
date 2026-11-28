@@ -41,10 +41,6 @@ const reactLibraries = {
     "@solar-icons/*",
     "@tanstack/react-virtual",
     "@cutecode/calendar/parts/*",
-    "@cutecode/calendar/week",
-    "@cutecode/calendar/day",
-    "@cutecode/calendar/month",
-    "@cutecode/calendar/agenda",
   ],
   message: "Engine folders stay pure. React lives in src/plugins and src/parts.",
 };
