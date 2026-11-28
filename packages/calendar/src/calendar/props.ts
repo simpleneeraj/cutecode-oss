@@ -118,6 +118,8 @@ export type VisibleRange = {
 export type CalendarProps<View extends ViewKey = ViewKey> = {
   events: CalendarEventInput[];
   calendars?: CalendarInput[];
+  onCalendarsChange?: (calendars: CalendarInput[]) => void;
+  sidebar?: boolean;
   resources?: Resource[];
   date?: DateInput;
   defaultDate?: DateInput;

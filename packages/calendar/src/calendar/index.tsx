@@ -1,9 +1,12 @@
 "use client";
 
-import { lazy, Suspense, useRef } from "react";
+import { Skeleton } from "@cutecode/ui/components/skeleton";
+import { lazy, Suspense, useRef, type ReactNode } from "react";
 
+import { SidebarSlotContext } from "../parts/calendar-toolbar/sidebar-slot";
 import { CalendarAnnouncer } from "../parts/live-region/announcer";
 import { MonthGridView } from "../parts/month-grid/view";
+import type { CalendarVisibility } from "../parts/sidebar/props";
 import { CalendarSkeleton } from "../parts/skeleton";
 import type { CalendarViewProps } from "../parts/time-grid/props";
 import { TimeGridView } from "../parts/time-grid/view";
@@ -12,10 +15,11 @@ import { useCalendarLayout } from "../parts/viewport/use-calendar-layout";
 import type { RuntimeEngine } from "../plugins/runtime-context";
 import type { ViewKey } from "../plugins/view-key";
 import { ViewKind } from "../types";
+import { sidebarAreaStyles } from "../views/sidebar/style";
 import { BuiltInEditor } from "./built-in-editor";
 import type { CalendarProps } from "./props";
 import { calendarStyles } from "./style";
-import { CalendarSurface, surfaceOf } from "./surface";
+import { CalendarSurface, SidebarPlacement, sidebarPlacementOf, surfaceOf } from "./surface";
 import { EditorKind } from "./use-event-editor";
 import { useCalendarProps } from "./use-calendar-props";
 
@@ -25,13 +29,30 @@ type CalendarSurfaceViewProps = {
   renderDay: RuntimeEngine["renderDay"];
 };
 
+type SidebarShellProps = {
+  calendar: CalendarViewProps;
+  visibility: CalendarVisibility;
+  placement: SidebarPlacement;
+  children: ReactNode;
+};
+
+type SidebarFallbackProps = {
+  placement: SidebarPlacement;
+};
+
 const AgendaView = lazy(() => import("../views/agenda").then((module) => ({ default: module.AgendaView })));
 
 const DayView = lazy(() => import("../views/day").then((module) => ({ default: module.DayView })));
 
 const PhoneView = lazy(() => import("../views/phone").then((module) => ({ default: module.PhoneView })));
 
+const SidebarArea = lazy(() => import("../views/sidebar").then((module) => ({ default: module.SidebarArea })));
+
+const SidebarDrawer = lazy(() => import("../views/sidebar").then((module) => ({ default: module.SidebarDrawer })));
+
 const styles = calendarStyles();
+
+const sidebarStyles = sidebarAreaStyles();
 
 function CalendarSurfaceView({ surface, view, renderDay }: CalendarSurfaceViewProps) {
   switch (surface) {
@@ -62,17 +83,55 @@ function CalendarSurfaceView({ surface, view, renderDay }: CalendarSurfaceViewPr
   }
 }
 
+function SidebarFallback({ placement }: SidebarFallbackProps) {
+  if (placement === SidebarPlacement.Pane) {
+    return (
+      <div aria-hidden="true" className={sidebarStyles.pane()}>
+        <Skeleton className={sidebarStyles.placeholder()} />
+      </div>
+    );
+  }
+  return <Skeleton aria-hidden="true" className={sidebarStyles.triggerPlaceholder()} />;
+}
+
+function SidebarShell({ calendar, visibility, placement, children }: SidebarShellProps) {
+  if (placement === SidebarPlacement.None) {
+    return children;
+  }
+  const isDrawer = placement === SidebarPlacement.Drawer;
+  const drawerSlot = isDrawer && (
+    <Suspense fallback={<SidebarFallback placement={placement} />}>
+      <SidebarDrawer calendar={calendar} visibility={visibility} />
+    </Suspense>
+  );
+  return (
+    <SidebarSlotContext value={drawerSlot}>
+      <div className={sidebarStyles.shell({ isPane: placement === SidebarPlacement.Pane })} data-calendar-sidebar={placement}>
+        {!isDrawer && (
+          <Suspense fallback={<SidebarFallback placement={placement} />}>
+            <SidebarArea calendar={calendar} placement={placement} visibility={visibility} />
+          </Suspense>
+        )}
+        <div className={sidebarStyles.main()}>{children}</div>
+      </div>
+    </SidebarSlotContext>
+  );
+}
+
 function CalendarView(props: CalendarProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const { view, editor, renderDay } = useCalendarProps(props, rootRef);
-  const { layout, measureRef } = useCalendarLayout(rootRef);
+  const { view, editor, renderDay, visibility } = useCalendarProps(props, rootRef);
+  const { layout, isMeasured, measureRef } = useCalendarLayout(rootRef);
   const surface = surfaceOf({ view: view.navigation.view, layout, hasPluginDay: renderDay !== undefined });
+  const placement = sidebarPlacementOf(layout, props.sidebar === true);
 
   return (
     <CalendarAnnouncer>
       <CalendarLayoutContext value={layout}>
-        <div ref={measureRef} className={styles} data-layout={layout} data-slot="calendar">
-          <CalendarSurfaceView renderDay={renderDay} surface={surface} view={view} />
+        <div ref={measureRef} className={styles} data-layout={layout} data-measured={isMeasured} data-slot="calendar">
+          <SidebarShell calendar={view} placement={placement} visibility={visibility}>
+            <CalendarSurfaceView renderDay={renderDay} surface={surface} view={view} />
+          </SidebarShell>
         </div>
         {editor.kind === EditorKind.BuiltIn && <BuiltInEditor editor={editor.builtIn} />}
         {editor.kind === EditorKind.Custom && <editor.Editor {...editor.editorProps} />}

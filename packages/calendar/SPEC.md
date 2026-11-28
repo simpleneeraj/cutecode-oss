@@ -118,10 +118,12 @@ Rules:
 | Month | 7 columns, 5 or 6 rows sharing the height. Bars for multi-day events on lanes under the date. Chips: dot, title, time. | Fit as many chips as the row allows, then +N more which opens the day. Click a day to select, double click to open day view. |
 | Year | 12 months, each day a square on the accent heat scale. Legend Less to More. Today ringed. | Click a day to open it. Hover shows a count. |
 | Agenda | Grouped by day with sticky day headers (glass). All-day first, then time order. Past rows dimmed. | Infinite in both directions, virtualized. Click opens details. |
-| Sidebar | Search, mini month with this week banded, calendar toggles grouped My calendars and Other, a small Up next card. | Toggles hide a calendar everywhere. Search replaces the mini month with results until cleared. Read-only calendars show a lock. |
+| Sidebar | Search, mini month with this week banded, calendar toggles grouped My calendars and Other, a small Up next card. On with `sidebar`: a sticky pane on desktop, an overlay on tablet, a Drawer from the header on phone. | Toggles hide a calendar everywhere. Search replaces the mini month with results until cleared. Read-only calendars show a lock. `calendars[].visible` is the input; `onCalendarsChange` gets the new list, otherwise toggles stay local. |
 | Phone | Large title, day strip in a glass pill (selected day is a raised tile), all-day pills, timeline, floating add button, glass tab bar. | Tap a day, swipe the timeline for the next or previous day, long-press to pick up an event then drag with auto-scroll at the edges, pinch or the zoom control for hour height (44, 64, 92), tap an event for the details Drawer, + opens the new event Drawer. |
-| Tablet | Week without the sidebar; the sidebar opens as an overlay from the toolbar button. | Same as desktop. |
+| Tablet | The desktop views without the sidebar pane; with `sidebar`, the sidebar opens as an overlay from a button above the view. | Same as desktop. |
 | Phone landscape | 5-day week, compact header, side safe-area insets. | Same as phone. |
+
+Phone, Tablet and Phone landscape come from the calendar's own width, not the window: Phone below 640px, Tablet from 640px to 1023px, Desktop from 1024px. A short landscape window (500px high or less) turns a Tablet width into Phone landscape, never a Desktop width. Server-rendered pages paint Desktop until hydration.
 
 Overlays:
 - Quick event popover (desktop): glass layer 3, 344 wide, anchored to the slot, opens on the side with room. Title, time, repeat, calendar, invitees as chips, place. Return adds, Esc closes.
@@ -226,7 +228,7 @@ Each is its own entry, light and dark, phone and desktop. All take `events`, `va
 ### 9.1 Layers and entries
 
 - `core`: headless and pure. Date math on a Temporal-shaped API, recurrence expansion, overlap layout, lane packing for bars, DST and zone handling, the keyboard grid model, the quick-add parser (separate entry). No React, no DOM.
-- Views: one entry, `calendar` (`<Calendar>`), with day, week, month and agenda views. Phone and tablet are the same component at a smaller width. The view code under `src/views` and `src/parts` is internal.
+- Views: one entry, `calendar` (`<Calendar>`), with day, week, month and agenda views and an optional sidebar. Phone and tablet are the same component at a smaller width. The view code under `src/views` and `src/parts` is internal.
 - Plugin author parts: the `parts/*` entries that Pro uses stay exported and are unstable (named on the docs authoring page). The types a plugin view needs come from `plugins`.
 - Family: `picker`, `range-picker`, `week-strip`, `compact-month`, `desk`, `widgets/*`, `task-agenda`, `money`. They import `core`, never a view.
 - Pro (`@cutecode/calendar-pro`) exports only plugins, one entry each: `plugins/time-zones`, `plugins/repeat-rules`, `plugins/resources`, `plugins/heat` (heat month and year views) and `plugins/quick-add`. Each also has an `example` entry, and `time-zones` and `heat` an `example-variants` entry. Pure logic (`recurrence`, `zones`, `resources`, `heat`, `quick-add`) stays internal.
@@ -239,7 +241,9 @@ The budgets below are goals. Most are missed today. `.size-limit.json` holds the
 | Entry | Budget | Measured | Status |
 |---|---|---|---|
 | core | 6 kB | 5.3 kB | met |
-| calendar (day, week, month, agenda) | 14 kB | 94.6 kB (agenda lazy; virtual core 1.2 kB) | missed |
+| calendar (day, week, month, agenda, phone, sidebar), all in | 14 kB | 110 kB (day, phone, sidebar, agenda and editor lazy, counted because size-limit does not split) | missed |
+| calendar first load (lazy views external) | 14 kB | 80.2 kB | missed |
+| calendar-day, calendar-phone, calendar-sidebar (each standalone, shared code included) | none | 67.4 kB, 85 kB, 19.4 kB | measured |
 | picker or range-picker | 6 kB | 28.4 kB / 28.6 kB | missed |
 | each widget | 3 kB | 26.2 kB to 27.1 kB | missed |
 
@@ -284,8 +288,8 @@ Each path starts with `@cutecode/calendar/`. The docs migration page has the bef
 | Removed subpath | Replacement |
 |---|---|
 | `week`, `day`, `month`, `agenda` | `calendar` with `defaultView` or `view` |
-| `phone`, `tablet` | `calendar`; it fits phone and tablet widths. Phone tab bar, swipe, pinch zoom, day strip and the tablet sidebar overlay are dropped |
-| `sidebar` | None; `calendars[].visible` hides a calendar |
+| `phone`, `tablet` | `calendar`; the layout follows the calendar's own width (phone below 640px with tab bar, swipe, pinch zoom and day strip; tablet to 1023px). With `sidebar`, tablet opens the sidebar as an overlay |
+| `sidebar` | `calendar` with `sidebar` and `onCalendarsChange`; `calendars[].visible` sets what shows |
 | `quick-event` | The built-in editor: `onEventCreate`, `onEventChange`, `eventFields`, `eventEditor` |
 | `*/example` of the above, `quick-event/example` | `calendar/example` |
 | Types from `day` and `quick-event` | `plugins` |
@@ -349,7 +353,7 @@ import { timeZones } from "@cutecode/calendar-pro/plugins/time-zones";
 
 `onEventChange` receives a `CalendarEventChange` with `event` and `previous`. For repeating events the calendar asks for the scope first, then calls once. `onEventCreate` receives a draft with start, end, calendar and any quick-add fields.
 
-The views never keep history. Keyboard Delete, Cmd + D and Cmd + Z call `onEventDelete`, `onEventDuplicate` and `onUndo` (which returns whether anything was undone); the app owns the undo stack, as the examples do with `recordChange` and `undoChange` from `event`. Cmd + K starts the same add flow as a click on an empty slot (`onEventCreate` or `onSelectSlot`).
+The views never keep history. Keyboard Delete, Cmd + D and Cmd + Z call `onEventDelete`, `onEventDuplicate` and `onUndo` (which returns whether anything was undone); the app owns the undo stack, for example with `recordChange` and `undoChange` from `event`. Cmd + K starts the same add flow as a click on an empty slot (`onEventCreate` or `onSelectSlot`).
 
 ## 11. Phased build plan
 

@@ -314,7 +314,7 @@
   {
     "name": "calendar",
     "path": "src/calendar/index.tsx",
-    "limit": "111.4 kB",
+    "limit": "115.5 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -344,7 +344,8 @@
       "@base-ui/react/*",
       "../views/agenda",
       "../views/day",
-      "../views/phone"
+      "../views/phone",
+      "../views/sidebar"
     ],
     "gzip": true
   },
@@ -369,6 +370,23 @@
     "name": "calendar-phone",
     "path": "src/views/phone/index.tsx",
     "limit": "89.3 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "calendar-sidebar",
+    "path": "src/views/sidebar/index.tsx",
+    "limit": "20.4 kB",
     "ignore": [
       "react",
       "react-dom",

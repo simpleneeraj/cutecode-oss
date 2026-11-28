@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { CalendarLayout } from "../parts/viewport/layout";
 import { ViewKind } from "../types";
-import { CalendarSurface, surfaceOf } from "./surface";
+import { CalendarSurface, SidebarPlacement, sidebarPlacementOf, surfaceOf } from "./surface";
 
 const wideLayouts = [CalendarLayout.Desktop, CalendarLayout.Tablet];
 
@@ -32,5 +32,19 @@ describe("surfaceOf", () => {
     for (const view of kinds) {
       expect(surfaceOf({ view, layout: CalendarLayout.Phone, hasPluginDay: false })).toBe(CalendarSurface.Phone);
     }
+  });
+});
+
+describe("sidebarPlacementOf", () => {
+  it("shows nothing when the sidebar is off", () => {
+    for (const layout of [...wideLayouts, CalendarLayout.Phone]) {
+      expect(sidebarPlacementOf(layout, false)).toBe(SidebarPlacement.None);
+    }
+  });
+
+  it("puts the sidebar in a pane on desktop, an overlay on tablet and a drawer on phone", () => {
+    expect(sidebarPlacementOf(CalendarLayout.Desktop, true)).toBe(SidebarPlacement.Pane);
+    expect(sidebarPlacementOf(CalendarLayout.Tablet, true)).toBe(SidebarPlacement.Overlay);
+    expect(sidebarPlacementOf(CalendarLayout.Phone, true)).toBe(SidebarPlacement.Drawer);
   });
 });

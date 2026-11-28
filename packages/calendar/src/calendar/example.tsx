@@ -4,11 +4,13 @@ import { useState } from "react";
 
 import {
   Calendar,
+  CalendarTone,
   EventFieldKind,
   ViewKind,
   type CalendarEventChange,
   type CalendarEventDelete,
   type CalendarEventInput,
+  type CalendarInput,
   type DateInput,
   type EventField,
   type NewCalendarEvent,
@@ -36,14 +38,29 @@ function createEvents(): CalendarEventInput[] {
   ];
 }
 
+const sidebarCalendars: CalendarInput[] = [
+  { id: "work", name: "Work", color: CalendarTone.Accent },
+  { id: "personal", name: "Personal", color: CalendarTone.Ink },
+  { id: "holidays", name: "Holidays", color: CalendarTone.Grey, readOnly: true },
+];
+
+function createSidebarEvents(): CalendarEventInput[] {
+  return [
+    ...createEvents().map((event) => ({ ...event, calendarId: "work" })),
+    { id: "run", title: "Morning run", start: at(1, 7), end: at(1, 8), calendarId: "personal" },
+    { id: "dinner", title: "Dinner with Sam", start: at(3, 19), end: at(3, 21), calendarId: "personal", location: "Lumen" },
+    { id: "holiday", title: "Founders Day", start: at(4, 0), end: at(5, 0), allDay: true, calendarId: "holidays" },
+  ];
+}
+
 type CalendarViewsExampleProps = {
   variant?: ViewKind;
 };
 
 const events = createEvents();
 
-function useExampleEvents() {
-  const [items, setItems] = useState(createEvents);
+function useExampleEvents(create = createEvents) {
+  const [items, setItems] = useState(create);
   const saveChange = ({ event }: CalendarEventChange) =>
     setItems((current) => current.map((item) => (item.id === event.id ? event : item)));
   const addEvent = (event: NewCalendarEvent) => setItems((current) => [...current, { ...event, id: crypto.randomUUID() }]);
@@ -58,6 +75,11 @@ function CalendarExample() {
 function CalendarViewsExample({ variant = ViewKind.Week }: CalendarViewsExampleProps) {
   const { items, saveChange, addEvent } = useExampleEvents();
   return <Calendar defaultView={variant} events={items} onEventChange={saveChange} onEventCreate={addEvent} />;
+}
+
+function CalendarSidebarExample() {
+  const { items, saveChange, addEvent } = useExampleEvents(createSidebarEvents);
+  return <Calendar calendars={sidebarCalendars} events={items} onEventChange={saveChange} onEventCreate={addEvent} sidebar />;
 }
 
 function CalendarEditorExample() {
@@ -98,4 +120,4 @@ function CalendarControlledExample() {
   );
 }
 
-export { CalendarControlledExample, CalendarEditorExample, CalendarExample, CalendarViewsExample };
+export { CalendarControlledExample, CalendarEditorExample, CalendarExample, CalendarSidebarExample, CalendarViewsExample };

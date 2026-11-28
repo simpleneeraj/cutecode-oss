@@ -14,7 +14,6 @@ import { groupCalendars, searchEvents, upNextWindow } from "./model";
 import type { CalendarSidebarProps } from "./props";
 import { useMonthSource, type ShownEvents } from "./use-month-source";
 
-const noCalendarIds: string[] = [];
 
 function nextOccurrence(shown: ShownEvents, now: Instant | null): EventOccurrence | undefined {
   if (now === null) {
@@ -55,7 +54,7 @@ export function usePanelState({ data, visibility, options }: CalendarSidebarProp
       setQuery,
       results: searchEvents({ events: data.events, hiddenCalendarIds, query, now, expand: data.expand }, settings),
     },
-    groups: groupCalendars(data.calendars, visibility.otherCalendarIds ?? noCalendarIds),
+    groups: groupCalendars(data.calendars),
     upcoming: nextOccurrence(shown, now),
   };
 }

@@ -3,6 +3,7 @@ export enum ExampleId {
   CalendarControlled = "calendar-controlled",
   CalendarViews = "calendar-views",
   CalendarEditor = "calendar-editor",
+  CalendarSidebar = "calendar-sidebar",
   States = "states",
   CompactMonth = "compact-month",
   WeekStrip = "week-strip",

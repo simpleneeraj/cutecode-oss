@@ -12,6 +12,7 @@ import { PluginRuntimeContext } from "../../plugins/runtime-context";
 import type { ViewKey } from "../../plugins/view-key";
 import type { ViewKind } from "../../types";
 import type { ToolbarHeading } from "./heading";
+import { SidebarSlotContext } from "./sidebar-slot";
 import { calendarToolbarStyles } from "./style";
 import { selectViewChoice, stepLabelsOf, toolbarCopy, viewChoicesOf } from "./view-options";
 
@@ -56,9 +57,11 @@ function ViewToggle({ view, onViewChange, views }: ViewToggleProps) {
 function CalendarToolbar({ heading, view, onViewChange, steps, views }: CalendarToolbarProps) {
   const labels = stepLabelsOf(view);
   const runtime = use(PluginRuntimeContext);
+  const sidebarSlot = use(SidebarSlotContext);
 
   return (
     <div className={styles.root()} data-slot="calendar-toolbar">
+      {sidebarSlot}
       <div className={styles.heading()}>
         <h2 className={styles.title()}>{heading.title}</h2>
         <span className={styles.subtitle()}>{heading.subtitle}</span>

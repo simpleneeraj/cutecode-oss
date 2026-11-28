@@ -35,3 +35,23 @@ export function surfaceOf({ view, layout, hasPluginDay }: SurfaceInput): Calenda
   }
   return viewSurfaces[view];
 }
+
+export enum SidebarPlacement {
+  None = "none",
+  Pane = "pane",
+  Overlay = "overlay",
+  Drawer = "drawer",
+}
+
+const layoutPlacements: Record<CalendarLayout, SidebarPlacement> = {
+  [CalendarLayout.Desktop]: SidebarPlacement.Pane,
+  [CalendarLayout.Tablet]: SidebarPlacement.Overlay,
+  [CalendarLayout.Phone]: SidebarPlacement.Drawer,
+};
+
+export function sidebarPlacementOf(layout: CalendarLayout, hasSidebar: boolean): SidebarPlacement {
+  if (!hasSidebar) {
+    return SidebarPlacement.None;
+  }
+  return layoutPlacements[layout];
+}

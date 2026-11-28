@@ -12,7 +12,7 @@ const movedCalendarPages = {
   day: "calendar#day",
   month: "calendar#views",
   agenda: "calendar#views",
-  sidebar: "calendar#views",
+  sidebar: "calendar#sidebar",
   phone: "calendar#phone-and-tablet",
   tablet: "calendar#phone-and-tablet",
 };
@@ -22,7 +22,7 @@ const movedPreviews = {
   day: "calendar-views?variant=day",
   month: "calendar-views?variant=month",
   agenda: "calendar-views?variant=agenda",
-  sidebar: "calendar-views",
+  sidebar: "calendar-sidebar",
   phone: "calendar-views",
   tablet: "calendar-views",
   "quick-event": "calendar-editor",

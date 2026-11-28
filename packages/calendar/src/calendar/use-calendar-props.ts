@@ -8,6 +8,7 @@ import { QuickEventMode, type NewEventSlot, type QuickEventContext } from "../pa
 import { CalendarStatusKind, type CalendarStatus } from "../parts/state/status";
 import type { CalendarActions, CalendarNavigation, CalendarViewProps, TimeGridOptions } from "../parts/time-grid/props";
 import { useFlatEvents } from "../family/flat/use-flat-events";
+import type { CalendarVisibility } from "../parts/sidebar/props";
 import { PluginRuntimeContext, type RuntimeEngine } from "../plugins/runtime-context";
 import {
   ChangeScope,
@@ -18,6 +19,7 @@ import {
   type EventOccurrence,
   type ViewSettings,
 } from "../types";
+import { shownCalendarsOf, useCalendarVisibility, type VisibilityOverrides } from "./visibility";
 import { editorAccessOf, fieldValuesOf, withBaseCalendar } from "./editor";
 import { shownRangeOf, visibleRangeOf } from "./get-visible-range";
 import { changeOutput, createLookup, dataOfEvent, occurrenceOutput, slotOutput, type EventLookup } from "./lookup";
@@ -36,7 +38,12 @@ import {
   type EventEditor,
 } from "./use-event-editor";
 
-export type CalendarBinding = { view: CalendarViewProps; editor: EditorBinding; renderDay: RuntimeEngine["renderDay"] };
+export type CalendarBinding = {
+  view: CalendarViewProps;
+  editor: EditorBinding;
+  renderDay: RuntimeEngine["renderDay"];
+  visibility: CalendarVisibility;
+};
 
 type ActionSetup = EditorSetup & {
   editor: EventEditor;
@@ -80,9 +87,11 @@ function useCalendarNavigation(props: CalendarProps, timeZone: string): Calendar
   return { date, onDateChange: setDate, view: builtInView, onViewChange: setView, views };
 }
 
-function useCalendarData(props: CalendarProps, timeZone: string, engine: RuntimeEngine) {
+function useCalendarData(props: CalendarProps, timeZone: string, engine: RuntimeEngine, overrides: VisibilityOverrides) {
   const { events: inputs, resources } = props;
-  const { events: baseEvents, calendars, baseCalendars } = useFlatEvents(props, timeZone, engine.rule?.parse);
+  const flat = useFlatEvents(props, timeZone, engine.rule?.parse);
+  const { events: baseEvents, baseCalendars } = flat;
+  const calendars = useMemo(() => shownCalendarsOf(flat.calendars, overrides), [flat.calendars, overrides]);
   const optimistic = useOptimisticChanges(inputs);
   const known = useMemo(() => [...inputs, ...createdInputsOf(optimistic.shown)], [inputs, optimistic.shown]);
   const lookup = useMemo(() => createLookup(known, timeZone), [known, timeZone]);
@@ -207,7 +216,8 @@ export function useCalendarProps(props: CalendarProps, root: RefObject<HTMLEleme
   const settings = useViewSettings(props, zone);
   const navigation = useCalendarNavigation(props, zone.timeZone);
   const { engine } = use(PluginRuntimeContext);
-  const { data, lookup, baseCalendars, track } = useCalendarData(props, zone.timeZone, engine);
+  const shown = useCalendarVisibility(props);
+  const { data, lookup, baseCalendars, track } = useCalendarData({ ...props, calendars: shown.calendars }, zone.timeZone, engine, shown.overrides);
   const editor = useEventEditor();
   useRangeChange(visibleRangeOf(shownRangeOf(navigation.view, navigation.date, settings)), props.onRangeChange);
   const context = editorContextOf(props, settings, baseCalendars, lookup);
@@ -222,5 +232,5 @@ export function useCalendarProps(props: CalendarProps, root: RefObject<HTMLEleme
     status: isLoading ? loadingStatus : props.status,
     actions: actionsOf(setup),
   };
-  return { view, editor: editorBindingOf(editor, setup, engine.repeat), renderDay: engine.renderDay };
+  return { view, editor: editorBindingOf(editor, setup, engine.repeat), renderDay: engine.renderDay, visibility: shown.visibility };
 }

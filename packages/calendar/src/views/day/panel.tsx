@@ -89,7 +89,9 @@ function DayPanel({ model, panel, actions, onPick }: DayPanelProps) {
 
   return (
     <aside className={styles.root()} data-slot="day-panel">
-      <MiniMonth navigation={navigation} settings={model.settings} source={panel.source} />
+      <div className={styles.month()}>
+        <MiniMonth navigation={navigation} settings={model.settings} source={panel.source} />
+      </div>
       {panel.spotlight && <SpotlightCard actions={actions} model={model} spotlight={panel.spotlight} />}
       <Schedule actions={actions} model={model} rows={panel.rows} />
     </aside>

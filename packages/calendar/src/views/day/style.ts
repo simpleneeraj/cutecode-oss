@@ -62,6 +62,7 @@ export const dayPanelStyles = tv(
   {
     slots: {
       root: "hidden min-h-0 w-76 shrink-0 flex-col gap-5 overflow-y-auto overscroll-contain border-foreground/8 border-s p-4 @4xl:flex @6xl:w-84",
+      month: "flex min-w-0 flex-col in-data-calendar-sidebar:hidden",
       section: "flex min-w-0 flex-col gap-1.5",
       head: "flex items-baseline justify-between gap-2 px-2",
       title: "font-semibold text-subheadline",

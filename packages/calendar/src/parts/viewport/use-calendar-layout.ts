@@ -27,7 +27,7 @@ function observeLayout(element: HTMLElement, onLayout: (layout: CalendarLayout) 
 }
 
 export function useCalendarLayout(rootRef: RefObject<HTMLElement | null>) {
-  const [layout, setLayout] = useState(CalendarLayout.Desktop);
+  const [measuredLayout, setLayout] = useState<CalendarLayout>();
   const measureRef = useCallback(
     (element: HTMLDivElement | null) => {
       if (element === null) {
@@ -42,5 +42,5 @@ export function useCalendarLayout(rootRef: RefObject<HTMLElement | null>) {
     },
     [rootRef],
   );
-  return { layout, measureRef };
+  return { layout: measuredLayout ?? CalendarLayout.Desktop, isMeasured: measuredLayout !== undefined, measureRef };
 }

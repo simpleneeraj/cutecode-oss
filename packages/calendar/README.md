@@ -38,7 +38,7 @@ The free package never imports Pro. Every Pro feature is a plugin passed to `<Ca
 
 The old Pro subpaths (`/recurrence`, `/zones`, `/resources`, `/quick-add`, `/heat` and the view and part entries) are gone; SPEC section 9.2.1 maps each one to its plugin.
 
-The React views are one component, `<Calendar>` from `@cutecode/calendar/calendar`, with day, week, month and agenda views. The old view entries (`/week`, `/day`, `/month`, `/agenda`, `/sidebar`, `/phone`, `/tablet`, `/quick-event` and their examples), `/widgets` and the `parts/*` entries Pro does not use are gone; SPEC section 9.2.2 and the docs migration page map each one.
+The React views are one component, `<Calendar>` from `@cutecode/calendar/calendar`, with day, week, month and agenda views. It picks the phone, tablet or desktop layout from its own width, and `sidebar` adds search, a mini month, calendar toggles and Up next. The old view entries (`/week`, `/day`, `/month`, `/agenda`, `/sidebar`, `/phone`, `/tablet`, `/quick-event` and their examples), `/widgets` and the `parts/*` entries Pro does not use are gone; SPEC section 9.2.2 and the docs migration page map each one.
 
 ## Install
 

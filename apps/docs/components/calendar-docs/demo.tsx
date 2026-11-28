@@ -33,6 +33,7 @@ const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
   [ExampleId.CalendarControlled]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
   [ExampleId.CalendarViews]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
   [ExampleId.CalendarEditor]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
+  [ExampleId.CalendarSidebar]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
   [ExampleId.States]: [
     { file: "calendar/src/parts/state/example.tsx", title: "@cutecode/calendar/parts/state/example" },
   ],

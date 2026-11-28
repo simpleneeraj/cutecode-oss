@@ -5,6 +5,7 @@ import { AltArrowLeftIcon } from "@solar-icons/react/linear/alt-arrow-left";
 import { AltArrowRightIcon } from "@solar-icons/react/linear/alt-arrow-right";
 import { use } from "react";
 
+import { SidebarSlotContext } from "../../parts/calendar-toolbar/sidebar-slot";
 import { useMinuteClock } from "../../parts/now-line/clock";
 import { NavigationSource } from "../../parts/time-grid/use-grid-navigation";
 import { PluginRuntimeContext } from "../../plugins/runtime-context";
@@ -34,6 +35,7 @@ const styles = phoneStyles();
 function PhoneHeader({ view, date, zoom }: PhoneHeaderProps) {
   const now = useMinuteClock();
   const runtime = use(PluginRuntimeContext);
+  const sidebarSlot = use(SidebarSlotContext);
   const { model, navigation } = view;
   const stepWeek = (step: number) => navigation.goTo(navigate(ViewKind.Week, date, step), NavigationSource.Pointer);
 
@@ -44,6 +46,7 @@ function PhoneHeader({ view, date, zoom }: PhoneHeaderProps) {
           <h2 className={styles.title()}>{model.heading.subtitle}</h2>
           <p className={styles.subtitle()}>{model.heading.title}</p>
         </div>
+        {sidebarSlot}
         <Button onClick={navigation.steps.onToday} size="sm" variant="gray">
           {headerCopy.today}
         </Button>

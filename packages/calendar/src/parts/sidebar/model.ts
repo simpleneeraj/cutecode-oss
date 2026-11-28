@@ -91,9 +91,8 @@ export function searchEvents(input: SearchInput, settings: ViewSettings): EventO
   return upcomingFirst(occurrences, input.now, timeZone).slice(0, sidebarLimits.results);
 }
 
-export function groupCalendars(calendars: Calendar[], otherCalendarIds: string[]): CalendarGroups {
-  const isOther = (calendar: Calendar) => calendar.readOnly || otherCalendarIds.includes(calendar.id);
-  return { mine: calendars.filter((calendar) => !isOther(calendar)), other: calendars.filter(isOther) };
+export function groupCalendars(calendars: Calendar[]): CalendarGroups {
+  return { mine: calendars.filter((calendar) => !calendar.readOnly), other: calendars.filter((calendar) => calendar.readOnly) };
 }
 
 function capitalized(text: string, locale: string): string {

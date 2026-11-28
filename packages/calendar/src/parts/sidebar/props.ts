@@ -4,7 +4,6 @@ import type { CalendarData, CalendarNavigation } from "../time-grid/props";
 
 export type CalendarVisibility = {
   onVisibilityChange: (calendarId: string, visible: boolean) => void;
-  otherCalendarIds?: string[];
 };
 
 export type SidebarOptions = SettingsInput & {

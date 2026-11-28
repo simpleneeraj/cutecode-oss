@@ -58,6 +58,36 @@ The layout follows the calendar's own width, not the window. Below 40rem it show
 
 The phone frame drives the layout, so the preview shows what a phone shows.
 
+From 40rem to 64rem it shows the tablet layout: the desktop views at a narrower width. With `sidebar` on, a button above the view opens the sidebar as an overlay from the leading edge, or the trailing edge in right-to-left.
+
+## Sidebar
+
+Pass `sidebar` to add search, a mini month, calendar toggles and an Up next card next to the views.
+
+<CalendarDemo id="calendar-sidebar" canResize />
+
+```tsx
+<Calendar calendars={calendars} events={events} sidebar />
+```
+
+- **Search.** Type to search titles, places and notes a year either side of today. Results replace the mini month until you clear the field. Pick a result to open it.
+- **Mini month.** This week is banded and busy days have a dot. Pick a day to go to it.
+- **Calendars.** Toggles grouped as My calendars and Other. A `readOnly` calendar sits under Other with a lock. A toggle hides the calendar in every view and in search, and a polite message says so.
+- **Up next.** The next event in the coming 30 days, with its time and place.
+- **Where it shows.** From 64rem of the calendar's own width it is a pane on the leading side that stays in view as the page scrolls. Narrower, a button above the view opens it as an overlay. On the phone layout a button in the header opens it as a drawer. With the sidebar on, the Day view's side panel leaves out its own mini month.
+
+The sidebar code loads only when `sidebar` is on.
+
+Toggles start from `calendars[].visible`. Without `onCalendarsChange` the calendar keeps the toggles itself. With it, you get the new `calendars` list and yours wins:
+
+```tsx
+const [calendars, setCalendars] = useState(initialCalendars);
+
+<Calendar calendars={calendars} events={events} onCalendarsChange={setCalendars} sidebar />;
+```
+
+Calendars that are not in your list, such as the one for events without a `calendarId`, keep their toggles inside the calendar.
+
 ## Turn on what you need
 
 The calendar stays read only until you pass a handler.
@@ -121,6 +151,8 @@ Saves from the built-in editor show at once. A new event appears with a temporar
 |---|---|---|
 | `events` | `CalendarEventInput[]` | `{ id, title, start, end }` plus optional `allDay`, `calendarId`, `color`, `rrule` (`Recurrence` or RRULE string), `resourceId`, `location`, `description`, `attendees`, `status` (`EventStatus`), `editable`, `meta`. |
 | `calendars` | `CalendarInput[]` | Optional. `{ id, name, color?, readOnly?, visible? }`. |
+| `onCalendarsChange` | `(calendars) => void` | Optional. Called with the new list when a sidebar toggle flips `visible`. Without it the toggles stay inside the calendar. |
+| `sidebar` | `boolean` | Shows the sidebar: a pane from 64rem, an overlay narrower, a drawer on phone. Off by default. |
 | `resources` | `Resource[]` | Optional rooms, people or equipment. |
 | `date`, `defaultDate`, `onDateChange` | `DateInput`, `string` | Controlled or not. Defaults to today. |
 | `view`, `defaultView`, `onViewChange`, `views` | `ViewKind` | Defaults to week. Views default to day, week, month, agenda. |

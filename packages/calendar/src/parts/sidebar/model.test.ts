@@ -60,15 +60,15 @@ describe("searchEvents", () => {
 });
 
 describe("groupCalendars", () => {
-  it("puts read-only and shared calendars under Other", () => {
+  it("puts read-only calendars under Other", () => {
     const calendars = [
       makeCalendar(),
       makeCalendar({ id: "team", name: "Team" }),
       makeCalendar({ id: "holidays", name: "US holidays", readOnly: true }),
     ];
-    const groups = groupCalendars(calendars, ["team"]);
-    expect(groups.mine.map((calendar) => calendar.id)).toEqual(["work"]);
-    expect(groups.other.map((calendar) => calendar.id)).toEqual(["team", "holidays"]);
+    const groups = groupCalendars(calendars);
+    expect(groups.mine.map((calendar) => calendar.id)).toEqual(["work", "team"]);
+    expect(groups.other.map((calendar) => calendar.id)).toEqual(["holidays"]);
   });
 });
 

@@ -171,8 +171,8 @@ Each path starts with `@cutecode/calendar/`.
 | Removed | Use instead |
 |---|---|
 | `week`, `day`, `month`, `agenda` | `calendar`, with `defaultView` or `view` set to `ViewKind.Week`, `Day`, `Month` or `Agenda` |
-| `phone`, `tablet` | `calendar`. It fits phone and tablet widths. The phone tab bar, swipe, pinch zoom and day strip, and the tablet sidebar overlay, are gone with no replacement. |
-| `sidebar` | No replacement. Hide a calendar with `visible: false` in `calendars`. |
+| `phone`, `tablet` | `calendar`. The layout follows the calendar's own width: the phone layout below 40rem (tab bar, swipe, pinch zoom, day strip), the tablet layout up to 64rem. With `sidebar`, the tablet layout opens the sidebar as an overlay. See [Phone and tablet](/docs/calendar/calendar#phone-and-tablet). |
+| `sidebar` | `calendar` with `sidebar`, plus `onCalendarsChange` to keep the toggles in your state. `calendars[].visible` sets what shows. See [Sidebar](/docs/calendar/calendar#sidebar). |
 | `quick-event` | The built-in editor: `onEventCreate`, `onEventChange`, `eventFields` or your own `eventEditor` |
 | `week/example`, `day/example`, `month/example`, `agenda/example`, `sidebar/example`, `phone/example`, `tablet/example`, `quick-event/example` | `calendar/example` |
 | Types `CalendarData`, `CalendarNavigation`, `CalendarViewProps`, `TimeGridOptions` from `day` | `plugins` |

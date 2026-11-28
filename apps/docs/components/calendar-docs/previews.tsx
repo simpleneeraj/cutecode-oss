@@ -64,6 +64,7 @@ export const examplePreviews: Record<ExampleId, ComponentType<ExampleProps>> = {
   ),
   [ExampleId.CalendarViews]: loadVariantExample(() => import("@cutecode/calendar/calendar/example").then((m) => m.CalendarViewsExample), calendarViewVariants),
   [ExampleId.CalendarEditor]: loadExample(() => import("@cutecode/calendar/calendar/example").then((m) => m.CalendarEditorExample)),
+  [ExampleId.CalendarSidebar]: loadExample(() => import("@cutecode/calendar/calendar/example").then((m) => m.CalendarSidebarExample)),
   [ExampleId.States]: loadVariantExample(() => import("@cutecode/calendar/parts/state/example").then((m) => m.CalendarStatesExample), calendarStatesVariants),
   [ExampleId.CompactMonth]: loadVariantExample(() => import("@cutecode/calendar/compact-month/example").then((m) => m.CompactMonthExample), compactMonthVariants),
   [ExampleId.WeekStrip]: loadVariantExample(() => import("@cutecode/calendar/week-strip/example").then((m) => m.WeekStripExample), weekStripVariants),
