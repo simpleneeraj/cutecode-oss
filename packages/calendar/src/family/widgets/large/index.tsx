@@ -91,10 +91,10 @@ function LargeWidget(props: WidgetProps) {
 
   return (
     <WidgetShell placeholderLineIds={placeholderLineIds} size={WidgetSize.Large} view={view}>
-      {(day) => <LargeBody data={props.data} day={day} settings={view.settings} />}
+      {(day) => <LargeBody data={view.data} day={day} settings={view.settings} />}
     </WidgetShell>
   );
 }
 
 export { LargeWidget };
-export type { WidgetOptions, WidgetProps } from "../shared/props";
+export type { WidgetProps } from "../shared/props";

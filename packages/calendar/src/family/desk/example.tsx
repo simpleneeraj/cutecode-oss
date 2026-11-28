@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { familyExampleOptions } from "../../parts/family-options/example-options";
 import { familyExampleStyles } from "../../parts/family-options/style";
-import { monthEvents } from "../../parts/month-grid/example-data";
+import { familyExampleEvents } from "../../parts/family-options/example-events";
 import { exampleDate } from "../../parts/time-grid/example-data";
 import { DeskVariant } from "./example-variants";
 import { DeskCalendar } from "./index";
@@ -33,10 +33,10 @@ function DeskCalendarExample({ variant = DeskVariant.Today }: DeskCalendarExampl
     <div className={styles.root()}>
       <div className={styles.stage()}>
         <DeskCalendar
-          events={monthEvents}
+          {...familyExampleOptions}
+          events={familyExampleEvents}
           onAdd={(added) => setResult(`${exampleCopy.added} ${added}`)}
           onValueChange={setDate}
-          options={familyExampleOptions}
           value={date}
         />
         <p aria-live="polite" className={styles.result()}>

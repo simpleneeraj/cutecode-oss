@@ -40,7 +40,11 @@ export function toPlainDate(value: DateInput, timeZone: string): PlainDate {
   return dateOf(parseDateTime(text, timeZone), timeZone);
 }
 
-function toDateTime(text: string): string {
+export function plainDateOrUndefined(value: DateInput | undefined, timeZone: string): PlainDate | undefined {
+  return value === undefined ? undefined : toPlainDate(value, timeZone);
+}
+
+export function toDateTime(text: string): string {
   if (isPlainDate(text)) {
     return `${text}T00:00`;
   }

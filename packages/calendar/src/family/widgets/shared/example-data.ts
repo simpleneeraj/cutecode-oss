@@ -1,30 +1,30 @@
-import { makeCalendar, makeEvent, testZones } from "../../../testing";
-import { Attendance, CalendarTone, type CalendarEvent } from "../../../types";
+import type { CalendarEventInput, CalendarInput } from "../../../calendar/props";
+import { testZones } from "../../../testing";
+import { CalendarTone } from "../../../types";
 import { TaskGlyph, TaskPeriod, TaskStatus, type Task } from "../../task-agenda/task";
-import type { WidgetOptions } from "./props";
 import { WidgetExampleState } from "./example-variants";
+import type { WidgetProps } from "./props";
 
-const calendars = [
-  makeCalendar(),
-  makeCalendar({ id: "team", name: "Team", tone: CalendarTone.Ink }),
-  makeCalendar({ id: "personal", name: "Personal", tone: CalendarTone.Grey }),
+const calendars: CalendarInput[] = [
+  { id: "work", name: "Work", color: CalendarTone.Accent },
+  { id: "team", name: "Team", color: CalendarTone.Ink },
+  { id: "personal", name: "Personal", color: CalendarTone.Grey },
 ];
 
-function timed(id: string, title: string, start: string, end: string, overrides: Partial<CalendarEvent> = {}) {
-  return makeEvent({ id, title, start: `${start}-08:00`, end: `${end}-08:00`, ...overrides });
+function timed(
+  id: string,
+  title: string,
+  start: string,
+  end: string,
+  overrides: Partial<CalendarEventInput> = {},
+): CalendarEventInput {
+  return { id, title, start: `${start}-08:00`, end: `${end}-08:00`, ...overrides };
 }
-
-const people = [
-  { id: "ana", name: "Ana Novak", attendance: Attendance.Accepted, organizer: true },
-  { id: "sam", name: "Sam Lee", attendance: Attendance.Accepted },
-  { id: "mia", name: "Mia Rose", attendance: Attendance.Tentative },
-];
 
 const day = [
   timed("crit", "Design crit", "2026-11-18T10:00:00", "2026-11-18T11:00:00", {
     location: "Atlas",
-    notes: "Join at https://meet.google.com/abc-defg-hij",
-    attendees: people,
+    description: "Join at https://meet.google.com/abc-defg-hij",
   }),
   timed("sam", "1:1 with Sam", "2026-11-18T10:30:00", "2026-11-18T11:30:00", {
     calendarId: "team",
@@ -84,7 +84,7 @@ const nowFor: Record<WidgetExampleState, string> = {
   [WidgetExampleState.Free]: "2026-11-18T09:40",
 };
 
-function eventsFor(state: WidgetExampleState): CalendarEvent[] {
+function eventsFor(state: WidgetExampleState): CalendarEventInput[] {
   if (state === WidgetExampleState.Free) {
     return [];
   }
@@ -101,12 +101,12 @@ export function widgetExampleTasks(state: WidgetExampleState): Task[] {
   return state === WidgetExampleState.Busy ? [...tasks, ...rushTasks] : tasks;
 }
 
-export function widgetExampleProps(state: WidgetExampleState) {
-  const events = eventsFor(state);
-  const widgetOptions: WidgetOptions = { ...options, now: nowFor[state] };
+export function widgetExampleProps(state: WidgetExampleState): WidgetProps {
   return {
-    data: { events, calendars },
-    options: widgetOptions,
+    ...options,
+    events: eventsFor(state),
+    calendars,
+    now: nowFor[state],
     placeholder: state === WidgetExampleState.Placeholder,
   };
 }

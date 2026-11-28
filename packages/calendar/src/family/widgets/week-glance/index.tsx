@@ -57,10 +57,10 @@ function WeekGlanceWidget(props: WidgetProps) {
 
   return (
     <WidgetShell placeholderLineIds={placeholderLineIds} size={WidgetSize.Medium} view={view}>
-      {(day) => <WeekGlanceBody data={props.data} day={day} settings={view.settings} />}
+      {(day) => <WeekGlanceBody data={view.data} day={day} settings={view.settings} />}
     </WidgetShell>
   );
 }
 
 export { WeekGlanceWidget };
-export type { WidgetOptions, WidgetProps } from "../shared/props";
+export type { WidgetProps } from "../shared/props";

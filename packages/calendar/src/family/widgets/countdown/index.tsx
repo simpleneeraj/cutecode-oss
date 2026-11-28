@@ -82,10 +82,10 @@ function CountdownWidget(props: WidgetProps) {
 
   return (
     <WidgetShell placeholderLineIds={placeholderLineIds} size={WidgetSize.Small} view={view}>
-      {(day) => now !== null && <CountdownBody data={props.data} day={day} now={now} settings={view.settings} />}
+      {(day) => now !== null && <CountdownBody data={view.data} day={day} now={now} settings={view.settings} />}
     </WidgetShell>
   );
 }
 
 export { CountdownWidget };
-export type { WidgetOptions, WidgetProps } from "../shared/props";
+export type { WidgetProps } from "../shared/props";

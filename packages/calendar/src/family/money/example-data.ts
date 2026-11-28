@@ -1,7 +1,7 @@
 import { testZones } from "../../testing";
 import { Frequency } from "../../types";
 import { PaymentGlyph, PaymentKind, type Payment } from "./payment";
-import type { MoneyOptions } from "./props";
+import type { MoneyCalendarProps } from "./index";
 import { MoneyExampleState } from "./example-variants";
 
 export const moneyExampleDates: Record<MoneyExampleState, string> = {
@@ -9,7 +9,7 @@ export const moneyExampleDates: Record<MoneyExampleState, string> = {
   [MoneyExampleState.NothingDue]: "2026-11-18",
 };
 
-export const moneyExampleOptions: MoneyOptions = {
+export const moneyExampleOptions: Pick<MoneyCalendarProps, "locale" | "timeZone" | "currency" | "now"> = {
   locale: "en-US",
   timeZone: testZones.losAngeles,
   currency: "USD",

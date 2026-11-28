@@ -18,10 +18,20 @@ import { TaskAgenda } from "@cutecode/calendar/task-agenda";
 | Prop | Type | Notes |
 |---|---|---|
 | `tasks` | `Task[]` | The tasks. |
-| `selection` | `DateSelectionProps` | Selected date and handler. |
-| `actions` | `TaskActions` | Toggle and add handlers. |
-| `options` | `TaskAgendaOptions` | Locale, zone, week start. |
-| `state` | `TaskAgendaState` | Optional. Loading and tab state. |
+| `value` | `Date \| string \| Temporal \| null` | Optional. Controlled date. |
+| `defaultValue` | `Date \| string \| Temporal \| null` | Optional. Starting date when uncontrolled. |
+| `onValueChange` | `(date: string) => void` | Optional. Called when a day is picked. |
+| `onTaskToggle` | `(task: Task) => void` | Called when a task is checked or unchecked. |
+| `onTaskAdd` | `() => void` | Called by the add button. |
+| `tab` | `AgendaTab` | Optional. Controlled tab. |
+| `defaultTab` | `AgendaTab` | Optional. Starting tab when uncontrolled. |
+| `onTabChange` | `(tab: AgendaTab) => void` | Optional. The tab bar shows when `tab`, `defaultTab` or this is set. |
+| `loading` | `boolean` | Optional. Shows skeleton rows. |
+| `defaultFilter` | `TaskFilter` | Optional. Starting filter. Defaults to To do. |
+| `locale` | `string` | Optional. Defaults to the browser locale. |
+| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
+| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
+| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
 
 ## States
 

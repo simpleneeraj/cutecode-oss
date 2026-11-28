@@ -3,7 +3,7 @@ title: Widgets
 description: Home screen style glance cards on glass, from a date tile to a wide up next card.
 ---
 
-Every widget takes the same `data`, `options` and `placeholder` props. They follow the locale, time zone and week start in `options`, tick once a minute, and fall back to a still fade under reduced motion. Cards sit on glass, so they read best on a wallpaper.
+Every widget takes the same flat props: `events`, `calendars`, the locale and zone settings, and `placeholder`. They follow `locale`, `timeZone` and `weekStartsOn`, tick once a minute, and fall back to a still fade under reduced motion. Cards sit on glass, so they read best on a wallpaper.
 
 ### Widget wall
 
@@ -25,7 +25,7 @@ The month at a glance. Past days are muted and today sits in a filled circle.
 
 ### Up next
 
-A wide card for today and tomorrow. Open tasks come first, then events with their calendar color, a video call link when the location or notes hold one, and the time range. What does not fit becomes a "+N more" line. When the day is done it says "Nothing else today".
+A wide card for today and tomorrow. Open tasks come first, then events with their calendar color, a video call link when the location or description holds one, and the time range. What does not fit becomes a "+N more" line. When the day is done it says "Nothing else today".
 
 <CalendarDemo id="widget-up-next" />
 
@@ -77,8 +77,12 @@ Shared by every widget.
 
 | Prop | Type | Notes |
 |---|---|---|
-| `data` | `CalendarData` | Events and calendars. Hidden calendars and cancelled events are left out. |
-| `options` | `WidgetOptions` | Locale, zone, week start, pinned now. |
+| `events` | `CalendarEventInput[]` | The same event shape as `<Calendar>`. |
+| `calendars` | `CalendarInput[]` | Optional. Names, colors and visibility; hidden calendars are left out, and events without `calendarId` use the first one. |
+| `locale` | `string` | Optional. Defaults to the browser locale. |
+| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
+| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
+| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
 | `placeholder` | `boolean` | Optional. Shows quiet placeholder lines. |
 
 `UpNextWidget` also takes:
@@ -100,7 +104,7 @@ Each card keeps its size and shrinks to fit a narrower parent, so it drops into 
 
 ## Video links
 
-A link in the event `location` or `notes` counts as a call when its host is Zoom, Google Meet, Microsoft Teams, Webex, Whereby, Jitsi or FaceTime. The card shows a camera and the host, and the host opens the call in a new tab. Any other link in `location` shows as its host.
+A link in the event `location` or `description` counts as a call when its host is Zoom, Google Meet, Microsoft Teams, Webex, Whereby, Jitsi or FaceTime. The card shows a camera and the host, and the host opens the call in a new tab. Any other link in `location` shows as its host.
 
 ## States
 

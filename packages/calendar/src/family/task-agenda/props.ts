@@ -27,7 +27,7 @@ export type AgendaNavigation = {
   onTabChange: (tab: AgendaTab) => void;
 };
 
-export type TaskAgendaProps = {
+export type TaskAgendaViewProps = {
   tasks: Task[];
   selection: DateSelectionProps;
   actions: TaskActions;

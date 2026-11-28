@@ -56,10 +56,10 @@ function MonthWidget(props: WidgetProps) {
 
   return (
     <WidgetShell placeholderLineIds={placeholderLineIds} size={WidgetSize.Small} view={view}>
-      {(day) => <MonthBody data={props.data} day={day} settings={view.settings} />}
+      {(day) => <MonthBody data={view.data} day={day} settings={view.settings} />}
     </WidgetShell>
   );
 }
 
 export { MonthWidget };
-export type { WidgetOptions, WidgetProps } from "../shared/props";
+export type { WidgetProps } from "../shared/props";

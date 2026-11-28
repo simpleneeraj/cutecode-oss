@@ -12,7 +12,7 @@ export type MoneySelection = {
   onValueChange: (date: PlainDate) => void;
 };
 
-export type MoneyCalendarProps = {
+export type MoneyCalendarViewProps = {
   payments: Payment[];
   selection: MoneySelection;
   options: MoneyOptions;

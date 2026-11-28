@@ -61,6 +61,14 @@ describe("isDateDisabled", () => {
     expect(isDateDisabled("2026-11-23", rules)).toBe(false);
   });
 
+  it("disables dates the predicate rules out and still applies min and max", () => {
+    const rules: DateRules = { min: "2026-11-10", max: "2026-11-30", isDisabled: (date) => date === "2026-11-26" };
+    expect(isDateDisabled("2026-11-26", rules)).toBe(true);
+    expect(isDateDisabled("2026-11-25", rules)).toBe(false);
+    expect(isDateDisabled("2026-11-09", rules)).toBe(true);
+    expect(isDateDisabled("2026-12-01", rules)).toBe(true);
+  });
+
   it("handles a leap day", () => {
     expect(isDateDisabled("2028-02-29", { disabledWeekdays: [Weekday.Tuesday] })).toBe(true);
   });

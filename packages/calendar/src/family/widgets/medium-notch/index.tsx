@@ -113,10 +113,10 @@ function MediumNotchWidget(props: WidgetProps) {
 
   return (
     <WidgetShell accessory={accessory} placeholderLineIds={placeholderLineIds} size={WidgetSize.Notch} view={view}>
-      {(day) => now !== null && <NotchBody data={props.data} day={day} now={now} settings={settings} />}
+      {(day) => now !== null && <NotchBody data={view.data} day={day} now={now} settings={settings} />}
     </WidgetShell>
   );
 }
 
 export { MediumNotchWidget };
-export type { WidgetOptions, WidgetProps } from "../shared/props";
+export type { WidgetProps } from "../shared/props";

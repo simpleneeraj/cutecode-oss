@@ -49,11 +49,11 @@ function UpNextWidget({ tasks = noTasks, ...props }: UpNextProps) {
 
   return (
     <WidgetShell placeholderLineIds={placeholderLineIds} size={WidgetSize.Wide} view={view}>
-      {(day) => <UpNextBody data={props.data} day={day} settings={view.settings} tasks={tasks} />}
+      {(day) => <UpNextBody data={view.data} day={day} settings={view.settings} tasks={tasks} />}
     </WidgetShell>
   );
 }
 
 export { UpNextWidget };
-export type { WidgetOptions, WidgetProps } from "../shared/props";
+export type { WidgetProps } from "../shared/props";
 export type { Task } from "../../task-agenda/task";

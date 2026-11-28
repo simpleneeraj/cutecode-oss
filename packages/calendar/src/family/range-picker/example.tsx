@@ -4,32 +4,32 @@ import { useState } from "react";
 
 import { familyExampleOptions } from "../../parts/family-options/example-options";
 import { familyExampleStyles } from "../../parts/family-options/style";
-import { FrameTone } from "../../parts/picker-frame/choices";
-import { Weekday, type DateRange } from "../../types";
+import { weekdayOf } from "../../time";
+import { Weekday } from "../../types";
 import { RangePickerVariant } from "./example-variants";
-import { RangePicker, type RangePickerSetup } from "./index";
+import { FrameTone, RangePicker, type DateRangeValue, type RangePickerProps } from "./index";
 
 type RangePickerExampleProps = {
   variant?: RangePickerVariant;
 };
 
-type RangeState = {
-  value: Partial<DateRange> | null;
-  setup: RangePickerSetup;
-};
+type RangeState = Pick<RangePickerProps, "value" | "label" | "tone" | "min" | "isDateDisabled">;
+
+function isStayClosed(date: string) {
+  return weekdayOf(date) === Weekday.Saturday || date === "2026-11-26";
+}
 
 const states: Record<RangePickerVariant, RangeState> = {
-  [RangePickerVariant.Range]: { value: { start: "2026-11-20", end: "2026-11-28" }, setup: { label: "Trip dates" } },
-  [RangePickerVariant.StartOnly]: { value: { start: "2026-11-20" }, setup: { label: "Trip dates" } },
+  [RangePickerVariant.Range]: { value: { start: "2026-11-20", end: "2026-11-28" }, label: "Trip dates" },
+  [RangePickerVariant.StartOnly]: { value: { start: "2026-11-20" }, label: "Trip dates" },
   [RangePickerVariant.Disabled]: {
     value: null,
-    setup: {
-      label: "Stay",
-      tone: FrameTone.Accent,
-      rules: { min: "2026-11-18", disabledWeekdays: [Weekday.Saturday], disabledDates: ["2026-11-26"] },
-    },
+    label: "Stay",
+    tone: FrameTone.Accent,
+    min: "2026-11-18",
+    isDateDisabled: isStayClosed,
   },
-  [RangePickerVariant.Invalid]: { value: { start: "2026-11-27", end: "2026-11-20" }, setup: { label: "Trip dates" } },
+  [RangePickerVariant.Invalid]: { value: { start: "2026-11-27", end: "2026-11-20" }, label: "Trip dates" },
 };
 
 const exampleCopy = {
@@ -40,9 +40,10 @@ const exampleCopy = {
 const styles = familyExampleStyles();
 
 function RangePickerExample({ variant = RangePickerVariant.Range }: RangePickerExampleProps) {
-  const [value, setValue] = useState(states[variant].value);
+  const { value: initialValue, ...setup } = states[variant];
+  const [value, setValue] = useState(initialValue);
   const [result, setResult] = useState("");
-  const pick = (range: DateRange) => {
+  const pick = (range: DateRangeValue) => {
     setValue(range);
     setResult(`${exampleCopy.picked} ${range.start} to ${range.end}`);
   };
@@ -51,10 +52,10 @@ function RangePickerExample({ variant = RangePickerVariant.Range }: RangePickerE
     <div className={styles.root()}>
       <div className={styles.stage()}>
         <RangePicker
+          {...familyExampleOptions}
+          {...setup}
           onCancel={() => setResult(exampleCopy.cancelled)}
           onValueChange={pick}
-          options={familyExampleOptions}
-          setup={states[variant].setup}
           value={value}
         />
         <p aria-live="polite" className={styles.result()}>

@@ -7,6 +7,7 @@ import { draftOf } from "../parts/quick-event/session";
 import { QuickEventMode, type NewEventSlot, type QuickEventContext } from "../parts/quick-event/target";
 import { CalendarStatusKind, type CalendarStatus } from "../parts/state/status";
 import type { CalendarActions, CalendarNavigation, CalendarViewProps, TimeGridOptions } from "../parts/time-grid/props";
+import { useFlatEvents } from "../family/flat/use-flat-events";
 import { PluginRuntimeContext, type RuntimeEngine } from "../plugins/runtime-context";
 import { viewRange } from "../range";
 import {
@@ -21,18 +22,10 @@ import {
 import { editorAccessOf, fieldValuesOf, withBaseCalendar } from "./editor";
 import { visibleRangeOf } from "./get-visible-range";
 import { changeOutput, createLookup, dataOfEvent, occurrenceOutput, slotOutput, type EventLookup } from "./lookup";
-import {
-  baseCalendarsOf,
-  lockedEventConstraint,
-  normalizeCalendars,
-  normalizeEvent,
-  primaryCalendarIdOf,
-  toIsoString,
-  toPlainDate,
-} from "./normalize-event";
+import { lockedEventConstraint, plainDateOrUndefined, toIsoString } from "./normalize-event";
 import { dropChange, eventsWithChanges, pendingChange, settleChange, shownChanges, type OptimisticChange } from "./optimistic-changes";
-import type { CalendarEventInput, CalendarProps, DateInput, VisibleRange } from "./props";
-import { systemSettings, todayIn, weekdayOfIndex, type SystemSettings } from "./settings";
+import type { CalendarEventInput, CalendarProps, VisibleRange } from "./props";
+import { todayIn, useZoneSettings, weekdayOfIndex, type SystemSettings } from "./settings";
 import { useControllableState } from "./use-controllable-state";
 import { deleteEvent, editorBindingOf, useEventEditor, type EditorBinding, type EditorSetup, type EventEditor } from "./use-event-editor";
 
@@ -57,15 +50,6 @@ const calendarDefaults = {
 const noConstraints: DropConstraint[] = [];
 
 const loadingStatus: CalendarStatus = { kind: CalendarStatusKind.Loading };
-
-function plainDateOrUndefined(value: DateInput | undefined, timeZone: string) {
-  return value === undefined ? undefined : toPlainDate(value, timeZone);
-}
-
-function useZoneSettings(props: CalendarProps): SystemSettings {
-  const [system] = useState(systemSettings);
-  return { locale: props.locale ?? system.locale, timeZone: props.timeZone ?? system.timeZone };
-}
 
 function useViewSettings(props: CalendarProps, zone: SystemSettings): ViewSettings {
   const { locale, timeZone } = zone;
@@ -107,13 +91,8 @@ function useOptimisticChanges(inputs: CalendarEventInput[]) {
 }
 
 function useCalendarData(props: CalendarProps, timeZone: string, engine: RuntimeEngine) {
-  const { events: inputs, calendars: calendarInputs, resources } = props;
-  const baseCalendars = useMemo(() => baseCalendarsOf(calendarInputs), [calendarInputs]);
-  const calendars = useMemo(() => normalizeCalendars(baseCalendars, inputs), [baseCalendars, inputs]);
-  const baseEvents = useMemo(() => {
-    const primaryCalendarId = primaryCalendarIdOf(calendarInputs);
-    return inputs.map((input) => normalizeEvent(input, timeZone, primaryCalendarId));
-  }, [inputs, calendarInputs, timeZone]);
+  const { events: inputs, resources } = props;
+  const { events: baseEvents, calendars, baseCalendars } = useFlatEvents(props, timeZone);
   const lookup = useMemo(() => createLookup(inputs, timeZone), [inputs, timeZone]);
   const { expand, columns, applyChange, constraints: extraConstraints = noConstraints } = engine;
   const constraints = useMemo(() => [lockedEventConstraint(inputs), ...extraConstraints], [inputs, extraConstraints]);

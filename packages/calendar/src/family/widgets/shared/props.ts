@@ -1,16 +1,9 @@
-import type { SettingsInput } from "../../../locale";
-import type { CalendarData } from "../../../parts/time-grid/props";
-import type { IsoDateTime } from "../../../types";
+import type { FlatEventsProps, FlatSettingsProps } from "../../flat/props";
 
-export type WidgetOptions = SettingsInput & {
-  now?: IsoDateTime;
-};
-
-export type WidgetProps = {
-  data: CalendarData;
-  options: WidgetOptions;
-  placeholder?: boolean;
-};
+export type WidgetProps = FlatEventsProps &
+  FlatSettingsProps & {
+    placeholder?: boolean;
+  };
 
 export enum WidgetSize {
   Small = "small",

@@ -18,8 +18,14 @@ import { MoneyCalendar } from "@cutecode/calendar/money";
 | Prop | Type | Notes |
 |---|---|---|
 | `payments` | `Payment[]` | The payments. |
-| `selection` | `MoneySelection` | Selected date and handler. |
-| `options` | `MoneyOptions` | Locale, zone, currency. |
+| `currency` | `string` | ISO currency code such as `USD`. |
+| `value` | `Date \| string \| Temporal \| null` | Optional. Controlled date. |
+| `defaultValue` | `Date \| string \| Temporal \| null` | Optional. Starting date when uncontrolled. |
+| `onValueChange` | `(date: string) => void` | Optional. Called when a day or month is picked. |
+| `locale` | `string` | Optional. Defaults to the browser locale. |
+| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
+| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
+| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
 
 ## States
 

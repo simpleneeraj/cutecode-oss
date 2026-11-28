@@ -17,11 +17,32 @@ import { DatePicker } from "@cutecode/calendar/date-picker";
 
 | Prop | Type | Notes |
 |---|---|---|
-| `value` | `PlainDate \| null` | Current date. |
-| `onValueChange` | `(date) => void` | Called on Confirm. |
-| `onCancel` | `() => void` | Called on Cancel. |
-| `options` | `FamilyOptions` | Locale, zone, week start. |
-| `setup` | `DatePickerSetup` | Optional. Rules such as disabled dates. |
+| `value` | `Date \| string \| Temporal \| null` | Optional. Controlled date. |
+| `defaultValue` | `Date \| string \| Temporal \| null` | Optional. Starting date when uncontrolled. |
+| `onValueChange` | `(date: string) => void` | Optional. Called on Confirm with a plain date such as `2026-11-24`. |
+| `onCancel` | `() => void` | Optional. Called on Cancel after the draft resets. |
+| `min` | `Date \| string \| Temporal` | Optional. First date that can be picked. |
+| `max` | `Date \| string \| Temporal` | Optional. Last date that can be picked. |
+| `isDateDisabled` | `(date: string) => boolean` | Optional. Return true to block a date. |
+| `label` | `string` | Optional. Frame title. |
+| `tone` | `FrameTone` | Optional. `Accent` (default) or `Neutral`. |
+| `locale` | `string` | Optional. Defaults to the browser locale. |
+| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
+| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
+| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
+
+```tsx
+import { DatePicker } from "@cutecode/calendar/date-picker";
+
+const [date, setDate] = useState<string | null>(null);
+
+<DatePicker
+  value={date}
+  onValueChange={setDate}
+  min={new Date()}
+  isDateDisabled={(day) => day === "2026-12-25"}
+/>;
+```
 
 ## States
 

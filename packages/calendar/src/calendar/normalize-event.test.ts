@@ -2,7 +2,16 @@ import { describe, expect, it } from "vitest";
 
 import { testZones } from "../testing";
 import { CalendarTone, EventStatus } from "../types";
-import { baseCalendarsOf, eventDefaults, normalizeCalendars, normalizeEvent, toIsoString, toPlainDate } from "./normalize-event";
+import {
+  baseCalendarsOf,
+  eventDefaults,
+  normalizeCalendars,
+  normalizeEvent,
+  plainDateOrUndefined,
+  primaryCalendarIdOf,
+  toIsoString,
+  toPlainDate,
+} from "./normalize-event";
 
 const zone = testZones.losAngeles;
 
@@ -17,6 +26,11 @@ describe("toIsoString", () => {
   it("turns an instant into the plain date of the zone", () => {
     expect(toPlainDate(new Date(Date.UTC(2026, 10, 23, 5)), zone)).toBe("2026-11-22");
     expect(toPlainDate("2026-11-23", zone)).toBe("2026-11-23");
+  });
+
+  it("keeps a missing date missing", () => {
+    expect(plainDateOrUndefined(undefined, zone)).toBeUndefined();
+    expect(plainDateOrUndefined("2026-11-23T09:00", zone)).toBe("2026-11-23");
   });
 });
 
@@ -51,5 +65,13 @@ describe("normalizeEvent", () => {
     const event = normalizeEvent(input, zone, "default");
     const calendars = normalizeCalendars(baseCalendarsOf(undefined), [input]);
     expect(calendars.find((calendar) => calendar.id === event.calendarId)).toMatchObject({ tone: CalendarTone.Ink, readOnly: false });
+  });
+
+  it("files events without a calendar under the first calendar, or the default one", () => {
+    const input = { id: "4", title: "Plan", start: "2026-11-23T09:00", end: "2026-11-23T10:00" };
+    const listed = [{ id: "home", name: "Home" }];
+    expect(normalizeEvent(input, zone, primaryCalendarIdOf(listed)).calendarId).toBe("home");
+    expect(normalizeEvent(input, zone, primaryCalendarIdOf(undefined)).calendarId).toBe(eventDefaults.calendar.id);
+    expect(baseCalendarsOf([])).toMatchObject([{ id: eventDefaults.calendar.id, tone: CalendarTone.Accent, visible: true }]);
   });
 });

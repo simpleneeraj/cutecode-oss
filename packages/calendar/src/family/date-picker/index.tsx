@@ -1,69 +1,45 @@
 "use client";
 
-import { pickerMonth, SelectionMode, type DateRules, type SingleSelection } from "../../picker";
-import { useFamilySettings, type FamilyOptions } from "../../parts/family-options/use-family-settings";
 import { FrameTone } from "../../parts/picker-frame/choices";
-import { DayGrid } from "../../parts/picker-frame/day-grid";
-import { PickerFrame } from "../../parts/picker-frame";
-import { MonthNav } from "../../parts/picker-frame/month-nav";
-import { usePickerDraft } from "../../parts/picker-frame/use-picker-draft";
 import type { PlainDate } from "../../types";
-import { datePickerCopy, singleSummary } from "./model";
+import { dateRulesOf } from "../flat/date-rules";
+import type { DateLimitProps, DateValueProps, FlatSettingsProps } from "../flat/props";
+import { useDateValue, useFamilyInput } from "../flat/use-family-input";
+import { DatePickerView } from "./view";
 
-export type DatePickerSetup = {
-  label?: string;
-  tone?: FrameTone;
-  rules?: DateRules;
-};
+export type DatePickerProps = DateValueProps &
+  DateLimitProps &
+  FlatSettingsProps & {
+    onCancel?: () => void;
+    label?: string;
+    tone?: FrameTone;
+  };
 
-type DatePickerProps = {
-  value: PlainDate | null;
-  onValueChange: (date: PlainDate) => void;
-  onCancel: () => void;
-  options: FamilyOptions;
-  setup?: DatePickerSetup;
-};
+function ignoreCancel() {
+  return undefined;
+}
 
-const noRules: DateRules = {};
-
-function DatePicker({ value, onValueChange, onCancel, options, setup = {} }: DatePickerProps) {
-  const family = useFamilySettings(options);
-  const rules = setup.rules ?? noRules;
-  const seed: SingleSelection = { mode: SelectionMode.Single, date: value };
-  const draft = usePickerDraft({ key: value ?? "", selection: seed }, rules, family.today);
-  const selection = draft.selection.mode === SelectionMode.Single ? draft.selection : seed;
-  const summary = singleSummary(selection, rules, family.settings);
-  if (draft.month === null) {
-    return null;
-  }
-  const weeks = pickerMonth(draft.month, family.settings, selection, rules, family.today ?? "");
-  const confirm = () => {
-    if (selection.date !== null) {
-      onValueChange(selection.date);
+function DatePicker(props: DatePickerProps) {
+  const { options, timeZone } = useFamilyInput(props);
+  const [value, setValue] = useDateValue(props, timeZone);
+  const confirm = (date: PlainDate) => {
+    const isSameDate = date === value;
+    setValue(date);
+    if (isSameDate) {
+      props.onValueChange?.(date);
     }
   };
-  const cancel = () => {
-    draft.reset();
-    onCancel();
-  };
+  const setup = { label: props.label, tone: props.tone, rules: dateRulesOf(props, timeZone) };
 
   return (
-    <PickerFrame
-      actions={{ canConfirm: summary.canConfirm, onConfirm: confirm, onCancel: cancel }}
-      label={setup.label ?? datePickerCopy.label}
-      summary={summary}
-      tone={setup.tone ?? FrameTone.Accent}
-    >
-      <MonthNav month={draft.month} onMonthChange={draft.show} rules={rules} settings={family.settings} />
-      <DayGrid
-        family={family}
-        onReveal={draft.show}
-        onSelect={draft.select}
-        preferred={[selection.date, family.today]}
-        weeks={weeks}
-      />
-    </PickerFrame>
+    <DatePickerView
+      onCancel={props.onCancel ?? ignoreCancel}
+      onValueChange={confirm}
+      options={options}
+      setup={setup}
+      value={value}
+    />
   );
 }
 
-export { DatePicker };
+export { DatePicker, FrameTone };

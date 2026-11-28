@@ -83,10 +83,10 @@ function MediumWidget(props: WidgetProps) {
 
   return (
     <WidgetShell placeholderLineIds={placeholderLineIds} size={WidgetSize.Medium} view={view}>
-      {(day) => <MediumBody data={props.data} day={day} settings={view.settings} />}
+      {(day) => <MediumBody data={view.data} day={day} settings={view.settings} />}
     </WidgetShell>
   );
 }
 
 export { MediumWidget };
-export type { WidgetOptions, WidgetProps } from "../shared/props";
+export type { WidgetProps } from "../shared/props";

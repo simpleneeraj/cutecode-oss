@@ -4,8 +4,8 @@ import { useState } from "react";
 
 import { familyExampleOptions } from "../../parts/family-options/example-options";
 import { familyExampleStyles } from "../../parts/family-options/style";
-import { monthEvents } from "../../parts/month-grid/example-data";
-import { exampleCalendars, exampleDate } from "../../parts/time-grid/example-data";
+import { familyExampleCalendars, familyExampleEvents } from "../../parts/family-options/example-events";
+import { exampleDate } from "../../parts/time-grid/example-data";
 import { CompactMonthVariant } from "./example-variants";
 import { CompactMonth } from "./index";
 
@@ -19,7 +19,6 @@ const variantDates: Record<CompactMonthVariant, string> = {
   [CompactMonthVariant.EmptyMonth]: "2026-12-14",
 };
 
-const data = { events: monthEvents, calendars: exampleCalendars };
 const styles = familyExampleStyles();
 
 function CompactMonthExample({ variant = CompactMonthVariant.Selected }: CompactMonthExampleProps) {
@@ -29,10 +28,11 @@ function CompactMonthExample({ variant = CompactMonthVariant.Selected }: Compact
     <div className={styles.root()}>
       <div className={styles.stage()}>
         <CompactMonth
-          data={data}
-          isLoading={variant === CompactMonthVariant.Loading}
+          {...familyExampleOptions}
+          calendars={familyExampleCalendars}
+          events={familyExampleEvents}
+          loading={variant === CompactMonthVariant.Loading}
           onValueChange={setDate}
-          options={familyExampleOptions}
           value={date}
         />
         <p className={styles.result()}>{date}</p>

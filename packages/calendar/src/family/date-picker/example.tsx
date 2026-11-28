@@ -4,22 +4,25 @@ import { useState } from "react";
 
 import { familyExampleOptions } from "../../parts/family-options/example-options";
 import { familyExampleStyles } from "../../parts/family-options/style";
-import { FrameTone } from "../../parts/picker-frame/choices";
+import { weekdayOf } from "../../time";
 import { Weekday } from "../../types";
 import { DatePickerVariant } from "./example-variants";
-import { DatePicker, type DatePickerSetup } from "./index";
+import { DatePicker, FrameTone, type DatePickerProps } from "./index";
 
 type DatePickerExampleProps = {
   variant?: DatePickerVariant;
 };
 
+type DatePickerSetup = Pick<DatePickerProps, "label" | "tone" | "min" | "isDateDisabled">;
+
+function isBookingClosed(date: string) {
+  return weekdayOf(date) === Weekday.Sunday || date === "2026-11-26";
+}
+
 const setups: Record<DatePickerVariant, DatePickerSetup> = {
   [DatePickerVariant.Single]: { label: "Start date" },
   [DatePickerVariant.Neutral]: { label: "Start date", tone: FrameTone.Neutral },
-  [DatePickerVariant.Disabled]: {
-    label: "Booking date",
-    rules: { min: "2026-11-18", disabledWeekdays: [Weekday.Sunday], disabledDates: ["2026-11-26"] },
-  },
+  [DatePickerVariant.Disabled]: { label: "Booking date", min: "2026-11-18", isDateDisabled: isBookingClosed },
 };
 
 const exampleCopy = {
@@ -41,10 +44,10 @@ function DatePickerExample({ variant = DatePickerVariant.Single }: DatePickerExa
     <div className={styles.root()}>
       <div className={styles.stage()}>
         <DatePicker
+          {...familyExampleOptions}
+          {...setups[variant]}
           onCancel={() => setResult(exampleCopy.cancelled)}
           onValueChange={pick}
-          options={familyExampleOptions}
-          setup={setups[variant]}
           value={value}
         />
         <p aria-live="polite" className={styles.result()}>

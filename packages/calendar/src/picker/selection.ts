@@ -17,6 +17,7 @@ export type DateRules = {
   max?: PlainDate;
   disabledDates?: PlainDate[];
   disabledWeekdays?: Weekday[];
+  isDisabled?: (date: PlainDate) => boolean;
 };
 
 export type SingleSelection = { mode: SelectionMode.Single; date: PlainDate | null };
@@ -59,6 +60,10 @@ export function isDateDisabled(date: PlainDate, rules: DateRules): boolean {
   }
   const compiled = compileRules(rules);
   if (compiled.disabledDates.has(date)) {
+    return true;
+  }
+  const isRuledOut = rules.isDisabled?.(date) ?? false;
+  if (isRuledOut) {
     return true;
   }
   return compiled.disabledWeekdays.has(weekdayOf(date));

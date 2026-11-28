@@ -23,21 +23,21 @@ function TaskAgendaExample({ variant = TaskExampleState.Ready }: TaskAgendaExamp
   const [tasks, setTasks] = useState(exampleTasks);
   const [tab, setTab] = useState(AgendaTab.Home);
   const toggle = (task: Task) => setTasks((current) => toggleTask(current, task));
-  const agendaState = {
-    loading: variant === TaskExampleState.Loading,
-    initialFilter: variant === TaskExampleState.Completed ? TaskFilter.Completed : TaskFilter.Todo,
-    navigation: { tab, onTabChange: setTab },
-  };
 
   return (
     <div className={styles.root()}>
       <div className={styles.stage()}>
         <TaskAgenda
-          actions={{ onTaskToggle: toggle, onTaskAdd: ignoreAdd }}
-          options={taskExampleOptions}
-          selection={{ value: date, onValueChange: setDate }}
-          state={agendaState}
+          {...taskExampleOptions}
+          defaultFilter={variant === TaskExampleState.Completed ? TaskFilter.Completed : TaskFilter.Todo}
+          loading={variant === TaskExampleState.Loading}
+          onTabChange={setTab}
+          onTaskAdd={ignoreAdd}
+          onTaskToggle={toggle}
+          onValueChange={setDate}
+          tab={tab}
           tasks={tasksFor(variant, tasks)}
+          value={date}
         />
       </div>
     </div>

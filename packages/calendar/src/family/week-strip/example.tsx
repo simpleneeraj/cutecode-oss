@@ -19,7 +19,7 @@ const styles = familyExampleStyles();
 function WeekStripExample({ variant = WeekStripVariant.Selected }: WeekStripExampleProps) {
   const [date, setDate] = useState(exampleDate);
   const isPastLocked = variant === WeekStripVariant.PastLocked;
-  const strip = { value: date, onValueChange: setDate, options: familyExampleOptions, isPastLocked };
+  const strip = { ...familyExampleOptions, value: date, onValueChange: setDate, isPastLocked };
 
   return (
     <div className={styles.root()}>

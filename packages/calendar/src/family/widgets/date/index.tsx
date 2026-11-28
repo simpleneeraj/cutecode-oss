@@ -46,4 +46,4 @@ function DateWidget(props: WidgetProps) {
 }
 
 export { DateWidget };
-export type { WidgetOptions, WidgetProps } from "../shared/props";
+export type { WidgetProps } from "../shared/props";

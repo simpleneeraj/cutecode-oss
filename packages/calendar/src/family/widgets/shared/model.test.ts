@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { baseCalendarsOf, normalizeCalendars, normalizeEvent, primaryCalendarIdOf } from "../../../calendar/normalize-event";
 import { occurrenceOf } from "../../../event";
 import { instantAt, makeCalendar, makeEvent, makeSettings, testZones } from "../../../testing";
 import { CalendarTone, EventStatus } from "../../../types";
@@ -50,6 +51,24 @@ describe("widgetDay", () => {
     const day = widgetDay({ events: [], calendars }, instantAt("2026-11-18", "08:00"), zone);
     expect(day.status).toBe(DayStatus.Free);
     expect(day.tomorrow).toBeUndefined();
+  });
+});
+
+describe("widgetDay from flat events", () => {
+  it("builds the day from event inputs and their calendars", () => {
+    const inputs = [
+      { id: "lunch", title: "Lunch", start: "2026-11-18T12:00:00-08:00", end: "2026-11-18T13:00:00-08:00" },
+      { id: "gym", title: "Gym", start: "2026-11-18T17:00:00-08:00", end: "2026-11-18T18:00:00-08:00", calendarId: "home" },
+    ];
+    const calendarInputs = [{ id: "work", name: "Work" }, { id: "home", name: "Home", visible: false }];
+    const primaryCalendarId = primaryCalendarIdOf(calendarInputs);
+    const flat = {
+      events: inputs.map((input) => normalizeEvent(input, zone, primaryCalendarId)),
+      calendars: normalizeCalendars(baseCalendarsOf(calendarInputs), inputs),
+    };
+    const day = widgetDay(flat, instantAt("2026-11-18", "09:30"), zone);
+    expect(idsOf(day.upcoming)).toEqual(["lunch"]);
+    expect(day.status).toBe(DayStatus.Busy);
   });
 });
 

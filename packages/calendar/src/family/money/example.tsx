@@ -19,11 +19,7 @@ function MoneyCalendarExample({ variant = MoneyExampleState.Payment }: MoneyCale
   return (
     <div className={styles.root()}>
       <div className={styles.stage()}>
-        <MoneyCalendar
-          options={moneyExampleOptions}
-          payments={examplePayments}
-          selection={{ value: date, onValueChange: setDate }}
-        />
+        <MoneyCalendar {...moneyExampleOptions} onValueChange={setDate} payments={examplePayments} value={date} />
       </div>
     </div>
   );

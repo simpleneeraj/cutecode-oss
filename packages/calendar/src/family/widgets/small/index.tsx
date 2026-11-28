@@ -70,10 +70,10 @@ function SmallWidget(props: WidgetProps) {
 
   return (
     <WidgetShell placeholderLineIds={placeholderLineIds} size={WidgetSize.Small} view={view}>
-      {(day) => <SmallBody data={props.data} day={day} settings={view.settings} />}
+      {(day) => <SmallBody data={view.data} day={day} settings={view.settings} />}
     </WidgetShell>
   );
 }
 
 export { SmallWidget };
-export type { WidgetOptions, WidgetProps } from "../shared/props";
+export type { WidgetProps } from "../shared/props";

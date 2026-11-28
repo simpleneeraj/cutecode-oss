@@ -17,11 +17,25 @@ import { CompactMonth } from "@cutecode/calendar/compact-month";
 
 | Prop | Type | Notes |
 |---|---|---|
-| `data` | `CompactMonthData` | Events and calendars. |
-| `value` | `PlainDate` | Selected date. |
-| `onValueChange` | `(date) => void` | Called on select. |
-| `options` | `FamilyOptions` | Locale, time zone, week start, pinned now. |
-| `isLoading` | `boolean` | Optional. Shows skeleton tiles. |
+| `events` | `CalendarEventInput[]` | The same event shape as `<Calendar>`. |
+| `calendars` | `CalendarInput[]` | Optional. Names and colors; events without `calendarId` use the first one. |
+| `value` | `Date \| string \| Temporal \| null` | Optional. Controlled date. |
+| `defaultValue` | `Date \| string \| Temporal \| null` | Optional. Starting date when uncontrolled. |
+| `onValueChange` | `(date: string) => void` | Optional. Called on select. |
+| `loading` | `boolean` | Optional. Shows skeleton tiles. |
+| `locale` | `string` | Optional. Defaults to the browser locale. |
+| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
+| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
+| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
+
+```tsx
+import { CompactMonth } from "@cutecode/calendar/compact-month";
+
+<CompactMonth
+  events={[{ id: "1", title: "Standup", start: "2026-11-18T09:00", end: "2026-11-18T09:15" }]}
+  defaultValue={new Date()}
+/>;
+```
 
 ## States
 

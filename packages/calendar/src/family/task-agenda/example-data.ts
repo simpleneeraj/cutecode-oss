@@ -1,11 +1,11 @@
 import { testZones } from "../../testing";
-import type { TaskAgendaOptions } from "./props";
+import type { FlatSettingsProps } from "../flat/props";
 import { TaskGlyph, TaskPeriod, TaskStatus, type Task } from "./task";
 import { TaskExampleState } from "./example-variants";
 
 export const taskExampleDate = "2026-11-18";
 
-export const taskExampleOptions: TaskAgendaOptions = {
+export const taskExampleOptions: FlatSettingsProps = {
   locale: "en-US",
   timeZone: testZones.losAngeles,
   now: "2026-11-18T09:40",

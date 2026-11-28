@@ -17,11 +17,27 @@ import { RangePicker } from "@cutecode/calendar/range-picker";
 
 | Prop | Type | Notes |
 |---|---|---|
-| `value` | `Partial<DateRange> \| null` | Current range. |
-| `onValueChange` | `(range) => void` | Called on Confirm. |
-| `onCancel` | `() => void` | Called on Cancel. |
-| `options` | `FamilyOptions` | Locale, zone, week start. |
-| `setup` | `RangePickerSetup` | Optional. Rules such as disabled dates. |
+| `value` | `{ start, end } \| null` | Optional. Controlled range. Either end may be left out. |
+| `defaultValue` | `{ start, end } \| null` | Optional. Starting range when uncontrolled. |
+| `onValueChange` | `(range: { start: string; end: string }) => void` | Optional. Called on Confirm. `end` is the day after the last day. |
+| `onCancel` | `() => void` | Optional. Called on Cancel after the draft resets. |
+| `min` | `Date \| string \| Temporal` | Optional. First date that can be picked. |
+| `max` | `Date \| string \| Temporal` | Optional. Last date that can be picked. |
+| `isDateDisabled` | `(date: string) => boolean` | Optional. Return true to block a date. A range over a blocked date is refused. |
+| `label` | `string` | Optional. Frame title. |
+| `tone` | `FrameTone` | Optional. `Neutral` (default) or `Accent`. |
+| `locale` | `string` | Optional. Defaults to the browser locale. |
+| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
+| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
+| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
+
+```tsx
+import { RangePicker, type DateRangeValue } from "@cutecode/calendar/range-picker";
+
+const [range, setRange] = useState<DateRangeValue | null>(null);
+
+<RangePicker value={range} onValueChange={setRange} min={new Date()} />;
+```
 
 ## States
 
