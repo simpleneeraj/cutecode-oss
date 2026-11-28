@@ -15,7 +15,7 @@ it("renders one combination as root and dark variables", () => {
   const css = renderThemeCss({ style: Style.Pop, palette: Palette.Teal, font: FontPairing.Pop });
   expect(css.startsWith(":root {")).toBe(true);
   expect(css).toContain("\n.dark {");
-  expect(css).toContain("  --radius-control: 14px;");
+  expect(css).toContain("  --radius-control: 12px;");
   expect(css).toContain("  --edge-width: 2px;");
   expect(css).toContain('  --font-heading: "Archivo Black"');
   expect(css).not.toContain("[data-");

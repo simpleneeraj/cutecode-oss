@@ -42,7 +42,7 @@ export const densities = {
     controlInsetMedium: "0.75rem",
     controlInsetLarge: "0.875rem",
     rowInset: "0.5rem",
-    radiusStep: "0px",
+    radiusStep: "2px",
     bodySize: "1rem",
     bodyLeading: "1.5rem",
     bodyTracking: "-0.011em",

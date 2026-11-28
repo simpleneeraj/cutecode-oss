@@ -93,10 +93,15 @@
 }
 
 @theme inline reference {
+  --radius-chip: var(--radius-chip);
+  --radius-chip-half: calc(var(--radius-chip) / 2);
   --radius-control: var(--radius-control);
   --radius-control-inner: max(0px, calc(var(--radius-control) - 2px));
   --radius-surface: var(--radius-surface);
+  --radius-surface-inner: max(0px, calc(var(--radius-surface) - 4px));
   --radius-overlay: var(--radius-overlay);
+  --radius-overlay-inner: max(0px, calc(var(--radius-overlay) - 6px));
+  --radius-sheet: var(--radius-sheet);
   --radius-icon: var(--radius-icon);
   --radius-field: var(--radius-field);
   --radius-inherit: inherit;

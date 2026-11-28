@@ -14,9 +14,11 @@ export enum Style {
 type NeutralOverrides = Partial<Record<keyof typeof neutrals, AppearanceValue>>;
 
 export type StyleTokens = NeutralOverrides & {
+  radiusChip: string;
   radiusControl: string;
   radiusSurface: string;
   radiusOverlay: string;
+  radiusSheet: string;
   radiusField: string;
   radiusIcon: string;
   edgeWidth: string;
@@ -64,9 +66,11 @@ function offsetShadow(offset: string, ink: AppearanceValue): AppearanceValue {
 
 export const styles = {
   [Style.Tactile]: {
+    radiusChip: "6px",
     radiusControl: "10px",
-    radiusSurface: "22px",
-    radiusOverlay: "28px",
+    radiusSurface: "18px",
+    radiusOverlay: "24px",
+    radiusSheet: "28px",
     radiusField: "10px",
     radiusIcon: "22.37%",
     edgeWidth: "0px",
@@ -110,10 +114,12 @@ export const styles = {
   [Style.Glass]: {
     glass: { light: "rgba(255, 255, 255, 0.5)", dark: "rgba(40, 40, 44, 0.46)" },
     glassEdge: { light: "rgba(255, 255, 255, 0.95)", dark: "rgba(255, 255, 255, 0.2)" },
-    radiusControl: "14px",
-    radiusSurface: "26px",
-    radiusOverlay: "30px",
-    radiusField: "14px",
+    radiusChip: "7px",
+    radiusControl: "12px",
+    radiusSurface: "20px",
+    radiusOverlay: "26px",
+    radiusSheet: "32px",
+    radiusField: "12px",
     radiusIcon: "22.37%",
     edgeWidth: "1px",
     edgeColor: { light: "rgba(255, 255, 255, 0.7)", dark: "rgba(255, 255, 255, 0.14)" },
@@ -169,10 +175,12 @@ export const styles = {
     glassEdge: inkColors.pop,
     glassSolid: { light: "#fffcf5", dark: "#221f18" },
     glassSheen: noSheen,
-    radiusControl: "14px",
+    radiusChip: "6px",
+    radiusControl: "12px",
     radiusSurface: "16px",
     radiusOverlay: "16px",
-    radiusField: "14px",
+    radiusSheet: "24px",
+    radiusField: "12px",
     radiusIcon: "22.37%",
     edgeWidth: "2px",
     edgeColor: inkColors.pop,
@@ -193,10 +201,12 @@ export const styles = {
     headingTracking: "-0.02em",
   },
   [Style.Clay]: {
-    radiusControl: "16px",
-    radiusSurface: "24px",
-    radiusOverlay: "30px",
-    radiusField: "16px",
+    radiusChip: "8px",
+    radiusControl: "14px",
+    radiusSurface: "20px",
+    radiusOverlay: "26px",
+    radiusSheet: "32px",
+    radiusField: "14px",
     radiusIcon: "28%",
     edgeWidth: "0px",
     edgeColor: { light: "rgba(0, 0, 0, 0)", dark: "rgba(255, 255, 255, 0)" },
@@ -254,10 +264,12 @@ export const styles = {
     glassEdge: inkColors.paper,
     glassSolid: { light: "#ffffff", dark: "#1f1e1b" },
     glassSheen: noSheen,
-    radiusControl: "12px",
-    radiusSurface: "16px",
-    radiusOverlay: "18px",
-    radiusField: "12px",
+    radiusChip: "4px",
+    radiusControl: "8px",
+    radiusSurface: "12px",
+    radiusOverlay: "14px",
+    radiusSheet: "20px",
+    radiusField: "8px",
     radiusIcon: "22.37%",
     edgeWidth: "1px",
     edgeColor: inkColors.paper,
@@ -278,10 +290,12 @@ export const styles = {
     headingTracking: "-0.02em",
   },
   [Style.Minimal]: {
-    radiusControl: "10px",
-    radiusSurface: "12px",
-    radiusOverlay: "14px",
-    radiusField: "10px",
+    radiusChip: "4px",
+    radiusControl: "8px",
+    radiusSurface: "10px",
+    radiusOverlay: "12px",
+    radiusSheet: "18px",
+    radiusField: "8px",
     radiusIcon: "22.37%",
     edgeWidth: "1px",
     edgeColor: { light: "rgba(0, 0, 0, 0.10)", dark: "rgba(255, 255, 255, 0.12)" },
