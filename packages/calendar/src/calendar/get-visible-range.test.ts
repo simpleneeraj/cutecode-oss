@@ -26,4 +26,9 @@ describe("getVisibleRange", () => {
     expect(range.startStr).toBe("2026-11-01T00:00:00Z");
     expect(range.endStr).toBe("2026-12-06T00:00:00Z");
   });
+
+  it("covers the day's week in Day view, so the day strip and the phone's 5 landscape days have events", () => {
+    const range = getVisibleRange({ date: "2026-11-25", view: ViewKind.Day, timeZone: testZones.utc, weekStartsOn: 1 });
+    expect(range).toMatchObject({ startStr: "2026-11-23T00:00:00Z", endStr: "2026-11-30T00:00:00Z", view: ViewKind.Day });
+  });
 });

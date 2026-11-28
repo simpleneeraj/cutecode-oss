@@ -6,16 +6,17 @@ import { CalendarMarkIcon } from "@solar-icons/react/bold-duotone/calendar-mark"
 import { ListIcon } from "@solar-icons/react/bold-duotone/list";
 import type { Icon } from "@solar-icons/react/lib/types";
 
+import type { ViewChoice } from "../../parts/calendar-toolbar/view-options";
+import type { ViewKey } from "../../plugins/view-key";
 import { ViewKind } from "../../types";
-import { viewOptions } from "../../parts/calendar-toolbar/view-options";
 
 type PhoneTabBarProps = {
-  tabs: ViewKind[];
-  current: ViewKind;
-  onSelect: (view: ViewKind) => void;
+  choices: ViewChoice[];
+  current: ViewKey;
+  onSelect: (key: ViewKey) => void;
 };
 
-const tabIcons: Partial<Record<ViewKind, Icon>> = {
+const tabIcons: Partial<Record<ViewKey, Icon>> = {
   [ViewKind.Day]: CalendarIcon,
   [ViewKind.Month]: CalendarMarkIcon,
   [ViewKind.Agenda]: ListIcon,
@@ -27,21 +28,19 @@ const tabCopy = {
 
 const styles = tabBarStyles();
 
-function PhoneTabBar({ tabs, current, onSelect }: PhoneTabBarProps) {
-  const options = viewOptions.filter((option) => tabs.includes(option.view));
-
+function PhoneTabBar({ choices, current, onSelect }: PhoneTabBarProps) {
   return (
     <nav aria-label={tabCopy.label} className={styles.root()} data-slot="phone-tab-bar">
-      {options.map((option) => {
-        const Glyph = tabIcons[option.view] ?? CalendarIcon;
-        const isCurrent = option.view === current;
+      {choices.map((option) => {
+        const Glyph = tabIcons[option.key] ?? option.icon;
+        const isCurrent = option.key === current;
         return (
           <button
-            key={option.view}
+            key={option.key}
             aria-current={isCurrent ? "page" : undefined}
             className={styles.tab()}
             data-current={isCurrent ? "" : undefined}
-            onClick={() => onSelect(option.view)}
+            onClick={() => onSelect(option.key)}
             type="button"
           >
             <Glyph aria-hidden="true" className={styles.icon()} />

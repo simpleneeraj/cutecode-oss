@@ -72,11 +72,3 @@ function DayView(props: CalendarViewProps) {
 }
 
 export { DayView };
-export {
-  HourZoom,
-  type CalendarData,
-  type CalendarNavigation,
-  type CalendarViewProps,
-  type TimeGridOptions,
-} from "../../parts/time-grid/props";
-export { CalendarStatusKind, type CalendarStatus } from "../../parts/state/status";

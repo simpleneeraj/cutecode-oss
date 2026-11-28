@@ -1,4 +1,4 @@
-import { use, useEffect, useEffectEvent, useMemo, useState, type RefObject } from "react";
+import { use, useEffect, useEffectEvent, useMemo, type RefObject } from "react";
 
 import { resolveSettings } from "../locale";
 import { occurrenceElement } from "../parts/quick-event/anchor";
@@ -9,7 +9,6 @@ import { CalendarStatusKind, type CalendarStatus } from "../parts/state/status";
 import type { CalendarActions, CalendarNavigation, CalendarViewProps, TimeGridOptions } from "../parts/time-grid/props";
 import { useFlatEvents } from "../family/flat/use-flat-events";
 import { PluginRuntimeContext, type RuntimeEngine } from "../plugins/runtime-context";
-import { viewRange } from "../range";
 import {
   ChangeScope,
   ViewKind,
@@ -20,21 +19,13 @@ import {
   type ViewSettings,
 } from "../types";
 import { editorAccessOf, fieldValuesOf, withBaseCalendar } from "./editor";
-import { visibleRangeOf } from "./get-visible-range";
+import { shownRangeOf, visibleRangeOf } from "./get-visible-range";
 import { changeOutput, createLookup, dataOfEvent, occurrenceOutput, slotOutput, type EventLookup } from "./lookup";
 import { lockedEventConstraint, plainDateOrUndefined, primaryCalendarIdOf, toIsoString } from "./normalize-event";
-import {
-  OptimisticKind,
-  createdInputsOf,
-  dropChange,
-  eventsWithChanges,
-  pendingChange,
-  settleChange,
-  shownChanges,
-  type OptimisticChange,
-} from "./optimistic-changes";
-import type { CalendarEventInput, CalendarProps, VisibleRange } from "./props";
-import { todayIn, useZoneSettings, weekdayOfIndex, type SystemSettings } from "./settings";
+import { OptimisticKind, createdInputsOf, eventsWithChanges, useOptimisticChanges } from "./optimistic-changes";
+import type { CalendarProps, VisibleRange } from "./props";
+import { useZoneSettings } from "./settings";
+import { todayIn, weekdayOfIndex, type SystemSettings } from "./system-settings";
 import { useControllableState } from "./use-controllable-state";
 import {
   deleteEvent,
@@ -43,7 +34,6 @@ import {
   type EditorBinding,
   type EditorSetup,
   type EventEditor,
-  type TrackChange,
 } from "./use-event-editor";
 
 export type CalendarBinding = { view: CalendarViewProps; editor: EditorBinding; renderDay: RuntimeEngine["renderDay"] };
@@ -88,20 +78,6 @@ function useCalendarNavigation(props: CalendarProps, timeZone: string): Calendar
   const builtInView = isViewKind(view) ? view : calendarDefaults.view;
   const views = props.views?.filter(isViewKind) ?? calendarDefaults.views;
   return { date, onDateChange: setDate, view: builtInView, onViewChange: setView, views };
-}
-
-function useOptimisticChanges(inputs: CalendarEventInput[]) {
-  const [changes, setChanges] = useState<OptimisticChange[]>([]);
-  const shown = useMemo(() => shownChanges(changes, inputs), [changes, inputs]);
-  const track: TrackChange = (edit, saving) => {
-    const added = pendingChange(crypto.randomUUID(), edit, inputs, Date.now());
-    setChanges((current) => [...shownChanges(current, inputs), added]);
-    saving.then(
-      () => setChanges((current) => settleChange(current, added.id)),
-      () => setChanges((current) => dropChange(current, added.id)),
-    );
-  };
-  return { shown, track };
 }
 
 function useCalendarData(props: CalendarProps, timeZone: string, engine: RuntimeEngine) {
@@ -233,7 +209,7 @@ export function useCalendarProps(props: CalendarProps, root: RefObject<HTMLEleme
   const { engine } = use(PluginRuntimeContext);
   const { data, lookup, baseCalendars, track } = useCalendarData(props, zone.timeZone, engine);
   const editor = useEventEditor();
-  useRangeChange(visibleRangeOf(viewRange(navigation.view, navigation.date, settings)), props.onRangeChange);
+  useRangeChange(visibleRangeOf(shownRangeOf(navigation.view, navigation.date, settings)), props.onRangeChange);
   const context = editorContextOf(props, settings, baseCalendars, lookup);
   const normalize = { timeZone: zone.timeZone, primaryCalendarId: primaryCalendarIdOf(props.calendars), parseRule: engine.rule?.parse };
   const editing = { props, lookup, context, track, normalize, formatRule: engine.rule?.format };

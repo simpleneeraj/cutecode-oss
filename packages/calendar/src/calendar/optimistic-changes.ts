@@ -1,6 +1,9 @@
+import { useMemo, useState } from "react";
+
 import { applyEventChange } from "../event";
 import type { CalendarEvent, ChangeApplier, EventChange, Instant } from "../types";
 import type { CalendarEventInput } from "./props";
+import type { TrackChange } from "./use-event-editor";
 
 export enum SaveState {
   Pending = "pending",
@@ -73,4 +76,18 @@ export function eventsWithChanges(
     shown = withChange(shown, optimistic, applyChange);
   }
   return shown;
+}
+
+export function useOptimisticChanges(inputs: CalendarEventInput[]) {
+  const [changes, setChanges] = useState<OptimisticChange[]>([]);
+  const shown = useMemo(() => shownChanges(changes, inputs), [changes, inputs]);
+  const track: TrackChange = (edit, saving) => {
+    const added = pendingChange(crypto.randomUUID(), edit, inputs, Date.now());
+    setChanges((current) => [...shownChanges(current, inputs), added]);
+    saving.then(
+      () => setChanges((current) => settleChange(current, added.id)),
+      () => setChanges((current) => dropChange(current, added.id)),
+    );
+  };
+  return { shown, track };
 }

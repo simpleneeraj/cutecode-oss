@@ -32,13 +32,31 @@ Day, week, month and agenda are views of one `<Calendar>`. Pick the first one wi
 - **Agenda.** A list grouped by day with sticky headers. All-day first, then time order. Past rows are dimmed. The list is virtualized.
 - **States.** Loading sets `aria-busy` and shows skeletons. A refused drop puts the event back and a polite message says why. Read only calendars show a lock and cannot be moved.
 
+### Day
+
+The Day view puts one day in focus. Try it with the Day variant above.
+
+- **Day strip.** Seven day pills sit above the grid with the weekday and date. Today is filled, the selected day has a sliding thumb, and dots show how busy each day is. Tap a pill to jump, or use the arrow keys and Enter.
+- **Side panel.** When the calendar itself is at least 56rem wide, a panel on the right shows a mini month, the event in focus with a join link, and the day's schedule. Narrower, the grid takes the full width.
+- **Empty day.** A calm "Nothing planned" card. With `onSelectSlot` or `onEventCreate` it adds a hint to click or tap a time.
+
+A plugin that brings its own Day view, such as resources, replaces this one.
+
 ### Phone and tablet
 
-The same `<Calendar>` fits a phone or a tablet. Use the width switch to try each size. On a phone sized window the editor and the +N list open as drawers. The old phone layout (tab bar, swipe, pinch zoom, day strip) and the tablet sidebar overlay are gone and have no replacement.
+The layout follows the calendar's own width, not the window. Below 40rem it shows the phone layout:
+
+- A large title, a day strip and swipe between days.
+- Pinch, or the S, M and L control, to change the hour height.
+- Long press an event to pick it up. Near the top or bottom edge the timeline scrolls.
+- A tab bar for Day, Month, Agenda and plugin views. Week and Year show as Day.
+- With `onSelectSlot` or `onEventCreate`, an add button that opens the editor.
+- The editor and the +N list open as drawers.
+- On a short landscape screen it shows 5 days.
 
 <CalendarDemo id="calendar-views" canResize startWidth="phone" />
 
-The preview follows your window, not its frame. Drawers show when the window itself is phone sized.
+The phone frame drives the layout, so the preview shows what a phone shows.
 
 ## Turn on what you need
 
@@ -61,10 +79,10 @@ async function saveChange({ event, previous }: CalendarEventChange) {
 
 ## Fetch the visible range
 
-`onRangeChange` fires on mount and on every move or view change with `{ start, end, startStr, endStr, view, timeZone }`. Use `startStr` and `endStr` as the fetch key. On the server, `getVisibleRange` gives the same range for the first fetch.
+`onRangeChange` fires on mount and on every move or view change with `{ start, end, startStr, endStr, view, timeZone }`. Use `startStr` and `endStr` as the fetch key. In Day view the range is the whole week, so the day strip and a phone's landscape days have their events. On the server, `getVisibleRange` gives the same range for the first fetch. Import it from `@cutecode/calendar/calendar/visible-range`, which has no client code, so a server component can call it. Client code can also import it from `@cutecode/calendar/calendar`.
 
 ```ts
-import { getVisibleRange } from "@cutecode/calendar/calendar";
+import { getVisibleRange } from "@cutecode/calendar/calendar/visible-range";
 
 const range = getVisibleRange({ date: "2026-11-23", view: ViewKind.Week, timeZone: "America/Los_Angeles" });
 ```

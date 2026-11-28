@@ -139,7 +139,6 @@ const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
     { file: `${dataExamples}/live/nextjs/page-example.tsx`, title: "data-examples/live/nextjs/page-example.tsx" },
     { file: `${dataExamples}/live/nextjs/calendar.tsx`, title: "data-examples/live/nextjs/calendar.tsx" },
     { file: `${dataExamples}/live/nextjs/actions.ts`, title: "data-examples/live/nextjs/actions.ts" },
-    { file: `${dataExamples}/live/nextjs/visible-range.ts`, title: "data-examples/live/nextjs/visible-range.ts" },
   ],
   [SourceExampleId.DataTanstack]: [
     { file: `${dataExamples}/code-only/tanstack-query.tsx`, title: "data-examples/code-only/tanstack-query.tsx" },

@@ -2,13 +2,18 @@
 
 import { resolveSettings } from "../../locale";
 import { useMinuteClock } from "../../parts/now-line/clock";
-import type { QuickEventControl } from "../../parts/quick-event/use-session";
+import type { CalendarViewProps } from "../../parts/time-grid/props";
 import { newEventRange } from "./layout";
-import type { PhoneViewProps } from "./props";
 
-export function usePhoneAddEvent(phone: PhoneViewProps, quickEvent: QuickEventControl) {
+export type AddEvent = (anchor: HTMLElement) => void;
+
+export function usePhoneAddEvent(phone: CalendarViewProps): AddEvent | undefined {
   const now = useMinuteClock();
+  const { onSlotCreate } = phone.actions;
+  if (onSlotCreate === undefined) {
+    return undefined;
+  }
   const settings = resolveSettings(phone.options);
   return (anchor: HTMLElement) =>
-    quickEvent.openNew({ ...newEventRange(phone.navigation.date, settings, now, phone.options.step), allDay: false }, anchor);
+    onSlotCreate({ ...newEventRange(phone.navigation.date, settings, now, phone.options.step), allDay: false }, anchor);
 }

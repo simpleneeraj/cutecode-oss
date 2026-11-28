@@ -5,7 +5,7 @@ import { Suspense, use, useMemo } from "react";
 
 import { visibleRangeOf } from "../calendar/get-visible-range";
 import type { CalendarEventChange, CalendarEventData, CalendarEventInput, CalendarInput, VisibleRange } from "../calendar/props";
-import { todayIn } from "../calendar/settings";
+import { todayIn } from "../calendar/system-settings";
 import { CalendarToolbar } from "../parts/calendar-toolbar";
 import { rangeHeading } from "../parts/calendar-toolbar/heading";
 import type { CalendarStatus } from "../parts/state/status";

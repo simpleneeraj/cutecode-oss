@@ -314,7 +314,78 @@
   {
     "name": "calendar",
     "path": "src/calendar/index.tsx",
-    "limit": "99 kB",
+    "limit": "111.4 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "calendar-first-load",
+    "path": "src/calendar/index.tsx",
+    "limit": "83.4 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*",
+      "../views/agenda",
+      "../views/day",
+      "../views/phone"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "calendar-day",
+    "path": "src/views/day/index.tsx",
+    "limit": "70.8 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "calendar-phone",
+    "path": "src/views/phone/index.tsx",
+    "limit": "89.3 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "calendar-visible-range",
+    "path": "src/calendar/get-visible-range.ts",
+    "limit": "6.1 kB",
     "ignore": [
       "react",
       "react-dom",

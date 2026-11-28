@@ -13,7 +13,7 @@ import type { ViewKey } from "../../plugins/view-key";
 import type { ViewKind } from "../../types";
 import type { ToolbarHeading } from "./heading";
 import { calendarToolbarStyles } from "./style";
-import { isViewKind, stepLabelsOf, toolbarCopy, viewOptions } from "./view-options";
+import { selectViewChoice, stepLabelsOf, toolbarCopy, viewChoicesOf } from "./view-options";
 
 export type ToolbarSteps = {
   onPrevious: () => void;
@@ -35,18 +35,8 @@ const styles = calendarToolbarStyles();
 
 function ViewToggle({ view, onViewChange, views }: ViewToggleProps) {
   const runtime = use(PluginRuntimeContext);
-  const builtIn = viewOptions.filter((option) => views.includes(option.view));
-  const options = [...builtIn.map((option) => ({ ...option, key: option.view })), ...runtime.views];
-  const selectView = (values: unknown[]) => {
-    const [next] = values;
-    const plugin = runtime.views.find((option) => option.key === next);
-    if (isViewKind(next)) {
-      onViewChange(next);
-    }
-    if (plugin !== undefined) {
-      runtime.onPluginView(plugin.key);
-    }
-  };
+  const options = viewChoicesOf(views, runtime);
+  const selectView = ([next]: unknown[]) => selectViewChoice(next, onViewChange, runtime);
 
   return (
     <ToggleGroup aria-label={toolbarCopy.viewGroup} onValueChange={selectView} value={[view]}>

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 
 import { toPlainDate } from "../calendar/normalize-event";
 import type { CalendarEventData, CalendarEventOccurrence, CalendarProps } from "../calendar/props";
-import { systemSettings, todayIn, weekdayOfIndex } from "../calendar/settings";
+import { systemSettings, todayIn, weekdayOfIndex } from "../calendar/system-settings";
 import { useControllableState } from "../calendar/use-controllable-state";
 import { platformOf } from "../keyboard/shortcuts";
 import { resolveSettings } from "../locale";

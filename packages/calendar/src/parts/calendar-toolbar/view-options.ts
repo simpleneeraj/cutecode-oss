@@ -5,6 +5,8 @@ import { Grid3x3Icon } from "@solar-icons/react/linear/grid-3x3";
 import { ListIcon } from "@solar-icons/react/linear/list";
 import type { Icon } from "@solar-icons/react/lib/types";
 
+import type { PluginRuntime } from "../../plugins/runtime-context";
+import type { ViewKey } from "../../plugins/view-key";
 import { ViewKind } from "../../types";
 
 export type ViewOption = {
@@ -20,6 +22,12 @@ export const viewOptions: ViewOption[] = [
   { view: ViewKind.Year, label: "Year", icon: Grid3x3Icon },
   { view: ViewKind.Agenda, label: "Agenda", icon: ListIcon },
 ];
+
+export type ViewChoice = {
+  key: ViewKey;
+  label: string;
+  icon: Icon;
+};
 
 export const allViews = viewOptions.map((option) => option.view);
 
@@ -49,4 +57,24 @@ export function isViewKind(value: unknown): value is ViewKind {
 
 export function stepLabelsOf(view: string): StepLabels {
   return isViewKind(view) ? stepLabels[view] : pluginStepLabels;
+}
+
+export function viewChoicesOf(views: ViewKind[], runtime: Pick<PluginRuntime, "views">): ViewChoice[] {
+  const builtIn = viewOptions.filter((option) => views.includes(option.view));
+  return [...builtIn.map(({ view, label, icon }) => ({ key: view, label, icon })), ...runtime.views];
+}
+
+export function selectViewChoice(
+  key: unknown,
+  onViewChange: (view: ViewKind) => void,
+  runtime: Pick<PluginRuntime, "views" | "onPluginView">,
+) {
+  if (isViewKind(key)) {
+    onViewChange(key);
+    return;
+  }
+  const plugin = runtime.views.find((option) => option.key === key);
+  if (plugin !== undefined) {
+    runtime.onPluginView(plugin.key);
+  }
 }

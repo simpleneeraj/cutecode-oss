@@ -3,9 +3,11 @@
 import { Button } from "@cutecode/ui/components/button";
 import { AltArrowLeftIcon } from "@solar-icons/react/linear/alt-arrow-left";
 import { AltArrowRightIcon } from "@solar-icons/react/linear/alt-arrow-right";
+import { use } from "react";
 
 import { useMinuteClock } from "../../parts/now-line/clock";
 import { NavigationSource } from "../../parts/time-grid/use-grid-navigation";
+import { PluginRuntimeContext } from "../../plugins/runtime-context";
 import type { TimeGridViewState } from "../../parts/time-grid/use-time-grid-view";
 import { navigate } from "../../range";
 import { ViewKind, type PlainDate } from "../../types";
@@ -31,6 +33,7 @@ const styles = phoneStyles();
 
 function PhoneHeader({ view, date, zoom }: PhoneHeaderProps) {
   const now = useMinuteClock();
+  const runtime = use(PluginRuntimeContext);
   const { model, navigation } = view;
   const stepWeek = (step: number) => navigation.goTo(navigate(ViewKind.Week, date, step), NavigationSource.Pointer);
 
@@ -45,6 +48,7 @@ function PhoneHeader({ view, date, zoom }: PhoneHeaderProps) {
           {headerCopy.today}
         </Button>
       </div>
+      {runtime.renderToolbar()}
       <div className={styles.controls()}>
         <Button aria-label={headerCopy.previousWeek} onClick={() => stepWeek(-1)} size="icon" variant="ghost">
           <AltArrowLeftIcon aria-hidden="true" className={styles.arrow()} />

@@ -9,8 +9,8 @@ description: Load events for the visible range, save changes, and let a failed s
 
 | Prop | What it does |
 |---|---|
-| `onRangeChange(range)` | Fires on mount and on every navigation. `range` has `start`, `end` (dates), `startStr`, `endStr` (ISO text), `view` and `timeZone`. Use `startStr` and `endStr` in your cache key. |
-| `getVisibleRange(input)` | Works out the same range before the calendar mounts, from `date`, `view`, `timeZone`, `locale` and `weekStartsOn`. Use it for a first fetch. |
+| `onRangeChange(range)` | Fires on mount and on every navigation. `range` has `start`, `end` (dates), `startStr`, `endStr` (ISO text), `view` and `timeZone`. Use `startStr` and `endStr` in your cache key. In Day view the range is the whole week. |
+| `getVisibleRange(input)` | Works out the same range before the calendar mounts, from `date`, `view`, `timeZone`, `locale` and `weekStartsOn`. Use it for a first fetch. In a server component, import it from `@cutecode/calendar/calendar/visible-range`. |
 | `onEventChange(change)` | Fires after a drag, a resize or an edit. Return a Promise. While it is pending the calendar shows the change; if it rejects, the change is undone. |
 | `onEventCreate(event)` | Fires when someone adds an event. Return a Promise and the new event shows at once; it goes away when your `events` change. |
 | `onEventDelete(deletion)` | Fires when someone deletes an event. It returns nothing, so the calendar does not keep deletes on screen for you. Each page shows how its library does it. |

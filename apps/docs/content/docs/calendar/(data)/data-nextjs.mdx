@@ -13,7 +13,7 @@ The card renders client components only, so it cannot hold a server component. T
 
 The server and the browser must agree on the range, so the example pins `timeZone`, `locale` and `weekStartsOn`. In your app, read the user's zone from their profile.
 
-`getVisibleRange` comes from a client entry today, so a server component cannot call it. `visible-range.ts` builds the same range from the `range`, `locale` and `time` entries.
+In a server component, import `getVisibleRange` from `@cutecode/calendar/calendar/visible-range`. That entry has no client code, so the server can call it. Client components can keep importing it from `@cutecode/calendar/calendar`.
 
 ## Saving with server actions
 

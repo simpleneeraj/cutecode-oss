@@ -1,13 +1,16 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { use, useSyncExternalStore } from "react";
+
+import { CalendarLayout } from "./layout";
+import { CalendarLayoutContext } from "./layout-context";
 
 type MediaStore = {
   subscribe: (onChange: () => void) => () => void;
   read: () => boolean;
 };
 
-const viewportQueries = {
+export const viewportQueries = {
   phone: "(max-width: 767px), (orientation: landscape) and (max-height: 500px)",
   phoneLandscape: "(orientation: landscape) and (max-height: 500px)",
 };
@@ -32,7 +35,13 @@ function readServerMatch() {
 }
 
 export function useIsPhone() {
-  return useSyncExternalStore(phoneStore.subscribe, phoneStore.read, readServerMatch);
+  const layout = use(CalendarLayoutContext);
+  const isWindowPhone = useSyncExternalStore(phoneStore.subscribe, phoneStore.read, readServerMatch);
+  const isInsideCalendar = layout !== null;
+  if (!isInsideCalendar) {
+    return isWindowPhone;
+  }
+  return layout === CalendarLayout.Phone;
 }
 
 export function useIsPhoneLandscape() {

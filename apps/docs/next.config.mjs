@@ -9,7 +9,7 @@ const movedCalendarPages = {
   "time-zones": "time-zones-plugin",
   recurring: "repeat-rules",
   week: "calendar#views",
-  day: "calendar#views",
+  day: "calendar#day",
   month: "calendar#views",
   agenda: "calendar#views",
   sidebar: "calendar#views",

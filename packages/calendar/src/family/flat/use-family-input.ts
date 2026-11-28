@@ -4,7 +4,8 @@ import { useMemo } from "react";
 
 import { plainDateOrUndefined, toIsoString, toPlainDate } from "../../calendar/normalize-event";
 import type { DateInput } from "../../calendar/props";
-import { familyOptionsOf, todayIn, useZoneSettings } from "../../calendar/settings";
+import { familyOptionsOf, useZoneSettings } from "../../calendar/settings";
+import { todayIn } from "../../calendar/system-settings";
 import { useControllableState } from "../../calendar/use-controllable-state";
 import type { FamilyOptions } from "../../parts/family-options/use-family-settings";
 import type { PlainDate } from "../../types";
