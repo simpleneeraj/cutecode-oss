@@ -13,6 +13,7 @@ import { icsVariants } from "@cutecode/calendar/plugins/ics/example-variants";
 import { heatVariants } from "@cutecode/calendar-pro/plugins/heat/example-variants";
 import { timeZonesVariants } from "@cutecode/calendar-pro/plugins/time-zones/example-variants";
 
+import { dataVariants } from "../data-examples/live/example-variants";
 import { weatherVariants } from "../plugin-examples/weather/example-variants";
 
 import { ExampleId } from "./example-id";
@@ -47,6 +48,9 @@ const exampleVariants: Partial<Record<ExampleId, ExampleVariant[]>> = {
   [ExampleId.PluginIcs]: icsVariants,
   [ExampleId.PluginTimeZones]: timeZonesVariants,
   [ExampleId.PluginWeather]: weatherVariants,
+  [ExampleId.DataSwr]: dataVariants,
+  [ExampleId.DataFetch]: dataVariants,
+  [ExampleId.DataNextjs]: dataVariants,
 };
 
 export function variantsOf(id: ExampleId): ExampleVariant[] {

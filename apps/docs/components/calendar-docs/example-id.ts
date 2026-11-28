@@ -30,6 +30,18 @@ export enum ExampleId {
   PluginIcs = "plugin-ics",
   PluginHolidays = "plugin-holidays",
   PluginWeather = "plugin-weather",
+  DataSwr = "data-swr",
+  DataFetch = "data-fetch",
+  DataNextjs = "data-nextjs",
+}
+
+export enum SourceExampleId {
+  DataTanstack = "data-tanstack-query",
+  DataReactRouter = "data-react-router",
+  DataTrpc = "data-trpc",
+  DataConvex = "data-convex",
+  DataSupabase = "data-supabase",
+  DataGoogle = "data-google-calendar",
 }
 
 export enum FrameWidth {

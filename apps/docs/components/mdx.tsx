@@ -3,7 +3,7 @@ import defaultMdxComponents from "fumadocs-ui/mdx";
 import * as TabsComponents from "fumadocs-ui/components/tabs";
 import type { ComponentProps } from "react";
 import type { MDXComponents } from "mdx/types";
-import { CalendarDemo } from "@/components/calendar-docs/demo";
+import { CalendarDemo, ExampleSource } from "@/components/calendar-docs/demo";
 import { Callout } from "@/components/docs-mdx/callout";
 import { DocsCodeBlock } from "@/components/docs-mdx/code-block";
 import { DocsHeading } from "@/components/docs-mdx/heading";
@@ -34,6 +34,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ...TabsComponents,
     Callout,
     CalendarDemo,
+    ExampleSource,
     ProBadge,
     pre: DocsCodeBlock,
     ...headings,

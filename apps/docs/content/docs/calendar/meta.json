@@ -1,5 +1,5 @@
 {
   "title": "Calendar",
   "defaultOpen": true,
-  "pages": ["index", "calendar", "migration", "(parts)", "(family)", "(plugins)"]
+  "pages": ["index", "calendar", "migration", "(parts)", "(family)", "(plugins)", "(data)"]
 }

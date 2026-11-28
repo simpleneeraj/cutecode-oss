@@ -1,0 +1,15 @@
+---
+title: ICS feed
+description: Show a read only iCalendar feed for the visible range with the ics plugin.
+---
+
+<CalendarDemo id="plugin-ics" canResize />
+
+Switch the card to Failed feed: a toast says the feed could not load, and your own events stay.
+
+The `ics` plugin from `@cutecode/calendar/plugins/ics` fetches the feed for each visible range through the calendar's SWR source runtime and keeps recent ranges. The [ICS feed plugin page](/docs/calendar/ics-feed) lists its settings.
+
+- The feed server must allow your origin (CORS). If it does not, proxy the feed through your own route handler and point `url` at that.
+- Feed events are read only. Your own events still use `onEventChange` and the other handlers.
+
+The Sample and Empty feeds are built into the page. Failed points at a file this site does not have.

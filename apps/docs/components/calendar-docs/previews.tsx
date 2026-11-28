@@ -17,6 +17,7 @@ import { timeZonesVariants } from "@cutecode/calendar-pro/plugins/time-zones/exa
 import dynamic from "next/dynamic";
 import type { ComponentType, ReactNode } from "react";
 
+import { dataVariants } from "../data-examples/live/example-variants";
 import { weatherVariants } from "../plugin-examples/weather/example-variants";
 import { ExampleId } from "./example-id";
 import { calendarDocsStyles } from "./style";
@@ -90,6 +91,9 @@ export const examplePreviews: Record<ExampleId, ComponentType<ExampleProps>> = {
   [ExampleId.PluginIcs]: loadVariantExample(() => import("@cutecode/calendar/plugins/ics/example").then((m) => m.IcsExample), icsVariants),
   [ExampleId.PluginHolidays]: loadVariantExample(() => import("@cutecode/calendar/plugins/holidays/example").then((m) => m.HolidaysExample), holidaysVariants),
   [ExampleId.PluginWeather]: loadVariantExample(() => import("../plugin-examples/weather/example").then((m) => m.WeatherExample), weatherVariants),
+  [ExampleId.DataSwr]: loadVariantExample(() => import("../data-examples/live/swr").then((m) => m.SwrCalendarExample), dataVariants),
+  [ExampleId.DataFetch]: loadVariantExample(() => import("../data-examples/live/fetch").then((m) => m.FetchCalendarExample), dataVariants),
+  [ExampleId.DataNextjs]: loadVariantExample(() => import("../data-examples/live/nextjs/calendar").then((m) => m.NextjsCalendarExample), dataVariants),
 };
 
 type ExamplePreviewProps = {

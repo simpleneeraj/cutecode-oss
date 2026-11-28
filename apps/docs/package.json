@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --port 3001",
     "build": "next build",
-    "typecheck": "next typegen && node ../../node_modules/typescript-7/bin/tsc --noEmit",
+    "typecheck": "next typegen && node ../../node_modules/typescript-7/bin/tsc --noEmit && node ../../node_modules/typescript-7/bin/tsc --noEmit -p components/data-examples/tsconfig.json",
     "lint": "eslint .",
     "postinstall": "fumadocs-mdx"
   },
@@ -22,6 +22,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shiki": "^4.6.0",
+    "swr": "^2.5.1",
     "tailwind-variants": "4.0.2"
   },
   "devDependencies": {

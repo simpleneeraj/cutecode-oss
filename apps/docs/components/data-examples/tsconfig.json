@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "incremental": false,
+    "plugins": [],
+    "paths": {
+      "@/*": ["../../*"],
+      "collections/*": ["../../.source/*"],
+      "@cutecode/ui/*": ["../../../../packages/ui/src/*"],
+      "@tanstack/react-query": ["./stubs/tanstack-react-query.ts"],
+      "react-router": ["./stubs/react-router.ts"],
+      "@trpc/server": ["./stubs/trpc-server.ts"],
+      "@trpc/tanstack-react-query": ["./stubs/trpc-tanstack-react-query.ts"],
+      "convex/react": ["./stubs/convex-react.ts"],
+      "convex/server": ["./stubs/convex-server.ts"],
+      "@supabase/supabase-js": ["./stubs/supabase-js.ts"]
+    }
+  },
+  "include": ["../../next-env.d.ts", "code-only/**/*.ts", "code-only/**/*.tsx", "stubs/**/*.ts"],
+  "exclude": []
+}

@@ -6,7 +6,7 @@ import { Fragment } from "react";
 
 import { DocsCodeBlock } from "@/components/docs-mdx/code-block";
 
-import { ExampleId, type FrameWidth } from "./example-id";
+import { ExampleId, SourceExampleId, type FrameWidth } from "./example-id";
 import { PreviewCard } from "./preview-card";
 
 type CalendarDemoProps = {
@@ -15,12 +15,20 @@ type CalendarDemoProps = {
   startWidth?: FrameWidth;
 };
 
-type ExampleSource = {
+type SourceFile = {
   file: string;
   title: string;
 };
 
-const exampleSources: Record<ExampleId, ExampleSource[]> = {
+type ExampleSourceProps = {
+  id: SourceExampleId;
+};
+
+const dataExamples = "../apps/docs/components/data-examples";
+
+const eventsClientSource = { file: `${dataExamples}/live/events-client.ts`, title: "data-examples/live/events-client.ts" };
+
+const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
   [ExampleId.Calendar]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
   [ExampleId.CalendarControlled]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
   [ExampleId.CalendarViews]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
@@ -125,11 +133,39 @@ const exampleSources: Record<ExampleId, ExampleSource[]> = {
     { file: "../apps/docs/components/plugin-examples/weather/badge.tsx", title: "weather/badge.tsx" },
     { file: "../apps/docs/components/plugin-examples/weather/example.tsx", title: "weather/example.tsx" },
   ],
+  [ExampleId.DataSwr]: [{ file: `${dataExamples}/live/swr.tsx`, title: "data-examples/live/swr.tsx" }, eventsClientSource],
+  [ExampleId.DataFetch]: [{ file: `${dataExamples}/live/fetch.tsx`, title: "data-examples/live/fetch.tsx" }, eventsClientSource],
+  [ExampleId.DataNextjs]: [
+    { file: `${dataExamples}/live/nextjs/page-example.tsx`, title: "data-examples/live/nextjs/page-example.tsx" },
+    { file: `${dataExamples}/live/nextjs/calendar.tsx`, title: "data-examples/live/nextjs/calendar.tsx" },
+    { file: `${dataExamples}/live/nextjs/actions.ts`, title: "data-examples/live/nextjs/actions.ts" },
+    { file: `${dataExamples}/live/nextjs/visible-range.ts`, title: "data-examples/live/nextjs/visible-range.ts" },
+  ],
+  [SourceExampleId.DataTanstack]: [
+    { file: `${dataExamples}/code-only/tanstack-query.tsx`, title: "data-examples/code-only/tanstack-query.tsx" },
+    eventsClientSource,
+  ],
+  [SourceExampleId.DataReactRouter]: [
+    { file: `${dataExamples}/code-only/react-router/route.tsx`, title: "data-examples/code-only/react-router/route.tsx" },
+    eventsClientSource,
+  ],
+  [SourceExampleId.DataTrpc]: [
+    { file: `${dataExamples}/code-only/trpc/router.ts`, title: "data-examples/code-only/trpc/router.ts" },
+    { file: `${dataExamples}/code-only/trpc/calendar.tsx`, title: "data-examples/code-only/trpc/calendar.tsx" },
+  ],
+  [SourceExampleId.DataConvex]: [
+    { file: `${dataExamples}/code-only/convex/calendar.tsx`, title: "data-examples/code-only/convex/calendar.tsx" },
+    { file: `${dataExamples}/code-only/convex/generated-api.ts`, title: "data-examples/code-only/convex/generated-api.ts" },
+  ],
+  [SourceExampleId.DataSupabase]: [{ file: `${dataExamples}/code-only/supabase.tsx`, title: "data-examples/code-only/supabase.tsx" }],
+  [SourceExampleId.DataGoogle]: [
+    { file: `${dataExamples}/code-only/google-calendar.tsx`, title: "data-examples/code-only/google-calendar.tsx" },
+  ],
 };
 
 const packagesRoot = path.join(process.cwd(), "../../packages");
 
-async function renderSource({ file, title }: ExampleSource) {
+async function renderSource({ file, title }: SourceFile) {
   const code = await readFile(path.join(packagesRoot, file), "utf8");
   const block = await highlight(code.trimEnd(), {
     lang: "tsx",
@@ -145,4 +181,8 @@ export async function CalendarDemo({ id, canResize, startWidth }: CalendarDemoPr
   const blocks = await Promise.all(exampleSources[id].map(renderSource));
 
   return <PreviewCard canResize={canResize} code={blocks} id={id} startWidth={startWidth} />;
+}
+
+export async function ExampleSource({ id }: ExampleSourceProps) {
+  return Promise.all(exampleSources[id].map(renderSource));
 }

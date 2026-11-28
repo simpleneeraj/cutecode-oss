@@ -1,0 +1,26 @@
+---
+title: SWR
+description: Fetch the visible range with SWR and let a failed save undo itself.
+---
+
+<CalendarDemo id="data-swr" canResize />
+
+Drag an event, then switch the card to Server fails and drag again: the event moves, the save fails, and it goes back.
+
+## Install
+
+```bash
+npm install swr
+```
+
+## How it works
+
+- **Range key.** `onRangeChange` stores the range, and the SWR key is `["events", range.startStr, range.endStr]`. `keepPreviousData` keeps the last list instead of an empty one while the next range loads.
+- **Loading.** Pass `isLoading` to `loading`. It is true for a range SWR has not loaded yet, so a week you saw before shows at once from the cache.
+- **Moves and edits.** `onEventChange` returns a Promise: it saves, then calls `mutate()` to refetch. `<Calendar>` already shows the change while the Promise is pending, so SWR does not need `optimisticData` here. If the save rejects, the calendar undoes the change.
+- **Adds.** `onEventCreate` works the same way. The new event shows at once and is replaced by the saved one when the refetch lands.
+- **Deletes.** `onEventDelete` returns nothing, so SWR keeps the delete on screen with `optimisticData` and puts the event back with `rollbackOnError` if the server fails.
+
+The `events-client.ts` helpers throw when the server does not answer with a 2xx status. That throw is what makes the save reject.
+
+Demo data lives in server memory and resets on deploy or cold start.

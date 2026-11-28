@@ -1,0 +1,17 @@
+{
+  "title": "Data fetching",
+  "defaultOpen": true,
+  "pages": [
+    "data-fetching",
+    "data-swr",
+    "data-nextjs",
+    "data-plain-fetch",
+    "data-tanstack-query",
+    "data-react-router",
+    "data-trpc",
+    "data-convex",
+    "data-supabase",
+    "data-ics",
+    "data-google-calendar"
+  ]
+}
