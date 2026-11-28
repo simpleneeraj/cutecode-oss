@@ -4,7 +4,7 @@ import { readStyleSettings, styleSettingsCookie } from "@cutecode/ui/provider";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import { cookies } from "next/headers";
 import type { ReactNode } from "react";
-import { fontPairingCss } from "@/lib/fonts";
+import { codeFontClass, fontPairingCss } from "@/lib/fonts";
 
 type RootLayoutProps = {
   children: ReactNode;
@@ -27,7 +27,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
           {fontPairingCss}
         </style>
       </head>
-      <body className="flex min-h-dvh flex-col">
+      <body className={`flex min-h-dvh flex-col ${codeFontClass}`}>
         <RootProvider>{children}</RootProvider>
       </body>
     </html>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Kbd, KbdGroup } from "@cutecode/ui/components/kbd";
 import { MagnifierIcon } from "@solar-icons/react/linear/magnifier";
 import { useSearchContext } from "fumadocs-ui/contexts/search";
 import type { FullSearchTriggerProps } from "fumadocs-ui/layouts/shared/slots/search-trigger";
@@ -19,13 +20,11 @@ export function SearchField({ hideIfDisabled }: FullSearchTriggerProps) {
     <button className={styles.searchField()} data-search-full="" onClick={() => setOpenSearch(true)} type="button">
       <MagnifierIcon aria-hidden="true" className={styles.searchIcon()} />
       <span className={styles.searchLabel()}>Search docs</span>
-      <span aria-hidden="true" className={styles.searchKeys()}>
+      <KbdGroup aria-hidden="true">
         {hotKey.map((key, index) => (
-          <kbd className={styles.searchKey()} key={index}>
-            {key.display}
-          </kbd>
+          <Kbd key={index}>{key.display}</Kbd>
         ))}
-      </span>
+      </KbdGroup>
     </button>
   );
 }

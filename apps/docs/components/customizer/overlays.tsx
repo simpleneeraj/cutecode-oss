@@ -19,7 +19,7 @@ import {
   SheetTitle,
 } from "@cutecode/ui/components/sheet";
 import { useStyleSettings } from "@cutecode/ui/provider/use-style-settings";
-import { Fragment, type RefObject } from "react";
+import { Fragment } from "react";
 
 import { CustomizerActions } from "./actions";
 import { CustomizerOverlay, customizer } from "./constants";
@@ -28,13 +28,13 @@ import { customizerStyles } from "./style";
 
 type CustomizerOverlaysProps = {
   overlay: CustomizerOverlay;
-  triggerRef: RefObject<HTMLButtonElement | null>;
+  returnFocus: (closeType: string) => HTMLElement | null | false;
   onClose: () => void;
 };
 
 const styles = customizerStyles();
 
-export function CustomizerOverlays({ overlay, triggerRef, onClose }: CustomizerOverlaysProps) {
+export function CustomizerOverlays({ overlay, returnFocus, onClose }: CustomizerOverlaysProps) {
   const { settings, updateStyleSettings } = useStyleSettings();
   const controls = <CustomizerControls onSettingsChange={updateStyleSettings} settings={settings} />;
   const actions = <CustomizerActions onNavigate={onClose} />;
@@ -49,7 +49,7 @@ export function CustomizerOverlays({ overlay, triggerRef, onClose }: CustomizerO
   return (
     <Fragment>
       <Sheet onOpenChange={changeOpen} open={overlay === CustomizerOverlay.Sheet}>
-        <SheetPopup finalFocus={triggerRef} side="right">
+        <SheetPopup finalFocus={returnFocus} side="right">
           <SheetHeader>
             <SheetTitle>{customizer.title}</SheetTitle>
             <SheetDescription>{customizer.description}</SheetDescription>
@@ -59,7 +59,7 @@ export function CustomizerOverlays({ overlay, triggerRef, onClose }: CustomizerO
         </SheetPopup>
       </Sheet>
       <Drawer onOpenChange={changeOpen} open={overlay === CustomizerOverlay.Drawer}>
-        <DrawerPopup finalFocus={triggerRef}>
+        <DrawerPopup finalFocus={returnFocus}>
           <DrawerHeader>
             <DrawerTitle>{customizer.title}</DrawerTitle>
             <DrawerDescription>{customizer.description}</DrawerDescription>

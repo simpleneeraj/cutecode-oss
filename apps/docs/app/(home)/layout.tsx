@@ -1,6 +1,7 @@
 import { HomeLayout } from "fumadocs-ui/layouts/home";
 import type { ReactNode } from "react";
 
+import { Customizer } from "@/components/customizer";
 import { HomeTabBar } from "@/components/home/home-tab-bar";
 import { SiteHeader } from "@/components/site-header";
 import { homeLinks } from "@/components/site-header/navigation";
@@ -15,11 +16,13 @@ type HomeRootLayoutProps = {
 const styles = homeLayoutStyles();
 
 export default function HomeRootLayout({ children }: HomeRootLayoutProps) {
-  const options = baseOptions();
-  const customLinks = options.links?.filter((link) => link.type === "custom") ?? [];
-
   return (
-    <HomeLayout {...options} className={styles.root()} links={[...homeLinks, ...customLinks]} slots={{ header: SiteHeader }}>
+    <HomeLayout
+      {...baseOptions()}
+      className={styles.root()}
+      links={[...homeLinks, { type: "custom", children: <Customizer /> }]}
+      slots={{ header: SiteHeader }}
+    >
       {children}
       <div className={styles.dock()}>
         <HomeTabBar />

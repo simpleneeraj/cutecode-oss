@@ -1,13 +1,15 @@
-import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
-import { Customizer } from "@/components/customizer";
+import type { BaseLayoutProps, LinkItemType } from "fumadocs-ui/layouts/shared";
+import { PaintRollerIcon } from "@solar-icons/react/linear/paint-roller";
+import { SidebarCustomizer } from "@/components/customizer/sidebar-trigger";
 
 export function baseOptions(): BaseLayoutProps {
   return {
-    links: [
-      { text: "Themes", url: "/themes" },
-      { type: "custom", children: <Customizer /> },
-    ],
     nav: { title: "CuteUI" },
     themeSwitch: { enabled: false },
   };
 }
+
+export const docsLinks: LinkItemType[] = [
+  { text: "Themes", url: "/themes", icon: <PaintRollerIcon aria-hidden="true" /> },
+  { type: "custom", children: <SidebarCustomizer /> },
+];

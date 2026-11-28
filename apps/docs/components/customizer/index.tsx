@@ -2,28 +2,22 @@
 
 import { Button } from "@cutecode/ui/components/button";
 import { PaletteIcon } from "@solar-icons/react/linear/palette";
-import { Fragment, useRef, useState } from "react";
+import { Fragment } from "react";
 
-import { CustomizerOverlay } from "./constants";
+import { customizer } from "./constants";
 import { CustomizerOverlays } from "./overlays";
 import { customizerStyles } from "./style";
-import { useIsPhone } from "./use-is-phone";
+import { useCustomizerOverlay } from "./use-customizer-overlay";
 
 const styles = customizerStyles();
 
 export function Customizer() {
-  const [overlay, setOverlay] = useState(CustomizerOverlay.Closed);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const isPhone = useIsPhone();
-
-  function openCustomizer() {
-    setOverlay(isPhone ? CustomizerOverlay.Drawer : CustomizerOverlay.Sheet);
-  }
+  const { overlay, isOpen, triggerRef, openCustomizer, closeCustomizer, returnFocus } = useCustomizerOverlay();
 
   return (
     <Fragment>
       <Button
-        aria-expanded={overlay !== CustomizerOverlay.Closed}
+        aria-expanded={isOpen}
         aria-haspopup="dialog"
         onClick={openCustomizer}
         ref={triggerRef}
@@ -31,13 +25,9 @@ export function Customizer() {
         variant="gray"
       >
         <PaletteIcon aria-hidden="true" />
-        <span className={styles.triggerLabel()}>Customize</span>
+        <span className={styles.triggerLabel()}>{customizer.title}</span>
       </Button>
-      <CustomizerOverlays
-        onClose={() => setOverlay(CustomizerOverlay.Closed)}
-        overlay={overlay}
-        triggerRef={triggerRef}
-      />
+      <CustomizerOverlays onClose={closeCustomizer} overlay={overlay} returnFocus={returnFocus} />
     </Fragment>
   );
 }

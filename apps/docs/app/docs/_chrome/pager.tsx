@@ -1,5 +1,7 @@
 "use client";
 
+import { AltArrowLeftIcon } from "@solar-icons/react/linear/alt-arrow-left";
+import { AltArrowRightIcon } from "@solar-icons/react/linear/alt-arrow-right";
 import { usePathname } from "fumadocs-core/framework";
 import Link from "fumadocs-core/link";
 import type { Item } from "fumadocs-core/page-tree";
@@ -29,13 +31,19 @@ export function DocsPager() {
     <nav aria-label="Pages" className={styles.pager()}>
       {previous ? (
         <Link className={styles.pagerCard()} href={previous.url}>
-          <span className={styles.pagerLabel()}>Previous</span>
+          <span className={styles.pagerLabel()}>
+            <AltArrowLeftIcon aria-hidden="true" className={styles.pagerIcon()} />
+            Previous
+          </span>
           <span className={styles.pagerTitle()}>{previous.name}</span>
         </Link>
       ) : null}
       {next ? (
         <Link className={styles.pagerCard({ className: styles.pagerNext() })} href={next.url}>
-          <span className={styles.pagerLabel()}>Next</span>
+          <span className={styles.pagerLabel()}>
+            Next
+            <AltArrowRightIcon aria-hidden="true" className={styles.pagerIcon()} />
+          </span>
           <span className={styles.pagerTitle()}>{next.name}</span>
         </Link>
       ) : null}

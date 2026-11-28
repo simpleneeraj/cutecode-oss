@@ -3,6 +3,7 @@
 @import "fumadocs-ui/css/preset.css";
 @import "@cutecode/ui/globals.css";
 @import "./docs-theme.css";
+@import "./device.css";
 @source "../../../packages/ui/src";
 @source "../../../packages/calendar/src";
 @source "../../../packages/calendar-pro/src";

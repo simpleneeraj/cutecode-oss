@@ -39,7 +39,7 @@ const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], prelo
 const outfit = Outfit({ subsets: ["latin"], preload: false });
 const dmSans = DM_Sans({ subsets: ["latin"], preload: false });
 const dmSerifDisplay = DM_Serif_Display({ subsets: ["latin"], weight: "400", preload: false });
-const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], preload: false });
+const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 const ibmPlexSans = IBM_Plex_Sans({ subsets: ["latin"], preload: false });
 const ibmPlexSerif = IBM_Plex_Serif({ subsets: ["latin"], weight: ["400", "600"], preload: false });
 
@@ -82,3 +82,5 @@ function renderPairingRule(pairing: FontPairing) {
 }
 
 export const fontPairingCss = Object.values(FontPairing).map(renderPairingRule).join("\n");
+
+export const codeFontClass = dmMono.variable;

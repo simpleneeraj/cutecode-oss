@@ -4,6 +4,8 @@ export const customizerStyles = tv(
   {
     slots: {
       triggerLabel: "max-sm:sr-only",
+      sidebarTrigger:
+        "press relative flex w-full cursor-pointer items-center text-start outline-none focus-visible:shadow-focus",
       controls: "flex min-w-0 flex-col gap-7",
       section: "flex min-w-0 flex-col gap-3",
       sectionTitle: "font-semibold text-foreground text-subheadline",
