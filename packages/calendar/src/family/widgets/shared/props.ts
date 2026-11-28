@@ -17,4 +17,5 @@ export enum WidgetSize {
   Medium = "medium",
   Notch = "notch",
   Large = "large",
+  Wide = "wide",
 }

@@ -1,16 +1,17 @@
-import { tv } from "tailwind-variants";
+import { tv } from "tailwind-variants/lite";
 
 import { WidgetSize } from "./props";
 
 export const widgetCardStyles = tv(
   {
-    base: "relative flex min-w-0 flex-col gap-2 rounded-3xl bg-card p-3.5 text-foreground shadow-raised edge",
+    base: "relative flex min-w-0 max-w-full flex-col gap-2 rounded-surface p-3.5 text-foreground shadow-raised edge",
     variants: {
       size: {
-        [WidgetSize.Small]: "size-42.5 overflow-hidden",
-        [WidgetSize.Medium]: "h-42.5 w-full overflow-hidden sm:w-91",
-        [WidgetSize.Notch]: "mt-6.5 h-42.5 w-full rounded-se-none sm:w-91",
-        [WidgetSize.Large]: "h-95.5 w-full overflow-hidden sm:w-91",
+        [WidgetSize.Small]: "glass aspect-square w-42.5 overflow-hidden",
+        [WidgetSize.Medium]: "glass h-42.5 w-91 overflow-hidden",
+        [WidgetSize.Notch]: "mt-6.5 h-42.5 w-91 rounded-se-none bg-card",
+        [WidgetSize.Large]: "glass h-95.5 w-91 overflow-hidden",
+        [WidgetSize.Wide]: "glass h-91 w-188 overflow-hidden",
       },
     },
   },
@@ -45,9 +46,9 @@ export const widgetPlaceholderStyles = tv(
   {
     slots: {
       root: "flex flex-1 flex-col gap-2",
-      label: "h-3 w-1/2 rounded-md bg-foreground/7",
-      number: "h-10 w-11 rounded-lg bg-foreground/7",
-      line: "h-7.5 w-full rounded-lg bg-foreground/7 last:w-4/5",
+      label: "h-3 w-1/2 rounded-chip bg-foreground/7",
+      number: "h-10 w-11 rounded-chip bg-foreground/7",
+      line: "h-7.5 w-full rounded-chip bg-foreground/7 last:w-4/5",
       spoken: "sr-only",
     },
   },

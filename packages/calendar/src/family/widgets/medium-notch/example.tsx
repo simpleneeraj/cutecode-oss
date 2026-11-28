@@ -1,10 +1,10 @@
 "use client";
 
-import { WidgetExample } from "../shared/example";
+import { WidgetExample, type WidgetVariantProps } from "../shared/example";
 import { MediumNotchWidget } from "./index";
 
-function MediumNotchWidgetExample() {
-  return <WidgetExample>{(props) => <MediumNotchWidget {...props} />}</WidgetExample>;
+function MediumNotchWidgetExample({ variant }: WidgetVariantProps) {
+  return <WidgetExample variant={variant}>{(props) => <MediumNotchWidget {...props} />}</WidgetExample>;
 }
 
 export { MediumNotchWidgetExample };

@@ -43,6 +43,7 @@ describe("widgetDay", () => {
     expect(day.status).toBe(DayStatus.Done);
     expect(day.upcoming).toEqual([]);
     expect(day.tomorrow?.event.id).toBe("standup");
+    expect(idsOf(day.tomorrowEvents)).toEqual(["standup"]);
   });
 
   it("is free on an empty day", () => {
@@ -68,6 +69,8 @@ describe("widget text", () => {
   it("leads with the place before the time range", () => {
     expect(placeWithRange(occurrence, settings)).toBe("Atlas, 10 – 11 AM");
     expect(placeWithRange(occurrenceOf(lunch), settings)).toBe("12 – 1 PM");
+    const call = occurrenceOf(makeEvent({ location: "https://meet.google.com/abc-defg-hij" }));
+    expect(placeWithRange(call, settings)).toBe("meet.google.com, 10 – 11 AM");
   });
 
   it("falls back to grey for an unknown calendar", () => {

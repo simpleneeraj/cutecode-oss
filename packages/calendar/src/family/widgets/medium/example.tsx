@@ -1,10 +1,10 @@
 "use client";
 
-import { WidgetExample } from "../shared/example";
+import { WidgetExample, type WidgetVariantProps } from "../shared/example";
 import { MediumWidget } from "./index";
 
-function MediumWidgetExample() {
-  return <WidgetExample>{(props) => <MediumWidget {...props} />}</WidgetExample>;
+function MediumWidgetExample({ variant }: WidgetVariantProps) {
+  return <WidgetExample variant={variant}>{(props) => <MediumWidget {...props} />}</WidgetExample>;
 }
 
 export { MediumWidgetExample };

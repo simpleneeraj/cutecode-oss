@@ -1,10 +1,10 @@
 "use client";
 
-import { WidgetExample } from "../shared/example";
+import { WidgetExample, type WidgetVariantProps } from "../shared/example";
 import { LargeWidget } from "./index";
 
-function LargeWidgetExample() {
-  return <WidgetExample>{(props) => <LargeWidget {...props} />}</WidgetExample>;
+function LargeWidgetExample({ variant }: WidgetVariantProps) {
+  return <WidgetExample variant={variant}>{(props) => <LargeWidget {...props} />}</WidgetExample>;
 }
 
 export { LargeWidgetExample };

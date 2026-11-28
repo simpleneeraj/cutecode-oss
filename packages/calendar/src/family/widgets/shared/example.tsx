@@ -1,30 +1,26 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import type { ReactNode } from "react";
 
-import { StateSwitch } from "../../../parts/family-options/state-switch";
-import { WidgetExampleState, widgetExampleCopy, widgetExampleProps, widgetExampleChoices } from "./example-data";
+import { widgetExampleProps } from "./example-data";
+import { WidgetExampleState } from "./example-variants";
 import type { WidgetProps } from "./props";
 import { widgetExampleStyles } from "./style";
 
-type WidgetExampleProps = {
-  children: (props: WidgetProps) => ReactNode;
+export type WidgetVariantProps = {
+  variant?: WidgetExampleState;
+};
+
+type WidgetExampleProps = WidgetVariantProps & {
+  children: (props: WidgetProps, state: WidgetExampleState) => ReactNode;
 };
 
 const styles = widgetExampleStyles();
 
-function WidgetExample({ children }: WidgetExampleProps) {
-  const [state, setState] = useState(WidgetExampleState.Ready);
-
+function WidgetExample({ variant = WidgetExampleState.Ready, children }: WidgetExampleProps) {
   return (
     <div className={styles.root()}>
-      <StateSwitch
-        choices={widgetExampleChoices}
-        label={widgetExampleCopy.states}
-        onValueChange={setState}
-        value={state}
-      />
-      <div className={styles.stage()}>{children(widgetExampleProps(state))}</div>
+      <div className={styles.stage()}>{children(widgetExampleProps(variant), variant)}</div>
     </div>
   );
 }

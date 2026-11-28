@@ -9,8 +9,8 @@ import { EventLine } from "../shared/event-line";
 import { lineOf, restingNote, startWithPlace, tomorrowLine, widgetCopy, type WidgetDay } from "../shared/model";
 import { WidgetSize, type WidgetProps } from "../shared/props";
 import { WidgetShell } from "../shared/shell";
+import { monthGlance } from "../shared/month-glance";
 import { useWidgetDay } from "../shared/use-widget-day";
-import { monthGlance } from "./model";
 import { glanceDayStyles, largeWidgetStyles } from "./style";
 
 type LargePartProps = {

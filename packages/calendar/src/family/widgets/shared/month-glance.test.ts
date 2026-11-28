@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { makeCalendar, makeEvent, makeSettings } from "../../../testing";
 import { Weekday } from "../../../types";
-import { monthGlance } from "./model";
+import { monthGlance } from "./month-glance";
 
 function at(id: string, date: string, hour: string) {
   return makeEvent({ id, start: `${date}T${hour}:00:00-08:00`, end: `${date}T${hour}:30:00-08:00` });
@@ -25,5 +25,12 @@ describe("monthGlance", () => {
     const days = monthGlance(data, "2026-11-18", makeSettings()).flat();
     expect(days.find((day) => day.today)?.date).toBe("2026-11-18");
     expect(days.filter((day) => day.busy).map((day) => day.date)).toEqual(["2026-11-10"]);
+  });
+
+  it("marks days before today as past", () => {
+    const days = monthGlance(data, "2026-11-18", makeSettings()).flat();
+    expect(days.find((day) => day.date === "2026-11-17")?.past).toBe(true);
+    expect(days.find((day) => day.date === "2026-11-18")?.past).toBe(false);
+    expect(days.find((day) => day.date === "2026-11-19")?.past).toBe(false);
   });
 });

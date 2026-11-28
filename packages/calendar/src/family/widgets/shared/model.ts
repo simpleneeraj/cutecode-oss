@@ -20,6 +20,7 @@ import {
   type ViewSettings,
 } from "../../../types";
 import { dayStatus, DayStatus, upNext } from "../../../widgets";
+import { placeOf } from "./video-link";
 
 export type WidgetLine = {
   key: string;
@@ -34,6 +35,7 @@ export type WidgetDay = {
   plannedCount: number;
   upcoming: EventOccurrence[];
   tomorrow: EventOccurrence | undefined;
+  tomorrowEvents: EventOccurrence[];
 };
 
 export const widgetCopy = {
@@ -44,10 +46,18 @@ export const widgetCopy = {
   tomorrow: "Tomorrow",
   dayDone: "No more events today",
   nothingPlanned: "Nothing planned today",
+  nothingElse: "Nothing else today",
+  freeWeek: "Nothing planned this week",
+  thisWeek: "This week",
+  toDo: "To do",
+  free: "Free",
   loading: "Loading your calendar",
   events: (count: number) => (count === 1 ? "1 event" : `${count} events`),
   today: (count: number) => `${count} today`,
   more: (count: number) => `+${count} more today`,
+  moreItems: (count: number) => `+${count} more`,
+  joinCall: (host: string) => `Join video call on ${host}`,
+  endsIn: (duration: string) => `Ends in ${duration}`,
   atPlace: (time: string, place: string) => `${time}, ${place}`,
 };
 
@@ -63,7 +73,7 @@ function isOnDay(occurrence: EventOccurrence, date: PlainDate, timeZone: string)
   return overlapsRange(occurrenceInterval(occurrence, timeZone), daySpan(date, timeZone));
 }
 
-function isPlanned(occurrence: EventOccurrence): boolean {
+export function isPlanned(occurrence: EventOccurrence): boolean {
   return occurrence.event.status !== EventStatus.Cancelled;
 }
 
@@ -73,12 +83,14 @@ export function widgetDay(data: CalendarData, now: Instant, timeZone: string): W
   const occurrences = shownOccurrences(data, { start: today, end: addDays(today, 2) }, timeZone).filter(isPlanned);
   const onToday = occurrences.filter((occurrence) => isOnDay(occurrence, today, timeZone));
   const onTomorrow = occurrences.filter((occurrence) => isOnDay(occurrence, tomorrow, timeZone));
+  const tomorrowEvents = upNext(onTomorrow, startOfDay(tomorrow, timeZone), onTomorrow.length, timeZone);
   return {
     today,
     status: dayStatus(onToday, today, now, timeZone),
     plannedCount: onToday.length,
     upcoming: upNext(onToday, now, onToday.length, timeZone),
-    tomorrow: upNext(onTomorrow, startOfDay(tomorrow, timeZone), 1, timeZone)[0],
+    tomorrow: tomorrowEvents[0],
+    tomorrowEvents,
   };
 }
 
@@ -102,13 +114,13 @@ export function startTimeOf(occurrence: EventOccurrence, settings: ViewSettings)
 
 export function startWithPlace(occurrence: EventOccurrence, settings: ViewSettings): string {
   const time = startTimeOf(occurrence, settings);
-  const place = occurrence.event.location;
+  const place = placeOf(occurrence.event);
   return place === undefined ? time : widgetCopy.atPlace(time, place);
 }
 
 export function placeWithRange(occurrence: EventOccurrence, settings: ViewSettings): string {
   const range = timeRangeOf(occurrence, settings);
-  const place = occurrence.event.location;
+  const place = placeOf(occurrence.event);
   return place === undefined ? range : widgetCopy.atPlace(place, range);
 }
 

@@ -1,15 +1,16 @@
 import { formatPlainDate } from "../../../locale";
 import type { CalendarData } from "../../../parts/time-grid/props";
-import { addDays, monthWeeks, startOfMonth } from "../../../time";
+import { addDays, compareDates, monthWeeks, startOfMonth } from "../../../time";
 import type { PlainDate, ViewSettings } from "../../../types";
 import { busyDayLines } from "../../../widgets";
-import { shownOccurrences } from "../shared/model";
+import { shownOccurrences } from "./model";
 
 export type GlanceDay = {
   date: PlainDate;
   label: string;
   inMonth: boolean;
   today: boolean;
+  past: boolean;
   busy: boolean;
 };
 
@@ -30,6 +31,7 @@ export function monthGlance(data: CalendarData, today: PlainDate, settings: View
       label: formatPlainDate(date, settings, { day: "numeric" }),
       inMonth: startOfMonth(date) === month,
       today: date === today,
+      past: compareDates(date, today) < 0,
       busy: (counts.get(date)?.hiddenCount ?? 0) >= glanceLimits.busyFrom,
     })),
   );
