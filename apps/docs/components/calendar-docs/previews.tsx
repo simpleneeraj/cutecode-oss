@@ -9,9 +9,9 @@ import { rangePickerVariants } from "@cutecode/calendar/range-picker/example-var
 import { taskAgendaVariants } from "@cutecode/calendar/task-agenda/example-variants";
 import { weekStripVariants } from "@cutecode/calendar/week-strip/example-variants";
 import { widgetVariants } from "@cutecode/calendar/widgets/example-variants";
-import { heatMonthVariants } from "@cutecode/calendar-pro/heat-month/example-variants";
 import { holidaysVariants } from "@cutecode/calendar/plugins/holidays/example-variants";
 import { icsVariants } from "@cutecode/calendar/plugins/ics/example-variants";
+import { heatVariants } from "@cutecode/calendar-pro/plugins/heat/example-variants";
 import { timeZonesVariants } from "@cutecode/calendar-pro/plugins/time-zones/example-variants";
 import dynamic from "next/dynamic";
 import type { ComponentType, ReactNode } from "react";
@@ -86,16 +86,12 @@ export const examplePreviews: Record<ExampleId, ComponentType<ExampleProps>> = {
   [ExampleId.WidgetWeekGlance]: loadVariantExample(() => import("@cutecode/calendar/widgets/week-glance/example").then((m) => m.WeekGlanceWidgetExample), widgetVariants),
   [ExampleId.TaskAgenda]: loadVariantExample(() => import("@cutecode/calendar/task-agenda/example").then((m) => m.TaskAgendaExample), taskAgendaVariants),
   [ExampleId.Money]: loadVariantExample(() => import("@cutecode/calendar/money/example").then((m) => m.MoneyCalendarExample), moneyVariants),
-  [ExampleId.ResourcesDay]: loadExample(() => import("@cutecode/calendar-pro/resources-day/example").then((m) => m.ResourcesDayExample)),
-  [ExampleId.Year]: loadExample(() => import("@cutecode/calendar-pro/year/example").then((m) => m.YearExample)),
-  [ExampleId.HeatMonth]: loadVariantExample(() => import("@cutecode/calendar-pro/heat-month/example").then((m) => m.HeatMonthExample), heatMonthVariants),
-  [ExampleId.QuickAdd]: loadExample(() => import("@cutecode/calendar-pro/quick-add-field/example").then((m) => m.QuickAddExample)),
-  [ExampleId.ZoneColumn]: loadExample(() => import("@cutecode/calendar-pro/zone-column/example").then((m) => m.ZoneColumnExample)),
-  [ExampleId.ZoneBanner]: loadExample(() => import("@cutecode/calendar-pro/zone-banner/example").then((m) => m.ZoneBannerExample)),
-  [ExampleId.Recurring]: loadExample(() => import("@cutecode/calendar-pro/recurring/example").then((m) => m.RecurringExample)),
   [ExampleId.PluginsOverview]: loadExample(() => import("../plugin-examples/overview-example").then((m) => m.PluginsOverviewExample)),
   [ExampleId.PluginTimeZones]: loadVariantExample(() => import("@cutecode/calendar-pro/plugins/time-zones/example").then((m) => m.TimeZonesExample), timeZonesVariants),
   [ExampleId.PluginRepeatRules]: loadExample(() => import("@cutecode/calendar-pro/plugins/repeat-rules/example").then((m) => m.RepeatRulesExample)),
+  [ExampleId.PluginResources]: loadExample(() => import("@cutecode/calendar-pro/plugins/resources/example").then((m) => m.ResourcesExample)),
+  [ExampleId.PluginHeat]: loadVariantExample(() => import("@cutecode/calendar-pro/plugins/heat/example").then((m) => m.HeatExample), heatVariants),
+  [ExampleId.PluginQuickAdd]: loadExample(() => import("@cutecode/calendar-pro/plugins/quick-add/example").then((m) => m.QuickAddExample)),
   [ExampleId.PluginIcs]: loadVariantExample(() => import("@cutecode/calendar/plugins/ics/example").then((m) => m.IcsExample), icsVariants),
   [ExampleId.PluginHolidays]: loadVariantExample(() => import("@cutecode/calendar/plugins/holidays/example").then((m) => m.HolidaysExample), holidaysVariants),
   [ExampleId.PluginWeather]: loadVariantExample(() => import("../plugin-examples/weather/example").then((m) => m.WeatherExample), weatherVariants),

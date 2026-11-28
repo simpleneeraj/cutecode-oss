@@ -1,0 +1,49 @@
+---
+title: Heat
+description: A heat month and a year view where each day shows how busy it is.
+---
+
+<ProBadge /> Part of `@cutecode/calendar-pro`.
+
+Two views in one plugin. The heat month shows a count badge on busy days, or an accent heat by count. The year view shows twelve months, each day a square on the same heat scale with a Less to More legend. Today is ringed. Click a day in the year to open it in the day view.
+
+<CalendarDemo id="plugin-heat" canResize />
+
+## Import
+
+```tsx
+import { HeatLook, heat } from "@cutecode/calendar-pro/plugins/heat";
+
+const plugins = [heat({ look: HeatLook.Heat })];
+
+<Calendar events={events} plugins={plugins} />;
+```
+
+Both views show in the view switcher. To open one first, pass its key as `defaultView`, such as `pluginViewKeyOf("cutecode.heat", "year")` from `@cutecode/calendar/plugins`.
+
+## Settings
+
+| Setting | Type | Default | Notes |
+|---|---|---|---|
+| `look` | `HeatLook` (`Count`, `Heat`) | `Count` | Heat month only. Count badges or accent heat. |
+
+## States
+
+- A quiet month or a year with nothing planned.
+- Loading and error come from the calendar `status` and show as banners above the view.
+- The year summary names the busiest month.
+
+## Accessibility
+
+- The heat month is a `grid` with one tab stop and arrow key movement. Each day names its date and event count.
+- The year view moves by day with Left and Right and by week with Up and Down. D, W, M and A switch to that view on the focused day.
+- Choosing a day is announced in the live region.
+- Heat is never the only signal: each day also carries its count in its name.
+
+## Capabilities
+
+`ui.view`.
+
+## Size
+
+25.1 kB gzipped with both lazy views, Calendar core excluded. Each view loads the first time it shows.

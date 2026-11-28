@@ -1,0 +1,49 @@
+---
+title: Quick add
+description: Type a sentence, get an event.
+---
+
+<ProBadge /> Part of `@cutecode/calendar-pro`.
+
+A toolbar button opens one field that parses as you type into chips: title, day, time, length, repeat, with and where. Chips are tappable to fix. It opens as a dialog on desktop and a drawer on phone. The parser loads when the field is focused.
+
+<CalendarDemo id="plugin-quick-add" canResize />
+
+## Import
+
+```tsx
+import { quickAdd } from "@cutecode/calendar-pro/plugins/quick-add";
+
+const plugins = [quickAdd({ calendarId: "work" })];
+
+<Calendar events={events} onEventCreate={addEvent} plugins={plugins} />;
+```
+
+The parsed event comes back through `onEventCreate`, the same handler the built-in editor uses. Without `onEventCreate` nothing is saved. A typed repeat such as "every Tuesday" only repeats when the [repeat rules](/docs/calendar/repeat-rules) plugin is installed too.
+
+## Settings
+
+| Setting | Type | Default | Notes |
+|---|---|---|---|
+| `calendarId` | `string` | none | The calendar new events go on. Without it the calendar's first calendar is used. |
+
+## States
+
+- Empty with an example hint.
+- Typing and parsed into chips.
+- A missing day goes on today.
+- A missing time makes it all-day.
+- Unknown text stays in the title.
+
+## Accessibility
+
+- The toolbar button is named Quick add and has a 44pt tap area.
+- The dialog and drawer have a title and a description.
+
+## Capabilities
+
+`ui.toolbar`, `events.write`.
+
+## Size
+
+29.9 kB gzipped with the lazy dialog and parser, Calendar core excluded. Only the toolbar loader ships with the plugin entry.

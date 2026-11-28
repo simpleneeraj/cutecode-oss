@@ -5,6 +5,8 @@ description: Repeating events, the repeat picker and This, Following or All chan
 
 <ProBadge /> Part of `@cutecode/calendar-pro`.
 
+Repeating events follow an RFC 5545 subset and are expanded per visible range, never stored. Editing This event writes an exception. This and following splits the series. All events edits the series.
+
 <CalendarDemo id="plugin-repeat-rules" canResize />
 
 ## Import
@@ -19,9 +21,26 @@ const plugins = [repeatRules()];
 
 Events repeat through `rrule` on the event input. The plugin expands them for the visible range, applies moves with the series rules, and swaps the locked repeat row in the editor for the real picker. Moving one occurrence asks This, Following or All, and the choice comes back as `change.scope`.
 
+To expand a series outside the calendar, such as for a server export, import the expander from the same entry:
+
+```tsx
+import { expandRecurrences } from "@cutecode/calendar-pro/plugins/repeat-rules";
+```
+
 ## Settings
 
 None.
+
+## States
+
+- Scope question: This event, This and following, All events.
+- A rule with a `count` or `until` stops on its last occurrence.
+- A custom rule shows as Custom in the picker and keeps its fields.
+
+## Accessibility
+
+- The repeat picker is a labelled select with 44pt taps.
+- An occurrence that was moved on its own shows a locked repeat row instead of the picker.
 
 ## Capabilities
 
@@ -29,4 +48,4 @@ None.
 
 ## Size
 
-16.9 kB gzipped first load (rule expansion has to run before the first paint); the repeat picker (1.3 kB) loads with the editor.
+18.1 kB gzipped with the lazy repeat picker, Calendar core excluded. Rule expansion has to run before the first paint; the picker loads with the editor.

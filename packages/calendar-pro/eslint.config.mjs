@@ -46,10 +46,10 @@ const reactLibraries = {
     "@cutecode/calendar/month",
     "@cutecode/calendar/agenda",
   ],
-  message: "Engine folders stay pure. React lives in src/views and src/parts.",
+  message: "Engine folders stay pure. React lives in src/plugins and src/parts.",
 };
 
-const reactFolders = ["src/views/**", "src/parts/**", "src/plugins/**"];
+const reactFolders = ["src/parts/**", "src/plugins/**"];
 
 export default defineConfig([
   { ignores: ["node_modules/**"] },

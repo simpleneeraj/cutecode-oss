@@ -1,7 +1,7 @@
 import { PluginCapability, ToolbarPlacement, definePlugin, pluginApiVersion } from "@cutecode/calendar/plugins";
 import { boolean, guard, object, optional, text, validateCopy, type InferOutput } from "@cutecode/calendar/validate";
 
-import { zoneColumnOf } from "../../parts/zone-column";
+import { zoneColumnOf } from "./column";
 
 export type TimeZoneChange = (timeZone: string) => void;
 

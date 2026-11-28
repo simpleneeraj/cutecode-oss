@@ -13,6 +13,12 @@ type TimeZonesExampleProps = {
 const exampleZones = {
   calendar: "Pacific/Auckland",
   secondary: "America/Los_Angeles",
+  clockChange: "Europe/London",
+};
+
+const exampleDates = {
+  plain: "2026-11-18",
+  londonFallBack: "2026-10-25",
 };
 
 const events: CalendarEventInput[] = [
@@ -21,10 +27,11 @@ const events: CalendarEventInput[] = [
 ];
 
 function TimeZonesExample({ variant = TimeZonesExampleState.Banner }: TimeZonesExampleProps) {
+  const isClockChange = variant === TimeZonesExampleState.ClockChange;
   const [timeZone, setTimeZone] = useState(exampleZones.calendar);
   const [plugins] = useState(() => [
     timeZones({
-      secondaryTimeZone: exampleZones.secondary,
+      secondaryTimeZone: isClockChange ? exampleZones.clockChange : exampleZones.secondary,
       showBanner: variant === TimeZonesExampleState.Banner,
       onTimeZoneChange: setTimeZone,
     }),
@@ -32,7 +39,7 @@ function TimeZonesExample({ variant = TimeZonesExampleState.Banner }: TimeZonesE
 
   return (
     <Calendar
-      defaultDate="2026-11-18"
+      defaultDate={isClockChange ? exampleDates.londonFallBack : exampleDates.plain}
       defaultView={ViewKind.Week}
       events={events}
       plugins={plugins}

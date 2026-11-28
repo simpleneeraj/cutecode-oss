@@ -3,24 +3,24 @@ title: Overview
 description: Views, interaction and a family of small calendars, built on one engine with no framework inside.
 ---
 
-CuteUI Calendar is two packages. `@cutecode/calendar` is the engine and the React views. `@cutecode/calendar-pro` adds the heavier features. Every part is its own import path, so an app ships only what it uses.
+CuteUI Calendar is two packages. `@cutecode/calendar` is the engine and the React views. `@cutecode/calendar-pro` adds the heavier features as plugins. Every part is its own import path, so an app ships only what it uses.
 
 The engine does the calendar math and returns plain data. It is correct on daylight saving days, across midnight, with weeks that start on Sunday or Monday, with 12 or 24 hour clocks, and in right-to-left layouts.
 
 ## Free and Pro
 
-The free package never imports Pro. Pro plugs in through typed hooks.
+The free package never imports Pro. Every Pro feature is a plugin you pass to `<Calendar plugins>`.
 
 | Part | Package |
 |---|---|
 | Week, day, month, agenda, sidebar, phone, tablet | Free |
 | Drag, resize, quick event, keyboard and screen reader support | Free |
 | Compact month, week strip, date and range pickers, desk, widgets, task agenda, money | Free |
-| Resources day <ProBadge /> | Pro |
-| Year and heat month <ProBadge /> | Pro |
-| Natural-language quick add <ProBadge /> | Pro |
-| Time zone column and banner <ProBadge /> | Pro |
-| Repeating events and the This, Following, All edit <ProBadge /> | Pro |
+| Resources plugin <ProBadge /> | Pro |
+| Heat plugin: heat month and year <ProBadge /> | Pro |
+| Quick add plugin <ProBadge /> | Pro |
+| Time zones plugin: second zone column and banner <ProBadge /> | Pro |
+| Repeat rules plugin: repeating events and the This, Following, All edit <ProBadge /> | Pro |
 
 ## Install
 
@@ -35,8 +35,12 @@ Import from a subpath, never from a root barrel.
 ```tsx
 import { WeekView } from "@cutecode/calendar/week";
 import { CompactMonth } from "@cutecode/calendar/compact-month";
-import { ResourcesDayView } from "@cutecode/calendar-pro/resources-day";
+import { resources } from "@cutecode/calendar-pro/plugins/resources";
+
+<Calendar plugins={[resources()]} />;
 ```
+
+Pro exports only `plugins/<id>` entries: `time-zones`, `repeat-rules`, `resources`, `heat` and `quick-add`.
 
 Every entry also has an `example` subpath, such as `@cutecode/calendar/week/example`, which is the component each page here previews. The Code tab on each page shows the demo source: the example file under its public path, plus any demo helper it imports by repo path.
 

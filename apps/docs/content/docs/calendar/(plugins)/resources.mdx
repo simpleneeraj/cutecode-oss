@@ -1,0 +1,53 @@
+---
+title: Resources
+description: One column per room or person, with bookable hours.
+---
+
+<ProBadge /> Part of `@cutecode/calendar-pro`.
+
+The day view with resources as columns. Headers carry a glyph and a detail line. Dragging across columns rebooks, and a drop outside the resource's bookable hours is refused with a hint. On phone a picker chooses the resource.
+
+<CalendarDemo id="plugin-resources" canResize />
+
+## Import
+
+```tsx
+import { resources } from "@cutecode/calendar-pro/plugins/resources";
+
+const plugins = [resources()];
+
+<Calendar events={events} plugins={plugins} resources={rooms} defaultView={ViewKind.Day} />;
+```
+
+Resources come from the `resources` prop on `<Calendar>`. An event books a resource through `resourceId`, and a new event made in a column gets that column's `resourceId`. The plugin swaps the built-in day view for the resources day view, so create, drag and the editor work as they do in the plain day view.
+
+## Settings
+
+None.
+
+## Options
+
+| Prop on `<Calendar>` | Type | Notes |
+|---|---|---|
+| `resources` | `Resource[]` | Rooms, people or equipment, each with an optional `capacity`, `detail` and `bookableHours`. |
+| `events[].resourceId` | `string` | The column the event shows in. |
+
+## States
+
+- No resources: the day view shows a single column.
+- A drop outside a resource's bookable hours is refused with a hint.
+- On phone, a picker shows one resource at a time.
+
+## Accessibility
+
+- Column headers name the resource, its kind and its detail line.
+- The phone picker is a labelled select with 44pt taps.
+- Refused drops are announced in the calendar live region.
+
+## Capabilities
+
+`engine`.
+
+## Size
+
+8.6 kB gzipped with its lazy day view, Calendar core excluded. The plugin entry itself is a loader; the view loads the first time the day view shows.

@@ -3,7 +3,7 @@ import { QuickAddField, Weekday, type QuickAddContext, type QuickAddParser } fro
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { loadQuickAddParser } from "../../quick-add";
-import { RepeatPreset } from "../repeat-field/presets";
+import { RepeatPreset } from "../../plugins/repeat-rules/presets";
 import { durationPhrase, editedChipsOf, replaceSpan, textPhrase, timePhrase, type EditedChip } from "./fix";
 import { choiceOptions, currentKeyOf } from "./options";
 

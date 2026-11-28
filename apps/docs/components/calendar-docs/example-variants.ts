@@ -7,9 +7,9 @@ import { rangePickerVariants } from "@cutecode/calendar/range-picker/example-var
 import { taskAgendaVariants } from "@cutecode/calendar/task-agenda/example-variants";
 import { weekStripVariants } from "@cutecode/calendar/week-strip/example-variants";
 import { widgetVariants } from "@cutecode/calendar/widgets/example-variants";
-import { heatMonthVariants } from "@cutecode/calendar-pro/heat-month/example-variants";
 import { holidaysVariants } from "@cutecode/calendar/plugins/holidays/example-variants";
 import { icsVariants } from "@cutecode/calendar/plugins/ics/example-variants";
+import { heatVariants } from "@cutecode/calendar-pro/plugins/heat/example-variants";
 import { timeZonesVariants } from "@cutecode/calendar-pro/plugins/time-zones/example-variants";
 
 import { weatherVariants } from "../plugin-examples/weather/example-variants";
@@ -40,7 +40,7 @@ const exampleVariants: Partial<Record<ExampleId, ExampleVariant[]>> = {
   [ExampleId.WidgetWeekGlance]: widgetVariants,
   [ExampleId.TaskAgenda]: taskAgendaVariants,
   [ExampleId.Money]: moneyVariants,
-  [ExampleId.HeatMonth]: heatMonthVariants,
+  [ExampleId.PluginHeat]: heatVariants,
   [ExampleId.PluginHolidays]: holidaysVariants,
   [ExampleId.PluginIcs]: icsVariants,
   [ExampleId.PluginTimeZones]: timeZonesVariants,

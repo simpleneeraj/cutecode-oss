@@ -26,7 +26,17 @@ It does the hard calendar math and gives you plain data back. It draws nothing. 
 | Quick add from typed text ("Lunch with Sam tomorrow 1pm") |                                  | yes                            |
 | Year heat map counts                                      |                                  | yes                            |
 
-The free package never imports Pro. Pro plugs in through typed hooks in `@cutecode/calendar/types` (`CalendarExtensions`): an occurrence expander, drop constraints, a change applier, a column source, a second-zone provider, a quick-add parser loader and a day aggregator.
+The free package never imports Pro. Every Pro feature is a plugin passed to `<Calendar plugins>`, built on the public plugin API in `@cutecode/calendar/plugins`:
+
+| Pro plugin | Entry |
+| ---------- | ----- |
+| Repeating events and the repeat picker | `@cutecode/calendar-pro/plugins/repeat-rules` |
+| Second zone column and zone banner | `@cutecode/calendar-pro/plugins/time-zones` |
+| Rooms and people as day columns | `@cutecode/calendar-pro/plugins/resources` |
+| Heat month and year views | `@cutecode/calendar-pro/plugins/heat` |
+| Quick add from typed text | `@cutecode/calendar-pro/plugins/quick-add` |
+
+The old Pro subpaths (`/recurrence`, `/zones`, `/resources`, `/quick-add`, `/heat` and the view and part entries) are gone; SPEC section 9.2.1 maps each one to its plugin.
 
 ## Install
 
@@ -239,11 +249,22 @@ busyDayLines(occurrences, weeks, settings.timeZone, 3); // Map of date to { line
 
 ## Pro in one example
 
+```tsx
+import { Calendar } from "@cutecode/calendar/calendar";
+import { repeatRules } from "@cutecode/calendar-pro/plugins/repeat-rules";
+
+const plugins = [repeatRules()];
+
+<Calendar events={events} plugins={plugins} />;
+```
+
+The expander is also exported for use outside a calendar:
+
 ```ts
 import { occurrencesInRange } from "@cutecode/calendar/event";
-import { expandRecurrences } from "@cutecode/calendar-pro/recurrence";
+import { expandRecurrences } from "@cutecode/calendar-pro/plugins/repeat-rules";
 
 const occurrences = occurrencesInRange(events, context, expandRecurrences);
 ```
 
-Pro paths: `/recurrence`, `/zones`, `/resources`, `/quick-add` (loads `chrono-node` only when first used) and `/heat`.
+Pro entries: `plugins/time-zones`, `plugins/repeat-rules`, `plugins/resources`, `plugins/heat` and `plugins/quick-add` (loads `chrono-node` only when the field is first used).

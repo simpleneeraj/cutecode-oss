@@ -15,7 +15,9 @@ export const repeatRules = definePlugin(() => ({
     engine: {
       expand: expandRecurrences,
       applyChange: applyRecurringChange,
-      repeatField: () => import("../../parts/repeat-field").then((module) => ({ default: module.RepeatField })),
+      repeatField: () => import("./field").then((module) => ({ default: module.RepeatField })),
     },
   },
 }));
+
+export { expandRecurrences } from "../../recurrence";

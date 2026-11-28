@@ -1,7 +1,8 @@
 import { PluginCapability, ToolbarPlacement } from "@cutecode/calendar/plugins";
+import { createTestContext } from "@cutecode/calendar/testing";
 import { describe, expect, it } from "vitest";
 
-import { timeZones, timeZonesSettingsSchema } from "./index";
+import { timeZones, timeZonesPluginId, timeZonesSettingsSchema } from "./index";
 
 describe("time zones plugin", () => {
   it("adds the second zone column through the engine", () => {
@@ -16,9 +17,13 @@ describe("time zones plugin", () => {
     expect(timeZones().contributes.engine).toBeUndefined();
   });
 
-  it("validates settings", () => {
+  it("validates settings and hands them to the context", () => {
     const onTimeZoneChange = () => undefined;
-    expect(timeZones({ onTimeZoneChange }).settings).toMatchObject({ showBanner: true, onTimeZoneChange });
+    const plugin = timeZones({ onTimeZoneChange });
+    expect(plugin.settings).toMatchObject({ showBanner: true, onTimeZoneChange });
+    const { context } = createTestContext(plugin);
+    expect(context.pluginId).toBe(timeZonesPluginId);
+    expect(context.settings.onTimeZoneChange).toBe(onTimeZoneChange);
   });
 
   it("passes zone names and rejects a zone that is not text or a change that is not a function", () => {

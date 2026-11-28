@@ -113,27 +113,6 @@ const exampleSources: Record<ExampleId, ExampleSource[]> = {
   [ExampleId.Money]: [
     { file: "calendar/src/family/money/example.tsx", title: "@cutecode/calendar/money/example" },
   ],
-  [ExampleId.ResourcesDay]: [
-    { file: "calendar-pro/src/views/resources-day/example.tsx", title: "@cutecode/calendar-pro/resources-day/example" },
-  ],
-  [ExampleId.Year]: [
-    { file: "calendar-pro/src/views/year/example.tsx", title: "@cutecode/calendar-pro/year/example" },
-  ],
-  [ExampleId.HeatMonth]: [
-    { file: "calendar-pro/src/views/heat-month/example.tsx", title: "@cutecode/calendar-pro/heat-month/example" },
-  ],
-  [ExampleId.QuickAdd]: [
-    { file: "calendar-pro/src/parts/quick-add-field/example.tsx", title: "@cutecode/calendar-pro/quick-add-field/example" },
-  ],
-  [ExampleId.ZoneColumn]: [
-    { file: "calendar-pro/src/parts/zone-column/example.tsx", title: "@cutecode/calendar-pro/zone-column/example" },
-  ],
-  [ExampleId.ZoneBanner]: [
-    { file: "calendar-pro/src/parts/zone-banner/example.tsx", title: "@cutecode/calendar-pro/zone-banner/example" },
-  ],
-  [ExampleId.Recurring]: [
-    { file: "calendar-pro/src/views/recurring/example.tsx", title: "@cutecode/calendar-pro/recurring/example" },
-  ],
   [ExampleId.PluginsOverview]: [
     { file: "../apps/docs/components/plugin-examples/overview-example.tsx", title: "overview-example.tsx" },
   ],
@@ -144,6 +123,18 @@ const exampleSources: Record<ExampleId, ExampleSource[]> = {
   [ExampleId.PluginRepeatRules]: [
     { file: "calendar-pro/src/plugins/repeat-rules/example.tsx", title: "@cutecode/calendar-pro/plugins/repeat-rules/example" },
     { file: "calendar-pro/src/plugins/repeat-rules/index.ts", title: "@cutecode/calendar-pro/plugins/repeat-rules" },
+  ],
+  [ExampleId.PluginResources]: [
+    { file: "calendar-pro/src/plugins/resources/example.tsx", title: "@cutecode/calendar-pro/plugins/resources/example" },
+    { file: "calendar-pro/src/plugins/resources/index.ts", title: "@cutecode/calendar-pro/plugins/resources" },
+  ],
+  [ExampleId.PluginHeat]: [
+    { file: "calendar-pro/src/plugins/heat/example.tsx", title: "@cutecode/calendar-pro/plugins/heat/example" },
+    { file: "calendar-pro/src/plugins/heat/index.ts", title: "@cutecode/calendar-pro/plugins/heat" },
+  ],
+  [ExampleId.PluginQuickAdd]: [
+    { file: "calendar-pro/src/plugins/quick-add/example.tsx", title: "@cutecode/calendar-pro/plugins/quick-add/example" },
+    { file: "calendar-pro/src/plugins/quick-add/index.ts", title: "@cutecode/calendar-pro/plugins/quick-add" },
   ],
   [ExampleId.PluginIcs]: [
     { file: "calendar/src/plugins/ics/example.tsx", title: "@cutecode/calendar/plugins/ics/example" },

@@ -9,7 +9,7 @@ import {
 } from "@cutecode/calendar/types";
 
 import { durationLabel } from "../../quick-add/chips";
-import { RepeatPreset, choosablePresets, presetLabels, presetOf } from "../repeat-field/presets";
+import { RepeatPreset, choosablePresets, presetLabels, presetOf } from "../../plugins/repeat-rules/presets";
 import { datePhrase, draftDateOf, durationPhrase, fixCopy, lengthMinutesOf, startMinuteOf, timePhrase } from "./fix";
 
 export type FixOption = {

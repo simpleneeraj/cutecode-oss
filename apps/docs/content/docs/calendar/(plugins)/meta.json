@@ -12,6 +12,9 @@
     "starter",
     "time-zones-plugin",
     "repeat-rules",
+    "resources",
+    "heat",
+    "quick-add",
     "ics-feed",
     "holidays",
     "weather-example"

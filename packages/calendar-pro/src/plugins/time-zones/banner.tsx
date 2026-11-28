@@ -1,14 +1,19 @@
 "use client";
 
 import type { PluginSlotProps } from "@cutecode/calendar/plugins";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
-import { ZoneBanner } from "../../parts/zone-banner";
+import { ZoneBanner } from "./zone-banner";
 import type { TimeZonesSettings } from "./index";
 
 function TimeZoneBanner({ context }: PluginSlotProps<TimeZonesSettings>) {
   const [now] = useState(Date.now);
-  const timeZone = context.range?.timeZone;
+  const range = useSyncExternalStore(
+    (listener) => context.on("rangeChange", listener),
+    () => context.range,
+    () => context.range,
+  );
+  const timeZone = range?.timeZone;
   if (timeZone === undefined) {
     return null;
   }

@@ -218,7 +218,7 @@ Each is its own entry, light and dark, phone and desktop. All take `events`, `va
 | Desk calendar | Tactile flip-date tiles with binder rings on warm paper. Tap to flip. | Next day, nothing planned. |
 | Widgets | Small (today), medium (date tile with next 2), medium with a folder-tab notch holding the time, large (month glance and 3 events). | Day done, placeholder, busy. |
 | Task agenda | Week strip, To do, Completed, Pending segmented, groups Morning, Workload, Night with checkboxes and neutral glyph tiles, floating tab bar with a round add button. | Completed, loading, all done. |
-| Heat month | Count badge on busy days or accent heat by count; the selected day is a solid ink tile. | Quiet month, loading. |
+| Heat month (Pro, `heat()` plugin) | Count badge on busy days or accent heat by count; the selected day is a solid ink tile. | Quiet month; loading shows as the calendar status banner. |
 | Money calendar | Total and Upcoming, filter chips (All, Bill, Subscription, Debt), a neutral glyph per payment, +N when more. | Day with a payment, nothing due ("No payments due. Tap another day."). |
 
 ## 9. Engineering
@@ -226,8 +226,9 @@ Each is its own entry, light and dark, phone and desktop. All take `events`, `va
 ### 9.1 Layers and entries
 
 - `core`: headless and pure. Date math on a Temporal-shaped API, recurrence expansion, overlap layout, lane packing for bars, DST and zone handling, the keyboard grid model, the quick-add parser (separate entry). No React, no DOM.
-- Views: one entry each. `week`, `day`, `month`, `year`, `agenda`, `resources`.
-- Family: `picker`, `range-picker`, `week-strip`, `compact-month`, `heat-month`, `desk`, `widgets/*`, `task-agenda`, `money`. They import `core`, never a view.
+- Views: one entry each. `week`, `day`, `month`, `agenda`.
+- Family: `picker`, `range-picker`, `week-strip`, `compact-month`, `desk`, `widgets/*`, `task-agenda`, `money`. They import `core`, never a view.
+- Pro (`@cutecode/calendar-pro`) exports only plugins, one entry each: `plugins/time-zones`, `plugins/repeat-rules`, `plugins/resources`, `plugins/heat` (heat month and year views) and `plugins/quick-add`. Each also has an `example` entry, and `time-zones` and `heat` an `example-variants` entry. Pure logic (`recurrence`, `zones`, `resources`, `heat`, `quick-add`) stays internal.
 - Package proposal: `@cutecode/calendar` with subpath `exports`, `sideEffects: false` except CSS. Apps import leaf entries only.
 
 ### 9.2 Budgets (gzip, goals; `yarn size` enforces measured limits)
@@ -240,12 +241,42 @@ The budgets below are goals. Most are missed today. `.size-limit.json` holds the
 | week or day | 14 kB | 177.0 kB / 177.0 kB | missed |
 | month | 9 kB | 168.2 kB | missed |
 | agenda, virtualized | 8 kB | 44.9 kB (virtual core 1.2 kB) | missed |
-| year | 5 kB | 33.1 kB | missed |
 | picker or range-picker | 6 kB | 28.4 kB / 28.6 kB | missed |
 | each widget | 3 kB | 26.2 kB to 27.1 kB | missed |
-| quick-add parser | 4 kB, loaded on focus | 17.7 kB | missed |
 
-Measured with size-limit (esbuild, minified, gzip) via `yarn size`; react, react-dom, motion, @cutecode/ui and @base-ui/react are external, and calendar-pro excludes @cutecode/calendar. Every figure includes tailwind-variants (about 15 kB gzip, twMerge). Month and quick-event also pull zod and react-hook-form through the quick-event schema.
+Pro plugins, one size-limit entry each at the measured size plus 10 percent. Each figure includes the plugin's lazy parts (views, toolbar, dialog, parser); only the plugin entry loads with the page.
+
+| Pro entry | Measured | Limit |
+|---|---|---|
+| `plugins/time-zones` | 8.39 kB | 9.3 kB |
+| `plugins/repeat-rules` | 18.09 kB | 19.9 kB |
+| `plugins/resources` | 8.62 kB | 9.5 kB |
+| `plugins/heat` | 25.05 kB | 27.6 kB |
+| `plugins/quick-add` | 29.85 kB | 32.9 kB |
+
+Measured with size-limit (esbuild, minified, gzip) via `yarn size`; react, react-dom, motion, @cutecode/ui and @base-ui/react are external, and calendar-pro excludes @cutecode/calendar. Every figure includes tailwind-variants (about 15 kB gzip, twMerge). Forms use the package's own validator (`validate`), not zod or react-hook-form.
+
+Plugin sources (ICS, holidays) fetch through SWR in the `plugin-sources` chunk, which loads only when a plugin contributes a source. The plain `<Calendar>` and `plugins` entries never include SWR.
+
+### 9.2.1 #53 migration: Pro subpaths to plugins
+
+| Removed `@cutecode/calendar-pro` subpath | Replacement |
+|---|---|
+| `/recurrence` | `repeatRules()` from `plugins/repeat-rules`; `expandRecurrences` is re-exported there. |
+| `/repeat-field` | `repeatRules()`; the picker loads in the editor. |
+| `/recurring/example` | `plugins/repeat-rules/example` |
+| `/zones` | `timeZones()` from `plugins/time-zones` |
+| `/zone-column(/example)` | `timeZones({ secondaryTimeZone })` |
+| `/zone-banner(/example)` | `timeZones({ showBanner, onTimeZoneChange })` |
+| `/resources` | `resources()` from `plugins/resources` |
+| `/resources-day(/example)` | `resources()` with `<Calendar resources>` |
+| `/parts/resource-header` | Part of `resources()` |
+| `/parts/resource-picker` | Part of `resources()` |
+| `/heat` | `heat()` from `plugins/heat`; `HeatLook` is exported there. |
+| `/heat-month(/example, /example-variants)` | `heat()`, heat month view |
+| `/year(/example)` | `heat()`, year view |
+| `/quick-add` | `quickAdd()` from `plugins/quick-add` |
+| `/quick-add-field(/example)` | `quickAdd()`, toolbar button and dialog |
 
 No heavy dependencies: no moment, no date-fns locale bundles, no drag library. Base UI for overlays, Solar icons one import per icon.
 
