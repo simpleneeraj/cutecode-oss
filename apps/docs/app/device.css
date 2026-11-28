@@ -1,0 +1,33 @@
+@theme {
+  --radius-device: 3.25rem;
+  --radius-screen: 2.75rem;
+  --radius-tablet: 2rem;
+  --radius-tablet-screen: 1.25rem;
+  --aspect-phone: 9 / 19;
+  --aspect-tablet: 4 / 3;
+  --aspect-preview: 16 / 10;
+  --width-phone: 23.4375rem;
+  --width-tablet: 48rem;
+}
+
+@utility device-rim {
+  background-image: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--foreground) 24%, var(--background)),
+    color-mix(in oklab, var(--foreground) 8%, var(--background)) 30%,
+    color-mix(in oklab, var(--foreground) 36%, var(--background)) 70%,
+    color-mix(in oklab, var(--foreground) 16%, var(--background))
+  );
+}
+
+@utility device-button {
+  background-color: color-mix(in oklab, var(--foreground) 36%, var(--background));
+}
+
+@utility device-glare {
+  background-image: linear-gradient(150deg, color-mix(in oklab, var(--on-fill) 18%, transparent), transparent 35%);
+}
+
+@utility device-zoom {
+  zoom: var(--device-scale);
+}

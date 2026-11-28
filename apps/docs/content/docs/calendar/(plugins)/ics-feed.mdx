@@ -1,0 +1,39 @@
+---
+title: ICS feed
+description: Show a read only iCalendar feed next to your own events.
+---
+
+<CalendarDemo id="plugin-ics" canResize />
+
+Switch the preview to Failed feed: a toast says the feed could not load and your own events stay.
+
+## Import
+
+```tsx
+import { ics } from "@cutecode/calendar/plugins/ics";
+
+const plugins = [
+  ics({ id: "team", url: "https://example.com/team.ics", calendar: "team" }),
+  ics({ id: "holidays", url: "https://example.com/holidays.ics" }),
+];
+
+<Calendar calendars={[{ id: "team", name: "Team feed", readOnly: true }]} events={events} plugins={plugins} />;
+```
+
+The feed is fetched for each new range and kept for the last three. Repeating events expand up to the end of the range, `TZID` times use the feed's `VTIMEZONE`, and all-day events stay plain dates. The parser (`ical.js`) loads only when the first fetch returns. The server must allow your origin (CORS).
+
+## Settings
+
+| Setting | Type | Notes |
+|---|---|---|
+| `id` | `string` | Required. Unique per feed; the plugin id becomes `cutecode.ics.<id>`. |
+| `url` | `string` | Required. |
+| `calendar` | `string` | Optional calendar id for the feed events. |
+
+## Capabilities
+
+`sources`, `network`.
+
+## Size
+
+6.2 kB gzipped first load; the parser is 23.6 kB on the first fetch.

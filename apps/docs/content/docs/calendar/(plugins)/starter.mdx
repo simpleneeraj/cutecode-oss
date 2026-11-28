@@ -1,0 +1,52 @@
+---
+title: Starter
+description: A plugin folder to copy.
+---
+
+```txt
+acme-hello/
+  index.ts       definePlugin, manifest, settings, contributions
+  messages.ts    en and other locales
+  toolbar.tsx    default export, lazy loaded
+  index.test.ts  createTestContext tests
+```
+
+```ts title="index.ts"
+import { PluginCapability, definePlugin } from "@cutecode/calendar/plugins";
+import * as z from "zod/mini";
+
+import { helloMessages } from "./messages";
+
+const schema = z.object({ name: z.string() });
+type Settings = z.infer<typeof schema>;
+
+export const hello = definePlugin((options: Partial<Settings> = {}) => ({
+  manifest: { id: "acme.hello", name: "Hello", version: "0.1.0", apiVersion: 1, capabilities: [PluginCapability.UiToolbar] },
+  settings: { schema, defaults: { name: "there" } satisfies Settings },
+  contributes: {
+    toolbar: [{ id: "hello", load: () => import("./toolbar") }],
+    messages: helloMessages,
+  },
+}));
+```
+
+```ts title="messages.ts"
+import type { PluginMessages } from "@cutecode/calendar/plugins";
+
+export const helloMessages: PluginMessages = { en: { hello: "Hello {name}" }, de: { hello: "Hallo {name}" } };
+```
+
+```tsx title="toolbar.tsx"
+import type { PluginSlotProps } from "@cutecode/calendar/plugins";
+import { Button } from "@cutecode/ui/components/button";
+
+export default function HelloToolbar({ context }: PluginSlotProps<{ name: string }>) {
+  return (
+    <Button onClick={() => context.announce(context.t("hello", { name: context.settings.name }))} size="sm" variant="outline">
+      {context.t("hello", { name: context.settings.name })}
+    </Button>
+  );
+}
+```
+
+Import only from `@cutecode/calendar/plugins`, `@cutecode/calendar/testing` and `@cutecode/ui/*`. Those entries are the stable plugin API.

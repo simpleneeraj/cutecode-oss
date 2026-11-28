@@ -1,0 +1,81 @@
+---
+title: Calendar
+description: One component with day, week, month and agenda views. Pass events and it renders.
+---
+
+```tsx
+<Calendar events={[{ id: "1", title: "Standup", start: "2026-11-23T09:00", end: "2026-11-23T09:15" }]} />
+```
+
+That is the whole minimum. It opens on this week, in the reader's locale and time zone, read only.
+
+<CalendarDemo id="calendar" canResize />
+
+## Import
+
+```tsx
+import { Calendar } from "@cutecode/calendar/calendar";
+```
+
+## Turn on what you need
+
+The calendar stays read only until you pass a handler.
+
+- `onSelectSlot` turns on click and drag on empty time and hands you the range.
+- `onEventCreate` opens the add event editor on a slot and hands you the new event.
+- `onEventChange` turns on drag, resize and edit. Return a Promise and the move shows at once and goes back if it rejects.
+- `onEventDelete` and `onEventDuplicate` turn on delete and duplicate, from the editor and the keyboard.
+
+<CalendarDemo id="calendar-controlled" canResize />
+
+```tsx
+async function saveChange({ event, previous }: CalendarEventChange) {
+  await fetch(`/api/events/${event.id}`, { method: "PATCH", body: JSON.stringify(event) });
+}
+
+<Calendar events={events} onEventChange={saveChange} onRangeChange={(range) => load(range.startStr, range.endStr)} />;
+```
+
+## Fetch the visible range
+
+`onRangeChange` fires on mount and on every move or view change with `{ start, end, startStr, endStr, view, timeZone }`. Use `startStr` and `endStr` as the fetch key. On the server, `getVisibleRange` gives the same range for the first fetch.
+
+```ts
+import { getVisibleRange } from "@cutecode/calendar/calendar";
+
+const range = getVisibleRange({ date: "2026-11-23", view: ViewKind.Week, timeZone: "America/Los_Angeles" });
+```
+
+## Your own fields and editor
+
+Add fields to the built-in editor with `eventFields`. The values come back in `event.meta` on create and change, and seed from `meta` on edit.
+
+```tsx
+<Calendar
+  eventFields={[{ name: "room", label: "Room", kind: EventFieldKind.Text }]}
+  events={events}
+  onEventCreate={addEvent}
+/>
+```
+
+Or replace the editor with `eventEditor`. Your component gets `open`, `mode` (create or edit), `event`, `anchor`, `onSave`, `onCancel` and `onDelete`. Ours is then never loaded.
+
+The built-in editor and its form code load the first time someone opens it, not with the calendar.
+
+## Props
+
+| Prop | Type | Notes |
+|---|---|---|
+| `events` | `CalendarEventInput[]` | `{ id, title, start, end }` plus optional `allDay`, `calendarId`, `color`, `rrule`, `resourceId`, `location`, `description`, `editable`, `meta`. |
+| `calendars` | `CalendarInput[]` | Optional. `{ id, name, color?, readOnly?, visible? }`. |
+| `resources` | `Resource[]` | Optional rooms, people or equipment. |
+| `date`, `defaultDate`, `onDateChange` | `DateInput`, `string` | Controlled or not. Defaults to today. |
+| `view`, `defaultView`, `onViewChange`, `views` | `ViewKind` | Defaults to week. Views default to day, week, month, agenda. |
+| `onRangeChange` | `(range) => void` | Fires on mount and on navigation. |
+| `onEventClick`, `onSelectSlot`, `onEventCreate`, `onEventChange`, `onEventDelete`, `onEventDuplicate`, `onUndo` | functions | Each one turns its interaction on. |
+| `eventFields`, `eventEditor` | `EventField[]`, component | Extend or replace the editor. |
+| `startTime`, `endTime`, `businessHours`, `hourZoom` | `"HH:mm"`, `HourZoom` | Shown hours and working hours. |
+| `locale`, `timeZone`, `weekStartsOn`, `hourCycle` | `string`, `0` to `6`, `HourCycle` | Default from the browser and the locale. `0` is Sunday. |
+| `now`, `loading`, `status` | `DateInput`, `boolean`, `CalendarStatus` | Pin now, show the loading state, or pass offline and conflict states. |
+
+Dates take a `Date`, an ISO string or a Temporal value. Callbacks hand back ISO strings.

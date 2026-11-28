@@ -1,0 +1,32 @@
+---
+title: Repeat rules
+description: Repeating events, the repeat picker and This, Following or All changes.
+---
+
+<ProBadge /> Part of `@cutecode/calendar-pro`.
+
+<CalendarDemo id="plugin-repeat-rules" canResize />
+
+## Import
+
+```tsx
+import { repeatRules } from "@cutecode/calendar-pro/plugins/repeat-rules";
+
+const plugins = [repeatRules()];
+
+<Calendar events={events} onEventChange={saveChange} plugins={plugins} />;
+```
+
+Events repeat through `rrule` on the event input. The plugin expands them for the visible range, applies moves with the series rules, and swaps the locked repeat row in the editor for the real picker. Moving one occurrence asks This, Following or All, and the choice comes back as `change.scope`.
+
+## Settings
+
+None.
+
+## Capabilities
+
+`engine`, `ui.editor`, `events.write`.
+
+## Size
+
+16.9 kB gzipped first load (rule expansion has to run before the first paint); the repeat picker (1.3 kB) loads with the editor.

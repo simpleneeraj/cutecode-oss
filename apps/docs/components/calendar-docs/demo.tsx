@@ -2,20 +2,17 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import { highlight } from "fumadocs-core/highlight";
-import { Tab, Tabs } from "fumadocs-ui/components/tabs";
-import { createCssVariablesTheme } from "shiki";
+import { Fragment } from "react";
 
 import { DocsCodeBlock } from "@/components/docs-mdx/code-block";
 
-import { ExampleId, FrameSize } from "./example-id";
-import { PreviewFrame } from "./preview-frame";
-import { calendarDocsStyles } from "./style";
+import { ExampleId, type FrameWidth } from "./example-id";
+import { PreviewCard } from "./preview-card";
 
 type CalendarDemoProps = {
   id: ExampleId;
-  size?: FrameSize;
-  canNarrow?: boolean;
-  startNarrow?: boolean;
+  canResize?: boolean;
+  startWidth?: FrameWidth;
 };
 
 type ExampleSource = {
@@ -24,6 +21,8 @@ type ExampleSource = {
 };
 
 const exampleSources: Record<ExampleId, ExampleSource[]> = {
+  [ExampleId.Calendar]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
+  [ExampleId.CalendarControlled]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
   [ExampleId.Week]: [
     { file: "calendar/src/views/week/example.tsx", title: "@cutecode/calendar/week/example" },
     { file: "calendar/src/parts/time-grid/example.tsx", title: "demo helper: parts/time-grid/example.tsx" },
@@ -84,6 +83,30 @@ const exampleSources: Record<ExampleId, ExampleSource[]> = {
     { file: "calendar/src/family/widgets/large/example.tsx", title: "@cutecode/calendar/widgets/large/example" },
     { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
   ],
+  [ExampleId.WidgetWall]: [
+    { file: "calendar/src/family/widgets/wall/example.tsx", title: "@cutecode/calendar/widgets/wall/example" },
+    { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
+  ],
+  [ExampleId.WidgetDate]: [
+    { file: "calendar/src/family/widgets/date/example.tsx", title: "@cutecode/calendar/widgets/date/example" },
+    { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
+  ],
+  [ExampleId.WidgetMonth]: [
+    { file: "calendar/src/family/widgets/month/example.tsx", title: "@cutecode/calendar/widgets/month/example" },
+    { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
+  ],
+  [ExampleId.WidgetUpNext]: [
+    { file: "calendar/src/family/widgets/up-next/example.tsx", title: "@cutecode/calendar/widgets/up-next/example" },
+    { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
+  ],
+  [ExampleId.WidgetCountdown]: [
+    { file: "calendar/src/family/widgets/countdown/example.tsx", title: "@cutecode/calendar/widgets/countdown/example" },
+    { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
+  ],
+  [ExampleId.WidgetWeekGlance]: [
+    { file: "calendar/src/family/widgets/week-glance/example.tsx", title: "@cutecode/calendar/widgets/week-glance/example" },
+    { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
+  ],
   [ExampleId.TaskAgenda]: [
     { file: "calendar/src/family/task-agenda/example.tsx", title: "@cutecode/calendar/task-agenda/example" },
   ],
@@ -111,38 +134,48 @@ const exampleSources: Record<ExampleId, ExampleSource[]> = {
   [ExampleId.Recurring]: [
     { file: "calendar-pro/src/views/recurring/example.tsx", title: "@cutecode/calendar-pro/recurring/example" },
   ],
+  [ExampleId.PluginsOverview]: [
+    { file: "../apps/docs/components/plugin-examples/overview-example.tsx", title: "overview-example.tsx" },
+  ],
+  [ExampleId.PluginTimeZones]: [
+    { file: "calendar-pro/src/plugins/time-zones/example.tsx", title: "@cutecode/calendar-pro/plugins/time-zones/example" },
+    { file: "calendar-pro/src/plugins/time-zones/index.ts", title: "@cutecode/calendar-pro/plugins/time-zones" },
+  ],
+  [ExampleId.PluginRepeatRules]: [
+    { file: "calendar-pro/src/plugins/repeat-rules/example.tsx", title: "@cutecode/calendar-pro/plugins/repeat-rules/example" },
+    { file: "calendar-pro/src/plugins/repeat-rules/index.ts", title: "@cutecode/calendar-pro/plugins/repeat-rules" },
+  ],
+  [ExampleId.PluginIcs]: [
+    { file: "calendar/src/plugins/ics/example.tsx", title: "@cutecode/calendar/plugins/ics/example" },
+    { file: "calendar/src/plugins/ics/index.ts", title: "@cutecode/calendar/plugins/ics" },
+  ],
+  [ExampleId.PluginHolidays]: [
+    { file: "calendar/src/plugins/holidays/example.tsx", title: "@cutecode/calendar/plugins/holidays/example" },
+    { file: "calendar/src/plugins/holidays/index.ts", title: "@cutecode/calendar/plugins/holidays" },
+  ],
+  [ExampleId.PluginWeather]: [
+    { file: "../apps/docs/components/plugin-examples/weather/index.ts", title: "weather/index.ts" },
+    { file: "../apps/docs/components/plugin-examples/weather/badge.tsx", title: "weather/badge.tsx" },
+    { file: "../apps/docs/components/plugin-examples/weather/example.tsx", title: "weather/example.tsx" },
+  ],
 };
 
 const packagesRoot = path.join(process.cwd(), "../../packages");
 
-const cssTheme = createCssVariablesTheme();
-
-const tabLabels = ["Preview", "Code"];
-
-const styles = calendarDocsStyles();
-
 async function renderSource({ file, title }: ExampleSource) {
   const code = await readFile(path.join(packagesRoot, file), "utf8");
-  return highlight(code.trimEnd(), {
+  const block = await highlight(code.trimEnd(), {
     lang: "tsx",
-    themes: { light: cssTheme },
-    defaultColor: "light",
+    themes: { light: "vitesse-light", dark: "vitesse-dark" },
+    defaultColor: false,
     meta: { title },
     components: { pre: DocsCodeBlock },
   });
+  return <Fragment key={file}>{block}</Fragment>;
 }
 
-export async function CalendarDemo({ id, size, canNarrow, startNarrow }: CalendarDemoProps) {
+export async function CalendarDemo({ id, canResize, startWidth }: CalendarDemoProps) {
   const blocks = await Promise.all(exampleSources[id].map(renderSource));
 
-  return (
-    <Tabs items={tabLabels}>
-      <Tab value="Preview">
-        <PreviewFrame canNarrow={canNarrow} id={id} size={size} startNarrow={startNarrow} />
-      </Tab>
-      <Tab value="Code">
-        <div className={styles.codeStack()}>{blocks}</div>
-      </Tab>
-    </Tabs>
-  );
+  return <PreviewCard canResize={canResize} code={blocks} id={id} startWidth={startWidth} />;
 }

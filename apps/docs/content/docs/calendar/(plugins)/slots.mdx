@@ -1,0 +1,44 @@
+---
+title: Slots
+description: Every place a plugin can add to the Calendar.
+---
+
+## Views
+
+```ts
+views: [{ id: "forecast", label: "view", icon: SunIcon, range: { kind: RangeRuleKind.Days, days: 7 }, load: () => import("./view") }]
+```
+
+The view shows in the switcher with its Solar icon, under the key `plugin:<plugin id>/<view id>`. `range` is `{ kind: RangeRuleKind.View, view: ViewKind.Month }` or `{ kind: RangeRuleKind.Days, days: 7 }`, which also sets what previous and next step by. The component gets `range`, the `events` in range, `onEventClick` and, with `events.write`, `onEventChange`. The Calendar draws the toolbar.
+
+## Toolbar
+
+`toolbar` items render in the toolbar row, before the view switcher. `placement: ToolbarPlacement.Below` puts them under the toolbar, where status banners sit.
+
+## Panel
+
+`panel` items stack in an aside next to the calendar on wide containers and below it on narrow ones.
+
+## Event decorations
+
+`eventDecorations` render after the title in week, day, month and agenda items when `when(event)` is true. Keep them small and decorative; the event's accessible name does not include them.
+
+## Actions
+
+`actions.event` adds buttons to event details. `actions.slot` adds buttons under the new event form. Each has `label`, an optional Solar `icon` and `run(target, context)`.
+
+## Commands
+
+`commands` take `keys` like `["mod", "shift", "w"]`. `mod` is Command on a Mac and Ctrl elsewhere. Commands do not fire while typing in a field, and they show in the shortcut sheet under the plugin name. Built-in keys (`D W M Y A N T / ?`, `mod+D`, `mod+K`, `mod+Z`) are reserved.
+
+## Editor fields
+
+`editorFields` add to the built-in editor after the app's `eventFields`. `EventFieldKind.Switch` stores `"true"` or `"false"` in `meta`. On a name clash the app field wins.
+
+## Sources
+
+`sources` add events for the visible range. A sync `fetch` settles at once. An async one marks the Calendar `aria-busy` until it settles, while the app's events and status stay on screen; a failed source shows one toast for that range and the calendar keeps working with the app events. Each source keeps the last three ranges, and a failed range is not fetched again until it leaves that cache. Events get the id `<plugin id>:<source id>:<event id>` and, with `readOnly`, cannot be edited.
+
+## Messages
+
+`messages` map a locale to keys. `context.t(key, values)` looks up the exact locale, then the language, then `en`, then shows the key, and fills `{name}` placeholders.

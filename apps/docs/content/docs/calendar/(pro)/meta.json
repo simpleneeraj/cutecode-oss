@@ -1,0 +1,5 @@
+{
+  "title": "Pro",
+  "defaultOpen": true,
+  "pages": ["resources-day", "year", "heat-month", "quick-add", "time-zones", "recurring"]
+}

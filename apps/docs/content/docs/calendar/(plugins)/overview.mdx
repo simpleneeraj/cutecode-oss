@@ -1,0 +1,79 @@
+---
+title: Plugins
+description: Add views, toolbar items, panels, badges, commands, editor fields and event sources to the Calendar.
+---
+
+A plugin is one object made with `definePlugin`. Pass it in `plugins` and the Calendar picks up what it contributes. A plain `<Calendar>` without plugins loads none of this code.
+
+<CalendarDemo id="plugins-overview" canResize />
+
+This demo runs two plugins: US holidays and the weather example. Open an event to see the Outdoor switch, press `⌘ ⇧ W` (`Ctrl Shift W` elsewhere) to toggle the forecast, and pick Forecast in the view switcher.
+
+```tsx
+import { Calendar } from "@cutecode/calendar/calendar";
+import { HolidayRegion, holidays } from "@cutecode/calendar/plugins/holidays";
+
+const plugins = [holidays({ region: HolidayRegion.UnitedStates })];
+
+<Calendar events={events} plugins={plugins} />;
+```
+
+Create the `plugins` array once, outside render, in `useState` or in `useMemo`. The Calendar keys its plugin session on each plugin object, so a new plugin object, even with the same id, starts a new session with its new options. The new session loads its sources for the range on screen.
+
+## The shape
+
+```ts
+const weather = definePlugin((options: WeatherOptions = {}) => ({
+  manifest: {
+    id: "acme.weather",
+    name: "Weather",
+    version: "1.2.0",
+    apiVersion: 1,
+    requires: { calendar: ">=1.0 <2" },
+    conflicts: ["other.weather"],
+    capabilities: [PluginCapability.EventsRead, PluginCapability.Network, PluginCapability.UiToolbar],
+  },
+  settings: { schema: weatherSettingsSchema, defaults: { unit: TemperatureUnit.Celsius } },
+  setup(context) {
+    return context.on("rangeChange", loadForecast);
+  },
+  contributes: {
+    views: [{ id: "forecast", label: "view", icon: SunIcon, range, load: () => import("./view") }],
+    toolbar: [{ id: "unit", order: 40, load: () => import("./toolbar") }],
+    panel: [{ id: "week", order: 10, load: () => import("./panel") }],
+    eventDecorations: [{ id: "forecast", when: isOutdoor, load: () => import("./badge") }],
+    actions: { event: [], slot: [] },
+    commands: [{ id: "toggle", label: "toggle", keys: ["mod", "shift", "w"], run }],
+    editorFields: [{ name: "outdoor", label: "Outdoor", kind: EventFieldKind.Switch }],
+    sources: [{ id: "holidays", readOnly: true, fetch: (range) => [] }],
+    messages: { en: { toggle: "Toggle forecast" } },
+  },
+  hooks: {
+    beforeChange: async (change, context) => ({ allow: true }),
+    afterChange: (change, context) => {},
+    onRangeLoad: (range, context) => {},
+  },
+}));
+```
+
+## Guarantees
+
+- Every UI contribution is lazy. `load` runs the first time the slot shows.
+- Each contribution renders in its own error boundary. A throwing hook, command, source or `when` is logged with the plugin id and skipped.
+- Plugins see only a stable context: the visible range, settings, the selected event, `announce`, `toast`, `on` and `off`, scoped storage, and the event and network helpers their capabilities allow.
+- In development the Calendar warns about duplicate ids, an `apiVersion` mismatch, a missing `requires`, `conflicts`, capability misuse, reserved shortcuts, field name clashes and invalid settings. The checks are stripped from production builds.
+- Plugin text comes from `messages` and follows the Calendar `locale`.
+
+## Size
+
+Gzipped, measured with the split build (React, Base UI and `@cutecode/ui` excluded).
+
+| Setup | First load | Notes |
+|---|---|---|
+| `<Calendar>` alone | 75.3 kB | Unchanged by plugins: +0.5 kB for the empty runtime context. |
+| Plugin runtime | 5.1 kB | `@cutecode/calendar/plugins`. The host (19.7 kB) loads when the Calendar first renders with plugins. |
+| Calendar + holidays | 86.6 kB | |
+| Calendar + ICS feed | 85.5 kB | The parser (23.6 kB) loads on the first fetch. |
+| Calendar + time zones | 88.6 kB | The banner (2.3 kB) loads when shown. |
+| Calendar + repeat rules | 96.8 kB | Expansion is eager; the repeat field loads with the editor. |
+| Calendar + weather example | 83.0 kB | View, panel, toolbar and badge load per slot. |

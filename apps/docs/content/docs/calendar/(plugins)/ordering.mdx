@@ -1,0 +1,14 @@
+---
+title: Ordering
+description: How contributions from several plugins line up.
+---
+
+Every contribution takes an optional `order` (default `0`). Lower comes first. Ties fall back to the order of the `plugins` array, then to the order inside the plugin.
+
+```ts
+const plugins = [weather(), holidays()];
+// weather toolbar order 40, holidays toolbar order 10 -> holidays first
+// both order 0 -> weather first, because it comes first in the array
+```
+
+The same rule orders views in the switcher, toolbar items, panels, decorations, actions, commands in the shortcut sheet, and editor fields after the app's own.

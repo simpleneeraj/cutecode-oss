@@ -1,0 +1,19 @@
+---
+title: Lifecycle
+description: When a plugin is created, set up, called and cleaned up.
+---
+
+1. **Create.** Calling the factory runs `definePlugin`, merges options over `defaults` and validates settings once.
+2. **Mount.** The Calendar builds one context per plugin and runs every `setup(context)` in array order. Return a cleanup function.
+3. **Range.** On mount and on every move, the Calendar sets `context.range`, emits `rangeChange`, loads sources and calls `onRangeLoad`.
+4. **Change.** A drag, resize or edit runs `beforeChange` for each plugin in order. The first `{ allow: false, reason }` stops the chain, the change goes back, and the reason is announced. A hook that throws counts as allowed. When every hook allows it, the app's `onEventChange` runs, then `afterChange`. A plugin's own `events.update` runs the same chain. `events.create` and `events.remove` skip the hooks and call the app's `onEventCreate` and `onEventDelete` directly.
+5. **Unmount.** Cleanups run, the fetch signal aborts and pending sources stop.
+
+```ts
+hooks: {
+  beforeChange: async (change) =>
+    change.event.calendarId === "locked" ? { allow: false, reason: "That calendar is locked." } : { allow: true },
+},
+```
+
+Events on `context.on`: `rangeChange`, `viewChange`, `eventSelect`, `localeChange`.

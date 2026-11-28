@@ -1,0 +1,5 @@
+{
+  "title": "Family",
+  "defaultOpen": true,
+  "pages": ["compact-month", "week-strip", "date-picker", "range-picker", "desk", "widgets", "task-agenda", "money"]
+}

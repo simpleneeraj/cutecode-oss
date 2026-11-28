@@ -1,0 +1,5 @@
+{
+  "title": "Parts",
+  "defaultOpen": true,
+  "pages": ["quick-event", "states"]
+}

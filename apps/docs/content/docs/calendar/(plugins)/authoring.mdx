@@ -1,0 +1,71 @@
+---
+title: Authoring
+description: Write a plugin with definePlugin and typed settings.
+---
+
+```ts
+import { PluginCapability, ToolbarPlacement, definePlugin } from "@cutecode/calendar/plugins";
+import * as z from "zod/mini";
+
+const schema = z.object({ greeting: z.string() });
+type Settings = z.infer<typeof schema>;
+const defaults: Settings = { greeting: "Hello" };
+
+export const hello = definePlugin((options: Partial<Settings> = {}) => ({
+  manifest: {
+    id: "acme.hello",
+    name: "Hello",
+    version: "1.0.0",
+    apiVersion: 1,
+    capabilities: [PluginCapability.UiToolbar],
+  },
+  settings: { schema, defaults },
+  contributes: {
+    toolbar: [{ id: "hello", placement: ToolbarPlacement.Inline, load: () => import("./hello-button") }],
+  },
+}));
+```
+
+Type the factory parameter, not the generic: `definePlugin((options: Options) => ...)` infers the options, the settings and the context type in one go. Type `defaults` with the schema output (`z.infer`) so literal values stay literal.
+
+## Settings
+
+Settings use [Standard Schema](https://standardschema.dev). Any compliant validator works: zod or zod/mini, valibot, arktype, or a hand-written object.
+
+- The factory options are merged over `defaults` and validated once, when the plugin is created.
+- Invalid options fall back to `defaults` and the issues show as a dev warning.
+- The schema must validate synchronously. An async schema falls back to `defaults`.
+
+```ts
+import * as v from "valibot";
+
+const schema = v.object({ unit: v.picklist(["celsius", "fahrenheit"]) });
+```
+
+A hand-written schema is a plain object:
+
+```ts
+const schema: StandardSchemaV1<unknown, { unit: TemperatureUnit }> = {
+  "~standard": {
+    version: 1,
+    vendor: "acme",
+    validate: (value) => (isSettings(value) ? { value } : { issues: [{ message: "unit is required" }] }),
+  },
+};
+```
+
+## Components
+
+Each `load` returns a module whose default export is a component. It gets `context` and, for some slots, more props.
+
+```tsx
+import type { PluginSlotProps } from "@cutecode/calendar/plugins";
+
+export default function HelloButton({ context }: PluginSlotProps<Settings>) {
+  return <Button onClick={() => context.toast({ title: context.settings.greeting })}>{context.t("hello")}</Button>;
+}
+```
+
+## Ids
+
+Use reverse DNS for `manifest.id`. Ids starting `cutecode.` are first party and may use the `engine` capability.

@@ -1,0 +1,27 @@
+---
+title: Testing
+description: Unit test a plugin without rendering a Calendar.
+---
+
+`createTestContext` from `@cutecode/calendar/testing` gives a real plugin context with recorded toasts, announcements and changes.
+
+```ts
+import { createTestContext } from "@cutecode/calendar/testing";
+import { describe, expect, it } from "vitest";
+
+import { holidays, HolidayRegion } from "@cutecode/calendar/plugins/holidays";
+
+describe("holidays", () => {
+  it("returns read only all-day events", async () => {
+    const plugin = holidays({ region: HolidayRegion.UnitedStates });
+    const { context } = createTestContext(plugin);
+    const source = plugin.contributes.sources?.[0];
+    const events = await source?.fetch(range, { signal: new AbortController().signal }, context);
+    expect(events?.[0]).toMatchObject({ allDay: true });
+  });
+});
+```
+
+Options: `range`, `events` (what `events.list` returns), `locale` and `allowlist`. The context honours the manifest capabilities, so a test also proves a helper is absent without its capability.
+
+Test hooks by calling `plugin.hooks.beforeChange(change, context)` directly. Test components the way you test any React component in your app.

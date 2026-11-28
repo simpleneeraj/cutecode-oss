@@ -1,0 +1,36 @@
+---
+title: Time zones plugin
+description: A second zone in the hour gutter and the zone banner, as one plugin.
+---
+
+<ProBadge /> Part of `@cutecode/calendar-pro`.
+
+<CalendarDemo id="plugin-time-zones" canResize />
+
+The banner shows when the device zone differs from the calendar zone, so on a device in Auckland it stays hidden.
+
+## Import
+
+```tsx
+import { timeZones } from "@cutecode/calendar-pro/plugins/time-zones";
+
+const [plugins] = useState(() => [timeZones({ secondaryTimeZone: "America/Los_Angeles", onTimeZoneChange: setTimeZone })]);
+
+<Calendar events={events} plugins={plugins} timeZone={timeZone} />;
+```
+
+## Settings
+
+| Setting | Type | Default | Notes |
+|---|---|---|---|
+| `secondaryTimeZone` | `string` | none | IANA zone for the second gutter column. |
+| `showBanner` | `boolean` | `true` | The zone banner under the toolbar. |
+| `onTimeZoneChange` | `(timeZone: string) => void` | none | Called when the reader picks the device zone. |
+
+## Capabilities
+
+`ui.toolbar`, `engine`.
+
+## Size
+
+5.7 kB gzipped first load without the Calendar core; the banner (8.4 kB with motion excluded) loads when it first shows.

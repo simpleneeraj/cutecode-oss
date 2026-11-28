@@ -1,0 +1,31 @@
+---
+title: Holidays
+description: Public holidays as read only all-day events.
+---
+
+<CalendarDemo id="plugin-holidays" canResize />
+
+## Import
+
+```tsx
+import { HolidayRegion, holidays } from "@cutecode/calendar/plugins/holidays";
+
+const plugins = [holidays({ region: HolidayRegion.UnitedKingdom })];
+```
+
+A small static data set: fixed dates and rules like the fourth Thursday of November. Easter-based holidays are not included.
+
+## Settings
+
+| Setting | Type | Default |
+|---|---|---|
+| `region` | `HolidayRegion` (`UnitedStates`, `UnitedKingdom`, `Germany`) | `UnitedStates` |
+| `calendar` | `string` | none |
+
+## Capabilities
+
+`sources`.
+
+## Size
+
+9.0 kB gzipped first load, including zod/mini for the settings schema.

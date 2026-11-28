@@ -1,37 +1,78 @@
 "use client";
 
-import { Switch } from "@cutecode/ui/components/switch";
-import { useId, useState } from "react";
+import { motion as motionTokens } from "@cutecode/ui/tokens/motion";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
 
-import { type ExampleId, FrameSize } from "./example-id";
-import { examplePreviews } from "./previews";
-import { calendarDocsStyles } from "./style";
+import { type ExampleId, FrameWidth } from "./example-id";
+import { PhoneFrame } from "./phone-frame";
+import { ExamplePreview } from "./previews";
+import { deviceStyles, fitStyles } from "./style";
+import { TabletFrame } from "./tablet-frame";
+import { useDeviceFit } from "./use-device-fit";
 
 type PreviewFrameProps = {
   id: ExampleId;
-  size?: FrameSize;
-  canNarrow?: boolean;
-  startNarrow?: boolean;
+  variant?: string;
+  width?: FrameWidth;
 };
 
-const styles = calendarDocsStyles();
+type DeviceFitProps = {
+  width: FrameWidth;
+  children: ReactNode;
+};
 
-export function PreviewFrame({ id, size = FrameSize.Tall, canNarrow = false, startNarrow = false }: PreviewFrameProps) {
-  const [isNarrow, setIsNarrow] = useState(startNarrow);
-  const labelId = useId();
-  const Preview = examplePreviews[id];
+const instantTransition = { duration: 0 };
+
+const device = deviceStyles();
+
+function DeviceFit({ width, children }: DeviceFitProps) {
+  const { measure, style } = useDeviceFit();
+  return (
+    <div className={device.fit()} ref={measure} style={style}>
+      <div className={fitStyles({ device: width })}>{children}</div>
+    </div>
+  );
+}
+
+function DeviceFrame({ id, variant, width = FrameWidth.Desktop }: PreviewFrameProps) {
+  const isPhone = width === FrameWidth.Phone;
+  if (isPhone) {
+    return (
+      <PhoneFrame>
+        <ExamplePreview id={id} variant={variant} />
+      </PhoneFrame>
+    );
+  }
+  const isTablet = width === FrameWidth.Tablet;
+  if (isTablet) {
+    return (
+      <TabletFrame>
+        <ExamplePreview id={id} variant={variant} />
+      </TabletFrame>
+    );
+  }
+  return <ExamplePreview id={id} variant={variant} />;
+}
+
+export function PreviewFrame({ id, variant, width = FrameWidth.Desktop }: PreviewFrameProps) {
+  const isReducedMotion = useReducedMotion();
+  const transition = isReducedMotion ? instantTransition : motionTokens.fade;
 
   return (
-    <div className={styles.root()}>
-      {canNarrow ? (
-        <div className={styles.toolbar()}>
-          <span id={labelId}>Narrow frame</span>
-          <Switch aria-labelledby={labelId} checked={isNarrow} onCheckedChange={setIsNarrow} />
-        </div>
-      ) : null}
-      <div className={styles.frame({ size, isNarrow })}>
-        <Preview />
-      </div>
-    </div>
+    <AnimatePresence initial={false} mode="wait">
+      <motion.div
+        animate={{ opacity: 1 }}
+        className={device.shell()}
+        exit={{ opacity: 0 }}
+        initial={{ opacity: 0 }}
+        key={width}
+        transition={transition}
+      >
+        <DeviceFit width={width}>
+          <DeviceFrame id={id} variant={variant} width={width} />
+        </DeviceFit>
+      </motion.div>
+    </AnimatePresence>
   );
 }

@@ -1,0 +1,35 @@
+---
+title: Capabilities
+description: What a plugin may do is what its manifest declares, and the app can narrow it further.
+---
+
+Capabilities are enforced in development and production. A contribution whose capability is missing is dropped. A helper whose capability is missing is absent from the context, so `context.fetch` is `undefined` without `network`.
+
+| Capability | Unlocks | Contributions | Context helpers |
+|---|---|---|---|
+| `events.read` | Read the events the Calendar shows | | `events.list` |
+| `events.write` | Change, add and remove events | | `events.update`, `events.create`, `events.remove`; `onEventChange` in a plugin view |
+| `network` | Fetch with a signal that aborts on unmount | | `fetch` |
+| `storage` | Scoped `localStorage`, memory fallback | | `storage` |
+| `ui.toolbar` | Items in or under the toolbar | `toolbar` | |
+| `ui.panel` | A panel beside the calendar | `panel` | |
+| `ui.event` | Badges on events and buttons in event details | `eventDecorations`, `actions.event` | |
+| `ui.view` | New views in the view switcher | `views` | |
+| `ui.editor` | Editor fields and buttons on a new slot | `editorFields`, `actions.slot` | |
+| `commands` | Keyboard shortcuts | `commands` | |
+| `sources` | Read only or editable events from elsewhere | `sources` | |
+| `engine` | Expansion, change rules, constraints, zone column, repeat field | `engine` | |
+
+`engine` is allowed only for ids starting `cutecode.` unless the app allowlists it.
+
+## App allowlist
+
+```tsx
+<Calendar
+  events={events}
+  plugins={plugins}
+  pluginCapabilities={{ "acme.weather": [PluginCapability.UiToolbar, PluginCapability.Network] }}
+/>
+```
+
+The effective set is the manifest intersected with the allowlist. A plugin missing from the allowlist keeps its manifest.
