@@ -1,6 +1,10 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { createMDX } from "fumadocs-mdx/next";
 
 const withMDX = createMDX();
+
+const repositoryRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
 const movedCalendarPages = {
   "resources-day": "resources",
@@ -41,6 +45,15 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: ["@cutecode/ui", "@cutecode/calendar", "@cutecode/calendar-pro"],
+  outputFileTracingRoot: repositoryRoot,
+  outputFileTracingIncludes: {
+    "/docs/\\[\\[\\.\\.\\.slug\\]\\]": [
+      "../../packages/calendar/src/**/*.{ts,tsx}",
+      "../../packages/calendar-pro/src/**/*.{ts,tsx}",
+      "./components/plugin-examples/**/*.{ts,tsx}",
+      "./components/data-examples/**/*.{ts,tsx}",
+    ],
+  },
   redirects() {
     return [...redirectsFor(movedCalendarPages, "/docs/calendar"), ...redirectsFor(movedPreviews, "/preview")];
   },
