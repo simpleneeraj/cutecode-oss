@@ -38,6 +38,7 @@ export {
   type PluginSource,
   type PluginStorage,
   type PluginToast,
+  type PluginViewNavigation,
   type PluginViewProps,
   type SlotActionContribution,
   type SourceRequest,

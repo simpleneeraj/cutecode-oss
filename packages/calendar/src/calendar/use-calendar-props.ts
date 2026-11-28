@@ -36,10 +36,7 @@ import { systemSettings, todayIn, weekdayOfIndex, type SystemSettings } from "./
 import { useControllableState } from "./use-controllable-state";
 import { deleteEvent, editorBindingOf, useEventEditor, type EditorBinding, type EditorSetup, type EventEditor } from "./use-event-editor";
 
-export type CalendarBinding = {
-  view: CalendarViewProps;
-  editor: EditorBinding;
-};
+export type CalendarBinding = { view: CalendarViewProps; editor: EditorBinding; renderDay: RuntimeEngine["renderDay"] };
 
 type TrackChange = (change: EventChange, saving: Promise<unknown>) => void;
 
@@ -245,5 +242,5 @@ export function useCalendarProps(props: CalendarProps, root: RefObject<HTMLEleme
     status: isLoading ? loadingStatus : props.status,
     actions: actionsOf(setup),
   };
-  return { view, editor: editorBindingOf(editor, setup, engine.repeat) };
+  return { view, editor: editorBindingOf(editor, setup, engine.repeat), renderDay: engine.renderDay };
 }

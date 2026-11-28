@@ -13,7 +13,8 @@ import type {
 } from "../calendar/props";
 import type { RepeatFieldProps } from "../parts/quick-event/target";
 import type { SecondaryZone } from "../parts/time-grid/gutter-labels";
-import type { CalendarExtensions, EventField, EventMeta } from "../types";
+import type { CalendarData, CalendarViewProps } from "../parts/time-grid/props";
+import type { CalendarExtensions, EventField, EventMeta, PlainDate, ViewKind, ViewSettings } from "../types";
 import type { PluginCapability } from "./capabilities";
 import type { StandardIssue, StandardSchemaV1 } from "./standard-schema";
 import type { ViewKey, ViewRangeRule } from "./view-key";
@@ -131,9 +132,19 @@ export type DecorationProps<Settings = unknown, Meta extends EventMeta = EventMe
   event: PluginEvent<Meta>;
 };
 
+export type PluginViewNavigation = {
+  date: PlainDate;
+  onDateChange: (date: PlainDate) => void;
+  onViewChange: (view: ViewKind) => void;
+  views: ViewKind[];
+};
+
 export type PluginViewProps<Settings = unknown> = PluginSlotProps<Settings> & {
   range: VisibleRange;
   events: CalendarEventData[];
+  data: CalendarData;
+  navigation: PluginViewNavigation;
+  settings: ViewSettings;
   onEventClick: (event: CalendarEventData) => void;
   onEventChange?: (change: CalendarEventChange) => void;
 };
@@ -221,6 +232,7 @@ export type PluginMessages = Record<string, Record<string, string>>;
 export type PluginEngine = Pick<CalendarExtensions, "expand" | "applyChange" | "constraints" | "columns"> & {
   secondaryZone?: SecondaryZone;
   repeatField?: ContributionLoader<RepeatFieldProps>;
+  dayView?: ContributionLoader<CalendarViewProps>;
 };
 
 export type PluginContributes<Settings = unknown, Meta extends EventMeta = EventMeta> = {

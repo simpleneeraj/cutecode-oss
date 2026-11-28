@@ -4,7 +4,7 @@ import { occurrenceOf } from "../event";
 import { daysRange } from "../range";
 import { makeSettings } from "../testing";
 import type { OccurrenceExpander } from "../types";
-import { eventsInRange } from "./view-events";
+import { eventsInRange, viewCalendarDataOf } from "./view-events";
 
 const range = daysRange("2026-11-16", 7, makeSettings({ timeZone: "UTC" }));
 
@@ -38,5 +38,35 @@ describe("eventsInRange", () => {
       ["standup", "2026-11-17T09:00:00Z"],
       ["standup", "2026-11-19T09:00:00Z"],
     ]);
+  });
+});
+
+describe("viewCalendarDataOf", () => {
+  const expand: OccurrenceExpander = (events) => events.map((event) => occurrenceOf(event));
+
+  it("normalizes events and calendars and passes the expander through", () => {
+    const data = viewCalendarDataOf(
+      {
+        events: [
+          { id: "plain", title: "Plain", start: "2026-11-18T09:00", end: "2026-11-18T10:00" },
+          { id: "team", title: "Team", start: "2026-11-18T11:00", end: "2026-11-18T12:00", calendarId: "team" },
+        ],
+        calendars: [{ id: "work", name: "Work" }, { id: "team", name: "Team" }],
+      },
+      "UTC",
+      expand,
+    );
+    expect(data.events.map((event) => [event.id, event.calendarId])).toEqual([
+      ["plain", "work"],
+      ["team", "team"],
+    ]);
+    expect(data.calendars.map((calendar) => calendar.id)).toEqual(["work", "team"]);
+    expect(data.expand).toBe(expand);
+  });
+
+  it("falls back to the default calendar", () => {
+    const data = viewCalendarDataOf({ events: [] }, "UTC");
+    expect(data.calendars).toHaveLength(1);
+    expect(data.expand).toBeUndefined();
   });
 });

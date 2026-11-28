@@ -20,11 +20,12 @@ const styles = calendarStyles();
 
 function CalendarView(props: CalendarProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const { view, editor } = useCalendarProps(props, rootRef);
+  const { view, editor, renderDay } = useCalendarProps(props, rootRef);
   const kind = view.navigation.view;
   const isMonth = kind === ViewKind.Month;
   const isAgenda = kind === ViewKind.Agenda;
-  const isTimeGrid = !isMonth && !isAgenda;
+  const isPluginDay = kind === ViewKind.Day && renderDay !== undefined;
+  const isTimeGrid = !isMonth && !isAgenda && !isPluginDay;
 
   return (
     <CalendarAnnouncer>
@@ -35,6 +36,7 @@ function CalendarView(props: CalendarProps) {
             <AgendaView {...view} />
           </Suspense>
         )}
+        {isPluginDay && renderDay(view)}
         {isTimeGrid && <TimeGridView calendar={view} kind={kind === ViewKind.Day ? ViewKind.Day : ViewKind.Week} />}
       </div>
       {editor.kind === EditorKind.BuiltIn && <BuiltInEditor editor={editor.builtIn} />}

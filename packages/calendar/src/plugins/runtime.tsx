@@ -9,6 +9,7 @@ import type { CalendarEventInput } from "../calendar/props";
 import { slotOutput } from "../calendar/lookup";
 import { sourceIdOf } from "../calendar/normalize-event";
 import type { NewEventSlot, RepeatFieldProps, RepeatSlot } from "../parts/quick-event/target";
+import type { CalendarViewProps } from "../parts/time-grid/props";
 import type { CalendarEvent, EventOccurrence } from "../types";
 import { pluginShortcutGroups } from "./commands";
 import { createLazyCache } from "./lazy-contribution";
@@ -17,7 +18,7 @@ import { PluginSlot, type SlotEntry } from "./plugin-slot";
 import type { PluginRuntime, PluginViewOption, RuntimeEngine } from "./runtime-context";
 import { safeCall } from "./safe-call";
 import type { PluginSession } from "./session";
-import { pluginStyles } from "./style";
+import { pluginStyles, pluginViewStyles } from "./style";
 import {
   ToolbarPlacement,
   type ActivePlugin,
@@ -44,10 +45,12 @@ type ActionButtonProps = {
 type Picked<Item> = (contributes: PluginContributes) => Item[] | undefined;
 
 const styles = pluginStyles();
+const viewStyles = pluginViewStyles();
 
 const slotLazy = createLazyCache<PluginSlotProps>();
 const decorationLazy = createLazyCache<DecorationProps>();
 const repeatLazy = createLazyCache<RepeatFieldProps>();
+const dayViewLazy = createLazyCache<CalendarViewProps>();
 
 function ordered<Item extends { order?: number }>(active: ActivePlugin[], pick: Picked<Item>) {
   const byId = new Map(active.map((entry) => [entry.plugin.manifest.id, entry]));
@@ -71,6 +74,19 @@ function repeatOf(active: ActivePlugin[]): RepeatSlot | undefined {
   );
 }
 
+function dayViewOf(active: ActivePlugin[]): RuntimeEngine["renderDay"] {
+  const load = active.map((entry) => entry.contributes.engine?.dayView).find((loader) => loader !== undefined);
+  if (load === undefined) {
+    return undefined;
+  }
+  const DayView = dayViewLazy(load);
+  return (view) => (
+    <Suspense fallback={<Skeleton aria-busy="true" className={viewStyles.fallback()} />}>
+      <DayView {...view} />
+    </Suspense>
+  );
+}
+
 export function engineOf(active: ActivePlugin[]): RuntimeEngine {
   const engines = active.flatMap((entry) => (entry.contributes.engine === undefined ? [] : [entry.contributes.engine]));
   const constraints = engines.flatMap((engine) => engine.constraints ?? []);
@@ -81,6 +97,7 @@ export function engineOf(active: ActivePlugin[]): RuntimeEngine {
     secondaryZone: engines.find((engine) => engine.secondaryZone)?.secondaryZone,
     constraints: constraints.length > 0 ? constraints : undefined,
     repeat: repeatOf(active),
+    renderDay: dayViewOf(active),
   };
 }
 

@@ -467,7 +467,7 @@
   {
     "name": "plugins",
     "path": "src/plugins/index.ts",
-    "limit": "26 kB",
+    "limit": "26.2 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -477,7 +477,9 @@
       "@cutecode/ui",
       "@cutecode/ui/*",
       "@base-ui/react",
-      "@base-ui/react/*"
+      "@base-ui/react/*",
+      "swr",
+      "swr/*"
     ],
     "gzip": true
   },
@@ -494,7 +496,9 @@
       "@cutecode/ui",
       "@cutecode/ui/*",
       "@base-ui/react",
-      "@base-ui/react/*"
+      "@base-ui/react/*",
+      "swr",
+      "swr/*"
     ],
     "gzip": true
   },
@@ -502,6 +506,25 @@
     "name": "plugin-ics",
     "path": "src/plugins/ics/index.ts",
     "limit": "52 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "react/jsx-runtime",
+      "motion",
+      "motion/*",
+      "@cutecode/ui",
+      "@cutecode/ui/*",
+      "@base-ui/react",
+      "@base-ui/react/*",
+      "swr",
+      "swr/*"
+    ],
+    "gzip": true
+  },
+  {
+    "name": "plugin-sources",
+    "path": "src/plugins/source-feed.tsx",
+    "limit": "28.4 kB",
     "ignore": [
       "react",
       "react-dom",

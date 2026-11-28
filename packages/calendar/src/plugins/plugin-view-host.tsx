@@ -1,23 +1,23 @@
 "use client";
 
 import { Skeleton } from "@cutecode/ui/components/skeleton";
-import { Suspense, use } from "react";
+import { Suspense, use, useMemo } from "react";
 
 import { visibleRangeOf } from "../calendar/get-visible-range";
-import type { CalendarEventChange, CalendarEventData, CalendarEventInput, VisibleRange } from "../calendar/props";
+import type { CalendarEventChange, CalendarEventData, CalendarEventInput, CalendarInput, VisibleRange } from "../calendar/props";
 import { todayIn } from "../calendar/settings";
 import { CalendarToolbar } from "../parts/calendar-toolbar";
 import { rangeHeading } from "../parts/calendar-toolbar/heading";
 import type { CalendarStatus } from "../parts/state/status";
 import { StatusBanners } from "../parts/state/status-banners";
-import type { PlainDate, ViewKind, ViewSettings } from "../types";
+import type { OccurrenceExpander, ViewSettings } from "../types";
 import { PluginCapability } from "./capabilities";
 import { ContributionBoundary } from "./contribution-boundary";
 import type { LazySlot } from "./lazy-contribution";
 import { PluginRuntimeContext } from "./runtime-context";
 import { pluginViewStyles } from "./style";
-import type { ActivePlugin, PluginViewProps, ViewContribution } from "./types";
-import { eventsInRange } from "./view-events";
+import type { ActivePlugin, PluginViewNavigation, PluginViewProps, ViewContribution } from "./types";
+import { eventsInRange, viewCalendarDataOf } from "./view-events";
 import { ruleRange, ruleStep, type ViewKey } from "./view-key";
 
 export type ActiveView = {
@@ -27,15 +27,9 @@ export type ActiveView = {
   Component: LazySlot<PluginViewProps>;
 };
 
-export type PluginViewNavigation = {
-  date: PlainDate;
-  onDateChange: (date: PlainDate) => void;
-  onViewChange: (view: ViewKind) => void;
-  views: ViewKind[];
-};
-
 export type PluginViewData = {
   events: CalendarEventInput[];
+  calendars?: CalendarInput[];
   status: CalendarStatus;
   onEventClick: (event: CalendarEventData) => void;
   onEventChange?: (change: CalendarEventChange) => void;
@@ -68,12 +62,17 @@ function rangeReporterOf(range: VisibleRange, onRangeChange: PluginViewData["onR
   };
 }
 
+function useViewCalendarData({ events, calendars }: PluginViewData, timeZone: string, expand?: OccurrenceExpander) {
+  return useMemo(() => viewCalendarDataOf({ events, calendars }, timeZone, expand), [events, calendars, timeZone, expand]);
+}
+
 function PluginViewHost({ view, navigation, settings, data }: PluginViewHostProps) {
   const { contribution, active, Component } = view;
   const range = ruleRange(contribution.range, navigation.date, settings);
   const visible = { ...visibleRangeOf(range), view: view.key };
   const canWrite = active.capabilities.has(PluginCapability.EventsWrite);
   const { engine } = use(PluginRuntimeContext);
+  const calendarData = useViewCalendarData(data, settings.timeZone, engine.expand);
 
   return (
     <div ref={rangeReporterOf(visible, data.onRangeChange)} className={styles.root()} data-slot="plugin-view">
@@ -90,10 +89,13 @@ function PluginViewHost({ view, navigation, settings, data }: PluginViewHostProp
           <Suspense fallback={<Skeleton aria-busy="true" className={styles.fallback()} />}>
             <Component
               context={active.context}
+              data={calendarData}
               events={eventsInRange(data.events, range, engine.expand)}
               onEventChange={canWrite ? data.onEventChange : undefined}
               onEventClick={data.onEventClick}
+              navigation={navigation}
               range={visible}
+              settings={settings}
             />
           </Suspense>
         </ContributionBoundary>

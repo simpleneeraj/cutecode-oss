@@ -144,6 +144,7 @@
     "date-fns": "^4.4.0",
     "ical.js": "^2.2.1",
     "memoize-one": "^6.0.0",
+    "swr": "^2.5.1",
     "tailwind-variants": "4.0.2"
   },
   "devDependencies": {

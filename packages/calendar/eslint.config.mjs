@@ -44,6 +44,11 @@ const reactLibraries = {
   message: "Engine folders stay pure. React lives in src/views and src/parts.",
 };
 
+const swrOnly = {
+  group: ["swr", "swr/*"],
+  message: "SWR loads only in src/plugins/source-feed.tsx.",
+};
+
 const reactFolders = ["src/views/**", "src/parts/**", "src/family/**", "src/calendar/**", "src/plugins/**"];
 
 export default defineConfig([
@@ -53,9 +58,10 @@ export default defineConfig([
   {
     rules: {
       ...calendarRules,
-      "no-restricted-imports": ["error", { patterns: [proOnly, zoneLibraries, reactLibraries] }],
+      "no-restricted-imports": ["error", { patterns: [proOnly, zoneLibraries, reactLibraries, swrOnly] }],
     },
   },
-  { files: reactFolders, rules: { "no-restricted-imports": ["error", { patterns: [proOnly, zoneLibraries] }] } },
-  { files: ["src/time/**"], rules: { "no-restricted-imports": ["error", { patterns: [proOnly] }] } },
+  { files: reactFolders, rules: { "no-restricted-imports": ["error", { patterns: [proOnly, zoneLibraries, swrOnly] }] } },
+  { files: ["src/time/**"], rules: { "no-restricted-imports": ["error", { patterns: [proOnly, swrOnly] }] } },
+  { files: ["src/plugins/source-feed.tsx"], rules: { "no-restricted-imports": ["error", { patterns: [proOnly, zoneLibraries] }] } },
 ]);

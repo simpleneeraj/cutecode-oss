@@ -8,11 +8,11 @@ import type {
 import { allowedContributions, effectiveCapabilities, type PluginAllowlist } from "./capabilities";
 import { boundCommands, type BoundCommand } from "./commands";
 import { createPluginContext, type PluginBridge, type PluginState } from "./context";
-import { createEmitter } from "./emitter";
+import { createEmitter, type PluginEmitter } from "./emitter";
 import { runAfterChange, runBeforeChange, runRangeLoad } from "./hooks";
 import { reportDevIssues } from "./report-dev-issues";
 import { safeCall } from "./safe-call";
-import { createSourceStore, type BoundSource, type SourceEntry, type SourceStore } from "./sources";
+import type { BoundSource, SourceEntry } from "./sources";
 import { PluginToastKind, type ActivePlugin, type CalendarPlugin, type PluginToast } from "./types";
 import { calendarVersion } from "./version";
 import type { ViewKey } from "./view-key";
@@ -28,7 +28,9 @@ export type PluginSession = {
   key: string;
   active: ActivePlugin[];
   commands: BoundCommand[];
-  sources: SourceStore;
+  bounds: BoundSource[];
+  notifyFailed: (entry: SourceEntry) => void;
+  on: PluginEmitter["on"];
   start: () => () => void;
   sync: (latest: SessionLatest, locale: string) => void;
   range: () => VisibleRange | null;
@@ -147,14 +149,11 @@ function changeRunnerOf(active: ActivePlugin[], holder: SessionHolder): ChangeRu
   };
 }
 
-function starterOf(active: ActivePlugin[], holder: SessionHolder, sources: SourceStore, state: PluginState, report: () => void) {
+function starterOf(active: ActivePlugin[], holder: SessionHolder, report: () => void) {
   let isReported = false;
   return () => {
     holder.controller = new AbortController();
     const cleanups = startPlugins(active);
-    if (state.range !== null) {
-      sources.load(state.range);
-    }
     if (!isReported) {
       isReported = true;
       report();
@@ -162,12 +161,11 @@ function starterOf(active: ActivePlugin[], holder: SessionHolder, sources: Sourc
     return () => {
       cleanups.forEach((cleanup) => cleanup());
       holder.controller.abort();
-      sources.dispose();
     };
   };
 }
 
-function rangeChangerOf(active: ActivePlugin[], holder: SessionHolder, bridge: PluginBridge, sources: SourceStore) {
+function rangeChangerOf(active: ActivePlugin[], holder: SessionHolder, bridge: PluginBridge) {
   const { state, emitter } = bridge;
   return (next: VisibleRange) => {
     const isSame = rangeKeyOf(next) === rangeKeyOf(state.range);
@@ -176,7 +174,6 @@ function rangeChangerOf(active: ActivePlugin[], holder: SessionHolder, bridge: P
     }
     state.range = next;
     emitter.emit("rangeChange", next);
-    sources.load(next);
     runRangeLoad(active, next);
     holder.latest.props.onRangeChange?.(next);
   };
@@ -197,14 +194,15 @@ export function createPluginSession({ plugins, latest, locale, range }: SessionI
   const { emitter } = bridge;
   const active = activePluginsOf(plugins, allowlist, bridge);
   holder.change = changeRunnerOf(active, holder);
-  const sources = createSourceStore(boundSourcesOf(active), failureNotifier(plugins, holder));
   const report = () => reportDevIssues({ plugins, calendarVersion, appFields: holder.latest.props.eventFields, allowlist });
   return {
     key: sessionKeyOf(plugins, allowlist),
     active,
     commands: boundCommands(active),
-    sources,
-    start: starterOf(active, holder, sources, state, report),
+    bounds: boundSourcesOf(active),
+    notifyFailed: failureNotifier(plugins, holder),
+    on: emitter.on,
+    start: starterOf(active, holder, report),
     sync: (next, nextLocale) => {
       holder.latest = next;
       if (state.locale !== nextLocale) {
@@ -213,7 +211,7 @@ export function createPluginSession({ plugins, latest, locale, range }: SessionI
       }
     },
     range: () => state.range,
-    rangeChanged: rangeChangerOf(active, holder, bridge, sources),
+    rangeChanged: rangeChangerOf(active, holder, bridge),
     viewChanged: (view) => emitter.emit("viewChange", view),
     selectEvent: (event) => {
       state.selectedEvent = event;
