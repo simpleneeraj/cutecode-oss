@@ -7,3 +7,4 @@ export * from "./keyboard";
 export * from "./announce";
 export * from "./quick-add";
 export * from "./extensions";
+export * from "./fields";
