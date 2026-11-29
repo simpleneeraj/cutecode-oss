@@ -68,7 +68,11 @@ export default function HelloButton({ context }: PluginSlotProps<Settings>) {
 
 ## Ids
 
-Use reverse DNS for `manifest.id`. Ids starting `cutecode.` are first party and may use the `engine` capability.
+Use reverse DNS for `manifest.id`. The id grants nothing: `engine` goes only to the first-party plugins in this repo, or to a plugin the app lists with `engine` in `pluginCapabilities`. See [Capabilities](/docs/calendar/capabilities).
+
+## Stable sessions
+
+The Calendar keys its plugin session on each plugin's id plus its settings values, not on the plugin object. A new plugin object with the same id and the same settings keeps the running session; changed settings start a new one. So keep every option in `settings`, and pass callbacks that keep their identity between renders (define them outside the component or wrap them in `useCallback`): a function in settings counts by identity, so a new function each render starts a new session each render. In development a warning fires when the session keeps rebuilding.
 
 ## Types for views
 

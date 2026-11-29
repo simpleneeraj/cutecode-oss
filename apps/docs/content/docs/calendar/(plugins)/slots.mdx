@@ -9,7 +9,7 @@ description: Every place a plugin can add to the Calendar.
 views: [{ id: "forecast", label: "view", icon: SunIcon, range: { kind: RangeRuleKind.Days, days: 7 }, load: () => import("./view") }]
 ```
 
-The view shows in the switcher with its Solar icon, under the key `plugin:<plugin id>/<view id>`. `range` is `{ kind: RangeRuleKind.View, view: ViewKind.Month }` or `{ kind: RangeRuleKind.Days, days: 7 }`, which also sets what previous and next step by. The component gets `range`, the `events` in range, `data`, `navigation`, `settings`, `status` (the `CalendarStatus` the Calendar shows, `loading` while the app or a source loads), `onEventClick` and, with `events.write`, `onEventChange`. Show a skeleton or neutral copy while `status` is loading or failed. The Calendar draws the toolbar.
+The view shows in the switcher with its Solar icon, under the key `plugin:<plugin id>/<view id>`. `range` is `{ kind: RangeRuleKind.View, view: ViewKind.Month }` or `{ kind: RangeRuleKind.Days, days: 7 }`, which also sets what previous and next step by. The component gets `range`, the `events` in range (none without `events.read`), `data`, `navigation`, `settings`, `status` (the `CalendarStatus` the Calendar shows, `loading` while the app or a source loads), `now` (the Calendar `now` prop as an ISO string, or `undefined` when today follows the device clock), `onEventClick` and, with `events.write`, `onEventChange`. The toolbar's Today goes to the day of `now` when it is pinned. Show a skeleton or neutral copy while `status` is loading or failed. The Calendar draws the toolbar.
 
 ## Toolbar
 
@@ -29,7 +29,7 @@ The view shows in the switcher with its Solar icon, under the key `plugin:<plugi
 
 ## Commands
 
-`commands` take `keys` like `["mod", "shift", "w"]`. `mod` is Command on a Mac and Ctrl elsewhere. Commands do not fire while typing in a field, and they show in the shortcut sheet under the plugin name. Built-in keys (`D W M Y A N T / ?`, `mod+D`, `mod+K`, `mod+Z`) are reserved.
+`commands` take `keys` like `["mod", "shift", "w"]`. `mod` is Command on a Mac and Ctrl elsewhere. Commands do not fire while typing in a field, and they show in the shortcut sheet under the plugin name. Built-in keys (`D W M Y A N T / ?`, `mod+D`, `mod+Z`) are reserved and a command cannot take them. `mod+K` is free for a plugin; the [quick add](/docs/calendar/quick-add) plugin takes it.
 
 ## Editor fields
 
@@ -37,11 +37,11 @@ The view shows in the switcher with its Solar icon, under the key `plugin:<plugi
 
 ## Sources
 
-`sources` add events for the visible range. A sync `fetch` settles at once. An async one marks the Calendar `aria-busy` until it settles, while the app's events and status stay on screen; a failed source shows one toast for that range and the calendar keeps working with the app events. Each source keeps one cache entry per visited range until the calendar unmounts. When every source of a range failed, coming back to that range fetches it again and shows the toast again if it still fails; a range where only some sources failed stays cached. Events get the id `<plugin id>:<source id>:<event id>` and, with `readOnly`, cannot be edited.
+`sources` add events for the visible range. A sync `fetch` settles at once. An async one marks the Calendar `aria-busy` until it settles, while the app's events and status stay on screen. Each source has 20 seconds; a source that has not answered by then is aborted and shows as failed. A failed source shows one toast for that range and the calendar keeps working with the app events and the other sources. Each range is cached until the calendar unmounts. A range where any source failed is fetched again when you come back to it, while the other sources' events still show. Events get the id `<plugin id>:<source id>:<event id>` and, with `readOnly`, cannot be edited.
 
 ## Engine
 
-`engine` is for first-party plugins. Besides `expand`, `applyChange`, `constraints`, `columns`, `secondaryZone`, `repeatField` and `dayView`, it takes:
+`engine` is for the first-party plugins in this repo, or a plugin the app allowlists for it (see [Capabilities](/docs/calendar/capabilities)). Besides `expand`, `applyChange`, `constraints`, `columns`, `secondaryZone`, `repeatField` and `dayView`, it takes:
 
 - `secondaryZoneOf(timeZone)`, which builds the second zone column for the Calendar `secondaryTimeZone` prop. `timeZones()` gives it.
 - `rule: { parse, format }`, which reads RRULE strings in `rrule` and writes them back for callbacks. `repeatRules()` gives it.

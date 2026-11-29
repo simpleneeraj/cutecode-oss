@@ -11,5 +11,7 @@ The `ics` plugin from `@cutecode/calendar/plugins/ics` fetches the feed for each
 
 - The feed server must allow your origin (CORS). If it does not, proxy the feed through your own route handler and point `url` at that.
 - Feed events are read only. Your own events still use `onEventChange` and the other handlers.
+- Each feed has 20 seconds to answer, then shows as failed. A range where any feed failed is fetched again when you come back to it, while the other feeds still show.
+- `TZID` times read in that zone even without a `VTIMEZONE` block, floating times read in the Calendar's `timeZone`, and moved exceptions show at their new time.
 
 The Sample and Empty feeds are built into the page. Failed points at a file this site does not have.

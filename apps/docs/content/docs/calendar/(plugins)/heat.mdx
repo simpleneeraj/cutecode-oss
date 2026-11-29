@@ -5,7 +5,7 @@ description: A heat month and a year view where each day shows how busy it is.
 
 <ProBadge /> Part of `@cutecode/calendar-pro`.
 
-Two views in one plugin. The heat month shows a count badge on busy days, or an accent heat by count. The year view shows twelve months, each day a square on the same heat scale with a Less to More legend. Today is ringed. Click a day in the year to open it in the day view.
+Two views in one plugin. The heat month shows a count badge on busy days, or an accent heat by count. The year view shows twelve months, each day a square on the same heat scale with a Less to More legend. Today is ringed, and follows the Calendar `now` prop when it is pinned (`@cutecode/calendar` 1.3 or later). Click a day in the year to open it in the day view.
 
 <CalendarDemo id="plugin-heat" canResize />
 
@@ -43,7 +43,7 @@ Both views show in the view switcher. To open one first, pass its key as `defaul
 
 ## Capabilities
 
-`ui.view`.
+`ui.view`, `events.read`. Without `events.read` the views get no events.
 
 ## Size
 

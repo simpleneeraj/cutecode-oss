@@ -35,7 +35,7 @@ describe("heat plugin", () => {
     const plugin = heat();
     expect(plugin.manifest.id).toBe(heatPluginId);
     expect(plugin.manifest.capabilities).toEqual([PluginCapability.UiView, PluginCapability.EventsRead]);
-    expect(plugin.manifest.requires).toEqual({ calendar: ">=1.1 <2" });
+    expect(plugin.manifest.requires).toEqual({ calendar: ">=1.3 <2" });
   });
 
   it("adds a month heat view and a year view, both lazy", () => {
@@ -66,8 +66,15 @@ describe("heat plugin", () => {
     const props = viewPropsOf(HeatLook.Count);
     const year = yearPropsOf(props);
     expect(year.navigation).toEqual({ ...props.navigation, view: ViewKind.Year });
-    expect(year.options).toBe(props.settings);
+    expect(year.options).toEqual(props.settings);
     expect(year.data).toBe(props.data);
+  });
+
+  it("passes the pinned now to both views", () => {
+    const now = "2026-03-04T10:00:00Z";
+    const props = { ...viewPropsOf(HeatLook.Count), now };
+    expect(heatMonthPropsOf(props).options.now).toBe(now);
+    expect(yearPropsOf(props).options.now).toBe(now);
   });
 
   it("stays unsettled while the calendar loads or fails", () => {

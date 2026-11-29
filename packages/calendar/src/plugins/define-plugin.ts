@@ -1,5 +1,4 @@
 import type { EventMeta } from "../types";
-import { pluginHost } from "./plugin-host";
 import { validateSettings, type SettingsResult } from "./settings";
 import type { CalendarPlugin, EmptySettings, PluginDefinition, PluginSettings } from "./types";
 
@@ -32,7 +31,6 @@ export function definePlugin<Options extends unknown[]>(
       contributes: definition.contributes ?? {},
       hooks: definition.hooks ?? {},
       setup: definition.setup,
-      host: pluginHost,
     };
   };
 }

@@ -31,6 +31,7 @@ describe("surfaceOf", () => {
     const kinds = [ViewKind.Day, ViewKind.Week, ViewKind.Month, ViewKind.Agenda, ViewKind.Year];
     for (const view of kinds) {
       expect(surfaceOf({ view, layout: CalendarLayout.Phone, hasPluginDay: false })).toBe(CalendarSurface.Phone);
+      expect(surfaceOf({ view, layout: CalendarLayout.PhoneLandscape, hasPluginDay: false })).toBe(CalendarSurface.Phone);
     }
   });
 });
@@ -46,5 +47,6 @@ describe("sidebarPlacementOf", () => {
     expect(sidebarPlacementOf(CalendarLayout.Desktop, true)).toBe(SidebarPlacement.Pane);
     expect(sidebarPlacementOf(CalendarLayout.Tablet, true)).toBe(SidebarPlacement.Overlay);
     expect(sidebarPlacementOf(CalendarLayout.Phone, true)).toBe(SidebarPlacement.Drawer);
+    expect(sidebarPlacementOf(CalendarLayout.PhoneLandscape, true)).toBe(SidebarPlacement.Drawer);
   });
 });

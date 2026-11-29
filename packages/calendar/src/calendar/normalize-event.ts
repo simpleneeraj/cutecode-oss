@@ -10,6 +10,7 @@ import {
   type CalendarEvent,
   type DropConstraint,
   type EventOccurrence,
+  type IsoDateTime,
   type PlainDate,
   type Recurrence,
 } from "../types";
@@ -38,6 +39,10 @@ export function toIsoString(value: DateInput): string {
     return value.toISOString();
   }
   return value.toString().replace(zoneAnnotationPattern, "");
+}
+
+export function pinnedNowOf(now: DateInput | undefined): IsoDateTime | undefined {
+  return now === undefined ? undefined : toIsoString(now);
 }
 
 export function toPlainDate(value: DateInput, timeZone: string): PlainDate {

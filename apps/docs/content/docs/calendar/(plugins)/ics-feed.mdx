@@ -20,7 +20,7 @@ const plugins = [
 <Calendar calendars={[{ id: "team", name: "Team feed", readOnly: true }]} events={events} plugins={plugins} />;
 ```
 
-The feed is fetched for each new range and kept until the calendar unmounts. Repeating events expand up to the end of the range, `TZID` times use the feed's `VTIMEZONE`, and all-day events stay plain dates. The parser (`ical.js`) loads only when the first fetch returns. The server must allow your origin (CORS).
+The feed is fetched for each new range and kept until the calendar unmounts. A feed that does not answer within 20 seconds shows as failed, and a range whose feed failed is fetched again when you come back to it, while other sources still show. Repeating events expand up to the end of the range. `TZID` times read in that zone, with or without a `VTIMEZONE` block, floating times read in the Calendar's `timeZone`, moved exceptions (`RECURRENCE-ID`) show at their new time, and all-day events stay plain dates. The parser (`ical.js`) loads only when the first fetch returns. The server must allow your origin (CORS).
 
 ## Settings
 
@@ -36,4 +36,4 @@ The feed is fetched for each new range and kept until the calendar unmounts. Rep
 
 ## Size
 
-50.7 kB gzipped (size-limit entry `plugin-ics`), which counts the lazy parser. The parser alone (`plugin-ics-parser`) is 23.5 kB and loads on the first fetch.
+28.2 kB gzipped (size-limit entry `plugin-ics`), which counts the lazy parser. The parser alone (`plugin-ics-parser`) is 25.4 kB and loads on the first fetch. The plugin runtime is measured on its own (`plugin-host`, 26.9 kB).

@@ -94,7 +94,7 @@ The calendar stays read only until you pass a handler.
 
 - `onSelectSlot` turns on click and drag on empty time and hands you the range.
 - `onEventCreate` opens the add event editor on a slot and hands you the new event.
-- `onEventChange` turns on drag, resize and edit. Without it the editor has no Edit button. Return a Promise and the move shows at once and goes back if it rejects.
+- `onEventChange` turns on drag, resize and edit. Without it the editor has no Edit button. Return a Promise and the move shows at once and goes back if it rejects. A handler that throws is treated the same as a rejected save.
 - `onEventDelete` and `onEventDuplicate` turn on delete and duplicate, from the editor and the keyboard.
 
 <CalendarDemo id="calendar-controlled" canResize />
@@ -106,6 +106,15 @@ async function saveChange({ event, previous }: CalendarEventChange) {
 
 <Calendar events={events} onEventChange={saveChange} onRangeChange={(range) => load(range.startStr, range.endStr)} />;
 ```
+
+### Repeating events
+
+For a repeating event, what the times in `change.event` mean depends on `change.scope`:
+
+- `ChangeScope.All`: the shifted series times, ready to replace the series start and end.
+- `ChangeScope.This` and `ChangeScope.Following`: the edited occurrence's times. `change.originalStart` is where that occurrence was before the edit.
+
+So a handler must branch on `change.scope`. Writing `change.event` over the series for This or Following moves the whole series to one occurrence's times. The [repeat rules](/docs/calendar/repeat-rules#saving-a-change) page shows a handler for each scope.
 
 ## Fetch the visible range
 
@@ -146,6 +155,11 @@ const plugins = [timeZones(), repeatRules()];
 
 <Calendar events={events} plugins={plugins} secondaryTimeZone="Asia/Kolkata" step={30} />
 ```
+
+## Today, zone and server render
+
+- `now` pins today for every view and every plugin view: the today mark, the now line, where the calendar opens and the Today button all follow it. Without it they follow the device clock.
+- Without a `timeZone` prop a server render uses UTC, and without `locale` it uses `en-US`, until hydration switches to the reader's zone and locale. For a server render that matches what the reader sees, pass `timeZone` and `locale`.
 
 ## Props
 

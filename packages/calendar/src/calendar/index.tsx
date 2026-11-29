@@ -12,6 +12,7 @@ import type { CalendarViewProps } from "../parts/time-grid/props";
 import { TimeGridView } from "../parts/time-grid/view";
 import { CalendarLayoutContext } from "../parts/viewport/layout-context";
 import { useCalendarLayout } from "../parts/viewport/use-calendar-layout";
+import { PluginCalendar } from "../plugins/plugin-host";
 import type { RuntimeEngine } from "../plugins/runtime-context";
 import type { ViewKey } from "../plugins/view-key";
 import { ViewKind } from "../types";
@@ -127,7 +128,7 @@ function CalendarBody(props: CalendarProps) {
 
   return (
     <CalendarLayoutContext value={layout}>
-      <div ref={measureRef} className={styles} data-layout={layout} data-measured={isMeasured} data-slot="calendar">
+      <div ref={measureRef} className={styles} data-layout={layout} data-measured={isMeasured ? "" : undefined} data-slot="calendar">
         <SidebarShell calendar={view} placement={placement} visibility={visibility}>
           <CalendarSurfaceView renderDay={renderDay} surface={surface} view={view} />
         </SidebarShell>
@@ -147,13 +148,13 @@ function CalendarView(props: CalendarProps) {
 }
 
 function Calendar<View extends ViewKey = ViewKey>(props: CalendarProps<View>) {
-  const Host = props.plugins?.[0]?.host.Calendar;
-  if (Host === undefined) {
+  const hasPlugins = (props.plugins?.length ?? 0) > 0;
+  if (!hasPlugins) {
     return <CalendarView {...props} />;
   }
   return (
     <Suspense fallback={<CalendarSkeleton view={ViewKind.Week} />}>
-      <Host props={props} View={CalendarView} />
+      <PluginCalendar props={props} View={CalendarView} />
     </Suspense>
   );
 }

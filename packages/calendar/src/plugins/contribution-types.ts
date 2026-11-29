@@ -6,7 +6,7 @@ import type { RepeatFieldProps } from "../parts/quick-event/target";
 import type { SecondaryZone } from "../parts/time-grid/gutter-labels";
 import type { CalendarStatus } from "../parts/state/status";
 import type { CalendarData, CalendarViewProps } from "../parts/time-grid/props";
-import type { CalendarExtensions, EventField, EventMeta, PlainDate, Recurrence, ViewKind, ViewSettings } from "../types";
+import type { CalendarExtensions, EventField, EventMeta, IsoDateTime, PlainDate, Recurrence, ViewKind, ViewSettings } from "../types";
 import type { PluginContext, PluginEvent, ToolbarPlacement } from "./types";
 import type { ViewRangeRule } from "./view-key";
 
@@ -36,6 +36,7 @@ export type PluginViewProps<Settings = unknown> = PluginSlotProps<Settings> & {
   navigation: PluginViewNavigation;
   settings: ViewSettings;
   status: CalendarStatus;
+  now?: IsoDateTime;
   onEventClick: (event: CalendarEventData) => void;
   onEventChange?: (change: CalendarEventChange) => void;
 };

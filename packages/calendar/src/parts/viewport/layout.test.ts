@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CalendarLayout, layoutOf, widthLayoutOf } from "./layout";
+import { CalendarLayout, isPhoneLayout, layoutOf, widthLayoutOf } from "./layout";
 
 describe("widthLayoutOf", () => {
   it("switches from phone to tablet at 640", () => {
@@ -15,13 +15,26 @@ describe("widthLayoutOf", () => {
 });
 
 describe("layoutOf", () => {
-  it("turns a tablet width into phone on a short landscape screen", () => {
-    expect(layoutOf(CalendarLayout.Tablet, true)).toBe(CalendarLayout.Phone);
+  it("turns a tablet width into phone landscape on a short landscape screen", () => {
+    expect(layoutOf(CalendarLayout.Tablet, true)).toBe(CalendarLayout.PhoneLandscape);
     expect(layoutOf(CalendarLayout.Tablet, false)).toBe(CalendarLayout.Tablet);
+  });
+
+  it("keeps a phone width container portrait in a short landscape window", () => {
+    expect(layoutOf(widthLayoutOf(400), true)).toBe(CalendarLayout.Phone);
+    expect(layoutOf(widthLayoutOf(640), true)).toBe(CalendarLayout.PhoneLandscape);
   });
 
   it("keeps desktop and phone widths as they are", () => {
     expect(layoutOf(CalendarLayout.Desktop, true)).toBe(CalendarLayout.Desktop);
     expect(layoutOf(CalendarLayout.Phone, false)).toBe(CalendarLayout.Phone);
+  });
+});
+
+describe("isPhoneLayout", () => {
+  it("counts both phone layouts as phone", () => {
+    expect(isPhoneLayout(CalendarLayout.Phone)).toBe(true);
+    expect(isPhoneLayout(CalendarLayout.PhoneLandscape)).toBe(true);
+    expect(isPhoneLayout(CalendarLayout.Tablet)).toBe(false);
   });
 });

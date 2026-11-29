@@ -140,7 +140,7 @@ function syncFocus(
 
 export function useGridKeyboard(options: GridKeyboardOptions) {
   const { model, now } = options;
-  const shortcuts = useShortcutSheet();
+  const shortcuts = useShortcutSheet(options.editing.actions.onQuickAdd !== undefined);
   const gridFocus = useGridFocus({
     grid: focusGridOf(model),
     initialFocus: startingFocus(model, now),

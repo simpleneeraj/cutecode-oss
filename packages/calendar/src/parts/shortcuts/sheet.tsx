@@ -8,11 +8,16 @@ import { PluginRuntimeContext } from "../../plugins/runtime-context";
 import type { TextDirection } from "../../types";
 import { ResponsiveDialog, type DialogCopy } from "../overlay/responsive-dialog";
 import { shortcutSheetStyles } from "./style";
+import type { ShortcutSheetState } from "./view-overlays";
 
 type ShortcutSheetProps = {
-  isOpen: boolean;
   direction: TextDirection;
-  onClose: () => void;
+  shortcuts: ShortcutSheetState;
+};
+
+type ShortcutListProps = {
+  direction: TextDirection;
+  hasQuickAdd: boolean;
 };
 
 const sheetCopy: DialogCopy = {
@@ -52,10 +57,10 @@ function ShortcutGroupList({ group }: ShortcutGroupListProps) {
   );
 }
 
-function ShortcutList({ direction }: Pick<ShortcutSheetProps, "direction">) {
+function ShortcutList({ direction, hasQuickAdd }: ShortcutListProps) {
   const runtime = use(PluginRuntimeContext);
   const platform = platformOf(navigator.userAgent);
-  const groups = shortcutGroups(platform, direction, runtime.shortcutGroupsOf(platform));
+  const groups = shortcutGroups({ platform, direction, extra: runtime.shortcutGroupsOf(platform), hasQuickAdd });
   return (
     <div className={styles.body()}>
       {groups.map((group) => (
@@ -65,10 +70,11 @@ function ShortcutList({ direction }: Pick<ShortcutSheetProps, "direction">) {
   );
 }
 
-function ShortcutSheet({ isOpen, direction, onClose }: ShortcutSheetProps) {
+function ShortcutSheet({ direction, shortcuts }: ShortcutSheetProps) {
+  const { isOpen, hasQuickAdd, onClose } = shortcuts;
   return (
     <ResponsiveDialog copyOf={copyOfSheet} dismiss={{ isSaving: false, onClose }} value={isOpen ? sheetCopy : null}>
-      {() => <ShortcutList direction={direction} />}
+      {() => <ShortcutList direction={direction} hasQuickAdd={hasQuickAdd} />}
     </ResponsiveDialog>
   );
 }

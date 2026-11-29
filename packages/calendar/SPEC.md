@@ -170,7 +170,7 @@ Shortcuts (Apple Calendar style, shown in a sheet with `?`):
 | Cmd + D | Duplicate the focused event |
 | Space on an event | Pick up; arrows move by 15 min or a day; Return drops; Esc cancels |
 | / | Search |
-| Cmd + K | Quick add |
+| Cmd + K | Quick add, only when quick add is installed (the quick add plugin); otherwise nothing |
 | Esc | Close the popover, sheet or cancel a drag |
 
 Roles and names:
@@ -240,28 +240,28 @@ The budgets below are goals. Most are missed today. `.size-limit.json` holds the
 
 | Entry | Budget | Measured | Status |
 |---|---|---|---|
-| core | 6 kB | 5.3 kB | met |
-| calendar (day, week, month, agenda, phone, sidebar), all in | 14 kB | 110.1 kB (day, phone, sidebar, agenda and editor lazy, counted because size-limit does not split) | missed |
-| calendar first load (lazy views external) | 14 kB | 80.3 kB | missed |
-| calendar-day, calendar-phone, calendar-sidebar (each standalone, shared code included) | none | 67.4 kB, 85.0 kB, 19.4 kB | measured |
-| picker or range-picker | 6 kB | 17.0 kB / 17.3 kB | missed |
-| each widget | 3 kB | 14.8 kB to 16.8 kB | missed |
+| core | 6 kB | 5.3 kB (`core`) | met |
+| calendar (day, week, month, agenda, phone, sidebar), all in | 14 kB | 113.0 kB (`calendar`; day, phone, sidebar, agenda and editor lazy, counted because size-limit does not split; the lazy plugin host is not counted) | missed |
+| calendar first load (lazy views and the plugin host external) | 14 kB | 82.4 kB (`calendar-first-load`) | missed |
+| calendar-day, calendar-phone, calendar-sidebar (each standalone, shared code included) | none | 68.4 kB, 86.0 kB, 20.1 kB (`calendar-day`, `calendar-phone`, `calendar-sidebar`) | measured |
+| picker or range-picker | 6 kB | 17.4 kB / 17.7 kB (`date-picker`, `range-picker`) | missed |
+| each widget | 3 kB | 14.8 kB to 16.9 kB (`widget-date` to `widget-up-next`) | missed |
 
 Pro plugins, one size-limit entry each at the measured size plus 10 percent. Each figure includes the plugin's lazy parts (views, toolbar, dialog, parser); only the plugin entry loads with the page.
 
 | Pro entry | Measured | Limit |
 |---|---|---|
-| `plugins/time-zones` | 8.41 kB | 9.3 kB |
-| `plugins/repeat-rules` | 18.72 kB | 19.9 kB |
-| `plugins/resources` | 8.62 kB | 9.5 kB |
-| `plugins/heat` | 25.16 kB | 27.6 kB |
-| `plugins/quick-add` | 29.8 kB | 32.9 kB |
+| `plugin-time-zones` | 8.45 kB | 9.3 kB |
+| `plugin-repeat-rules` | 19.3 kB | 19.9 kB |
+| `plugin-resources` | 8.64 kB | 9.5 kB |
+| `plugin-heat` | 25.19 kB | 27.6 kB |
+| `plugin-quick-add` | 30.27 kB | 32.9 kB |
 
-Every figure here is from one `yarn size` run in each package (2026-11-28, entry names as in `.size-limit.json`). Plugin entries in `@cutecode/calendar`: `plugins` 26.55 kB, `plugin-holidays` 27.43 kB, `plugin-ics` 50.7 kB, `plugin-sources` 25.31 kB, `plugin-ics-parser` 23.53 kB.
+Every figure here is from one `yarn size` run in each package (2026-11-29, entry names as in `.size-limit.json`). Plugin entries in `@cutecode/calendar`: `plugins` 1.19 kB (`definePlugin` and helpers), `plugin-host` 26.92 kB (the plugin runtime, loaded lazily the first time a Calendar gets plugins), `plugin-holidays` 3.38 kB, `plugin-ics` 28.15 kB with its lazy parser, `plugin-sources` 25.74 kB, `plugin-ics-parser` 25.35 kB.
 
 Measured with size-limit (esbuild, minified, gzip) via `yarn size`; react, react-dom, motion, @cutecode/ui and @base-ui/react are external, and calendar-pro excludes @cutecode/calendar. Every figure includes tailwind-variants (about 15 kB gzip, twMerge). Forms use the package's own validator (`validate`), not zod or react-hook-form.
 
-Plugin sources (ICS, holidays) fetch through SWR in the `plugin-sources` chunk, which loads only when a plugin contributes a source. The plain `<Calendar>` and `plugins` entries never include SWR.
+Plugin sources (ICS, holidays) fetch through SWR in the `plugin-sources` chunk, which loads only when a plugin contributes a source. The plain `<Calendar>` and `plugins` entries never include SWR or the plugin runtime.
 
 ### 9.2.1 #53 migration: Pro subpaths to plugins
 

@@ -23,7 +23,7 @@ import { shownCalendarsOf, useCalendarVisibility, type VisibilityOverrides } fro
 import { editorAccessOf, fieldValuesOf, withBaseCalendar } from "./editor";
 import { shownRangeOf, visibleRangeOf } from "./get-visible-range";
 import { changeOutput, createLookup, dataOfEvent, occurrenceOutput, slotOutput, type EventLookup } from "./lookup";
-import { lockedEventConstraint, primaryCalendarIdOf, toIsoString } from "./normalize-event";
+import { lockedEventConstraint, pinnedNowOf, primaryCalendarIdOf } from "./normalize-event";
 import {
   OptimisticKind,
   createdInputsOf,
@@ -141,7 +141,7 @@ function optionsOf(props: CalendarProps, settings: ViewSettings, editor: EventEd
     shownHours: shownHoursOf(props),
     hourZoom: props.hourZoom,
     step: props.step,
-    now: props.now === undefined ? undefined : toIsoString(props.now),
+    now: pinnedNowOf(props.now),
     draft: draftOf(target),
   };
 }

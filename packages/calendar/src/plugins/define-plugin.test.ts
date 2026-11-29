@@ -45,8 +45,8 @@ describe("definePlugin", () => {
     expect(plugin.settingsIssues.length).toBeGreaterThan(0);
   });
 
-  it("gives every plugin the shared host", () => {
-    expect(plain().host).toBe(weatherLike().host);
+  it("carries no host component a plugin could replace", () => {
+    expect(Object.keys(plain())).not.toContain("host");
     expect(plain().contributes).toEqual({});
     expect(plain().hooks).toEqual({});
   });

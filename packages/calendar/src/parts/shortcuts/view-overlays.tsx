@@ -10,6 +10,7 @@ import { ShortcutSheet } from "./sheet";
 
 export type ShortcutSheetState = {
   isOpen: boolean;
+  hasQuickAdd: boolean;
   onClose: () => void;
 };
 
@@ -23,7 +24,7 @@ function ViewOverlays({ status, settings, shortcuts }: ViewOverlaysProps) {
   return (
     <Fragment>
       <SyncConflict ask={conflictAskOf(status)} settings={settings} />
-      <ShortcutSheet direction={textDirectionOf(settings.locale)} isOpen={shortcuts.isOpen} onClose={shortcuts.onClose} />
+      <ShortcutSheet direction={textDirectionOf(settings.locale)} shortcuts={shortcuts} />
     </Fragment>
   );
 }

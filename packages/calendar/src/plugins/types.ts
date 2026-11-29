@@ -145,10 +145,6 @@ export type PluginHostProps = {
   View: ComponentType<CalendarProps>;
 };
 
-export type PluginHost = {
-  Calendar: ComponentType<PluginHostProps>;
-};
-
 export type CalendarPlugin<Settings = unknown, Meta extends EventMeta = EventMeta> = {
   manifest: PluginManifest;
   settings: Settings;
@@ -156,7 +152,6 @@ export type CalendarPlugin<Settings = unknown, Meta extends EventMeta = EventMet
   contributes: PluginContributes<Settings, Meta>;
   hooks: PluginHooks<Settings>;
   setup?(context: PluginContext<Settings>): PluginCleanup | undefined;
-  host: PluginHost;
 };
 
 export type ActivePlugin = {

@@ -1,5 +1,6 @@
 export enum CalendarLayout {
   Phone = "phone",
+  PhoneLandscape = "phone-landscape",
   Tablet = "tablet",
   Desktop = "desktop",
 }
@@ -24,7 +25,11 @@ export function widthLayoutOf(width: number): CalendarLayout {
 export function layoutOf(widthLayout: CalendarLayout, isShortLandscape: boolean): CalendarLayout {
   const isPhoneLandscape = widthLayout === CalendarLayout.Tablet && isShortLandscape;
   if (isPhoneLandscape) {
-    return CalendarLayout.Phone;
+    return CalendarLayout.PhoneLandscape;
   }
   return widthLayout;
+}
+
+export function isPhoneLayout(layout: CalendarLayout): boolean {
+  return layout === CalendarLayout.Phone || layout === CalendarLayout.PhoneLandscape;
 }

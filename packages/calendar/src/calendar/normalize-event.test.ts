@@ -7,6 +7,7 @@ import {
   eventDefaults,
   normalizeCalendars,
   normalizeEvent,
+  pinnedNowOf,
   plainDateOrUndefined,
   primaryCalendarIdOf,
   recurrenceOf,
@@ -32,6 +33,11 @@ describe("toIsoString", () => {
   it("keeps a missing date missing", () => {
     expect(plainDateOrUndefined(undefined, zone)).toBeUndefined();
     expect(plainDateOrUndefined("2026-11-23T09:00", zone)).toBe("2026-11-23");
+  });
+
+  it("passes a pinned now on as an ISO string and keeps no pin missing", () => {
+    expect(pinnedNowOf(new Date(Date.UTC(2026, 10, 23, 17)))).toBe("2026-11-23T17:00:00.000Z");
+    expect(pinnedNowOf(undefined)).toBeUndefined();
   });
 });
 

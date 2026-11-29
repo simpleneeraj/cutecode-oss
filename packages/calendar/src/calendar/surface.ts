@@ -1,4 +1,4 @@
-import { CalendarLayout } from "../parts/viewport/layout";
+import { CalendarLayout, isPhoneLayout } from "../parts/viewport/layout";
 import { ViewKind } from "../types";
 
 export enum CalendarSurface {
@@ -29,7 +29,7 @@ export function surfaceOf({ view, layout, hasPluginDay }: SurfaceInput): Calenda
   if (isPluginDay) {
     return CalendarSurface.PluginDay;
   }
-  const isPhone = layout === CalendarLayout.Phone;
+  const isPhone = isPhoneLayout(layout);
   if (isPhone) {
     return CalendarSurface.Phone;
   }
@@ -47,6 +47,7 @@ const layoutPlacements: Record<CalendarLayout, SidebarPlacement> = {
   [CalendarLayout.Desktop]: SidebarPlacement.Pane,
   [CalendarLayout.Tablet]: SidebarPlacement.Overlay,
   [CalendarLayout.Phone]: SidebarPlacement.Drawer,
+  [CalendarLayout.PhoneLandscape]: SidebarPlacement.Drawer,
 };
 
 export function sidebarPlacementOf(layout: CalendarLayout, hasSidebar: boolean): SidebarPlacement {

@@ -5,12 +5,12 @@ import { Suspense, use, useMemo } from "react";
 
 import { visibleRangeOf } from "../calendar/get-visible-range";
 import type { CalendarEventChange, CalendarEventData, CalendarEventInput, CalendarInput, VisibleRange } from "../calendar/props";
-import { todayIn } from "../calendar/system-settings";
 import { CalendarToolbar } from "../parts/calendar-toolbar";
 import { rangeHeading } from "../parts/calendar-toolbar/heading";
+import { pinnedToday } from "../parts/now-line/today";
 import type { CalendarStatus } from "../parts/state/status";
 import { StatusBanners } from "../parts/state/status-banners";
-import type { ViewSettings } from "../types";
+import type { IsoDateTime, PlainDate, ViewSettings } from "../types";
 import { PluginCapability } from "./capabilities";
 import { ContributionBoundary } from "./contribution-boundary";
 import type { LazySlot } from "./lazy-contribution";
@@ -31,6 +31,7 @@ export type PluginViewData = {
   events: CalendarEventInput[];
   calendars?: CalendarInput[];
   status: CalendarStatus;
+  now?: IsoDateTime;
   onEventClick: (event: CalendarEventData) => void;
   onEventChange?: (change: CalendarEventChange) => void;
   onRangeChange: (range: VisibleRange) => void;
@@ -47,11 +48,11 @@ const styles = pluginViewStyles();
 
 const hiddenEvents: CalendarEventInput[] = [];
 
-function stepsOf(rule: ViewContribution["range"], navigation: PluginViewNavigation, timeZone: string) {
+function stepsOf(rule: ViewContribution["range"], navigation: PluginViewNavigation, today: () => PlainDate) {
   return {
     onPrevious: () => navigation.onDateChange(ruleStep(rule, navigation.date, -1)),
     onNext: () => navigation.onDateChange(ruleStep(rule, navigation.date, 1)),
-    onToday: () => navigation.onDateChange(todayIn(timeZone)),
+    onToday: () => navigation.onDateChange(today()),
   };
 }
 
@@ -77,8 +78,7 @@ function PluginViewHost({ view, navigation, settings, data }: PluginViewHostProp
   const range = ruleRange(contribution.range, navigation.date, settings);
   const visible = { ...visibleRangeOf(range), view: view.key };
   const canWrite = active.capabilities.has(PluginCapability.EventsWrite);
-  const canRead = active.capabilities.has(PluginCapability.EventsRead);
-  const events = canRead ? data.events : hiddenEvents;
+  const events = active.capabilities.has(PluginCapability.EventsRead) ? data.events : hiddenEvents;
   const { engine } = use(PluginRuntimeContext);
   const calendarData = useViewCalendarData({ events, calendars: data.calendars }, settings.timeZone, engine);
 
@@ -87,7 +87,7 @@ function PluginViewHost({ view, navigation, settings, data }: PluginViewHostProp
       <CalendarToolbar
         heading={rangeHeading(range, settings)}
         onViewChange={navigation.onViewChange}
-        steps={stepsOf(contribution.range, navigation, settings.timeZone)}
+        steps={stepsOf(contribution.range, navigation, () => pinnedToday(data.now, settings.timeZone))}
         view={view.key}
         views={navigation.views}
       />
@@ -102,6 +102,7 @@ function PluginViewHost({ view, navigation, settings, data }: PluginViewHostProp
               onEventChange={canWrite ? data.onEventChange : undefined}
               onEventClick={data.onEventClick}
               navigation={navigation}
+              now={data.now}
               range={visible}
               settings={settings}
               status={data.status}

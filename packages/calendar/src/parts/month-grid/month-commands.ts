@@ -4,7 +4,7 @@ import type { MonthItem } from "../drag/month-session";
 import type { DeleteAsk } from "../drag/use-delete-ask";
 import type { MonthCarry } from "../drag/use-month-carry";
 import { defaultCalendarId } from "../drag/use-slot-create";
-import { lockedAnnouncement } from "../time-grid/grid-commands";
+import { createHandlerOf, lockedAnnouncement } from "../time-grid/grid-commands";
 import { runSharedCommand, type SharedCommandContext } from "../shortcuts/shared-commands";
 import type { CalendarActions } from "../time-grid/props";
 import { dayKey } from "./focus";
@@ -20,9 +20,8 @@ export type MonthItemContext = MonthCommandContext & {
   deleteAsk: DeleteAsk;
 };
 
-function createOnDay(date: PlainDate, isQuickAdd: boolean, context: MonthCommandContext): boolean {
-  const { onSlotCreate, onQuickAdd } = context.actions;
-  const handler = isQuickAdd ? (onQuickAdd ?? onSlotCreate) : onSlotCreate;
+function createOnDay(date: PlainDate, command: KeyCommand, context: MonthCommandContext): boolean {
+  const handler = createHandlerOf(command, context.actions);
   const calendarId = defaultCalendarId(context.month.calendars);
   if (handler === undefined || calendarId === null) {
     return false;
@@ -36,7 +35,7 @@ function createOnDay(date: PlainDate, isQuickAdd: boolean, context: MonthCommand
 
 export function runMonthEditCommand(command: KeyCommand, date: PlainDate, context: MonthCommandContext): boolean {
   if (command === KeyCommand.NewEvent || command === KeyCommand.QuickAdd) {
-    return createOnDay(date, command === KeyCommand.QuickAdd, context);
+    return createOnDay(date, command, context);
   }
   return runSharedCommand(command, context);
 }

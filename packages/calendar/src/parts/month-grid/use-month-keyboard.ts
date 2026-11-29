@@ -115,7 +115,7 @@ export function useMonthKeyboard(options: MonthKeyboardOptions) {
   const { model, settings, direction, anchor, selected } = options.month;
   const fallbackDate = startingDate(model.dates, selected, anchor);
   const grid = { dates: model.dates, columnKeys: [dayColumnKey], stepMinutes: minutes.hour, days: [], timeZone: settings.timeZone };
-  const shortcuts = useShortcutSheet();
+  const shortcuts = useShortcutSheet(options.actions.onQuickAdd !== undefined);
   const commandTarget = (): CommandTarget => ({
     root: gridFocus.gridRef.current,
     moveTo: gridFocus.moveTo,

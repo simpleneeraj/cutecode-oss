@@ -80,23 +80,32 @@ function moveGroup(keys: GroupKeys): ShortcutGroup {
   };
 }
 
-function generalGroup(keys: GroupKeys): ShortcutGroup {
+function generalGroup(keys: GroupKeys, hasQuickAdd: boolean): ShortcutGroup {
+  const quickAddRows = hasQuickAdd ? [{ label: "Quick add", keys: [keys.command, "K"] }] : [];
   return {
     title: "General",
     rows: [
       { label: "Search", keys: ["/"] },
-      { label: "Quick add", keys: [keys.command, "K"] },
+      ...quickAddRows,
       { label: "Keyboard shortcuts", keys: ["?"] },
       { label: "Close or cancel", keys: ["Esc"] },
     ],
   };
 }
 
-export function shortcutGroups(
-  platform: KeyPlatform,
+export type ShortcutSheetInput = {
+  platform: KeyPlatform;
+  direction?: TextDirection;
+  extra?: ShortcutGroup[];
+  hasQuickAdd?: boolean;
+};
+
+export function shortcutGroups({
+  platform,
   direction = TextDirection.LeftToRight,
-  extra: ShortcutGroup[] = [],
-): ShortcutGroup[] {
+  extra = [],
+  hasQuickAdd = false,
+}: ShortcutSheetInput): ShortcutGroup[] {
   const keys = { ...platformKeys[platform], arrows: arrowKeys[direction] };
-  return [navigateGroup(keys), eventGroup(keys), moveGroup(keys), generalGroup(keys), ...extra];
+  return [navigateGroup(keys), eventGroup(keys), moveGroup(keys), generalGroup(keys, hasQuickAdd), ...extra];
 }

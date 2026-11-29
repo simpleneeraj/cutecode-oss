@@ -19,7 +19,17 @@ const plugins = [repeatRules()];
 <Calendar events={events} onEventChange={saveChange} plugins={plugins} />;
 ```
 
-Events repeat through `rrule` on the event input, as a `Recurrence` object or an RRULE string such as `"FREQ=WEEKLY;BYDAY=MO,WE;COUNT=5"` (an `RRULE:` prefix is fine, `DTSTART` and `EXDATE` lines are skipped because the event start anchors the series). A string you pass in comes back as a string in `onEventChange`. A rule with parts the picker cannot show, such as `BYHOUR`, does not repeat, and a save keeps it as it was. Without the plugin, a text `rrule` on `events` does not repeat and a dev warning says so; rules that arrive through plugin sources are not checked. The plugin expands them for the visible range, applies moves with the series rules, and swaps the locked repeat row in the editor for the real picker. Moving one occurrence asks This, Following or All, and the choice comes back as `change.scope`.
+Events repeat through `rrule` on the event input, as a `Recurrence` object or an RRULE string such as `"FREQ=WEEKLY;BYDAY=MO,WE;COUNT=5"` (an `RRULE:` prefix is fine; a `DTSTART` line is skipped because the event start anchors the series, and `EXDATE` lines become exception dates). A string you pass in comes back as a string in `onEventChange`: a save keeps its `EXDATE` lines and the exact `UNTIL` instant, and a rule the edit did not touch comes back exactly as you passed it. A rule with parts the picker cannot show, such as `BYHOUR`, does not repeat, and a save keeps it as it was. Without the plugin, a text `rrule` on `events` does not repeat and a dev warning says so; rules that arrive through plugin sources are not checked. The plugin expands them for the visible range, applies moves with the series rules, and swaps the locked repeat row in the editor for the real picker. Moving one occurrence asks This, Following or All, and the choice comes back as `change.scope`.
+
+## Saving a change
+
+The save handler in this demo branches on `change.scope`:
+
+- All: it replaces the series with `change.event`, which carries the shifted series times.
+- This: it adds `change.originalStart` to the series' exception dates and adds the edited occurrence as a one-off event with the times in `change.event`.
+- Following: it ends the series just before `change.originalStart` and adds a new series that starts at the edited occurrence.
+
+Your handler needs the same branches; writing `change.event` over the series for every scope moves the whole series to one occurrence's times.
 
 To expand a series outside the calendar, such as for a server export, import the expander from the same entry:
 
@@ -48,4 +58,4 @@ None.
 
 ## Size
 
-18.7 kB gzipped (size-limit entry `plugin-repeat-rules` in calendar-pro) with the lazy repeat picker, Calendar core excluded. Rule expansion has to run before the first paint; the picker loads with the editor.
+19.3 kB gzipped (size-limit entry `plugin-repeat-rules` in calendar-pro) with the lazy repeat picker, Calendar core excluded. Rule expansion has to run before the first paint; the picker loads with the editor.

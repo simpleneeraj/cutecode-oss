@@ -2,7 +2,7 @@
 
 import { use, useSyncExternalStore } from "react";
 
-import { CalendarLayout } from "./layout";
+import { CalendarLayout, isPhoneLayout } from "./layout";
 import { CalendarLayoutContext } from "./layout-context";
 
 type MediaStore = {
@@ -28,8 +28,6 @@ function mediaStore(query: string): MediaStore {
 
 const phoneStore = mediaStore(viewportQueries.phone);
 
-const phoneLandscapeStore = mediaStore(viewportQueries.phoneLandscape);
-
 function readServerMatch() {
   return false;
 }
@@ -41,15 +39,9 @@ export function useIsPhone() {
   if (!isInsideCalendar) {
     return isWindowPhone;
   }
-  return layout === CalendarLayout.Phone;
+  return isPhoneLayout(layout);
 }
 
 export function useIsPhoneLandscape() {
-  const layout = use(CalendarLayoutContext);
-  const isShortLandscape = useSyncExternalStore(phoneLandscapeStore.subscribe, phoneLandscapeStore.read, readServerMatch);
-  const isInsideCalendar = layout !== null;
-  if (!isInsideCalendar) {
-    return isShortLandscape;
-  }
-  return layout === CalendarLayout.Phone && isShortLandscape;
+  return use(CalendarLayoutContext) === CalendarLayout.PhoneLandscape;
 }

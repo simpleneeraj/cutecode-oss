@@ -8,3 +8,7 @@ export function pinnedInstant(now: IsoDateTime | undefined, timeZone: string): I
 export function todayOf(now: Instant | null | undefined, timeZone: string): PlainDate {
   return dateOf(now ?? Date.now(), timeZone);
 }
+
+export function pinnedToday(now: IsoDateTime | undefined, timeZone: string): PlainDate {
+  return todayOf(pinnedInstant(now, timeZone), timeZone);
+}

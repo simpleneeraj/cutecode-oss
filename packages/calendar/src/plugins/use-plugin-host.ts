@@ -3,15 +3,16 @@
 import { toastManager } from "@cutecode/ui/components/toast";
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 
-import { calendarIdsOf, toPlainDate } from "../calendar/normalize-event";
+import { calendarIdsOf, pinnedNowOf, toPlainDate } from "../calendar/normalize-event";
 import type { CalendarEventData, CalendarEventOccurrence, CalendarProps } from "../calendar/props";
 import { useZoneSettings } from "../calendar/settings";
-import { todayIn, weekdayOfIndex } from "../calendar/system-settings";
+import { weekdayOfIndex } from "../calendar/system-settings";
 import { useControllableState } from "../calendar/use-controllable-state";
 import { platformOf } from "../keyboard/shortcuts";
 import { resolveSettings } from "../locale";
 import { isViewKind } from "../parts/calendar-toolbar/view-options";
 import { useLiveMessage, type LiveMessage } from "../parts/live-region/use-announcer";
+import { pinnedToday } from "../parts/now-line/today";
 import { CalendarStatusKind, type CalendarStatus } from "../parts/state/status";
 import { ViewKind, type PlainDate, type ViewSettings } from "../types";
 import { matchCommand } from "./commands";
@@ -93,7 +94,7 @@ function activeViewOf(session: PluginSession, view: ViewKey): ActiveView | null 
 function usePluginNavigation(props: CalendarProps, session: PluginSession, timeZone: string) {
   const [date, setDate] = useControllableState<PlainDate>({
     value: props.date === undefined ? undefined : toPlainDate(props.date, timeZone),
-    defaultValue: () => (props.defaultDate === undefined ? todayIn(timeZone) : toPlainDate(props.defaultDate, timeZone)),
+    defaultValue: () => (props.defaultDate === undefined ? pinnedToday(pinnedNowOf(props.now), timeZone) : toPlainDate(props.defaultDate, timeZone)),
     onChange: props.onDateChange,
   });
   const [view, setView] = useControllableState<ViewKey>({
@@ -161,6 +162,7 @@ function viewDataOf(props: CalendarProps, session: PluginSession, events: Sessio
     events,
     calendars,
     status,
+    now: pinnedNowOf(props.now),
     onEventClick: clickEvent,
     onEventChange: onEventChange === undefined ? undefined : session.change,
     onRangeChange: session.rangeChanged,

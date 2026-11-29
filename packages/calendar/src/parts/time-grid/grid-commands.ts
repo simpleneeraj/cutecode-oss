@@ -106,10 +106,12 @@ function runEventCommand(command: KeyCommand, focus: GridFocus, context: GridCom
   }
 }
 
+export function createHandlerOf(command: KeyCommand, actions: CalendarActions): CalendarActions["onSlotCreate"] {
+  return command === KeyCommand.QuickAdd ? actions.onQuickAdd : actions.onSlotCreate;
+}
+
 function runCreateCommand(command: KeyCommand, focus: GridFocus, context: GridCommandContext): boolean {
-  const { onSlotCreate, onQuickAdd } = context.actions;
-  const isQuickAdd = command === KeyCommand.QuickAdd;
-  const handler = isQuickAdd ? (onQuickAdd ?? onSlotCreate) : onSlotCreate;
+  const handler = createHandlerOf(command, context.actions);
   if (handler === undefined) {
     return false;
   }

@@ -7,8 +7,8 @@ Capabilities are enforced in development and production. A contribution whose ca
 
 | Capability | Unlocks | Contributions | Context helpers |
 |---|---|---|---|
-| `events.read` | Read the events the Calendar shows | | `events.list` |
-| `events.write` | Change, add and remove events | | `events.update`, `events.create`, `events.remove`; `onEventChange` in a plugin view |
+| `events.read` | Read the events the Calendar shows | | `events.list`, `selectedEvent`, the `eventSelect` event; the `afterChange` and `onRangeLoad` hooks |
+| `events.write` | Change, add and remove events | | `events.update`, `events.create` (returns a Promise), `events.remove`; `onEventChange` in a plugin view; the `beforeChange` hook |
 | `network` | Fetch with a signal that aborts on unmount | | `fetch` |
 | `storage` | Scoped `localStorage`, memory fallback | | `storage` |
 | `ui.toolbar` | Items in or under the toolbar | `toolbar` | |
@@ -16,11 +16,13 @@ Capabilities are enforced in development and production. A contribution whose ca
 | `ui.event` | Badges on events and buttons in event details | `eventDecorations`, `actions.event` | |
 | `ui.view` | New views in the view switcher | `views` | |
 | `ui.editor` | Editor fields and buttons on a new slot | `editorFields`, `actions.slot` | |
-| `commands` | Keyboard shortcuts | `commands` | |
+| `commands` | Keyboard shortcuts. Built-in keys stay with the Calendar | `commands` | |
 | `sources` | Read only or editable events from elsewhere | `sources` | |
 | `engine` | Expansion, change rules, constraints, zone column, repeat field | `engine` | |
 
-`engine` is allowed only for ids starting `cutecode.` unless the app allowlists it.
+`engine` is granted only to the first-party plugins in this repo (time zones, repeat rules and resources), or to a plugin the app lists with `engine` in `pluginCapabilities`. The plugin id does not grant it: an id starting `cutecode.` gets nothing extra.
+
+A hook whose capability is missing does not run: `beforeChange` needs `events.write`, and `afterChange` and `onRangeLoad` need `events.read`. Without `events.read`, `selectedEvent` is `null`, `eventSelect` never fires and a plugin view gets no events. Plugin commands cannot take a built-in key (`D W M Y A N T / ?`, `mod+D`, `mod+Z`). The [quick add](/docs/calendar/quick-add) plugin needs `commands` and takes `mod+K`.
 
 ## App allowlist
 
@@ -32,4 +34,8 @@ Capabilities are enforced in development and production. A contribution whose ca
 />
 ```
 
-The effective set is the manifest intersected with the allowlist. A plugin missing from the allowlist keeps its manifest.
+The effective set is the manifest intersected with the allowlist. A plugin missing from the allowlist keeps its manifest, except `engine`, which a third-party plugin gets only when it is listed.
+
+## Security
+
+A plugin writes its own manifest, so a hostile plugin can declare any capability, and the first-party mark is not a boundary either. The host's `pluginCapabilities` allowlist is the only control a hostile plugin cannot get around. List every plugin you pass, by id, with the capabilities you grant; a listed plugin gets nothing else, and a plugin you leave out keeps what its manifest declares. A plugin object cannot replace the Calendar or its plugin host.
