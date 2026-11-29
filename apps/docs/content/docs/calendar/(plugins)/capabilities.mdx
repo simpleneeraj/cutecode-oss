@@ -34,8 +34,8 @@ A hook whose capability is missing does not run: `beforeChange` needs `events.wr
 />
 ```
 
-The effective set is the manifest intersected with the allowlist. A plugin missing from the allowlist keeps its manifest, except `engine`, which a third-party plugin gets only when it is listed.
+The effective set is the manifest intersected with the allowlist. Once you pass `pluginCapabilities`, a plugin missing from it gets no capabilities, and in development the console names it. Without the prop, each plugin keeps its manifest, except `engine`, which a third-party plugin gets only when it is listed.
 
 ## Security
 
-A plugin writes its own manifest, so a hostile plugin can declare any capability, and the first-party mark is not a boundary either. The host's `pluginCapabilities` allowlist is the only control a hostile plugin cannot get around. List every plugin you pass, by id, with the capabilities you grant; a listed plugin gets nothing else, and a plugin you leave out keeps what its manifest declares. A plugin object cannot replace the Calendar or its plugin host.
+A plugin writes its own manifest, so a hostile plugin can declare any capability, and the first-party mark is not a boundary either. The host's `pluginCapabilities` allowlist is the only control a hostile plugin cannot get around. List every plugin you pass, by id, with the capabilities you grant; a listed plugin gets nothing else, and a plugin you leave out gets nothing at all. In development the console also warns when a plugin carries the first-party mark but is not one of the CuteCode plugins. A plugin object cannot replace the Calendar or its plugin host.

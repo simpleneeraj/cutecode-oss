@@ -1,8 +1,9 @@
 import type { EventField } from "../types";
 import { capabilitiesOf, contributionCapabilities, type PluginAllowlist } from "./capabilities";
 import { comboOf, reservedKeys } from "./commands";
+import { isUnknownFirstPartyPlugin } from "./first-party-marks";
 import { satisfiesRange } from "./semver";
-import { ContributionKind, type CalendarPlugin, type PluginContributes } from "./types";
+import { ContributionKind, type CalendarPlugin, type PluginContributes, type PluginId } from "./types";
 import { pluginApiVersion } from "./version";
 
 export enum PluginIssueKind {
@@ -17,6 +18,8 @@ export enum PluginIssueKind {
   FieldCollision = "fieldCollision",
   InvalidSettings = "invalidSettings",
   MissingPlugin = "missingPlugin",
+  UnlistedPlugin = "unlistedPlugin",
+  UnknownFirstParty = "unknownFirstParty",
 }
 
 export type PluginIssue = {
@@ -44,6 +47,15 @@ const missingPluginCopy = {
   secondaryZoneOf: "secondaryTimeZone needs a plugin with engine.secondaryZoneOf, such as timeZones()",
   rule: "a text rrule needs a plugin with engine.rule, such as repeatRules()",
 };
+
+const trustCopy = {
+  unlisted: "not in pluginCapabilities, so it gets no capabilities",
+  unknownFirstParty: "marked first-party but is not a CuteCode plugin; the mark is not a boundary, list it in pluginCapabilities",
+};
+
+function isUnlistedIn(allowlist: PluginAllowlist | undefined, id: PluginId): boolean {
+  return allowlist !== undefined && allowlist[id] === undefined;
+}
 
 type ContributionIds = Partial<Record<ContributionKind, string[]>>;
 
@@ -94,13 +106,21 @@ function contributionIssues(plugin: CalendarPlugin, input: PluginCheckInput): Pl
   const { id } = plugin.manifest;
   const granted = capabilitiesOf(plugin, input.allowlist);
   const idsByKind = contributionIdsOf(plugin.contributes);
+  const isUnlisted = isUnlistedIn(input.allowlist, id);
   return Object.values(ContributionKind).flatMap((kind) => {
     const ids = idsByKind[kind] ?? [];
     const capability = contributionCapabilities[kind];
-    const isMisused = ids.length > 0 && !granted.has(capability);
+    const isMisused = ids.length > 0 && !granted.has(capability) && !isUnlisted;
     const found = duplicates(ids).map((duplicate) => issue(PluginIssueKind.DuplicateContributionId, id, `${kind}:${duplicate}`));
     return isMisused ? [...found, issue(PluginIssueKind.CapabilityMisuse, id, `${kind} needs ${capability}`)] : found;
   });
+}
+
+function trustIssues(plugin: CalendarPlugin, input: PluginCheckInput): PluginIssue[] {
+  const { id } = plugin.manifest;
+  const unlisted = isUnlistedIn(input.allowlist, id) ? [issue(PluginIssueKind.UnlistedPlugin, id, trustCopy.unlisted)] : [];
+  const unknown = isUnknownFirstPartyPlugin(plugin) ? [issue(PluginIssueKind.UnknownFirstParty, id, trustCopy.unknownFirstParty)] : [];
+  return [...unlisted, ...unknown];
 }
 
 function commandIssues(plugin: CalendarPlugin): PluginIssue[] {
@@ -144,6 +164,7 @@ export function checkPlugins(input: PluginCheckInput): PluginIssue[] {
   for (const plugin of input.plugins) {
     issues.push(
       ...manifestIssues(plugin, input),
+      ...trustIssues(plugin, input),
       ...contributionIssues(plugin, input),
       ...commandIssues(plugin),
       ...fieldIssues(plugin, taken),

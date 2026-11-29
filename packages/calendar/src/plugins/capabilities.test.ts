@@ -55,6 +55,12 @@ describe("effectiveCapabilities", () => {
     expect(capabilitiesOf(copy).has(PluginCapability.Engine)).toBe(false);
   });
 
+  it("gives nothing to a plugin missing from a given allowlist", () => {
+    const allowlist = { "acme.other": [PluginCapability.UiToolbar] };
+    expect([...capabilitiesOf(sample("acme.sample"), allowlist)]).toEqual([]);
+    expect([...capabilitiesOf(firstPartySample("cutecode.sample"), allowlist)]).toEqual([]);
+  });
+
   it("still lets the allowlist narrow a first-party plugin", () => {
     const capabilities = capabilitiesOf(firstPartySample("cutecode.sample"), { "cutecode.sample": [PluginCapability.UiToolbar] });
     expect([...capabilities]).toEqual([PluginCapability.UiToolbar]);

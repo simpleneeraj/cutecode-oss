@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { PluginCapability } from "./capabilities";
 import { definePlugin } from "./define-plugin";
 import { PluginIssueKind, checkPlugins } from "./dev-checks";
+import { defineFirstPartyPlugin } from "./first-party";
 import type { PluginContributes, PluginManifest } from "./types";
 import { calendarVersion } from "./version";
 
@@ -70,6 +71,23 @@ describe("checkPlugins", () => {
       },
     }))();
     expect(checkPlugins({ plugins: [invalid], calendarVersion }).map((found) => found.kind)).toEqual([PluginIssueKind.InvalidSettings]);
+  });
+
+  it("finds a plugin missing from a given allowlist, without capability misuse noise", () => {
+    const plugin = make({ capabilities: [PluginCapability.UiPanel] }, { panel: [{ id: "p", load }] });
+    const allowlist = { "acme.other": [PluginCapability.UiPanel] };
+    expect(checkPlugins({ plugins: [plugin], calendarVersion, allowlist }).map((found) => found.kind)).toEqual([
+      PluginIssueKind.UnlistedPlugin,
+    ]);
+  });
+
+  it("finds a first-party mark on a plugin that is not a CuteCode plugin", () => {
+    const marked = defineFirstPartyPlugin((id: string) => ({
+      manifest: { id, name: "M", version: "1.0.0", apiVersion: 1, capabilities: [] },
+    }));
+    const kindsFor = (id: string) => checkPlugins({ plugins: [marked(id)], calendarVersion }).map((found) => found.kind);
+    expect(kindsFor("acme.m")).toEqual([PluginIssueKind.UnknownFirstParty]);
+    expect(kindsFor("cutecode.time-zones")).toEqual([]);
   });
 
   it("warns when a calendar prop needs an engine hook no plugin gives", () => {

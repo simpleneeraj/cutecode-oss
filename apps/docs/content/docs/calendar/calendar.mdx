@@ -181,6 +181,6 @@ const plugins = [timeZones(), repeatRules()];
 | `locale`, `timeZone`, `weekStartsOn`, `hourCycle` | `string`, `0` to `6`, `HourCycle` | Default from the browser and the locale. `0` is Sunday. |
 | `now`, `loading`, `status` | `DateInput`, `boolean`, `CalendarStatus` | Pin now, show the loading state, or pass offline and conflict states. |
 | `plugins` | `CalendarPlugin[]` | Optional. Views, toolbar items, panels, commands, fields and sources. See [Plugins](/docs/calendar/overview). Create the list once. |
-| `pluginCapabilities` | `PluginAllowlist` | Optional. Narrows what each plugin may do, by plugin id. See [Capabilities](/docs/calendar/capabilities). |
+| `pluginCapabilities` | `PluginAllowlist` | Optional. Narrows what each plugin may do, by plugin id. Once given, a plugin not listed gets no capabilities. See [Capabilities](/docs/calendar/capabilities). |
 
 Dates take a `Date`, an ISO string or a Temporal value. Callbacks hand back ISO strings.

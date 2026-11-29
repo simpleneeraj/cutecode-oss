@@ -32,8 +32,12 @@ export const contributionCapabilities: Record<ContributionKind, PluginCapability
 };
 
 function declaredAndAllowed(manifest: PluginManifest, allowlist: PluginAllowlist | undefined): PluginCapability[] {
-  const allowed = allowlist?.[manifest.id];
-  return manifest.capabilities.filter((capability) => allowed === undefined || allowed.includes(capability));
+  const isOpen = allowlist === undefined;
+  if (isOpen) {
+    return manifest.capabilities;
+  }
+  const allowed = allowlist[manifest.id] ?? [];
+  return manifest.capabilities.filter((capability) => allowed.includes(capability));
 }
 
 export function effectiveCapabilities(manifest: PluginManifest, allowlist?: PluginAllowlist): Set<PluginCapability> {
