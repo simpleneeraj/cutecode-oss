@@ -14,7 +14,7 @@ type SpanBarProps = {
   calendar: Calendar | undefined;
   view: BlockView;
   focusProps: FocusProps;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 const struckStatuses = new Set([BlockStatus.Declined, BlockStatus.Cancelled]);
@@ -41,7 +41,7 @@ function SpanBar({ bar, calendar, view, focusProps, onOpen }: SpanBarProps) {
       data-occurrence-key={bar.key}
       data-slot="span-bar"
       data-status={appearance.status}
-      onClick={() => onOpen(occurrence)}
+      onClick={(event) => onOpen(occurrence, event.currentTarget)}
       style={barStyle(bar)}
       type="button"
     >

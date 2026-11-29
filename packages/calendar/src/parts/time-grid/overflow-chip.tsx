@@ -17,7 +17,7 @@ type OverflowChipProps = {
   placement: ChipPlacement;
   model: GridModel;
   focusProps: FocusProps;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 const overflowCopy = {
@@ -35,7 +35,7 @@ function hiddenOccurrences(placement: ChipPlacement, model: GridModel): EventOcc
 type OverflowListProps = {
   occurrences: EventOccurrence[];
   model: GridModel;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 function OverflowList({ occurrences, model, onOpen }: OverflowListProps) {
@@ -48,13 +48,22 @@ function OverflowList({ occurrences, model, onOpen }: OverflowListProps) {
   );
 }
 
-function OverflowChip({ placement, model, focusProps, onOpen }: OverflowChipProps) {
+function useOverflowOpen(onOpen: OverflowChipProps["onOpen"]) {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const openItem = (occurrence: EventOccurrence) => {
+    setIsOpen(false);
+    onOpen(occurrence, triggerRef.current);
+  };
+  return { isOpen, setIsOpen, triggerRef, openItem };
+}
+
+function OverflowChip({ placement, model, focusProps, onOpen }: OverflowChipProps) {
+  const { isOpen, setIsOpen, triggerRef, openItem } = useOverflowOpen(onOpen);
   const isPhone = useIsPhone();
   const occurrences = hiddenOccurrences(placement, model);
   const label = overflowCopy.label(occurrences.length);
-  const list = <OverflowList model={model} occurrences={occurrences} onOpen={onOpen} />;
+  const list = <OverflowList model={model} occurrences={occurrences} onOpen={openItem} />;
 
   return (
     <Fragment>

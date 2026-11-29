@@ -1,4 +1,5 @@
-import { PluginCapability, ToolbarPlacement, definePlugin, pluginApiVersion } from "@cutecode/calendar/plugins";
+import { PluginCapability, ToolbarPlacement, pluginApiVersion } from "@cutecode/calendar/plugins";
+import { defineFirstPartyPlugin } from "@cutecode/calendar/plugins/first-party";
 import { boolean, guard, object, optional, text, validateCopy, type InferOutput } from "@cutecode/calendar/validate";
 
 import { zoneColumnOf } from "./column";
@@ -25,7 +26,7 @@ export const timeZonesDefaults: TimeZonesSettings = { showBanner: true };
 
 export const timeZonesPluginId = "cutecode.time-zones";
 
-export const timeZones = definePlugin((options: TimeZonesOptions = {}) => ({
+export const timeZones = defineFirstPartyPlugin((options: TimeZonesOptions = {}) => ({
   manifest: {
     id: timeZonesPluginId,
     name: "Time zones",

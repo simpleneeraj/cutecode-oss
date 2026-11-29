@@ -7,6 +7,7 @@ export const timeGridStyles = tv(
       sticky: "sticky top-0 z-30 flex shrink-0 flex-col bg-glass-solid",
       scrollArea: "min-h-0 overflow-y-auto overscroll-contain",
       headerRow: "flex border-foreground/8 border-b pt-3 pb-2",
+      spokenRow: "sr-only",
       corner: "flex shrink-0 items-end justify-around pb-0.5 font-semibold text-caption2 text-muted-foreground",
       headers: "grid min-w-0 flex-1",
       bodyRow: "relative flex",

@@ -109,7 +109,7 @@ function DeskCalendarView({ events, value, onValueChange, options, onAdd }: Desk
     <section aria-label={dateText} className={styles.root()} data-slot="desk-calendar">
       <div className={styles.head()}>
         <span aria-hidden="true" className={styles.glyph()}>
-          <CalendarIcon className={styles.glyphIcon()} />
+          <CalendarIcon aria-hidden="true" className={styles.glyphIcon()} />
         </span>
         {relativeDayLabel(value, today, settings)}
       </div>

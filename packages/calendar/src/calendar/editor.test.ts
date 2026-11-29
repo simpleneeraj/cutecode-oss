@@ -2,8 +2,17 @@ import { describe, expect, it } from "vitest";
 
 import { QuickEventMode } from "../parts/quick-event/target";
 import { makeOccurrence, testZones } from "../testing";
-import { Attendance, ChangeSource, EventFieldKind, EventStatus, Frequency } from "../types";
-import { editorAccessOf, editorDraftOf, fieldValuesOf, fromQuickDraft, newEventOf, ruleOutput } from "./editor";
+import { Attendance, CalendarTone, ChangeScope, ChangeSource, EventFieldKind, EventStatus, Frequency } from "../types";
+import {
+  editorAccessOf,
+  editorDraftOf,
+  fieldValuesOf,
+  fromQuickDraft,
+  newEventOf,
+  ruleOutput,
+  timedForScope,
+  withBaseCalendar,
+} from "./editor";
 import { createLookup } from "./lookup";
 
 const fields = [{ name: "room", label: "Room", kind: EventFieldKind.Text, defaultValue: "Any" }];
@@ -34,7 +43,7 @@ describe("event editor", () => {
       source: ChangeSource.Form,
       meta: { room: "4B" },
     };
-    const created = newEventOf(fromQuickDraft(quickDraft, base));
+    const created = newEventOf(fromQuickDraft(quickDraft, base, lookup.calendarIds));
     expect(created).toMatchObject({ title: "Sync", meta: { room: "4B" }, calendarId: undefined });
     expect("id" in created).toBe(false);
   });
@@ -67,14 +76,47 @@ describe("event editor", () => {
   it("keeps a text rule the editor could not read", () => {
     const base = { id: "1", title: "Lunch", start: "2026-11-23T12:00", end: "2026-11-23T13:00", allDay: false, rrule: "FREQ=DAILY;BYHOUR=9" };
     const quickDraft = { title: "Brunch", start: base.start, end: base.end, allDay: false, timeZone: testZones.losAngeles, source: ChangeSource.Form };
-    expect(fromQuickDraft(quickDraft, base).rrule).toBe("FREQ=DAILY;BYHOUR=9");
+    expect(fromQuickDraft(quickDraft, base, lookup.calendarIds).rrule).toBe("FREQ=DAILY;BYHOUR=9");
   });
 
   it("carries attendees and status into created and edited events", () => {
     const attendees = [{ id: "ana", name: "Ana", attendance: Attendance.Pending }];
     const base = { title: "", start: "2026-11-23T12:00", end: "2026-11-23T13:00", allDay: false, status: EventStatus.Tentative };
     const quickDraft = { title: "Sync", start: base.start, end: base.end, allDay: false, timeZone: testZones.losAngeles, source: ChangeSource.Form, attendees };
-    const created = newEventOf(fromQuickDraft(quickDraft, base));
+    const created = newEventOf(fromQuickDraft(quickDraft, base, lookup.calendarIds));
     expect(created).toMatchObject({ attendees, status: EventStatus.Tentative });
+  });
+
+  it("keeps meta keys the form does not show", () => {
+    const base = { title: "Lunch", start: "2026-11-23T12:00", end: "2026-11-23T13:00", allDay: false, meta: { room: "Cafe", owner: "ana" } };
+    const quickDraft = { title: "Lunch", start: base.start, end: base.end, allDay: false, timeZone: testZones.losAngeles, source: ChangeSource.Form, meta: { room: "4B" } };
+    expect(fromQuickDraft(quickDraft, base, lookup.calendarIds).meta).toEqual({ room: "4B", owner: "ana" });
+  });
+
+  it("returns a text rule untouched when repeat was not changed", () => {
+    const weekly = { frequency: Frequency.Weekly, interval: 1 };
+    const text = "DTSTART:20261123T120000Z\nRRULE:FREQ=WEEKLY\nEXDATE:20261130T120000Z";
+    expect(ruleOutput(weekly, text, { format: () => "FREQ=WEEKLY", previousRecurrence: weekly })).toBe(text);
+    expect(ruleOutput({ ...weekly }, text, { format: () => "FREQ=WEEKLY", previousRecurrence: weekly })).toBe("FREQ=WEEKLY");
+  });
+
+  it("maps a colored calendar back to its own id, even with a tilde in it", () => {
+    const colored = [{ id: "1", title: "Lunch", start: "2026-11-23T12:00", end: "2026-11-23T13:00", calendarId: "team~a", color: CalendarTone.Ink }];
+    const coloredLookup = createLookup(colored, testZones.losAngeles, [{ id: "team~a", name: "Team" }]);
+    const occurrence = makeOccurrence({ calendarId: `team~a~${CalendarTone.Ink}` });
+    expect(withBaseCalendar(occurrence, coloredLookup.calendarIds).event.calendarId).toBe("team~a");
+  });
+
+  it("keeps a user calendar named default", () => {
+    const named = createLookup(inputs, testZones.losAngeles, [{ id: "default", name: "Default" }]);
+    expect(editorDraftOf({ mode: QuickEventMode.Create, slot, anchor: null }, named, fields).calendarId).toBe("default");
+  });
+
+  it("reports series times for All and the occurrence times otherwise", () => {
+    const base = { title: "Standup", start: "2026-11-16T09:30", end: "2026-11-16T09:45", allDay: false, rrule: "FREQ=DAILY" };
+    const edited = { ...base, title: "Sync", start: "2026-11-18T09:30:00-08:00", end: "2026-11-18T09:45:00-08:00" };
+    expect(timedForScope(edited, base, ChangeScope.All)).toMatchObject({ title: "Sync", start: base.start, end: base.end });
+    expect(timedForScope(edited, base, ChangeScope.This)).toBe(edited);
+    expect(timedForScope(edited, base, ChangeScope.Following)).toBe(edited);
   });
 });

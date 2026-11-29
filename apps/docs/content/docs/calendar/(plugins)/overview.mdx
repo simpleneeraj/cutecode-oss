@@ -18,7 +18,7 @@ const plugins = [holidays({ region: HolidayRegion.UnitedStates })];
 <Calendar events={events} plugins={plugins} />;
 ```
 
-Create the `plugins` array once, outside render, in `useState` or in `useMemo`. The Calendar keys its plugin session on each plugin object, so a new plugin object, even with the same id, starts a new session with its new options. The new session loads its sources for the range on screen.
+Keep the `plugins` list stable: create it once, outside render, in `useState` or in `useMemo`. A new list on every render restarts the plugins. The Calendar keys its plugin session on each plugin object, so a new plugin object, even with the same id, starts a new session with its new options. The new session loads its sources for the range on screen.
 
 ## The shape
 
@@ -66,14 +66,18 @@ const weather = definePlugin((options: WeatherOptions = {}) => ({
 
 ## Size
 
-Gzipped, measured with the split build (React, Base UI and `@cutecode/ui` excluded).
+Gzipped, one run of `yarn workspace @cutecode/calendar size` and `yarn workspace @cutecode/calendar-pro size`, with React, Base UI, motion and `@cutecode/ui` excluded. Each row is its own size-limit entry measured on its own, so rows share code and do not add up.
 
-| Setup | First load | Notes |
-|---|---|---|
-| `<Calendar>` alone | 75.3 kB | Unchanged by plugins: +0.5 kB for the empty runtime context. |
-| Plugin runtime | 5.1 kB | `@cutecode/calendar/plugins`. The host (19.7 kB) loads when the Calendar first renders with plugins. |
-| Calendar + holidays | 86.6 kB | |
-| Calendar + ICS feed | 85.5 kB | The parser (23.6 kB) loads on the first fetch. |
-| Calendar + time zones | 88.6 kB | The banner (2.3 kB) loads when shown. |
-| Calendar + repeat rules | 96.8 kB | Expansion is eager; the repeat field loads with the editor. |
-| Calendar + weather example | 83.0 kB | View, panel, toolbar and badge load per slot. |
+| Setup | size-limit entry | Gzipped | Notes |
+|---|---|---|---|
+| `<Calendar>` first load | `calendar-first-load` | 80.3 kB | Lazy views are external. Unchanged by plugins. |
+| `<Calendar>` with every lazy view | `calendar` | 110.1 kB | Day, phone, sidebar, agenda and the editor counted, because size-limit does not split. |
+| Plugin runtime | `plugins` | 26.6 kB | `@cutecode/calendar/plugins`. |
+| Holidays | `plugin-holidays` | 27.4 kB | |
+| ICS feed | `plugin-ics` | 50.7 kB | The parser alone is 23.5 kB (`plugin-ics-parser`) and loads on the first fetch. |
+| Sources | `plugin-sources` | 25.3 kB | Loads only when a plugin contributes a source. |
+| Time zones (Pro) | `plugin-time-zones` | 8.4 kB | Calendar core excluded. |
+| Repeat rules (Pro) | `plugin-repeat-rules` | 18.7 kB | Calendar core excluded. |
+| Resources (Pro) | `plugin-resources` | 8.6 kB | Calendar core excluded. |
+| Heat (Pro) | `plugin-heat` | 25.2 kB | Calendar core excluded. |
+| Quick add (Pro) | `plugin-quick-add` | 29.8 kB | Calendar core excluded. |

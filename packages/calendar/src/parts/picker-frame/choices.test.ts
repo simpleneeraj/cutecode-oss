@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { PickerDay } from "../../picker";
 import { makeSettings } from "../../testing";
-import { dayMarkOf, isMonthAllowed, monthChoices, RangeBand, yearChoices } from "./choices";
+import { dayMarkOf, hasNoOpenDates, isMonthAllowed, monthChoices, RangeBand, yearChoices } from "./choices";
 
 const settings = makeSettings();
 
@@ -88,5 +88,13 @@ describe("dayMarkOf", () => {
   it("draws a one day range as a single endpoint", () => {
     const oneDay = { ...plainDay, selected: true, inRange: true, rangeStart: true, rangeEnd: true };
     expect(dayMarkOf(oneDay)).toEqual({ band: RangeBand.None, isEndpoint: true });
+  });
+});
+
+describe("hasNoOpenDates", () => {
+  it("is true only when the earliest date is after the latest", () => {
+    expect(hasNoOpenDates({ min: "2026-11-20", max: "2026-11-10" })).toBe(true);
+    expect(hasNoOpenDates({ min: "2026-11-10", max: "2026-11-10" })).toBe(false);
+    expect(hasNoOpenDates({ min: "2026-11-20" })).toBe(false);
   });
 });

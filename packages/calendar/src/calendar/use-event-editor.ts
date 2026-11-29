@@ -9,11 +9,12 @@ import {
 } from "../parts/quick-event/target";
 import type { RuleText } from "../plugins/types";
 import { ChangeScope, ChangeSource, type EventOccurrence } from "../types";
-import { closedEditor, editorDraftOf, editorModeOf, fromQuickDraft, newEventOf, type EditorState } from "./editor";
+import { closedEditor, editorDraftOf, editorModeOf, fromQuickDraft, newEventOf, timedForScope, type EditorState } from "./editor";
 import { dataOfEvent, occurrenceOutput, type EventLookup } from "./lookup";
 import { normalizeEvent, type NormalizeContext } from "./normalize-event";
 import { OptimisticKind, type OptimisticEdit } from "./optimistic-changes";
 import type { CalendarEventChange, CalendarProps, EventEditorDraft, EventEditorProps } from "./props";
+import { randomId } from "./random-id";
 
 export enum EditorKind {
   None = "none",
@@ -28,6 +29,7 @@ export type EditorSetup = {
   lookup: EventLookup;
   context: QuickEventContext;
   track: TrackChange;
+  refuse: (title: string) => void;
   normalize: NormalizeContext;
   formatRule?: RuleText["format"];
 };
@@ -51,6 +53,14 @@ export type EventEditor = {
   close: () => void;
 };
 
+export function attempt(save: () => unknown): unknown {
+  try {
+    return save();
+  } catch (error) {
+    return Promise.reject(error);
+  }
+}
+
 export function useEventEditor(): EventEditor {
   const [state, setState] = useState(closedEditor);
   const open = (target: QuickEventTarget) => setState({ isOpen: true, target });
@@ -67,9 +77,10 @@ function createEvent(setup: EditorSetup, event: EventEditorDraft) {
   if (onEventCreate === undefined) {
     return;
   }
-  const input = { ...event, id: crypto.randomUUID(), editable: false };
+  const input = { ...event, id: randomId(), editable: false };
   const shown = normalizeEvent(input, setup.normalize);
-  setup.track({ kind: OptimisticKind.Create, event: shown, input }, Promise.resolve(onEventCreate(newEventOf(event))));
+  const saving = Promise.resolve(attempt(() => onEventCreate(newEventOf(event))));
+  setup.track({ kind: OptimisticKind.Create, event: shown, input }, saving);
 }
 
 function changeEvent(setup: EditorSetup, change: CalendarEventChange) {
@@ -79,11 +90,11 @@ function changeEvent(setup: EditorSetup, change: CalendarEventChange) {
   }
   const isRepeating = change.previous.rrule !== undefined;
   if (isRepeating) {
-    onEventChange(change);
+    Promise.resolve(attempt(() => onEventChange(change))).catch(() => setup.refuse(change.event.title));
     return;
   }
   const shown = normalizeEvent(change.event, setup.normalize);
-  setup.track({ kind: OptimisticKind.Edit, event: shown }, Promise.resolve(onEventChange(change)));
+  setup.track({ kind: OptimisticKind.Edit, event: shown }, Promise.resolve(attempt(() => onEventChange(change))));
 }
 
 function saveEvent(setup: EditorSetup, target: QuickEventTarget, event: EventEditorDraft, scope: ChangeScope) {
@@ -129,7 +140,9 @@ function builtInActionsOf(editor: EventEditor, target: QuickEventTarget, setup: 
   const rule = { format: setup.formatRule, previousRecurrence };
   return {
     onSave: (draft) => {
-      saveEvent(setup, target, fromQuickDraft(draft, base, rule), draft.scope ?? ChangeScope.All);
+      const scope = draft.scope ?? ChangeScope.All;
+      const event = fromQuickDraft(draft, base, setup.lookup.calendarIds, rule);
+      saveEvent(setup, target, timedForScope(event, base, scope), scope);
       editor.close();
     },
     onDelete: (occurrence, scope = ChangeScope.All) => {

@@ -5,6 +5,7 @@ import { useCallback } from "react";
 
 import { calendarOf } from "../../event";
 import { BodyRow } from "../../parts/time-grid/body-row";
+import { SpokenHeaderRow } from "../../parts/time-grid/header-row";
 import { FoldPill } from "../../parts/time-grid/fold-pill";
 import { barKeyOf, shownBars } from "../../parts/time-grid/focus";
 import { hourHeightStyle } from "../../parts/time-grid/geometry";
@@ -31,6 +32,8 @@ const timelineCopy = {
 
 const pinchOptions = { scale: false, rotate: false, pan: false };
 
+const scrollTouchAction = "pan-x pan-y";
+
 const styles = timelineStyles();
 
 function usePinchZoom({ value, onChange }: ZoomControl) {
@@ -47,7 +50,9 @@ function usePinchZoom({ value, onChange }: ZoomControl) {
           }
         },
       });
-      return pinch(element, changeOnRelease, pinchOptions);
+      const stopPinch = pinch(element, changeOnRelease, pinchOptions);
+      element.style.touchAction = scrollTouchAction;
+      return stopPinch;
     },
     [value, onChange],
   );
@@ -77,7 +82,7 @@ function AllDayRow({ view, bars }: AllDayRowProps) {
 function PhoneTimeline({ view, zoom }: PhoneTimelineProps) {
   const { model, keyboard, actions, gridRef, columnsRef, status } = view;
   const pinchRef = usePinchZoom(zoom);
-  const [earlier, later] = model.pills;
+  const { earlier, later } = model.pills;
   const bars = shownBars(model);
   const columnCount = model.columns.length;
   const isBusy = status.kind === CalendarStatusKind.Loading;
@@ -96,6 +101,7 @@ function PhoneTimeline({ view, zoom }: PhoneTimelineProps) {
       role="grid"
       style={hourHeightStyle(model.blockView.hourHeight)}
     >
+      <SpokenHeaderRow model={model} />
       {bars.length > 0 && <AllDayRow bars={bars} view={view} />}
       <div role="rowgroup">
         {earlier && <FoldPill columnCount={columnCount} onToggle={actions.onToggleFold} pill={earlier} />}

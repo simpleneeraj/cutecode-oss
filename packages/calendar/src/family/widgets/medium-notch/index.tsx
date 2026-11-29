@@ -62,7 +62,7 @@ function NotchHead({ detail }: NotchHeadProps) {
   return (
     <div className={styles.head()}>
       <span aria-hidden="true" className={styles.glyph()}>
-        <CalendarIcon className={styles.glyphIcon()} />
+        <CalendarIcon aria-hidden="true" className={styles.glyphIcon()} />
       </span>
       <div className={styles.headText()}>
         <strong className={styles.title()}>{widgetCopy.upNext}</strong>

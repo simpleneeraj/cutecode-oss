@@ -118,7 +118,7 @@ function SidebarShell({ calendar, visibility, placement, children }: SidebarShel
   );
 }
 
-function CalendarView(props: CalendarProps) {
+function CalendarBody(props: CalendarProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const { view, editor, renderDay, visibility } = useCalendarProps(props, rootRef);
   const { layout, isMeasured, measureRef } = useCalendarLayout(rootRef);
@@ -126,16 +126,22 @@ function CalendarView(props: CalendarProps) {
   const placement = sidebarPlacementOf(layout, props.sidebar === true);
 
   return (
+    <CalendarLayoutContext value={layout}>
+      <div ref={measureRef} className={styles} data-layout={layout} data-measured={isMeasured} data-slot="calendar">
+        <SidebarShell calendar={view} placement={placement} visibility={visibility}>
+          <CalendarSurfaceView renderDay={renderDay} surface={surface} view={view} />
+        </SidebarShell>
+      </div>
+      {editor.kind === EditorKind.BuiltIn && <BuiltInEditor editor={editor.builtIn} />}
+      {editor.kind === EditorKind.Custom && <editor.Editor {...editor.editorProps} />}
+    </CalendarLayoutContext>
+  );
+}
+
+function CalendarView(props: CalendarProps) {
+  return (
     <CalendarAnnouncer>
-      <CalendarLayoutContext value={layout}>
-        <div ref={measureRef} className={styles} data-layout={layout} data-measured={isMeasured} data-slot="calendar">
-          <SidebarShell calendar={view} placement={placement} visibility={visibility}>
-            <CalendarSurfaceView renderDay={renderDay} surface={surface} view={view} />
-          </SidebarShell>
-        </div>
-        {editor.kind === EditorKind.BuiltIn && <BuiltInEditor editor={editor.builtIn} />}
-        {editor.kind === EditorKind.Custom && <editor.Editor {...editor.editorProps} />}
-      </CalendarLayoutContext>
+      <CalendarBody {...props} />
     </CalendarAnnouncer>
   );
 }

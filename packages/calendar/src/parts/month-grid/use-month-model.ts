@@ -8,6 +8,7 @@ import { viewRange } from "../../range";
 import { ViewKind } from "../../types";
 import type { BlockView } from "../event-block/appearance";
 import { useMinuteClock } from "../now-line/clock";
+import { pinnedInstant } from "../now-line/today";
 import { HourZoom, hourHeights, type CalendarViewProps } from "../time-grid/props";
 import { createExpandRange } from "../time-grid/use-time-grid-model";
 import { buildMonthModel, monthHeading } from "./model";
@@ -15,8 +16,8 @@ import { buildMonthModel, monthHeading } from "./model";
 export function useMonthModel(calendar: CalendarViewProps, lines: number) {
   const { data, navigation, options } = calendar;
   const [expandRange] = useState(createExpandRange);
-  const now = useMinuteClock();
   const settings = resolveSettings(options);
+  const now = useMinuteClock(pinnedInstant(options.now, settings.timeZone));
   const { timeZone } = settings;
   const range = viewRange(ViewKind.Month, navigation.date, settings);
   const key = {

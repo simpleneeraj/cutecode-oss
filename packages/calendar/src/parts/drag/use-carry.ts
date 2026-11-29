@@ -6,7 +6,13 @@ import { nudgeIntent } from "../../drag";
 import { commandFor } from "../../keyboard";
 import { AnnouncementKind, KeyboardMode, KeyCommand, type Announcement, type TextDirection } from "../../types";
 import { readOnlyAnnouncement } from "./feedback";
-import { carriedAnnouncement, isUnchanged, pickedUpAnnouncement, type Carry } from "./keyboard-carry";
+import {
+  carriedAnnouncement,
+  isUnchanged,
+  pickedUpAnnouncement,
+  unreachableAnnouncement,
+  type Carry,
+} from "./keyboard-carry";
 import type { DropFlow } from "./use-drop-flow";
 import { glideElement, restPose } from "./visual";
 
@@ -45,6 +51,7 @@ function step(context: CarryContext, carry: Carry, command: KeyCommand) {
   const { session } = carry;
   const next = carry.nudge?.(carry.intent, command) ?? nudgeIntent(carry.intent, command, flow.dragSettings, timeZone);
   if (!carry.canReach(next)) {
+    context.announce(unreachableAnnouncement(flow.resolve(next)));
     return;
   }
   carry.intent = next;

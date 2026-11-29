@@ -2,6 +2,7 @@
 
 import { ResponsiveDialog } from "@cutecode/calendar/parts/overlay/responsive-dialog";
 import type { EventDraft, QuickAddContext } from "@cutecode/calendar/types";
+import { useState } from "react";
 
 import { QuickAddField } from "./field";
 import { quickAddDialogStyles } from "./style";
@@ -10,7 +11,7 @@ type QuickAddDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   context: QuickAddContext;
-  onEventCreate: (draft: EventDraft) => void;
+  onEventCreate: (draft: EventDraft) => Promise<void>;
 };
 
 const dialogCopy = {
@@ -21,15 +22,21 @@ const dialogCopy = {
 const styles = quickAddDialogStyles();
 
 function QuickAddDialog({ open, onOpenChange, context, onEventCreate }: QuickAddDialogProps) {
-  const create = (draft: EventDraft) => {
-    onEventCreate(draft);
-    onOpenChange(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const create = async (draft: EventDraft) => {
+    setIsSaving(true);
+    try {
+      await onEventCreate(draft);
+      onOpenChange(false);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
     <ResponsiveDialog
       copyOf={() => dialogCopy}
-      dismiss={{ isSaving: false, onClose: () => onOpenChange(false) }}
+      dismiss={{ isSaving, onClose: () => onOpenChange(false) }}
       value={open ? context : null}
     >
       {(shown) => (

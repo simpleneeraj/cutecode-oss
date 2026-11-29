@@ -8,6 +8,7 @@ import { AnnouncementKind } from "../../types";
 import { LiveRegion } from "../live-region";
 import { useAnnouncer } from "../live-region/use-announcer";
 import { useOverlay } from "../overlay/use-overlay";
+import { returnFocusOf } from "./anchor";
 import { QuickEventContent } from "./content";
 import { quickEventCopy, targetKey, targetLabel } from "./session";
 import { quickEventStyles } from "./style";
@@ -45,7 +46,7 @@ function useQuickEventOverlay(session: QuickEventSession) {
     overlay,
     shown,
     label: shown === null ? quickEventCopy.newEvent : targetLabel(shown),
-    returnFocus: () => shown?.anchor ?? true,
+    returnFocus: () => returnFocusOf(shown),
     handlers: { onOpenChange: overlay.changeOpen, onOpenChangeComplete: overlay.release },
   };
 }

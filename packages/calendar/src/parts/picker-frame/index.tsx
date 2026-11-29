@@ -1,6 +1,7 @@
 "use client";
 
 import { AltArrowUpIcon } from "@solar-icons/react/linear/alt-arrow-up";
+import { DangerTriangleIcon } from "@solar-icons/react/linear/danger-triangle";
 import { Button } from "@cutecode/ui/components/button";
 import { useId, type ReactNode } from "react";
 
@@ -44,7 +45,12 @@ function PickerFrame({ label, tone, summary, actions, children }: PickerFramePro
       <div className={styles.body()}>
         {children}
         <div className={styles.footer()}>
-          <span aria-live="polite" className={styles.summary()}>
+          <span
+            aria-live={summary.isInvalid ? undefined : "polite"}
+            className={styles.summary()}
+            role={summary.isInvalid ? "alert" : undefined}
+          >
+            {summary.isInvalid && <DangerTriangleIcon aria-hidden="true" className={styles.summaryIcon()} />}
             {summary.text}
           </span>
           <Button onClick={actions.onCancel} size="sm" variant="gray">

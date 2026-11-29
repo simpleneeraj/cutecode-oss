@@ -54,7 +54,7 @@ describe("plugin context", () => {
   it("offers write helpers only for the handlers the calendar has", () => {
     const plugin = withCapabilities([PluginCapability.EventsWrite]);
     const latestOf = (props: SessionLatest["props"]): SessionLatest => ({ props, events: [], speak: () => undefined, toast: () => undefined });
-    const input = { plugins: [plugin], settings: makeSettings(), range: null };
+    const input = { plugins: [plugin], settings: makeSettings(), previous: null };
     const bare = createPluginSession({ ...input, latest: latestOf({ events: [] }) }).active[0]?.context.events;
     expect([bare?.create, bare?.update, bare?.remove]).toEqual([undefined, undefined, undefined]);
     const session = createPluginSession({ ...input, latest: latestOf({ events: [], onEventCreate: () => undefined }) });

@@ -1,8 +1,9 @@
-import { PluginCapability, definePlugin, pluginApiVersion } from "@cutecode/calendar/plugins";
+import { PluginCapability, pluginApiVersion } from "@cutecode/calendar/plugins";
+import { defineFirstPartyPlugin } from "@cutecode/calendar/plugins/first-party";
 
 export const resourcesPluginId = "cutecode.resources";
 
-export const resources = definePlugin(() => ({
+export const resources = defineFirstPartyPlugin(() => ({
   manifest: {
     id: resourcesPluginId,
     name: "Resources",

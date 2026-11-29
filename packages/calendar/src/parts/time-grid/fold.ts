@@ -1,6 +1,6 @@
 import { formatTime } from "../../locale";
 import { foldHours, type HourFold } from "../../range";
-import { milliseconds } from "../../time";
+import { milliseconds, minutes, parseClockTime } from "../../time";
 import type { ClockRange, DaySpan, Instant, TimedOccurrence, ViewSettings } from "../../types";
 import type { FoldOpen } from "./axis";
 
@@ -14,6 +14,13 @@ export type FoldPill = {
   label: string;
   isOpen: boolean;
 };
+
+export type FoldPills = {
+  earlier: FoldPill | null;
+  later: FoldPill | null;
+};
+
+export const noFoldPills: FoldPills = { earlier: null, later: null };
 
 export type FoldInput = {
   days: DaySpan[];
@@ -81,10 +88,10 @@ function pillLabel(summary: EdgeSummary, isOpen: boolean, copy: EdgeCopy, settin
   return copy.counted(summary.count, formatTime(summary.instant, settings));
 }
 
-export function foldPills(input: FoldInput): FoldPill[] {
+export function foldPills(input: FoldInput): FoldPills {
   const { shownHours, settings, open } = input;
   if (shownHours === undefined) {
-    return [];
+    return noFoldPills;
   }
   const folds = input.days.map((day) => ({
     day,
@@ -95,5 +102,10 @@ export function foldPills(input: FoldInput): FoldPill[] {
     isOpen,
     label: pillLabel(summaryOf(folds, edge), isOpen, foldCopy[edge], settings),
   });
-  return [pillOf(FoldEdge.Earlier, open.earlier), pillOf(FoldEdge.Later, open.later)];
+  const hasEarlier = parseClockTime(shownHours.start) > 0;
+  const hasLater = parseClockTime(shownHours.end) < minutes.day;
+  return {
+    earlier: hasEarlier ? pillOf(FoldEdge.Earlier, open.earlier) : null,
+    later: hasLater ? pillOf(FoldEdge.Later, open.later) : null,
+  };
 }

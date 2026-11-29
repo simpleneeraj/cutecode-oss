@@ -7,12 +7,18 @@ import { useState } from "react";
 
 import { loadQuickAddParser } from "../../quick-add/parse";
 import { editedChipsOf, replaceSpan, type EditedChip } from "./fix";
-import { hintOf } from "./hint";
+import { hintOf, quickAddLimits } from "./hint";
 
 enum ParserStatus {
   Idle = "idle",
   Loading = "loading",
   Ready = "ready",
+  Failed = "failed",
+}
+
+enum SaveStatus {
+  Idle = "idle",
+  Saving = "saving",
   Failed = "failed",
 }
 
@@ -24,11 +30,7 @@ type ParserState =
 
 export type QuickAddSetup = {
   context: QuickAddContext;
-  onEventCreate: (draft: EventDraft) => void;
-};
-
-export const quickAddLimits = {
-  text: 300,
+  onEventCreate: (draft: EventDraft) => Promise<void> | void;
 };
 
 const quickAddSchema = object({
@@ -55,6 +57,39 @@ function useQuickAddParser() {
   return { state, load };
 }
 
+type CreateInput = {
+  onEventCreate: QuickAddSetup["onEventCreate"];
+  draft: EventDraft | null;
+  isReady: boolean;
+  onSaved: () => void;
+};
+
+function useCreate({ onEventCreate, draft, isReady, onSaved }: CreateInput) {
+  const [status, setStatus] = useState(SaveStatus.Idle);
+  const [reminders, setReminders] = useState(0);
+  const canCreate = isReady && draft !== null && status !== SaveStatus.Saving;
+  const create = async () => {
+    if (!canCreate) {
+      return;
+    }
+    setStatus(SaveStatus.Saving);
+    try {
+      await onEventCreate(draft);
+      onSaved();
+      setStatus(SaveStatus.Idle);
+    } catch {
+      setStatus(SaveStatus.Failed);
+    }
+  };
+  const press = (key: string) => {
+    const isBlockedEnter = key === "Enter" && !canCreate;
+    if (isBlockedEnter) {
+      setReminders((count) => count + 1);
+    }
+  };
+  return { status, reminders, canCreate, create, press, reset: () => setStatus(SaveStatus.Idle) };
+}
+
 export function useQuickAdd({ context, onEventCreate }: QuickAddSetup) {
   const parser = useQuickAddParser();
   const [text, setText] = useState("");
@@ -63,34 +98,32 @@ export function useQuickAdd({ context, onEventCreate }: QuickAddSetup) {
   const result = parser.state.status === ParserStatus.Ready ? parser.state.parse(text, context) : null;
   const chips = result === null ? [] : editedChipsOf(result, text, settings);
   const editing = chips.find((chip) => chip.key === editingKey) ?? null;
-  const draft = result?.draft ?? null;
   const isTitled = result !== null && !result.missing.includes(QuickAddField.Title);
-  const canCreate = draft !== null && isTitled && isTextValid(text);
-  const create = () => {
-    if (!canCreate) {
-      return;
-    }
-    onEventCreate(draft);
+  const clear = () => {
     setText("");
     setEditingKey(null);
   };
+  const saving = useCreate({ onEventCreate, draft: result?.draft ?? null, isReady: isTitled && isTextValid(text), onSaved: clear });
   const fix = (chip: EditedChip, phrase: string) => {
     setText(replaceSpan(text, chip.span, phrase));
     setEditingKey(null);
   };
   const change = (value: string) => {
     setText(value);
+    saving.reset();
     parser.load();
   };
   const toggle = (chip: EditedChip) => setEditingKey(chip.key === editingKey ? null : chip.key);
+  const hasFailed = parser.state.status === ParserStatus.Failed;
   return {
     text,
     result,
     chips,
     editing,
-    hint: hintOf({ text, result, hasFailed: parser.state.status === ParserStatus.Failed, settings }),
-    canCreate,
+    hint: hintOf({ text, result, hasFailed, hasSaveFailed: saving.status === SaveStatus.Failed, settings }),
+    reminders: saving.reminders,
+    canCreate: saving.canCreate,
     today: dateOf(context.now, settings.timeZone),
-    actions: { load: parser.load, change, create, fix, toggle, close: () => setEditingKey(null) },
+    actions: { load: parser.load, change, create: saving.create, press: saving.press, fix, toggle, close: () => setEditingKey(null) },
   };
 }

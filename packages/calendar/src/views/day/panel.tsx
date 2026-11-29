@@ -1,5 +1,7 @@
 "use client";
 
+import type { MouseEvent } from "react";
+
 import type { AgendaRow as AgendaRowModel } from "../../agenda";
 import { calendarOf } from "../../event";
 import { AgendaRow } from "../../parts/agenda-list/agenda-row";
@@ -15,6 +17,7 @@ export type DayPanelState = {
   rows: AgendaRowModel[];
   spotlight: Spotlight | null;
   source: MiniMonthSource;
+  isReady: boolean;
 };
 
 type DayPanelProps = {
@@ -32,6 +35,7 @@ type SpotlightCardProps = {
 
 type ScheduleProps = {
   rows: AgendaRowModel[];
+  isReady: boolean;
   model: GridModel;
   actions: CalendarActions;
 };
@@ -42,7 +46,7 @@ function SpotlightCard({ spotlight, model, actions }: SpotlightCardProps) {
   const { occurrence } = spotlight;
   const onDelete = actions.onEventDelete;
   const detailActions = {
-    onEdit: () => actions.onEventOpen(occurrence),
+    onEdit: (event: MouseEvent<HTMLButtonElement>) => actions.onEventOpen(occurrence, event.currentTarget),
     onDelete: onDelete === undefined ? undefined : () => onDelete(occurrence),
   };
 
@@ -58,16 +62,16 @@ function SpotlightCard({ spotlight, model, actions }: SpotlightCardProps) {
   );
 }
 
-function Schedule({ rows, model, actions }: ScheduleProps) {
+function Schedule({ rows, isReady, model, actions }: ScheduleProps) {
+  const isEmpty = rows.length === 0;
   return (
     <section aria-label={dayCopy.schedule} className={styles.section()}>
       <div className={styles.head()}>
         <h3 className={styles.title()}>{dayCopy.schedule}</h3>
         {rows.length > 0 && <span className={styles.count()}>{dayCopy.events(rows.length)}</span>}
       </div>
-      {rows.length === 0 ? (
-        <p className={styles.quiet()}>{dayCopy.nothingPlanned}</p>
-      ) : (
+      {isEmpty && isReady && <p className={styles.quiet()}>{dayCopy.nothingPlanned}</p>}
+      {!isEmpty && (
         <div className={styles.rows()}>
           {rows.map((row) => (
             <AgendaRow
@@ -93,7 +97,7 @@ function DayPanel({ model, panel, actions, onPick }: DayPanelProps) {
         <MiniMonth navigation={navigation} settings={model.settings} source={panel.source} />
       </div>
       {panel.spotlight && <SpotlightCard actions={actions} model={model} spotlight={panel.spotlight} />}
-      <Schedule actions={actions} model={model} rows={panel.rows} />
+      <Schedule actions={actions} isReady={panel.isReady} model={model} rows={panel.rows} />
     </aside>
   );
 }

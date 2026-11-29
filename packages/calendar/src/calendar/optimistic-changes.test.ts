@@ -35,8 +35,13 @@ describe("optimistic changes", () => {
     expect(shownChanges(saved, [...inputs])).toHaveLength(0);
   });
 
-  it("keeps a pending change across new events", () => {
+  it("keeps a pending change across unrelated new events", () => {
     expect(shownChanges(pending, [...inputs])).toHaveLength(1);
+  });
+
+  it("drops a pending change once the parent rewrites that event", () => {
+    const moved = inputs.map((input) => ({ ...input, start: "2026-11-23T10:00", end: "2026-11-23T10:15" }));
+    expect(shownChanges(pending, moved)).toEqual([]);
   });
 
   it("uses a plugged-in change applier", () => {
@@ -60,15 +65,22 @@ describe("optimistic changes", () => {
     const created = normalizeEvent(input, normalize);
     const creates = [pendingChange("c", { kind: OptimisticKind.Create, event: created, input }, inputs, 0)];
     expect(eventsWithChanges(events, creates).map((event) => event.id)).toEqual(["1", "tmp"]);
-    expect(shownChanges(settleChange(creates, "c"), [...inputs])).toEqual([]);
+    expect(shownChanges(settleChange(creates, "c"), [...inputs, { ...input, id: "saved" }])).toEqual([]);
     expect(eventsWithChanges(events, dropChange(creates, "c"))).toBe(events);
     expect(createdInputsOf(creates)).toEqual([input]);
   });
 
-  it("drops a pending create once new events arrive", () => {
+  it("keeps a pending create until the parent adds an event", () => {
     const input = { id: "tmp", title: "Lunch", start: "2026-11-23T12:00", end: "2026-11-23T13:00" };
     const creates = [pendingChange("c", { kind: OptimisticKind.Create, event: normalizeEvent(input, normalize), input }, inputs, 0)];
     expect(shownChanges(creates, inputs)).toHaveLength(1);
+    expect(shownChanges(creates, [...inputs])).toHaveLength(1);
     expect(shownChanges(creates, [...inputs, { ...input, id: "saved" }])).toEqual([]);
+  });
+
+  it("drops a settled create the parent never added", () => {
+    const input = { id: "tmp", title: "Lunch", start: "2026-11-23T12:00", end: "2026-11-23T13:00" };
+    const creates = [pendingChange("c", { kind: OptimisticKind.Create, event: normalizeEvent(input, normalize), input }, inputs, 0)];
+    expect(shownChanges(settleChange(creates, "c"), inputs)).toEqual([]);
   });
 });

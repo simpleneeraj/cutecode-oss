@@ -16,7 +16,7 @@ type AgendaRowProps = {
   row: AgendaRowModel;
   calendar: Calendar | undefined;
   view: BlockView;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 const struckStatuses = new Set([BlockStatus.Declined, BlockStatus.Cancelled]);
@@ -35,7 +35,7 @@ function AgendaRow({ row, calendar, view, onOpen }: AgendaRowProps) {
       className={styles.root()}
       data-slot="agenda-row"
       data-status={appearance.status}
-      onClick={() => onOpen(row.occurrence)}
+      onClick={(event) => onOpen(row.occurrence, event.currentTarget)}
       type="button"
     >
       <span aria-hidden="true" className={styles.time()}>

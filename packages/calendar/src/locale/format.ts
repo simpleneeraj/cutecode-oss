@@ -5,7 +5,7 @@ const formatCache = new Map<string, Intl.DateTimeFormat>();
 
 const timeFormatCache = new Map<string, Intl.DateTimeFormat>();
 
-const fallbackRangeSeparator = " – ";
+const fallbackRangeSeparator = " to ";
 
 const narrowSpaces = /[\u202f\u2009]/g;
 

@@ -14,7 +14,7 @@ type MonthChipProps = {
   calendar: Calendar | undefined;
   view: BlockView;
   tabIndex: number;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 const struckStatuses = new Set([BlockStatus.Declined, BlockStatus.Cancelled]);
@@ -34,9 +34,9 @@ function MonthChip({ occurrence, calendar, view, tabIndex, onOpen }: MonthChipPr
   const isTimed = occurrence.kind === OccurrenceKind.Timed;
   const runtime = use(PluginRuntimeContext);
 
-  const open = (event: MouseEvent) => {
+  const open = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
-    onOpen(occurrence);
+    onOpen(occurrence, event.currentTarget);
   };
 
   return (

@@ -20,7 +20,7 @@ export type AgendaListContext = {
   today: PlainDate | null;
   view: BlockView;
   calendars: Calendar[];
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 type AgendaListProps = {

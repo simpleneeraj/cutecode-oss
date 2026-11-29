@@ -18,7 +18,7 @@ type EventBlockProps = {
   calendar: Calendar | undefined;
   view: BlockView;
   focusProps: FocusProps;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 type BlockPlaceProps = {
@@ -54,7 +54,7 @@ function EventBlock({ box, calendar, view, focusProps, onOpen }: EventBlockProps
       className={styles.root({ class: [tone.body(), tone.text()] })}
       data-slot="event-block"
       data-status={appearance.status}
-      onClick={() => onOpen(occurrence)}
+      onClick={(event) => onOpen(occurrence, event.currentTarget)}
     >
       <span aria-hidden="true" className={styles.bar({ class: tone.bar() })} />
       <span aria-hidden="true" className={styles.content()}>

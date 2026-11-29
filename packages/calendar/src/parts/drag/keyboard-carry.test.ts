@@ -4,7 +4,7 @@ import { defaultDragSettings, nudgeIntent, resolveDrop } from "../../drag";
 import { occurrenceOf } from "../../event";
 import { instantAt, makeCalendar, makeEvent, testZones } from "../../testing";
 import { AnnouncementKind, ChangeSource, DragKind, KeyCommand, OccurrenceKind, type MoveIntent } from "../../types";
-import { carriedAnnouncement, isUnchanged, pickedUpAnnouncement } from "./keyboard-carry";
+import { carriedAnnouncement, isUnchanged, pickedUpAnnouncement, unreachableAnnouncement } from "./keyboard-carry";
 
 const zone = testZones.losAngeles;
 const context = { calendars: [makeCalendar()], resources: [], timeZone: zone };
@@ -49,5 +49,16 @@ describe("keyboard carry", () => {
   it("marks a step outside the allowed hours", () => {
     const late = { ...keyboardMove(), target: { date: "2026-11-18", minute: 1110, columnKey: "day" } };
     expect(carriedAnnouncement(resolve(late))).toMatchObject({ isAllowed: false });
+  });
+
+  it("refuses a step past the shown days and names where it would land", () => {
+    const nextWeek = nudgeIntent(keyboardMove(), KeyCommand.NextWeek, defaultDragSettings, zone);
+    expect(unreachableAnnouncement(resolve(nextWeek))).toEqual({
+      kind: AnnouncementKind.Carried,
+      start: instantAt("2026-11-25", "10:00"),
+      end: instantAt("2026-11-25", "11:00"),
+      allDay: false,
+      isAllowed: false,
+    });
   });
 });

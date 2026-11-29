@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: Views, interaction and a family of small calendars, built on one engine with no framework inside.
+description: Views, interaction and a family of small calendars, built on one engine with a headless engine and React views.
 ---
 
 CuteUI Calendar is two packages. `@cutecode/calendar` is the engine and the React views. `@cutecode/calendar-pro` adds the heavier features as plugins. Every part is its own import path, so an app ships only what it uses.
@@ -37,46 +37,56 @@ import { Calendar } from "@cutecode/calendar/calendar";
 import { CompactMonth } from "@cutecode/calendar/compact-month";
 import { resources } from "@cutecode/calendar-pro/plugins/resources";
 
-<Calendar events={events} plugins={[resources()]} />;
+const plugins = [resources()];
+
+<Calendar events={events} plugins={plugins} />;
 <CompactMonth defaultValue="2026-11-18" events={events} />;
 ```
 
 Pro exports only `plugins/<id>` entries: `time-zones`, `repeat-rules`, `resources`, `heat` and `quick-add`.
 
-Every entry also has an `example` subpath, such as `@cutecode/calendar/calendar/example`, which is the component each page here previews. The Code tab on each page shows the demo source: the example file under its public path, plus any demo helper it imports by repo path.
+Each demo has an `example` subpath, such as `@cutecode/calendar/calendar/example`, which is the component its page here previews. The Code tab on each page shows the demo source: the example file under its public path, plus any demo helper it imports by repo path.
 
 ## Data model
 
-Times are ISO 8601 strings, so the shapes stay flat and store well in Postgres JSON or DynamoDB as they are.
+Times are ISO 8601 strings in the data your callbacks return, so the shapes stay flat and store well in Postgres JSON or DynamoDB as they are. `<Calendar events>` takes `CalendarEventInput` and `calendars` takes `CalendarInput`.
 
 ```ts
-type CalendarEvent = {
+type CalendarEventInput = {
   id: string;
-  calendarId: string;
   title: string;
-  start: string;
-  end: string;
-  allDay: boolean;
-  timeZone: string;
+  start: DateInput;
+  end: DateInput;
+  allDay?: boolean;
+  calendarId?: string;
+  color?: CalendarTone;
+  rrule?: Recurrence | string;
+  resourceId?: string;
   location?: string;
-  notes?: string;
-  resourceIds?: string[];
+  description?: string;
   attendees?: Attendee[];
-  status: EventStatus;
-  recurrence?: Recurrence;
-  seriesId?: string;
-  originalStart?: string;
-  version: number;
-  updatedAt: string;
+  status?: EventStatus;
+  editable?: boolean;
+  meta?: EventMeta;
+};
+
+type CalendarInput = {
+  id: string;
+  name: string;
+  color?: CalendarTone;
+  readOnly?: boolean;
+  visible?: boolean;
 };
 ```
 
-- `end` is exclusive. All-day events use plain dates; a three-day trip is `2026-11-20` to `2026-11-23`.
-- `timeZone` is the IANA zone the event was made in. The rendering zone is a view option, so a 9 AM standup stays 9 AM local across daylight saving.
-- `Calendar` has an `id`, `name`, `tone`, `readOnly`, `visible` and an optional `timeZone`. The tones are accent, ink, grey and line.
-- `Resource` is a room, person or equipment with an optional capacity and bookable hours.
-- Recurrence is an RFC 5545 subset: frequency, interval, weekdays, month days, set position, count, until and exception dates. Occurrences are expanded per visible range and never stored.
-- `EventChange` reports a move or resize with its scope (this, following or all) and its source (drag, resize, keyboard, form or quick add).
+- `DateInput` is a `Date`, an ISO string or a Temporal value. `end` is exclusive. All-day events use plain dates; a three-day trip is `2026-11-20` to `2026-11-23`.
+- The rendering zone is the Calendar `timeZone` prop, so a 9 AM standup stays 9 AM local across daylight saving.
+- `Resource` is a room, person or equipment with an optional capacity and bookable hours. An event picks one with `resourceId`.
+- `rrule` is an RFC 5545 subset: frequency, interval, weekdays, month days, set position, count, until and exception dates. Occurrences are expanded per visible range and never stored.
+- `CalendarEventChange` reports a move or resize with the new `event`, the `previous` one, the `originalStart`, its `scope` (this, following or all) and its `source` (drag, resize, keyboard, form or quick add).
+- Callbacks hand back `CalendarEventData`: the same fields, with `start` and `end` as ISO strings and `allDay` always set.
+
+The engine types, such as `CalendarEvent`, `Calendar` and `EventChange`, live in `@cutecode/calendar/types`. You need them only when you call the engine modules directly.
 
 ## Keyboard shortcuts
 
@@ -86,7 +96,8 @@ type CalendarEvent = {
 | Left, Right | Previous or next day (mirrored in right-to-left) |
 | Up, Down | Previous or next hour |
 | Shift + Left, Right | Previous or next week |
-| D, W, M, Y, A | Day, Week, Month, Year, Agenda |
+| D, W, M, A | Day, Week, Month, Agenda |
+| Y | Year view. Acts only when the heat plugin adds the year view |
 | N | New event at the focused slot |
 | Return | Open the focused event |
 | Delete, Backspace | Delete the focused event (not on read only calendars) |
@@ -94,7 +105,7 @@ type CalendarEvent = {
 | Space on an event | Pick up; arrows move by 15 minutes or a day; Shift + arrows a week; Return drops; Esc cancels |
 | Cmd + Z | Undo |
 | / | Search |
-| Cmd + K | Quick add |
+| Cmd + K | New event at the focused slot, the same as N. The quick add plugin adds a toolbar button, not this key |
 | ? | Show keyboard shortcuts |
 | Esc | Close the popover or sheet, or cancel a drag |
 

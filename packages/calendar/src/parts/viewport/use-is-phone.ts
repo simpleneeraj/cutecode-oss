@@ -45,5 +45,11 @@ export function useIsPhone() {
 }
 
 export function useIsPhoneLandscape() {
-  return useSyncExternalStore(phoneLandscapeStore.subscribe, phoneLandscapeStore.read, readServerMatch);
+  const layout = use(CalendarLayoutContext);
+  const isShortLandscape = useSyncExternalStore(phoneLandscapeStore.subscribe, phoneLandscapeStore.read, readServerMatch);
+  const isInsideCalendar = layout !== null;
+  if (!isInsideCalendar) {
+    return isShortLandscape;
+  }
+  return layout === CalendarLayout.Phone && isShortLandscape;
 }

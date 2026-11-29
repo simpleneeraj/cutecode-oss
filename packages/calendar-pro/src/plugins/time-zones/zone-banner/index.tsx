@@ -15,7 +15,7 @@ import { zoneBannerStyles } from "./style";
 type ZoneBannerProps = {
   timeZone: string;
   now: Instant;
-  onTimeZoneChange: (timeZone: string) => void;
+  onTimeZoneChange?: (timeZone: string) => void;
 };
 
 const bannerRise = 8;
@@ -26,19 +26,20 @@ const unknownOnServer = () => null;
 
 const styles = zoneBannerStyles();
 
-function useZoneBanner(calendarZone: string, now: Instant, onUse: (timeZone: string) => void) {
+function useZoneBanner(calendarZone: string, now: Instant, onUse: ZoneBannerProps["onTimeZoneChange"]) {
   const deviceZone = useSyncExternalStore<string | null>(subscribeNever, readDeviceZone, unknownOnServer);
   const key = dismissalKey(deviceZone ?? "", calendarZone);
   const isHidden = useSyncExternalStore(subscribeDismissals, () => isDismissed(key), hiddenOnServer);
   const isShown = !isHidden && isZoneMismatch(deviceZone, calendarZone, now);
   const keep = () => dismissForSession(key);
-  const use = () => {
+  const switchTo = (change: (timeZone: string) => void) => {
     dismissForSession(key);
     if (deviceZone !== null) {
-      onUse(deviceZone);
+      change(deviceZone);
     }
   };
-  return { key, isShown, copy: zoneBannerCopy(deviceZone ?? calendarZone, calendarZone), keep, use };
+  const switchZone = onUse === undefined ? undefined : () => switchTo(onUse);
+  return { key, isShown, copy: zoneBannerCopy(deviceZone ?? calendarZone, calendarZone), keep, switchZone };
 }
 
 function useAnnounceOnce(key: string, text: string) {
@@ -78,9 +79,11 @@ function ZoneBanner({ timeZone, now, onTimeZoneChange }: ZoneBannerProps) {
             <span className={styles.description()}>{banner.copy.description}</span>
           </span>
           <span className={styles.actions()}>
-            <Button onClick={banner.use} size="sm" variant="tinted">
-              {banner.copy.use}
-            </Button>
+            {banner.switchZone && (
+              <Button onClick={banner.switchZone} size="sm" variant="tinted">
+                {banner.copy.use}
+              </Button>
+            )}
             <Button onClick={banner.keep} size="sm" variant="ghost">
               {banner.copy.keep}
             </Button>

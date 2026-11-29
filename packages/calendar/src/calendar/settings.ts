@@ -1,12 +1,20 @@
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 
 import type { FlatSettingsProps } from "../family/flat/props";
 import type { FamilyOptions } from "../parts/family-options/use-family-settings";
 import { toDateTime, toIsoString } from "./normalize-event";
-import { systemSettings, weekdayOfIndex, type SystemSettings } from "./system-settings";
+import { cachedSystemSettings, serverSettings, weekdayOfIndex, type SystemSettings } from "./system-settings";
+
+function subscribeNever() {
+  return () => undefined;
+}
+
+function serverSnapshot() {
+  return serverSettings;
+}
 
 export function useZoneSettings(input: Pick<FlatSettingsProps, "locale" | "timeZone">): SystemSettings {
-  const [system] = useState(systemSettings);
+  const system = useSyncExternalStore(subscribeNever, cachedSystemSettings, serverSnapshot);
   return { locale: input.locale ?? system.locale, timeZone: input.timeZone ?? system.timeZone };
 }
 

@@ -3,6 +3,7 @@ import { dateOf, formatDateTime } from "../../time";
 import {
   Attendance,
   ChangeSource,
+  OccurrenceKind,
   type Attendee,
   type Calendar,
   type EventMeta,
@@ -22,7 +23,7 @@ export const quickEventLimits = {
 
 export const quickEventErrors = {
   titleMissing: "Add a title",
-  titleTooLong: `Keep the title under ${quickEventLimits.title} characters`,
+  titleTooLong: `Keep the title to ${quickEventLimits.title} characters or fewer`,
   calendarMissing: "Pick a calendar",
   noCalendar: "No calendar can take new events. Turn one on in the sidebar.",
 };
@@ -65,10 +66,21 @@ export function slotTiming(slot: NewEventSlot, settings: ViewSettings): EventTim
   return { start, end: formatDateTime(slot.end, timeZone), allDay: false, timeZone, range };
 }
 
+function occurrenceTimes(occurrence: EventOccurrence): Pick<EventTiming, "start" | "end"> {
+  const { event } = occurrence;
+  if (event.recurrence === undefined) {
+    return { start: event.start, end: event.end };
+  }
+  if (occurrence.kind === OccurrenceKind.AllDay) {
+    return { start: occurrence.startDate, end: occurrence.endDate };
+  }
+  return { start: formatDateTime(occurrence.start, event.timeZone), end: formatDateTime(occurrence.end, event.timeZone) };
+}
+
 export function occurrenceTiming(occurrence: EventOccurrence, settings: ViewSettings): EventTiming {
   const { event } = occurrence;
   const range = occurrenceInterval(occurrence, settings.timeZone);
-  return { start: event.start, end: event.end, allDay: event.allDay, timeZone: event.timeZone, range };
+  return { ...occurrenceTimes(occurrence), allDay: event.allDay, timeZone: event.timeZone, range };
 }
 
 export function newEventValues(slot: NewEventSlot, calendars: Calendar[]): QuickEventValues {

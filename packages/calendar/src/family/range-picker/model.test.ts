@@ -39,4 +39,18 @@ describe("rangeSummary", () => {
     const summary = rangeSummary(range("2026-11-20", "2026-11-28"), { disabledDates: ["2026-11-26"] }, settings);
     expect(summary).toEqual({ text: rangePickerCopy.unavailable, isInvalid: true, canConfirm: false });
   });
+
+  it("names an empty range apart from a reversed one", () => {
+    const summary = rangeSummary(range("2026-11-20", "2026-11-20"), {}, settings);
+    expect(summary).toEqual({ text: rangePickerCopy.emptyRange, isInvalid: true, canConfirm: false });
+  });
+
+  it("says why nothing can be picked when min is after max", () => {
+    const rules = { min: "2026-11-20", max: "2026-11-10" };
+    expect(rangeSummary(range(null, null), rules, settings)).toEqual({
+      text: rangePickerCopy.noOpenDates,
+      isInvalid: true,
+      canConfirm: false,
+    });
+  });
 });

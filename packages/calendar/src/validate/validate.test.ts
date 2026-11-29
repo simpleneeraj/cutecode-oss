@@ -1,6 +1,21 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 
-import { array, boolean, fieldErrors, guard, messageOf, object, oneOf, optional, record, text, validateCopy } from ".";
+import {
+  array,
+  boolean,
+  defineSchema,
+  failed,
+  fieldErrors,
+  guard,
+  messageOf,
+  object,
+  oneOf,
+  optional,
+  passed,
+  record,
+  text,
+  validateCopy,
+} from ".";
 import type { InferOutput } from ".";
 
 enum Size {
@@ -89,6 +104,12 @@ describe("collections", () => {
       ],
     });
     expect(validated(schema, { title: "a", meta: {}, extra: true })).toEqual({ value: { title: "a", meta: {} } });
+  });
+
+  it("fails when a required key has no output", () => {
+    const blank = defineSchema((value) => (value === "skip" ? passed(undefined) : failed(validateCopy.invalid)));
+    const schema = object({ name: blank });
+    expect(validated(schema, { name: "skip" })).toEqual({ issues: [{ message: validateCopy.invalid, path: undefined }] });
   });
 
   it("infers optional keys", () => {

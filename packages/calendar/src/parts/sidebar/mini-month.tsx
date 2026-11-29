@@ -16,7 +16,14 @@ import { miniMonthStyles } from "./style";
 export type MiniMonthSource = {
   busyIn: (dates: DateRange) => Set<PlainDate>;
   today: PlainDate | null;
+  isLoading: boolean;
 };
+
+enum DayMarker {
+  None = "none",
+  Busy = "busy",
+  Loading = "loading",
+}
 
 type MiniMonthProps = {
   navigation: Pick<CalendarNavigation, "date" | "onDateChange">;
@@ -32,7 +39,7 @@ type MiniMonthHeadProps = {
 type MiniDayProps = {
   day: PickerDay;
   band: PlainDate[];
-  isBusy: boolean;
+  marker: DayMarker;
   settings: ViewSettings;
   onSelect: (date: PlainDate) => void;
 };
@@ -47,7 +54,15 @@ function shownDates(weeks: PickerDay[][]): DateRange {
   return { start, end: addDays(days.at(-1)?.date ?? start, 1) };
 }
 
-function MiniDay({ day, band, isBusy, settings, onSelect }: MiniDayProps) {
+function markerOf(day: PickerDay, busy: Set<PlainDate>, source: MiniMonthSource): DayMarker {
+  if (source.isLoading) {
+    return day.inMonth ? DayMarker.Loading : DayMarker.None;
+  }
+  const isBusy = busy.has(day.date) && !day.today;
+  return isBusy ? DayMarker.Busy : DayMarker.None;
+}
+
+function MiniDay({ day, band, marker, settings, onSelect }: MiniDayProps) {
   const dayStyles = miniMonthStyles({
     inMonth: day.inMonth,
     inBand: band.includes(day.date),
@@ -55,6 +70,7 @@ function MiniDay({ day, band, isBusy, settings, onSelect }: MiniDayProps) {
     isBandEnd: band.at(-1) === day.date,
     isSelected: day.selected,
     isToday: day.today,
+    isLoading: marker === DayMarker.Loading,
   });
 
   return (
@@ -69,7 +85,7 @@ function MiniDay({ day, band, isBusy, settings, onSelect }: MiniDayProps) {
       <span aria-hidden="true" className={dayStyles.number()}>
         {formatPlainDate(day.date, settings, { day: "numeric" })}
       </span>
-      {isBusy && <span aria-hidden="true" className={dayStyles.busy()} />}
+      {marker !== DayMarker.None && <span aria-hidden="true" className={dayStyles.busy()} />}
     </button>
   );
 }
@@ -104,7 +120,7 @@ function MiniMonth({ navigation, source, settings }: MiniMonthProps) {
   return (
     <div className={styles.root()} data-slot="mini-month">
       <MiniMonthHead onStep={step} title={title} />
-      <div aria-label={title} className={styles.grid()} role="group">
+      <div aria-busy={source.isLoading} aria-label={title} className={styles.grid()} role="group">
         {weeks[0]?.map((day) => (
           <span key={day.date} aria-hidden="true" className={styles.weekday()}>
             {formatPlainDate(day.date, settings, { weekday: "narrow" })}
@@ -115,7 +131,7 @@ function MiniMonth({ navigation, source, settings }: MiniMonthProps) {
             key={day.date}
             band={band}
             day={day}
-            isBusy={busy.has(day.date) && !day.today}
+            marker={markerOf(day, busy, source)}
             onSelect={navigation.onDateChange}
             settings={settings}
           />

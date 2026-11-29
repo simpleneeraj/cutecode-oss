@@ -8,7 +8,7 @@ import { columnDescriptorsOf, createLayoutRange } from "../../layout";
 import { lanesThatFit, timedColumnLimits } from "../../layout/timed";
 import { resolveSettings } from "../../locale";
 import { daysRange, viewRange } from "../../range";
-import { eachDate, parseDateTime } from "../../time";
+import { eachDate } from "../../time";
 import {
   ViewKind,
   type CalendarEvent,
@@ -19,6 +19,7 @@ import {
   type ViewRange,
 } from "../../types";
 import { useMinuteClock } from "../now-line/clock";
+import { pinnedInstant } from "../now-line/today";
 import { pendingEventIdsOf, readyStatus } from "../state/status";
 import type { FoldControl, FoldOpen } from "./axis";
 import { buildGridModel, hourHeightOf, minimumMinutesOf } from "./model";
@@ -94,8 +95,7 @@ export function useTimeGridModel(calendar: CalendarViewProps, kind: GridKind, da
   const { width, columnsRef } = useColumnsWidth();
   const { open } = fold;
   const settings = resolveSettings(options);
-  const pinnedNow = options.now === undefined ? undefined : parseDateTime(options.now, settings.timeZone);
-  const now = useMinuteClock(pinnedNow);
+  const now = useMinuteClock(pinnedInstant(options.now, settings.timeZone));
   const range =
     dayCount === undefined
       ? viewRange(kind, navigation.date, settings)

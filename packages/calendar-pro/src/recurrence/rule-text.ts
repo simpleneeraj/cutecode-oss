@@ -1,14 +1,24 @@
 import { RRule, Weekday as RuleWeekday, type ByWeekday, type Options } from "rrule";
-import { formatClockTime } from "@cutecode/calendar/time";
+import { isPlainDate, isTimeZone, parseDateTime } from "@cutecode/calendar/time";
 import { Frequency, Weekday, type Recurrence } from "@cutecode/calendar/types";
 
-import { ruleFrequencies, ruleWeekdays, untilOf, wallClockOfFloating } from "./rule";
+import { ruleFrequencies, ruleWeekdays, untilOf } from "./rule";
 
 const ruleTextKeys = new Set(["freq", "interval", "byweekday", "bymonthday", "bysetpos", "count", "until", "wkst", "dtstart", "tzid"]);
 
-const ignoredLinePattern = /^(DTSTART|EXDATE|RDATE)[:;]/i;
+const ruleTextPatterns = {
+  ignoredLine: /^(DTSTART|EXDATE|RDATE)[:;]/i,
+  lineBreak: /\r?\n/,
+  until: /(?:^|[;:])UNTIL=([^;\s]+)/im,
+  exceptionLine: /^EXDATE(?<parameters>;[^:]*)?:(?<values>.+)$/i,
+  exceptionZone: /;TZID=(?<zone>[^;:]+)/i,
+  stamp: /^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z?))?$/i,
+  offset: /(?:Z|[+-]\d{2}(?::?\d{2})?)$/i,
+  isoNoise: /[-:]|\.\d+/g,
+  milliseconds: /\.\d+Z$/,
+};
 
-const lineBreakPattern = /\r?\n/;
+const dayEndClock = "235959";
 
 const frequencyOfRule = new Map(Object.values(Frequency).map((frequency) => [ruleFrequencies[frequency], frequency]));
 
@@ -29,11 +39,15 @@ function weekdayOf(day: ByWeekday): Weekday | undefined {
   return isPlainDay ? weekdayOfRule.get(day.weekday) : undefined;
 }
 
-function optionsOfText(text: string): Partial<Options> | undefined {
-  const lines = text
-    .split(lineBreakPattern)
+function linesOf(text: string): string[] {
+  return text
+    .split(ruleTextPatterns.lineBreak)
     .map((line) => line.trim())
-    .filter((line) => line.length > 0 && !ignoredLinePattern.test(line));
+    .filter((line) => line.length > 0);
+}
+
+function optionsOfText(text: string): Partial<Options> | undefined {
+  const lines = linesOf(text).filter((line) => !ruleTextPatterns.ignoredLine.test(line));
   try {
     return RRule.parseString(lines.join("\n"));
   } catch {
@@ -49,20 +63,60 @@ function isSupported(options: Partial<Options>): boolean {
   return hasKnownKeys && hasPlainDays && hasWholeNumbers && listOf(options.bysetpos).length <= 1;
 }
 
-function untilTextOf(until: Date): string {
-  const wallClock = wallClockOfFloating(until);
-  const isDayEnd = until.getUTCHours() === 23 && until.getUTCMinutes() === 59;
-  if (wallClock.minute === 0 || isDayEnd) {
-    return wallClock.date;
-  }
-  return `${wallClock.date}T${formatClockTime(wallClock.minute)}`;
+function utcTextOf(instant: number): string {
+  return new Date(instant).toISOString().replace(ruleTextPatterns.milliseconds, "Z");
 }
 
-function recurrenceOfOptions(options: Partial<Options>, frequency: Frequency): Recurrence {
+function stampValueOf(parts: (string | undefined)[], zone: string | undefined): string {
+  const [year, month, day, hour, minute, second, utc] = parts;
+  const date = `${year}-${month}-${day}`;
+  const isDateOnly = hour === undefined;
+  if (isDateOnly) {
+    return date;
+  }
+  const floating = `${date}T${hour}:${minute}:${second}`;
+  const isUtc = utc !== undefined && utc !== "";
+  if (isUtc) {
+    return `${floating}Z`;
+  }
+  return zone === undefined ? floating : utcTextOf(parseDateTime(floating, zone));
+}
+
+function stampPartsOf(value: string | undefined): (string | undefined)[] | undefined {
+  return value === undefined ? undefined : ruleTextPatterns.stamp.exec(value.trim())?.slice(1);
+}
+
+function untilTextOf(text: string): string | undefined {
+  const parts = stampPartsOf(ruleTextPatterns.until.exec(text)?.[1]);
+  if (parts === undefined) {
+    return undefined;
+  }
+  const isDayEnd = parts.slice(3, 6).join("") === dayEndClock;
+  return isDayEnd ? parts.slice(0, 3).join("-") : stampValueOf(parts, undefined);
+}
+
+function exceptionDatesOf(text: string): string[] {
+  return linesOf(text).flatMap((line) => {
+    const groups = ruleTextPatterns.exceptionLine.exec(line)?.groups;
+    if (groups === undefined) {
+      return [];
+    }
+    const { parameters = "", values = "" } = groups;
+    const named = ruleTextPatterns.exceptionZone.exec(parameters)?.groups?.zone;
+    const zone = named !== undefined && isTimeZone(named) ? named : undefined;
+    return values.split(",").flatMap((value) => {
+      const parts = stampPartsOf(value);
+      return parts === undefined ? [] : [stampValueOf(parts, zone)];
+    });
+  });
+}
+
+function recurrenceOfOptions(options: Partial<Options>, frequency: Frequency, text: string): Recurrence {
   const byWeekday = listOf(options.byweekday).flatMap((day) => weekdayOf(day) ?? []);
   const byMonthDay = listOf(options.bymonthday);
   const [bySetPosition] = listOf(options.bysetpos);
   const [weekStartsOn] = listOf(options.wkst).flatMap((day) => weekdayOf(day) ?? []);
+  const exceptionDates = exceptionDatesOf(text);
   return {
     frequency,
     interval: options.interval ?? 1,
@@ -70,7 +124,8 @@ function recurrenceOfOptions(options: Partial<Options>, frequency: Frequency): R
     byMonthDay: byMonthDay.length > 0 ? byMonthDay : undefined,
     bySetPosition,
     count: options.count ?? undefined,
-    until: options.until ? untilTextOf(options.until) : undefined,
+    until: untilTextOf(text),
+    exceptionDates: exceptionDates.length > 0 ? exceptionDates : undefined,
     weekStartsOn,
   };
 }
@@ -81,18 +136,35 @@ export function recurrenceOfText(text: string): Recurrence | undefined {
   if (options === undefined || frequency === undefined || !isSupported(options)) {
     return undefined;
   }
-  return recurrenceOfOptions(options, frequency);
+  return recurrenceOfOptions(options, frequency, text);
+}
+
+function compactUtc(instant: number): string {
+  return new Date(instant).toISOString().replace(ruleTextPatterns.isoNoise, "");
+}
+
+function stampOf(value: string): string {
+  if (isPlainDate(value)) {
+    return compactUtc(untilOf(value, "UTC").getTime());
+  }
+  const stamp = compactUtc(parseDateTime(value, "UTC"));
+  return ruleTextPatterns.offset.test(value) ? stamp : stamp.slice(0, -1);
+}
+
+function exceptionLineOf(value: string): string {
+  return isPlainDate(value) ? `EXDATE;VALUE=DATE:${value.replaceAll("-", "")}` : `EXDATE:${stampOf(value)}`;
 }
 
 export function textOfRecurrence(recurrence: Recurrence): string {
-  return RRule.optionsToString({
+  const rule = RRule.optionsToString({
     freq: ruleFrequencies[recurrence.frequency],
     interval: recurrence.interval,
     byweekday: recurrence.byWeekday?.map((weekday) => ruleWeekdays[weekday]) ?? null,
     bymonthday: recurrence.byMonthDay ?? null,
     bysetpos: recurrence.bySetPosition ?? null,
     count: recurrence.count ?? null,
-    until: recurrence.until === undefined ? null : untilOf(recurrence.until, "UTC"),
     wkst: recurrence.weekStartsOn === undefined ? null : ruleWeekdays[recurrence.weekStartsOn],
   });
+  const until = recurrence.until === undefined ? "" : `;UNTIL=${stampOf(recurrence.until)}`;
+  return [`${rule}${until}`, ...(recurrence.exceptionDates ?? []).map(exceptionLineOf)].join("\n");
 }

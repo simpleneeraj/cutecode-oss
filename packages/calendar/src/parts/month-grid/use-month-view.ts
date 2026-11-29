@@ -42,7 +42,13 @@ export function useMonthView(calendar: CalendarViewProps) {
   const month = useMonthModel(calendar, lineCapacity(height));
   const { message, announce } = useAnnouncer(month.settings);
   const timeZone = month.settings.timeZone;
-  const navigation = useGridNavigation({ navigation: calendar.navigation, kind: ViewKind.Month, timeZone, announce });
+  const navigation = useGridNavigation({
+    navigation: calendar.navigation,
+    kind: ViewKind.Month,
+    timeZone,
+    now: month.view.now,
+    announce,
+  });
   const status = calendar.status ?? readyStatus;
   const { onSelect, onOpenDay } = useDayActions(calendar, month, navigation);
   const { binding, carry } = useMonthInteraction({ month, calendar, announce });

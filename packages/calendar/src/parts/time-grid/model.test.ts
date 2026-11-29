@@ -69,7 +69,7 @@ describe("buildGridModel", () => {
   it("hides folded events and counts them in the pills", () => {
     const wednesday = columnOn(week, exampleDate);
     expect(wednesday.blocks.some((block) => block.box.occurrence.event.id === "run")).toBe(false);
-    expect(week.pills.map((pill) => pill.label)).toEqual(["2 earlier, from 12 AM", "2 later, until 12 AM"]);
+    expect([week.pills.earlier?.label, week.pills.later?.label]).toEqual(["2 earlier, from 12 AM", "2 later, until 12 AM"]);
   });
 
   it("shows folded events once the edge opens", () => {

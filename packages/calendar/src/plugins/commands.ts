@@ -27,7 +27,7 @@ const modifierLabels: Record<KeyPlatform, Record<CommandModifier, string>> = {
   [KeyPlatform.Other]: { [CommandModifier.Mod]: "Ctrl", [CommandModifier.Shift]: "Shift", [CommandModifier.Alt]: "Alt" },
 };
 
-export const reservedKeys = ["d", "w", "m", "y", "a", "n", "t", "/", "?", "mod+d", "mod+k", "mod+z"];
+export const reservedKeys = ["d", "w", "m", "y", "a", "n", "t", "/", "?", "mod+d", "mod+z"];
 
 function isModifier(key: string): key is CommandModifier {
   return modifierNames.includes(key);
@@ -62,6 +62,10 @@ export function boundCommands(active: ActivePlugin[]): BoundCommand[] {
 
 export function matchCommand(input: CommandKeyInput, commands: BoundCommand[], platform: KeyPlatform): BoundCommand | null {
   const combo = comboOfInput(input, platform);
+  const isReserved = reservedKeys.includes(combo);
+  if (isReserved) {
+    return null;
+  }
   return commands.find((command) => comboOf(command.contribution.keys) === combo) ?? null;
 }
 

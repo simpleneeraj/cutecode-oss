@@ -3,7 +3,15 @@
 import type { FocusEvent, KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
 
-import { AnnouncementKind, KeyCommand, ViewKind, type Announcement, type GridFocus, type Instant } from "../../types";
+import {
+  AnnouncementKind,
+  FocusTarget,
+  KeyCommand,
+  ViewKind,
+  type Announcement,
+  type GridFocus,
+  type Instant,
+} from "../../types";
 import { focusKeyOf, focusPropsOf } from "../roving-focus/focus-key";
 import { useGridFocus } from "../roving-focus/use-grid-focus";
 import { useShortcutSheet } from "../shortcuts/use-shortcut-sheet";
@@ -32,6 +40,8 @@ type GridKeyboardOptions = {
   editing: GridEditing;
 };
 
+type FocusSelect = (focus: GridFocus) => void;
+
 export const viewCommands: Partial<Record<KeyCommand, ViewKind>> = {
   [KeyCommand.ShowDay]: ViewKind.Day,
   [KeyCommand.ShowWeek]: ViewKind.Week,
@@ -40,9 +50,33 @@ export const viewCommands: Partial<Record<KeyCommand, ViewKind>> = {
   [KeyCommand.ShowAgenda]: ViewKind.Agenda,
 };
 
+const slotCellSelector = "[data-column-key][data-date]";
+
 function focusElement(container: HTMLElement | null, focus: GridFocus) {
   const selector = `[data-focus-key="${CSS.escape(focusKeyOf(focus))}"]`;
   container?.querySelector<HTMLElement>(selector)?.focus();
+}
+
+function isFocusOn(container: HTMLElement | null, focus: GridFocus): boolean {
+  const active = container?.ownerDocument.activeElement;
+  return active instanceof HTMLElement && active.dataset.focusKey === focusKeyOf(focus);
+}
+
+function focusLanding(focus: GridFocus, options: GridKeyboardOptions, container: HTMLElement | null, select: FocusSelect) {
+  focusElement(container, focus);
+  if (isFocusOn(container, focus)) {
+    return;
+  }
+  const lastShown = options.model.columns.at(-1)?.column.day.date ?? focus.date;
+  const cells = Array.from(container?.querySelectorAll<HTMLElement>(slotCellSelector) ?? []);
+  const cell = focus.date > lastShown ? cells[0] : cells.at(-1);
+  const date = cell?.dataset.date;
+  const columnKey = cell?.dataset.columnKey;
+  if (cell === undefined || date === undefined || columnKey === undefined) {
+    return;
+  }
+  cell.focus();
+  select({ target: FocusTarget.Slot, date, columnKey, minute: focus.minute });
 }
 
 function openFoldFor(focus: GridFocus, model: GridModel, fold: FoldControl) {
@@ -55,12 +89,12 @@ function openFoldFor(focus: GridFocus, model: GridModel, fold: FoldControl) {
   flushSync(() => fold.setOpen(next));
 }
 
-function changeFocus(focus: GridFocus, options: GridKeyboardOptions, container: HTMLElement | null) {
+function changeFocus(focus: GridFocus, options: GridKeyboardOptions, container: HTMLElement | null, select: FocusSelect) {
   const { model } = options;
   const column = columnOfFocus(focus, model);
   if (column === undefined) {
     options.navigation.goTo(focus.date, NavigationSource.Keyboard);
-    focusElement(container, focus);
+    focusLanding(focus, options, container, select);
     return;
   }
   openFoldFor(focus, model, options.fold);
@@ -111,7 +145,7 @@ export function useGridKeyboard(options: GridKeyboardOptions) {
     grid: focusGridOf(model),
     initialFocus: startingFocus(model, now),
     direction: model.direction,
-    onFocusChange: (focus) => changeFocus(focus, options, gridFocus.gridRef.current),
+    onFocusChange: (focus) => changeFocus(focus, options, gridFocus.gridRef.current, gridFocus.select),
     onCommand: (command, focus) =>
       runCommand(command, focus, options, {
         root: gridFocus.gridRef.current,

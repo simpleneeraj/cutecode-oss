@@ -10,10 +10,10 @@ import { useId } from "react";
 
 import { fixCopy, type EditedChip } from "./fix";
 import { FixPanel } from "./fix-panel";
-import { hintCopy } from "./hint";
+import { hintCopy, quickAddLimits } from "./hint";
 import type { FixContext } from "./options";
 import { chipStyles, quickAddStyles } from "./style";
-import { quickAddLimits, useQuickAdd, type QuickAddSetup } from "./use-quick-add";
+import { useQuickAdd, type QuickAddSetup } from "./use-quick-add";
 
 type ChipListProps = {
   chips: EditedChip[];
@@ -102,7 +102,7 @@ function FixArea({ panelId, chip, source, onFix }: FixAreaProps) {
 }
 
 function QuickAddField(setup: QuickAddSetup) {
-  const { text, result, chips, editing, hint, canCreate, today, actions } = useQuickAdd(setup);
+  const { text, result, chips, editing, hint, reminders, canCreate, today, actions } = useQuickAdd(setup);
   const panelId = useId();
   const hintId = useId();
   const draft = result?.draft ?? null;
@@ -122,6 +122,7 @@ function QuickAddField(setup: QuickAddSetup) {
           name="text"
           onChange={(event) => actions.change(event.target.value)}
           onFocus={actions.load}
+          onKeyDown={(event) => actions.press(event.key)}
           placeholder={hintCopy.placeholder}
           value={text}
         />
@@ -135,7 +136,7 @@ function QuickAddField(setup: QuickAddSetup) {
       <FixArea chip={editing} onFix={actions.fix} panelId={panelId} source={source} />
       <p aria-live="polite" className={styles.hint()} id={hintId}>
         <InfoCircleIcon aria-hidden="true" className={styles.hintIcon()} />
-        <span>{hint.text}</span>
+        <span key={reminders}>{hint.text}</span>
       </p>
     </div>
   );

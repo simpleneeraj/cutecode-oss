@@ -66,6 +66,24 @@ function MoneyDay({ day, payments, settings, focusProps, onSelect }: MoneyDayPro
   );
 }
 
+type WeekdayRowProps = {
+  week: PickerDay[] | undefined;
+  settings: ViewSettings;
+};
+
+function WeekdayRow({ week, settings }: WeekdayRowProps) {
+  return (
+    <div className={styles.weekdays()} role="row">
+      {week?.map((day) => (
+        <span key={day.date} className={styles.weekday()} role="columnheader">
+          <span aria-hidden="true">{formatPlainDate(day.date, settings, { weekday: "narrow" })}</span>
+          <span className={styles.spoken()}>{formatPlainDate(day.date, settings, { weekday: "long" })}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function MoneyGrid({ weeks, byDate, settings, direction, onSelect }: MoneyGridProps) {
   const dates = weeks
     .flat()
@@ -82,14 +100,7 @@ function MoneyGrid({ weeks, byDate, settings, direction, onSelect }: MoneyGridPr
 
   return (
     <div ref={gridRef} aria-label={title} className={styles.grid()} onKeyDown={onKeyDown} role="grid">
-      <div className={styles.weekdays()} role="row">
-        {weeks[0]?.map((day) => (
-          <span key={day.date} className={styles.weekday()} role="columnheader">
-            <span aria-hidden="true">{formatPlainDate(day.date, settings, { weekday: "narrow" })}</span>
-            <span className={styles.spoken()}>{formatPlainDate(day.date, settings, { weekday: "long" })}</span>
-          </span>
-        ))}
-      </div>
+      <WeekdayRow settings={settings} week={weeks[0]} />
       {weeks.map((week) => (
         <div key={week[0]?.date} className={styles.row()} role="row">
           {week.map((day) => (

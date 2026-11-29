@@ -17,9 +17,7 @@ function TimeZoneBanner({ context }: PluginSlotProps<TimeZonesSettings>) {
   if (timeZone === undefined) {
     return null;
   }
-  const changeZone = (next: string) => context.settings.onTimeZoneChange?.(next);
-
-  return <ZoneBanner now={now} onTimeZoneChange={changeZone} timeZone={timeZone} />;
+  return <ZoneBanner now={now} onTimeZoneChange={context.settings.onTimeZoneChange} timeZone={timeZone} />;
 }
 
 export default TimeZoneBanner;

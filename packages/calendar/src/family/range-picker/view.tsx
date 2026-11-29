@@ -2,7 +2,7 @@
 
 import { pickerMonth, SelectionMode, type DateRules, type RangeSelection } from "../../picker";
 import { useFamilySettings, type FamilyOptions } from "../../parts/family-options/use-family-settings";
-import { FrameTone } from "../../parts/picker-frame/choices";
+import { FrameTone, monthRevealOf } from "../../parts/picker-frame/choices";
 import { DayGrid } from "../../parts/picker-frame/day-grid";
 import { PickerFrame } from "../../parts/picker-frame";
 import { MonthNav } from "../../parts/picker-frame/month-nav";
@@ -61,9 +61,9 @@ function RangePickerView({ value, onValueChange, onCancel, options, setup = {} }
       <MonthNav month={draft.month} onMonthChange={draft.show} rules={rules} settings={family.settings} />
       <DayGrid
         family={family}
-        onReveal={draft.show}
         onSelect={draft.select}
         preferred={[selection.start, family.today]}
+        reveal={monthRevealOf(draft.show, rules)}
         weeks={weeks}
       />
     </PickerFrame>

@@ -1,5 +1,7 @@
 import { Fragment, use } from "react";
 
+import { formatDayLabel } from "../../locale";
+
 import { ColumnHeaderContext } from "./column-header";
 import type { GridColumn } from "./columns";
 import { DayHeader } from "./day-header";
@@ -11,6 +13,27 @@ type HeaderRowProps = {
   model: GridModel;
   onOpenDay: ((column: GridColumn) => void) | null;
 };
+
+type SpokenHeaderRowProps = {
+  model: GridModel;
+};
+
+function SpokenHeaderRow({ model }: SpokenHeaderRowProps) {
+  const styles = timeGridStyles();
+  return (
+    <div className={styles.spokenRow()} role="row">
+      {model.columns.map((column) => {
+        const dayLabel = formatDayLabel(column.column.day.date, model.settings);
+        const label = column.resource === null ? dayLabel : `${column.resource.name}, ${dayLabel}`;
+        return (
+          <span key={column.column.columnKey} role="columnheader">
+            {label}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 
 function HeaderRow({ model, onOpenDay }: HeaderRowProps) {
   const styles = timeGridStyles({ hasSecondaryZone: model.secondary !== null });
@@ -36,4 +59,4 @@ function HeaderRow({ model, onOpenDay }: HeaderRowProps) {
   );
 }
 
-export { HeaderRow };
+export { HeaderRow, SpokenHeaderRow };

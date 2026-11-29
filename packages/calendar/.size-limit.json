@@ -420,7 +420,7 @@
   {
     "name": "plugins",
     "path": "src/plugins/index.ts",
-    "limit": "27 kB",
+    "limit": "29 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -439,7 +439,7 @@
   {
     "name": "plugin-holidays",
     "path": "src/plugins/holidays/index.ts",
-    "limit": "28 kB",
+    "limit": "29.9 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -458,7 +458,7 @@
   {
     "name": "plugin-ics",
     "path": "src/plugins/ics/index.ts",
-    "limit": "52 kB",
+    "limit": "54.8 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -494,7 +494,7 @@
   {
     "name": "plugin-ics-parser",
     "path": "src/plugins/ics/parse.ts",
-    "limit": "25 kB",
+    "limit": "26.7 kB",
     "ignore": [
       "react",
       "react-dom",

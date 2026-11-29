@@ -1,4 +1,5 @@
 import type { CalendarEventInput, VisibleRange } from "../calendar/props";
+import { milliseconds } from "../time/units";
 import { logPluginError, safeCall } from "./safe-call";
 import type { PluginContext, PluginId, PluginSource } from "./types";
 
@@ -46,6 +47,14 @@ export const sourceFeedConfig = {
   revalidateIfStale: false,
 };
 
+export const sourceTimeouts = {
+  fetch: 20 * milliseconds.second,
+};
+
+const sourceCopy = {
+  timedOut: (limit: number) => `The source did not answer within ${limit / milliseconds.second} seconds.`,
+};
+
 export const idleSnapshot: SourceSnapshot = { state: SourceState.Idle, entries: [], events: [] };
 
 export function sourceKeyOf(sessionKey: string, range: VisibleRange): SourceKey {
@@ -78,8 +87,8 @@ export function snapshotOf(entries: SourceEntry[]): SourceSnapshot {
   return { state: overallState(entries), entries, events: entries.flatMap((entry) => entry.events) };
 }
 
-export function isEveryFeedFailed(entries: SourceEntry[]): boolean {
-  return entries.length > 0 && entries.every((entry) => entry.state === SourceState.Failed);
+export function hasFailedFeed(entries: SourceEntry[]): boolean {
+  return entries.some((entry) => entry.state === SourceState.Failed);
 }
 
 export function feedSnapshotOf(entries: SourceEntry[] | undefined, isLoading: boolean): SourceSnapshot {
@@ -91,10 +100,28 @@ function entryOf(bound: BoundSource, state: SourceState, events: CalendarEventIn
   return { pluginId: bound.pluginId, sourceId: bound.source.id, state, events };
 }
 
+function timedSignal(signal: AbortSignal) {
+  const timer = new AbortController();
+  const limit = sourceTimeouts.fetch;
+  const timeout = setTimeout(() => timer.abort(new Error(sourceCopy.timedOut(limit))), limit);
+  return { signal: AbortSignal.any([signal, timer.signal]), clear: () => clearTimeout(timeout) };
+}
+
+function settledBefore<Value>(work: Value | Promise<Value>, signal: AbortSignal): Promise<Value> {
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(signal.reason);
+    signal.addEventListener("abort", abort, { once: true });
+    Promise.resolve(work).then(resolve, reject);
+  });
+}
+
 async function entryOfBound(bound: BoundSource, range: VisibleRange, signal: AbortSignal): Promise<SourceEntry> {
   const { pluginId, source, context } = bound;
+  const timed = timedSignal(signal);
+  const request = { signal: timed.signal };
   try {
-    const events = await safeCall<SourceResult | null>(pluginId, fetchLabel, () => source.fetch(range, { signal }, context), null);
+    const fetched = safeCall<SourceResult | null>(pluginId, fetchLabel, () => source.fetch(range, request, context), null);
+    const events = await settledBefore(fetched, timed.signal);
     return events === null ? entryOf(bound, SourceState.Failed) : entryOf(bound, SourceState.Ready, sourceEvents(bound, events));
   } catch (error) {
     const isAborted = signal.aborted;
@@ -102,6 +129,8 @@ async function entryOfBound(bound: BoundSource, range: VisibleRange, signal: Abo
       logPluginError(pluginId, fetchLabel, error);
     }
     return entryOf(bound, SourceState.Failed);
+  } finally {
+    timed.clear();
   }
 }
 

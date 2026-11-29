@@ -34,7 +34,7 @@ describe("heat plugin", () => {
   it("declares only the view capability", () => {
     const plugin = heat();
     expect(plugin.manifest.id).toBe(heatPluginId);
-    expect(plugin.manifest.capabilities).toEqual([PluginCapability.UiView]);
+    expect(plugin.manifest.capabilities).toEqual([PluginCapability.UiView, PluginCapability.EventsRead]);
     expect(plugin.manifest.requires).toEqual({ calendar: ">=1.1 <2" });
   });
 

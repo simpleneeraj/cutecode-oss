@@ -46,7 +46,7 @@ function TaskRow({ task, settings, onToggle }: TaskRowProps) {
       type="button"
     >
       <span aria-hidden="true" className={styles.box()}>
-        {isDone && <CheckIcon className={styles.check()} strokeWidth={3} />}
+        {isDone && <CheckIcon aria-hidden="true" className={styles.check()} strokeWidth={3} />}
       </span>
       <span className={styles.title()}>{task.title}</span>
       {isPending && <span className={styles.spoken()}>{`, ${taskCopy.pending}`}</span>}

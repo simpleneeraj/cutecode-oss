@@ -17,7 +17,7 @@ type BodyRowProps = {
   focus: ColumnFocus;
   isBusy: boolean;
   columnsRef: Ref<HTMLDivElement>;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 const styles = timeGridStyles();

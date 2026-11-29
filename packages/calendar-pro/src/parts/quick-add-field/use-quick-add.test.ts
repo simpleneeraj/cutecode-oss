@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { isTextValid, quickAddLimits } from "./use-quick-add";
+import { quickAddLimits } from "./hint";
+import { isTextValid } from "./use-quick-add";
 
 describe("isTextValid", () => {
   it("allows text up to the limit", () => {

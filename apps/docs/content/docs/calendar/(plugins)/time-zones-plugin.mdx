@@ -24,7 +24,9 @@ const [plugins] = useState(() => [timeZones({ secondaryTimeZone: "America/Los_An
 You can also set the second zone on the Calendar with `secondaryTimeZone`, which wins over the setting:
 
 ```tsx
-<Calendar events={events} plugins={[timeZones()]} secondaryTimeZone="Asia/Kolkata" />
+const plugins = [timeZones()];
+
+<Calendar events={events} plugins={plugins} secondaryTimeZone="Asia/Kolkata" />
 ```
 
 ## Settings
@@ -53,4 +55,4 @@ You can also set the second zone on the Calendar with `secondaryTimeZone`, which
 
 ## Size
 
-8.4 kB gzipped with the lazy banner, Calendar core excluded. The banner loads when it first shows.
+8.4 kB gzipped (size-limit entry `plugin-time-zones` in calendar-pro), with the lazy banner, Calendar core excluded. The banner loads when it first shows.

@@ -11,6 +11,7 @@ import { datesWhen, timedWhen } from "../event-details/when";
 import { ExtraFields } from "./extra-fields";
 import { readQuickEvent } from "./form-data";
 import { CalendarRow, InviteeRow, PlaceRow } from "./form-fields";
+import { PendingLabel, pendingCopy } from "./pending-label";
 import { LockedRepeat } from "./repeat-field";
 import { FormRow, TitleField, WhenRow } from "./rows";
 import { quickEventSchema, writableCalendars, type EventTiming, type QuickEventValues } from "./schema";
@@ -100,13 +101,13 @@ function QuickEventForm({ setup, context, repeat, onSubmit }: QuickEventFormProp
         value={recurrence}
       />
       <CalendarRow calendars={calendars} defaultValue={values.calendarId} error={state.errors.calendarId} />
-      <InviteeRow defaultValue={values.invitees} />
+      <InviteeRow defaultValue={values.invitees} error={state.errors.invitees} />
       <PlaceRow defaultValue={values.place} />
       {context.fields && <ExtraFields fields={context.fields.list} values={values.meta} />}
       <div aria-hidden="true" className={styles.separator()} />
       <div className={styles.actions()}>
-        <Button className={styles.submit()} disabled={!canSave} size="sm" type="submit">
-          {setup.submitLabel}
+        <Button aria-busy={setup.isSaving} className={styles.submit()} disabled={!canSave} size="sm" type="submit">
+          <PendingLabel isPending={setup.isSaving} label={setup.submitLabel} pendingLabel={pendingCopy.saving} />
         </Button>
       </div>
     </Form>

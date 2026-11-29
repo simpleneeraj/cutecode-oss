@@ -8,7 +8,7 @@ import { overflowStyles } from "./style";
 type OverflowItemProps = {
   occurrence: EventOccurrence;
   model: GridModel;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 const styles = overflowStyles();

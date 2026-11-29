@@ -142,7 +142,9 @@ Saves from the built-in editor show at once. A new event appears with a temporar
 - `rrule` takes a `Recurrence` object or an RRULE string such as `"FREQ=WEEKLY;BYDAY=MO,WE"`. Strings need the `repeatRules()` plugin. A string you pass in comes back as a string in `onEventChange`.
 
 ```tsx
-<Calendar events={events} plugins={[timeZones(), repeatRules()]} secondaryTimeZone="Asia/Kolkata" step={30} />
+const plugins = [timeZones(), repeatRules()];
+
+<Calendar events={events} plugins={plugins} secondaryTimeZone="Asia/Kolkata" step={30} />
 ```
 
 ## Props
@@ -155,7 +157,7 @@ Saves from the built-in editor show at once. A new event appears with a temporar
 | `sidebar` | `boolean` | Shows the sidebar: a pane from 64rem, an overlay narrower, a drawer on phone. Off by default. |
 | `resources` | `Resource[]` | Optional rooms, people or equipment. |
 | `date`, `defaultDate`, `onDateChange` | `DateInput`, `string` | Controlled or not. Defaults to today. |
-| `view`, `defaultView`, `onViewChange`, `views` | `ViewKind` | Defaults to week. Views default to day, week, month, agenda. |
+| `view`, `defaultView`, `onViewChange`, `views` | `ViewKey` | A `ViewKind` or a plugin view key such as `plugin:acme.weather/forecast`. Defaults to week. Views default to day, week, month, agenda. |
 | `onRangeChange` | `(range) => void` | Fires on mount and on navigation. |
 | `onEventClick`, `onSelectSlot`, `onEventCreate`, `onEventChange`, `onEventDelete`, `onEventDuplicate`, `onUndo` | functions | Each one turns its interaction on. |
 | `eventFields`, `eventEditor` | `EventField[]`, component | Extend or replace the editor. |
@@ -164,5 +166,7 @@ Saves from the built-in editor show at once. A new event appears with a temporar
 | `secondaryTimeZone` | `string` | IANA zone for a second time column. Needs `timeZones()`. |
 | `locale`, `timeZone`, `weekStartsOn`, `hourCycle` | `string`, `0` to `6`, `HourCycle` | Default from the browser and the locale. `0` is Sunday. |
 | `now`, `loading`, `status` | `DateInput`, `boolean`, `CalendarStatus` | Pin now, show the loading state, or pass offline and conflict states. |
+| `plugins` | `CalendarPlugin[]` | Optional. Views, toolbar items, panels, commands, fields and sources. See [Plugins](/docs/calendar/overview). Create the list once. |
+| `pluginCapabilities` | `PluginAllowlist` | Optional. Narrows what each plugin may do, by plugin id. See [Capabilities](/docs/calendar/capabilities). |
 
 Dates take a `Date`, an ISO string or a Temporal value. Callbacks hand back ISO strings.

@@ -30,7 +30,7 @@ export const heat = definePlugin((options: HeatOptions = {}) => ({
     version: "1.0.0",
     apiVersion: pluginApiVersion,
     requires: { calendar: ">=1.1 <2" },
-    capabilities: [PluginCapability.UiView],
+    capabilities: [PluginCapability.UiView, PluginCapability.EventsRead],
   },
   settings: { schema: heatSettingsSchema, defaults: { look: options.look ?? HeatLook.Count } },
   contributes: {

@@ -71,12 +71,12 @@ export type TimeGridOptions = SettingsInput & {
 };
 
 export type CalendarActions = {
-  onEventOpen: (occurrence: EventOccurrence) => void;
+  onEventOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
   onEventChange?: (change: EventChange) => void;
   onSlotCreate?: (slot: NewEventSlot, anchor: HTMLElement | null) => void;
   onQuickAdd?: (slot: NewEventSlot, anchor: HTMLElement | null) => void;
   onEventDelete?: (occurrence: EventOccurrence, scope?: ChangeScope) => void;
-  onEventDuplicate?: (occurrence: EventOccurrence) => void;
+  onEventDuplicate?: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
   onUndo?: () => boolean;
 };
 

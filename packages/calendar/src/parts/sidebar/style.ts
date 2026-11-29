@@ -26,7 +26,7 @@ export const resultsStyles = tv(
       text: "flex min-w-0 flex-col",
       title: "truncate font-semibold text-subheadline",
       when: "truncate text-footnote text-muted-foreground tabular-nums",
-      empty: "px-1.5 py-3 text-footnote text-muted-foreground",
+      empty: "min-w-0 px-1.5 py-3 text-footnote text-muted-foreground wrap-anywhere",
     },
   },
   { twMerge: false },
@@ -44,7 +44,7 @@ export const miniMonthStyles = tv(
       weekday: "pb-1 font-semibold text-caption2 text-muted-foreground",
       day: "relative grid h-8 cursor-pointer place-items-center outline-none focus-visible:z-1 focus-visible:shadow-focus pointer-coarse:h-11",
       number: "grid size-6.5 place-items-center rounded-full font-medium text-caption1 tabular-nums",
-      busy: "absolute bottom-0.5 size-0.75 rounded-full bg-foreground/35",
+      busy: "absolute bottom-0.5 size-0.75 rounded-full",
     },
     variants: {
       inMonth: {
@@ -66,6 +66,10 @@ export const miniMonthStyles = tv(
       isToday: {
         true: { number: "bg-foreground font-semibold text-background" },
       },
+      isLoading: {
+        true: { busy: "bg-muted" },
+        false: { busy: "bg-foreground/35" },
+      },
     },
     compoundVariants: [{ isToday: false, isSelected: true, class: { number: "bg-brand-soft text-brand-ink" } }],
   },
@@ -82,6 +86,7 @@ export const togglesStyles = tv(
       name: "min-w-0 flex-1 truncate text-subheadline",
       lock: "size-3.75 shrink-0 text-muted-foreground",
       spoken: "sr-only",
+      empty: "px-1.5 py-2 text-footnote text-muted-foreground",
     },
     variants: {
       isHidden: {

@@ -17,7 +17,7 @@ import { allDayStyles } from "./style";
 type AllDayRowProps = {
   model: GridModel;
   focus: ColumnFocus;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 const allDayCopy = {

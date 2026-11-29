@@ -8,6 +8,7 @@ import { useAnnouncer } from "../live-region/use-announcer";
 import { CalendarStatusKind, readyStatus } from "../state/status";
 import { HourZoom, hourHeights, type CalendarViewProps } from "../time-grid/props";
 import { useGridNavigation } from "../time-grid/use-grid-navigation";
+import { pinnedInstant } from "../now-line/today";
 import type { AgendaListContext } from "./index";
 import { agendaHeading } from "./row-text";
 import { useAgendaItems } from "./use-agenda-items";
@@ -17,9 +18,9 @@ export function useAgendaView(calendar: CalendarViewProps) {
   const settings = resolveSettings(options);
   const { timeZone } = settings;
   const { message, announce } = useAnnouncer(settings);
-  const gridNavigation = useGridNavigation({ navigation, kind: ViewKind.Agenda, timeZone, announce });
-  const source = useAgendaItems(data, settings);
+  const source = useAgendaItems(data, settings, pinnedInstant(options.now, timeZone));
   const { now } = source;
+  const gridNavigation = useGridNavigation({ navigation, kind: ViewKind.Agenda, timeZone, now, announce });
   const view: BlockView = { settings, now, hourHeight: hourHeights[HourZoom.Regular], viewerId: options.viewerId };
   const list: AgendaListContext = {
     anchor: navigation.date,

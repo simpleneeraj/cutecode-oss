@@ -17,7 +17,7 @@ import type { LazySlot } from "./lazy-contribution";
 import { PluginRuntimeContext } from "./runtime-context";
 import { pluginViewStyles } from "./style";
 import type { ActivePlugin, PluginViewNavigation, PluginViewProps, ViewContribution } from "./types";
-import { eventsInRange, viewCalendarDataOf, type ViewEngine } from "./view-events";
+import { eventsInRange, viewCalendarDataOf, type ViewCalendarInput, type ViewEngine } from "./view-events";
 import { ruleRange, ruleStep, type ViewKey } from "./view-key";
 
 export type ActiveView = {
@@ -45,6 +45,8 @@ type PluginViewHostProps = {
 
 const styles = pluginViewStyles();
 
+const hiddenEvents: CalendarEventInput[] = [];
+
 function stepsOf(rule: ViewContribution["range"], navigation: PluginViewNavigation, timeZone: string) {
   return {
     onPrevious: () => navigation.onDateChange(ruleStep(rule, navigation.date, -1)),
@@ -62,7 +64,7 @@ function rangeReporterOf(range: VisibleRange, onRangeChange: PluginViewData["onR
   };
 }
 
-function useViewCalendarData({ events, calendars }: PluginViewData, timeZone: string, engine: ViewEngine) {
+function useViewCalendarData({ events, calendars }: ViewCalendarInput, timeZone: string, engine: ViewEngine) {
   const { expand, rule } = engine;
   return useMemo(
     () => viewCalendarDataOf({ events, calendars }, timeZone, { expand, rule }),
@@ -75,8 +77,10 @@ function PluginViewHost({ view, navigation, settings, data }: PluginViewHostProp
   const range = ruleRange(contribution.range, navigation.date, settings);
   const visible = { ...visibleRangeOf(range), view: view.key };
   const canWrite = active.capabilities.has(PluginCapability.EventsWrite);
+  const canRead = active.capabilities.has(PluginCapability.EventsRead);
+  const events = canRead ? data.events : hiddenEvents;
   const { engine } = use(PluginRuntimeContext);
-  const calendarData = useViewCalendarData(data, settings.timeZone, engine);
+  const calendarData = useViewCalendarData({ events, calendars: data.calendars }, settings.timeZone, engine);
 
   return (
     <div ref={rangeReporterOf(visible, data.onRangeChange)} className={styles.root()} data-slot="plugin-view">
@@ -94,7 +98,7 @@ function PluginViewHost({ view, navigation, settings, data }: PluginViewHostProp
             <Component
               context={active.context}
               data={calendarData}
-              events={eventsInRange(data.events, range, engine)}
+              events={eventsInRange(events, range, engine)}
               onEventChange={canWrite ? data.onEventChange : undefined}
               onEventClick={data.onEventClick}
               navigation={navigation}

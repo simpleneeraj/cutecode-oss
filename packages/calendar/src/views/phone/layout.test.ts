@@ -3,6 +3,8 @@ import { instantAt, makeSettings } from "../../testing";
 import { HourZoom } from "../../parts/time-grid/props";
 import { TextDirection, ViewKind, Weekday } from "../../types";
 import {
+  chosenZoom,
+  landscapeDateOf,
   newEventRange,
   phoneStripDays,
   phoneTabOf,
@@ -37,6 +39,34 @@ describe("workWeekStart", () => {
 
   it("follows a Friday and Saturday weekend", () => {
     expect(workWeekStart("2026-11-19", makeSettings({ locale: "ar-EG" }))).toBe("2026-11-15");
+  });
+});
+
+describe("landscapeDateOf", () => {
+  const shownStart = "2026-11-16";
+
+  it("moves past Friday to the next work week", () => {
+    expect(landscapeDateOf("2026-11-21", shownStart, settings)).toBe("2026-11-23");
+  });
+
+  it("moves before Monday to the previous work week", () => {
+    expect(landscapeDateOf("2026-11-15", shownStart, settings)).toBe("2026-11-09");
+    expect(landscapeDateOf("2026-11-15", shownStart, makeSettings({ weekStartsOn: Weekday.Monday }))).toBe("2026-11-09");
+  });
+
+  it("keeps shown days and far jumps as they are", () => {
+    expect(landscapeDateOf("2026-11-18", shownStart, settings)).toBe("2026-11-18");
+    expect(landscapeDateOf("2026-12-05", shownStart, settings)).toBe("2026-12-05");
+  });
+});
+
+describe("chosenZoom", () => {
+  it("keeps the pinched zoom while the prop stays the same", () => {
+    expect(chosenZoom({ given: HourZoom.Regular, value: HourZoom.Spacious }, HourZoom.Regular)).toBe(HourZoom.Spacious);
+  });
+
+  it("follows a new prop value", () => {
+    expect(chosenZoom({ given: HourZoom.Regular, value: HourZoom.Spacious }, HourZoom.Compact)).toBe(HourZoom.Compact);
   });
 });
 

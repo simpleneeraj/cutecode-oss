@@ -2,12 +2,13 @@
 
 import type { FocusEvent, KeyboardEvent } from "react";
 
-import { dateOf, minutes } from "../../time";
+import { minutes } from "../../time";
 import { commandFor } from "../../keyboard";
 import { AnnouncementKind, KeyboardMode, KeyCommand, type Announcement, type GridFocus, type PlainDate } from "../../types";
 import { monthItemOf } from "../drag/month-session";
 import type { DeleteAsk } from "../drag/use-delete-ask";
 import type { MonthCarry } from "../drag/use-month-carry";
+import { todayOf } from "../now-line/today";
 import { focusElement, useGridFocus } from "../roving-focus/use-grid-focus";
 import { dayColumnKey } from "../time-grid/focus";
 import { viewCommands } from "../time-grid/use-grid-keyboard";
@@ -65,7 +66,7 @@ function runCommand(
     return true;
   }
   if (command === KeyCommand.Today) {
-    target.moveTo(daySlot(dateOf(Date.now(), options.month.settings.timeZone)));
+    target.moveTo(daySlot(todayOf(options.month.view.now, options.month.settings.timeZone)));
     return true;
   }
   if (command === KeyCommand.OpenEvent) {

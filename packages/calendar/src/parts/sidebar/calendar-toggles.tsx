@@ -74,8 +74,11 @@ function ToggleGroup({ title, calendars, hiddenCalendarIds, onToggle }: ToggleGr
 }
 
 function CalendarToggles({ groups, hiddenCalendarIds, onToggle }: CalendarTogglesProps) {
+  const hasCalendars = groups.mine.length + groups.other.length > 0;
+
   return (
     <div aria-label={sidebarCopy.calendars} className={styles.root()} role="group">
+      {!hasCalendars && <p className={styles.empty()}>{sidebarCopy.noCalendars}</p>}
       <ToggleGroup calendars={groups.mine} hiddenCalendarIds={hiddenCalendarIds} onToggle={onToggle} title={sidebarCopy.mine} />
       <ToggleGroup calendars={groups.other} hiddenCalendarIds={hiddenCalendarIds} onToggle={onToggle} title={sidebarCopy.other} />
     </div>

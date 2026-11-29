@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { eventOfDraft } from "./draft";
 import { quickAdd, quickAddPluginId } from "./index";
+import { openedAtOf } from "./open-state";
 
 const attendees = [{ id: "sam", name: "Sam Lee", attendance: Attendance.Accepted }];
 
@@ -27,7 +28,7 @@ describe("quick add plugin", () => {
   it("adds an inline toolbar button with write access", () => {
     const plugin = quickAdd();
     expect(plugin.manifest.id).toBe(quickAddPluginId);
-    expect(plugin.manifest.capabilities).toEqual([PluginCapability.UiToolbar, PluginCapability.EventsWrite]);
+    expect(plugin.manifest.capabilities).toEqual([PluginCapability.UiToolbar, PluginCapability.EventsWrite, PluginCapability.Commands]);
     const [toolbar] = plugin.contributes.toolbar ?? [];
     expect(toolbar?.placement).toBe(ToolbarPlacement.Inline);
     expect(toolbar?.load).toBeTypeOf("function");
@@ -60,5 +61,14 @@ describe("quick add plugin", () => {
       attendees,
     });
     expect(eventOfDraft({ ...draft, calendarId: undefined }).calendarId).toBeUndefined();
+  });
+
+  it("opens the dialog from Mod+K", () => {
+    const { context } = createTestContext(quickAdd());
+    const [command] = quickAdd().contributes.commands ?? [];
+    expect(command?.keys).toEqual(["mod", "k"]);
+    expect(openedAtOf(context)).toBeNull();
+    command?.run(context);
+    expect(openedAtOf(context)).toBeTypeOf("number");
   });
 });

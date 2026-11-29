@@ -2,6 +2,7 @@
 
 import {
   Calendar,
+  ChangeScope,
   ViewKind,
   type CalendarEventChange,
   type CalendarEventDelete,
@@ -9,7 +10,8 @@ import {
   type CalendarInput,
   type NewCalendarEvent,
 } from "@cutecode/calendar/calendar";
-import { CalendarTone, Frequency, Weekday } from "@cutecode/calendar/types";
+import { addDays, isPlainDate, milliseconds } from "@cutecode/calendar/time";
+import { CalendarTone, Frequency, Weekday, type Recurrence } from "@cutecode/calendar/types";
 import { useState } from "react";
 
 import { repeatRules } from "./index";
@@ -60,10 +62,31 @@ const initialEvents: CalendarEventInput[] = [
   { id: "launch", title: "Launch review", start: "2026-11-19T11:00", end: "2026-11-19T12:00" },
 ];
 
+function untilBefore(start: string): string {
+  return isPlainDate(start) ? addDays(start, -1) : new Date(Date.parse(start) - milliseconds.minute).toISOString();
+}
+
+function keptRule(rule: Recurrence, { scope, originalStart }: CalendarEventChange): Recurrence {
+  if (scope === ChangeScope.This) {
+    return { ...rule, exceptionDates: [...(rule.exceptionDates ?? []), originalStart] };
+  }
+  return { ...rule, count: undefined, until: untilBefore(originalStart) };
+}
+
+function appliedChange(events: CalendarEventInput[], change: CalendarEventChange): CalendarEventInput[] {
+  const { event, scope } = change;
+  const series = events.find((item) => item.id === event.id);
+  const rule = typeof series?.rrule === "object" ? series.rrule : undefined;
+  if (rule === undefined || scope === ChangeScope.All) {
+    return events.map((item) => (item.id === event.id ? event : item));
+  }
+  const split = { ...event, id: crypto.randomUUID(), rrule: scope === ChangeScope.This ? undefined : (event.rrule ?? rule) };
+  return [...events.map((item) => (item.id === event.id ? { ...item, rrule: keptRule(rule, change) } : item)), split];
+}
+
 function RepeatRulesExample() {
   const [events, setEvents] = useState(initialEvents);
-  const saveChange = ({ event }: CalendarEventChange) =>
-    setEvents((current) => current.map((item) => (item.id === event.id ? event : item)));
+  const saveChange = (change: CalendarEventChange) => setEvents((current) => appliedChange(current, change));
   const addEvent = (event: NewCalendarEvent) => setEvents((current) => [...current, { ...event, id: crypto.randomUUID() }]);
   const removeEvent = ({ event }: CalendarEventDelete) => setEvents((current) => current.filter((item) => item.id !== event.id));
 

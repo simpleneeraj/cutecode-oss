@@ -241,21 +241,23 @@ The budgets below are goals. Most are missed today. `.size-limit.json` holds the
 | Entry | Budget | Measured | Status |
 |---|---|---|---|
 | core | 6 kB | 5.3 kB | met |
-| calendar (day, week, month, agenda, phone, sidebar), all in | 14 kB | 110 kB (day, phone, sidebar, agenda and editor lazy, counted because size-limit does not split) | missed |
-| calendar first load (lazy views external) | 14 kB | 80.2 kB | missed |
-| calendar-day, calendar-phone, calendar-sidebar (each standalone, shared code included) | none | 67.4 kB, 85 kB, 19.4 kB | measured |
-| picker or range-picker | 6 kB | 28.4 kB / 28.6 kB | missed |
-| each widget | 3 kB | 26.2 kB to 27.1 kB | missed |
+| calendar (day, week, month, agenda, phone, sidebar), all in | 14 kB | 110.1 kB (day, phone, sidebar, agenda and editor lazy, counted because size-limit does not split) | missed |
+| calendar first load (lazy views external) | 14 kB | 80.3 kB | missed |
+| calendar-day, calendar-phone, calendar-sidebar (each standalone, shared code included) | none | 67.4 kB, 85.0 kB, 19.4 kB | measured |
+| picker or range-picker | 6 kB | 17.0 kB / 17.3 kB | missed |
+| each widget | 3 kB | 14.8 kB to 16.8 kB | missed |
 
 Pro plugins, one size-limit entry each at the measured size plus 10 percent. Each figure includes the plugin's lazy parts (views, toolbar, dialog, parser); only the plugin entry loads with the page.
 
 | Pro entry | Measured | Limit |
 |---|---|---|
-| `plugins/time-zones` | 8.39 kB | 9.3 kB |
-| `plugins/repeat-rules` | 18.09 kB | 19.9 kB |
+| `plugins/time-zones` | 8.41 kB | 9.3 kB |
+| `plugins/repeat-rules` | 18.72 kB | 19.9 kB |
 | `plugins/resources` | 8.62 kB | 9.5 kB |
-| `plugins/heat` | 25.05 kB | 27.6 kB |
-| `plugins/quick-add` | 29.85 kB | 32.9 kB |
+| `plugins/heat` | 25.16 kB | 27.6 kB |
+| `plugins/quick-add` | 29.8 kB | 32.9 kB |
+
+Every figure here is from one `yarn size` run in each package (2026-11-28, entry names as in `.size-limit.json`). Plugin entries in `@cutecode/calendar`: `plugins` 26.55 kB, `plugin-holidays` 27.43 kB, `plugin-ics` 50.7 kB, `plugin-sources` 25.31 kB, `plugin-ics-parser` 23.53 kB.
 
 Measured with size-limit (esbuild, minified, gzip) via `yarn size`; react, react-dom, motion, @cutecode/ui and @base-ui/react are external, and calendar-pro excludes @cutecode/calendar. Every figure includes tailwind-variants (about 15 kB gzip, twMerge). Forms use the package's own validator (`validate`), not zod or react-hook-form.
 
@@ -298,7 +300,7 @@ Each path starts with `@cutecode/calendar/`. The docs migration page has the bef
 | `parts/event-details`, `parts/quick-event/use-session`, `anchor`, `session`, `example-events` | `onEventClick`, the built-in editor or `eventEditor` |
 | `parts/tone`, `parts/event-block(/appearance)`, `parts/now-line(/emphasis)`, `parts/live-region/announcer`, `parts/view-motion/use-view-switch`, `parts/calendar-toolbar` | Internal |
 
-No heavy dependencies: no moment, no date-fns locale bundles, no drag library. Base UI for overlays, Solar icons one import per icon.
+No heavy dependencies: no moment, no date-fns locale bundles. Drag uses `@atlaskit/pragmatic-drag-and-drop` and its auto-scroll package. Overlays use Base UI through the `@cutecode/ui` peer, Solar icons one import per icon.
 
 ### 9.3 Rendering
 

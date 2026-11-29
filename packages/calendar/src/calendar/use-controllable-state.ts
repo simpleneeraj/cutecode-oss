@@ -16,12 +16,23 @@ export function controllableChange<Value>(isControlled: boolean, current: Value,
   return { shouldStore: !isControlled && isChanged, shouldNotify: isChanged };
 }
 
+function isPlainValue(value: unknown): boolean {
+  return value === null || (typeof value !== "object" && typeof value !== "function");
+}
+
+export function needsAdopting<Value>(value: Value | undefined, ownValue: Value): value is Value {
+  return value !== undefined && isPlainValue(value) && !Object.is(value, ownValue);
+}
+
 export function useControllableState<Value>({
   value,
   defaultValue,
   onChange,
 }: ControllableStateInput<Value>): [Value, (next: Value) => void] {
   const [ownValue, setOwnValue] = useState(defaultValue);
+  if (needsAdopting(value, ownValue)) {
+    setOwnValue(() => value);
+  }
   const isControlled = value !== undefined;
   const current = isControlled ? value : ownValue;
   const setValue = (next: Value) => {

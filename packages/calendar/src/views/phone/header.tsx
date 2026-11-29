@@ -6,7 +6,6 @@ import { AltArrowRightIcon } from "@solar-icons/react/linear/alt-arrow-right";
 import { use } from "react";
 
 import { SidebarSlotContext } from "../../parts/calendar-toolbar/sidebar-slot";
-import { useMinuteClock } from "../../parts/now-line/clock";
 import { NavigationSource } from "../../parts/time-grid/use-grid-navigation";
 import { PluginRuntimeContext } from "../../plugins/runtime-context";
 import type { TimeGridViewState } from "../../parts/time-grid/use-time-grid-view";
@@ -33,7 +32,6 @@ const headerCopy = {
 const styles = phoneStyles();
 
 function PhoneHeader({ view, date, zoom }: PhoneHeaderProps) {
-  const now = useMinuteClock();
   const runtime = use(PluginRuntimeContext);
   const sidebarSlot = use(SidebarSlotContext);
   const { model, navigation } = view;
@@ -62,7 +60,7 @@ function PhoneHeader({ view, date, zoom }: PhoneHeaderProps) {
         </Button>
       </div>
       <DayStrip
-        days={phoneStripDays(date, model.settings, now)}
+        days={phoneStripDays(date, model.settings, model.blockView.now)}
         onSelect={(next) => navigation.goTo(next, NavigationSource.Pointer)}
         settings={model.settings}
       />

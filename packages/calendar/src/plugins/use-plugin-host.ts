@@ -3,9 +3,10 @@
 import { toastManager } from "@cutecode/ui/components/toast";
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 
-import { toPlainDate } from "../calendar/normalize-event";
+import { calendarIdsOf, toPlainDate } from "../calendar/normalize-event";
 import type { CalendarEventData, CalendarEventOccurrence, CalendarProps } from "../calendar/props";
-import { systemSettings, todayIn, weekdayOfIndex } from "../calendar/system-settings";
+import { useZoneSettings } from "../calendar/settings";
+import { todayIn, weekdayOfIndex } from "../calendar/system-settings";
 import { useControllableState } from "../calendar/use-controllable-state";
 import { platformOf } from "../keyboard/shortcuts";
 import { resolveSettings } from "../locale";
@@ -19,7 +20,8 @@ import { createLazyCache } from "./lazy-contribution";
 import type { ActiveView, PluginViewData } from "./plugin-view-host";
 import { engineOf, panelEntries, runtimeOf } from "./runtime";
 import { safeCall } from "./safe-call";
-import { createPluginSession, sessionKeyOf, type PluginSession, type SessionLatest } from "./session";
+import { createPluginSession, type PluginSession, type SessionLatest } from "./session";
+import { sessionKeyOf } from "./session-key";
 import { SourceState, type SourceSnapshot } from "./sources";
 import type { PluginToast, PluginViewNavigation, PluginViewProps } from "./types";
 import { isPluginViewKey, pluginViewKeyOf, type ViewKey } from "./view-key";
@@ -66,10 +68,10 @@ function isTypingTarget(target: EventTarget | null): boolean {
 function useSession(props: CalendarProps, speak: HostLive["speak"], settings: ViewSettings): PluginSession {
   const latest: SessionLatest = { props, events: props.events, speak, toast: showToast };
   const plugins = props.plugins ?? [];
-  const [session, setSession] = useState(() => createPluginSession({ plugins, latest, settings, range: null }));
+  const [session, setSession] = useState(() => createPluginSession({ plugins, latest, settings, previous: null }));
   const isStale = session.key !== sessionKeyOf(plugins, props.pluginCapabilities);
   if (isStale) {
-    setSession(createPluginSession({ plugins, latest, settings, range: session.range() }));
+    setSession(createPluginSession({ plugins, latest, settings, previous: session }));
   }
   useEffect(() => session.start(), [session]);
   return session;
@@ -109,10 +111,8 @@ function usePluginNavigation(props: CalendarProps, session: PluginSession, timeZ
 }
 
 function useHostSettings(props: CalendarProps): ViewSettings {
-  const [system] = useState(systemSettings);
+  const { locale, timeZone } = useZoneSettings(props);
   const { weekStartsOn, hourCycle, businessHours } = props;
-  const locale = props.locale ?? system.locale;
-  const timeZone = props.timeZone ?? system.timeZone;
   return resolveSettings({ locale, timeZone, weekStartsOn: weekdayOfIndex(weekStartsOn), hourCycle, workingHours: businessHours });
 }
 
@@ -134,6 +134,7 @@ function commandHandlerOf(session: PluginSession) {
       return;
     }
     event.preventDefault();
+    event.stopPropagation();
     const { contribution, active } = command;
     safeCall(command.pluginId, contribution.id, () => contribution.run(active.context), undefined);
   };
@@ -189,6 +190,7 @@ export function usePluginHost({ props, core, snapshot }: PluginHostInput) {
   useEffect(() => session.sync(latest, settings));
   const fields = useMemo(() => mergedEventFields(props.eventFields, session.active).fields, [props.eventFields, session]);
   const eventsById = useMemo(() => new Map(events.map((event) => [event.id, event])), [events]);
+  const calendarIds = useMemo(() => calendarIdsOf(events, props.calendars), [events, props.calendars]);
   const engine = useMemo(() => engineOf(session.active), [session]);
   const panel = useMemo(() => panelEntries(session.active), [session]);
   const { view, changeView, navigation } = core.navigation;
@@ -196,7 +198,7 @@ export function usePluginHost({ props, core, snapshot }: PluginHostInput) {
   const builtInView = isPluginViewKey(view) ? hostDefaults.view : view;
   const controlled = { date: navigation.date, onDateChange: navigation.onDateChange, view: builtInView, onViewChange: changeView };
   return {
-    runtime: runtimeOf({ session, engine, eventsById, timeZone, onPluginView: changeView }),
+    runtime: runtimeOf({ session, engine, eventsById, calendarIds, timeZone, onPluginView: changeView }),
     calendarProps: { ...calendarProps, ...controlled, eventFields: fields },
     activeView: activeViewOf(session, view),
     viewNavigation: navigation,

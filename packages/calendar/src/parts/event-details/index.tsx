@@ -8,7 +8,7 @@ import { PenIcon } from "@solar-icons/react/linear/pen";
 import { TrashBinTrashIcon } from "@solar-icons/react/linear/trash-bin-trash";
 import { VideocameraIcon } from "@solar-icons/react/linear/videocamera";
 
-import { use } from "react";
+import { use, type MouseEvent } from "react";
 
 import { calendarOf } from "../../event";
 import { PluginRuntimeContext } from "../../plugins/runtime-context";
@@ -26,7 +26,7 @@ export type EventDetailsContext = {
 };
 
 export type EventDetailsActions = {
-  onEdit?: () => void;
+  onEdit?: (event: MouseEvent<HTMLButtonElement>) => void;
   onDelete?: () => void;
 };
 

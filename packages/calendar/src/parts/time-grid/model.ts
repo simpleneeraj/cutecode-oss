@@ -19,7 +19,7 @@ import type { BlockView } from "../event-block/appearance";
 import { rangeHeading, type ToolbarHeading } from "../calendar-toolbar/heading";
 import { buildAxis, hourWindow, visibleAxis, wholeHours, type FoldOpen, type VisibleAxis } from "./axis";
 import { anchorColumn, gridColumnOf, type GridColumn } from "./columns";
-import { foldPills, type FoldPill } from "./fold";
+import { foldPills, type FoldPills } from "./fold";
 import { gutterLabels, secondaryLabels, zoneNames, type GutterLabel } from "./gutter-labels";
 import { HourZoom, hourHeights, type TimeGridOptions } from "./props";
 
@@ -61,7 +61,7 @@ export type GridModel = {
   nowLabel: GutterLabel | null;
   gridLayout: GridLayout;
   scrollStart: number | null;
-  pills: FoldPill[];
+  pills: FoldPills;
   calendars: Calendar[];
   resources: Resource[];
   occurrenceByKey: Map<string, EventOccurrence>;
@@ -156,6 +156,17 @@ function columnBars(bars: SpanBar[], columns: GridColumn[], dateCount: number): 
   return bars.flatMap((bar) => resourceBars(bar, columns, perDate));
 }
 
+function blockViewOf(input: GridModelInput): BlockView {
+  const { settings, options } = input;
+  return {
+    settings,
+    now: input.now,
+    hourHeight: hourHeightOf(options),
+    viewerId: options.viewerId,
+    pendingEventIds: input.pendingEventIds,
+  };
+}
+
 export function buildGridModel(input: GridModelInput): GridModel {
   const { settings, layout, options } = input;
   const shownHours = options.shownHours === undefined ? undefined : wholeHours(options.shownHours);
@@ -191,13 +202,7 @@ export function buildGridModel(input: GridModelInput): GridModel {
     calendars: input.calendars,
     resources: input.resources ?? [],
     occurrenceByKey: new Map(shown.map((occurrence) => [occurrence.key, occurrence])),
-    blockView: {
-      settings,
-      now: input.now,
-      hourHeight: hourHeightOf(options),
-      viewerId: options.viewerId,
-      pendingEventIds: input.pendingEventIds,
-    },
+    blockView: blockViewOf(input),
     hasEvents: shown.length > 0,
   };
 }

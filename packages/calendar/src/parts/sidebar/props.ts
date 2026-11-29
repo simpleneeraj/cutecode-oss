@@ -1,5 +1,6 @@
 import type { SettingsInput } from "../../locale";
-import type { EventOccurrence } from "../../types";
+import type { EventOccurrence, IsoDateTime } from "../../types";
+import type { CalendarStatus } from "../state/status";
 import type { CalendarData, CalendarNavigation } from "../time-grid/props";
 
 export type CalendarVisibility = {
@@ -8,12 +9,17 @@ export type CalendarVisibility = {
 
 export type SidebarOptions = SettingsInput & {
   viewerId?: string;
+  now?: IsoDateTime;
+};
+
+export type SidebarData = CalendarData & {
+  status?: CalendarStatus;
 };
 
 export type CalendarSidebarProps = {
-  data: CalendarData;
+  data: SidebarData;
   navigation: Pick<CalendarNavigation, "date" | "onDateChange">;
   visibility: CalendarVisibility;
   options: SidebarOptions;
-  onEventOpen: (occurrence: EventOccurrence) => void;
+  onEventOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };

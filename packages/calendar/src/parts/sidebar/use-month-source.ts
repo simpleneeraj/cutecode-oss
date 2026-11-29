@@ -13,6 +13,7 @@ export type ShownEvents = {
   data: CalendarData;
   hiddenCalendarIds: string[];
   settings: ViewSettings;
+  isLoading: boolean;
 };
 
 export function useMonthSource(shown: ShownEvents, now: Instant | null) {
@@ -31,5 +32,6 @@ export function useMonthSource(shown: ShownEvents, now: Instant | null) {
     countsIn,
     busyIn: (dates: DateRange) => new Set(countsIn(dates).keys()),
     today: now === null ? null : dateOf(now, timeZone),
+    isLoading: shown.isLoading,
   };
 }

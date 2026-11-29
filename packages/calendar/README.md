@@ -1,10 +1,10 @@
 # @cutecode/calendar
 
-The engine behind the CuteUI Calendar.
+The engine and the React `<Calendar>` behind CuteUI Calendar.
 
-It does the hard calendar math and gives you plain data back. It draws nothing. You bring the view layer (React, Vue, plain DOM), and this package tells it where every event goes, what the keyboard should do, and what to say to screen readers.
+The engine is headless. It does the hard calendar math and gives you plain data back: where every event goes, what the keyboard should do, and what to say to screen readers. The package also ships the React `<Calendar>` and the small calendars built on that engine, with React 19 as a peer dependency.
 
-- Written in TypeScript, no framework inside.
+- Written in TypeScript. The engine modules have no framework inside; the views are React.
 - Every part is its own import path, so an app only ships what it uses.
 - Pure functions: same input, same output. Safe to memoize.
 - Correct on daylight saving days, across midnight, with weeks that start on Sunday or Monday, and with 12 or 24 hour clocks.
@@ -42,11 +42,9 @@ The React views are one component, `<Calendar>` from `@cutecode/calendar/calenda
 
 ## Install
 
-```sh
-yarn add @cutecode/calendar
-```
+Not published yet, so there is no install command today. The package depends on `@atlaskit/pragmatic-drag-and-drop`, `@atlaskit/pragmatic-drag-and-drop-auto-scroll`, `@date-fns/tz`, `@date-fns/utc`, `@tanstack/react-virtual`, `@tanstack/virtual-core`, `date-fns`, `ical.js`, `memoize-one`, `swr` and `tailwind-variants`.
 
-It uses `date-fns`, `@date-fns/tz`, `@date-fns/utc`, `memoize-one` and `@tanstack/virtual-core`. They install with it.
+It needs these peers from your app: `react` and `react-dom` (19), `@cutecode/ui`, `@solar-icons/react` and `motion`. `@cutecode/ui` ships only through the shadcn registry.
 
 ## Words used here
 
@@ -98,7 +96,7 @@ import { formatTimeRange, resolveSettings } from "@cutecode/calendar/locale";
 
 const settings = resolveSettings({ locale: "en-GB", timeZone: "Europe/London" });
 // weekStartsOn Monday, 24 hour clock
-formatTimeRange(start, end, settings); // "09:00–17:30"
+formatTimeRange(start, end, settings); // 09:00 to 17:30, joined by a dash
 ```
 
 ### `@cutecode/calendar/range`
@@ -235,7 +233,7 @@ const grid = pickerMonth("2026-11-01", settings, selection, rules, "2026-11-21")
 
 ### `@cutecode/calendar/types` and `@cutecode/calendar/testing`
 
-`types` holds every shared type and enum, plus the Pro extension points. `testing` holds helpers for tests: `makeEvent`, `makeSettings`, `testZones`, and `dstTransitions2026` (every 2026 daylight saving day in the test zones).
+`types` holds every shared type and enum, plus the Pro extension points. `testing` holds helpers for tests: `makeEvent`, `makeSettings`, `testZones`, `dstTransitions2026` (every 2026 daylight saving day in the test zones) and `createTestContext` (a plugin context to run a plugin without a Calendar).
 
 ## Pro in one example
 

@@ -3,9 +3,9 @@
 import { flushSync } from "react-dom";
 
 import { navigate } from "../../range";
-import { dateOf } from "../../time";
-import { AnnouncementKind, type Announcement, type PlainDate, type ViewKind } from "../../types";
+import { AnnouncementKind, type Announcement, type Instant, type PlainDate, type ViewKind } from "../../types";
 import { allViews } from "../calendar-toolbar/view-options";
+import { todayOf } from "../now-line/today";
 import { useViewSwitch } from "../view-motion/use-view-switch";
 import type { CalendarNavigation } from "./props";
 
@@ -18,10 +18,11 @@ type GridNavigationOptions = {
   navigation: CalendarNavigation;
   kind: ViewKind;
   timeZone: string;
+  now?: Instant | null;
   announce: (announcement: Announcement) => void;
 };
 
-export function useGridNavigation({ navigation, kind, timeZone, announce }: GridNavigationOptions) {
+export function useGridNavigation({ navigation, kind, timeZone, now, announce }: GridNavigationOptions) {
   const viewSwitch = useViewSwitch();
   const views = navigation.views ?? allViews;
 
@@ -47,7 +48,7 @@ export function useGridNavigation({ navigation, kind, timeZone, announce }: Grid
   const steps = {
     onPrevious: () => goTo(navigate(kind, navigation.date, -1), NavigationSource.Pointer),
     onNext: () => goTo(navigate(kind, navigation.date, 1), NavigationSource.Pointer),
-    onToday: () => goTo(dateOf(Date.now(), timeZone), NavigationSource.Pointer),
+    onToday: () => goTo(todayOf(now, timeZone), NavigationSource.Pointer),
   };
 
   return { goTo, changeView, steps, viewSwitch, views };

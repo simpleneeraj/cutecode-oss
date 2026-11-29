@@ -16,8 +16,8 @@ function ResourceGlyph({ resource, isRound }: ResourceGlyphProps) {
 
   return (
     <span aria-hidden="true" className={styles.root()} data-slot="resource-glyph">
-      {face === ResourceFace.Room && <UsersGroupRoundedIcon className={styles.icon()} />}
-      {face === ResourceFace.Equipment && <MonitorIcon className={styles.icon()} />}
+      {face === ResourceFace.Room && <UsersGroupRoundedIcon aria-hidden="true" className={styles.icon()} />}
+      {face === ResourceFace.Equipment && <MonitorIcon aria-hidden="true" className={styles.icon()} />}
       {face === ResourceFace.Initials && <span className={styles.initials()}>{initialsOf(resource.name)}</span>}
     </span>
   );

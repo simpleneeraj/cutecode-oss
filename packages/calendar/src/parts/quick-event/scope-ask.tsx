@@ -5,6 +5,7 @@ import { Label } from "@cutecode/ui/components/label";
 import { Radio, RadioGroup } from "@cutecode/ui/components/radio-group";
 
 import { ResponsiveDialog } from "../overlay/responsive-dialog";
+import { PendingLabel, pendingCopy } from "./pending-label";
 import {
   ScopeRequestKind,
   scopeCopy,
@@ -67,12 +68,17 @@ function ScopeForm({ request, isSaving, onChoose }: ScopeFormProps) {
       <ScopeCards />
       <div className={styles.actions()}>
         <Button
+          aria-busy={isSaving}
           className={styles.action()}
           disabled={isSaving}
           type="submit"
           variant={isDelete ? "destructive" : "default"}
         >
-          {isDelete ? scopeCopy.delete : scopeCopy.save}
+          <PendingLabel
+            isPending={isSaving}
+            label={isDelete ? scopeCopy.delete : scopeCopy.save}
+            pendingLabel={isDelete ? pendingCopy.deleting : pendingCopy.saving}
+          />
         </Button>
       </div>
     </form>

@@ -9,8 +9,9 @@ import { formatPlainDate, resolveSettings, textDirectionOf } from "../../locale"
 import { LiveRegion } from "../../parts/live-region";
 import { useLiveMessage } from "../../parts/live-region/use-announcer";
 import { useMinuteClock } from "../../parts/now-line/clock";
+import { pinnedInstant } from "../../parts/now-line/today";
 import { pickerMonth, SelectionMode } from "../../picker";
-import { addMonths, dateOf, parseDateTime, startOfMonth } from "../../time";
+import { addMonths, dateOf, startOfMonth } from "../../time";
 import type { PlainDate, ViewSettings } from "../../types";
 import { filterLabels, moneyCopy } from "./copy";
 import { DayDetail } from "./day-detail";
@@ -97,22 +98,33 @@ function FilterStrip({ filter, onFilterChange }: FilterStripProps) {
 }
 
 function useToday(options: MoneyOptions, settings: ViewSettings): PlainDate {
-  const pinned = options.now === undefined ? undefined : parseDateTime(options.now, settings.timeZone);
-  const now = useMinuteClock(pinned);
+  const now = useMinuteClock(pinnedInstant(options.now, settings.timeZone));
   return now === null ? "" : dateOf(now, settings.timeZone);
 }
 
-function MoneyCalendarView({ payments, selection, options }: MoneyCalendarViewProps) {
+function useMoneyMonth({ payments, selection, options }: MoneyCalendarViewProps) {
   const settings = resolveSettings(options);
   const today = useToday(options, settings);
   const [filter, setFilter] = useState(PaymentFilter.All);
   const month = startOfMonth(selection.value);
+  const shown = paymentsInMonth(paymentsShown(payments, filter), month);
+  const weeks = pickerMonth(month, settings, { mode: SelectionMode.Single, date: selection.value }, noRules, today);
+  return {
+    settings,
+    month,
+    filter,
+    setFilter,
+    weeks,
+    byDate: paymentsByDate(shown),
+    totals: monthTotals(shown, month, today),
+  };
+}
+
+function MoneyCalendarView(props: MoneyCalendarViewProps) {
+  const { selection, options } = props;
+  const { settings, month, filter, setFilter, weeks, byDate, totals } = useMoneyMonth(props);
   const step = (offset: number) => selection.onValueChange(addMonths(selection.value, offset));
   const live = useLiveMessage();
-  const shown = paymentsInMonth(paymentsShown(payments, filter), month);
-  const byDate = paymentsByDate(shown);
-  const totals = monthTotals(shown, month, today);
-  const weeks = pickerMonth(month, settings, { mode: SelectionMode.Single, date: selection.value }, noRules, today);
   const select = (date: PlainDate) => {
     live.speak(dayPaymentsLabel(date, byDate.get(date)?.length ?? 0, settings));
     selection.onValueChange(date);

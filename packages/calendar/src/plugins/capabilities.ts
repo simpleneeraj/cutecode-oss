@@ -1,3 +1,4 @@
+import { isFirstPartyPlugin } from "./first-party-marks";
 import { ContributionKind, type CalendarPlugin, type PluginContributes, type PluginId, type PluginManifest } from "./types";
 
 export enum PluginCapability {
@@ -30,19 +31,20 @@ export const contributionCapabilities: Record<ContributionKind, PluginCapability
   [ContributionKind.Engine]: PluginCapability.Engine,
 };
 
-export const firstPartyPrefix = "cutecode.";
-
-function isEngineAllowed(manifest: PluginManifest, allowlist: PluginAllowlist | undefined): boolean {
-  const isFirstParty = manifest.id.startsWith(firstPartyPrefix);
-  const isAllowlisted = allowlist?.[manifest.id]?.includes(PluginCapability.Engine) ?? false;
-  return isFirstParty || isAllowlisted;
+function declaredAndAllowed(manifest: PluginManifest, allowlist: PluginAllowlist | undefined): PluginCapability[] {
+  const allowed = allowlist?.[manifest.id];
+  return manifest.capabilities.filter((capability) => allowed === undefined || allowed.includes(capability));
 }
 
 export function effectiveCapabilities(manifest: PluginManifest, allowlist?: PluginAllowlist): Set<PluginCapability> {
-  const allowed = allowlist?.[manifest.id];
-  const granted = manifest.capabilities.filter((capability) => allowed === undefined || allowed.includes(capability));
-  const kept = granted.filter((capability) => capability !== PluginCapability.Engine || isEngineAllowed(manifest, allowlist));
-  return new Set(kept);
+  const isEngineAllowlisted = allowlist?.[manifest.id]?.includes(PluginCapability.Engine) ?? false;
+  const granted = declaredAndAllowed(manifest, allowlist);
+  return new Set(granted.filter((capability) => capability !== PluginCapability.Engine || isEngineAllowlisted));
+}
+
+export function capabilitiesOf(plugin: CalendarPlugin, allowlist?: PluginAllowlist): Set<PluginCapability> {
+  const isTrusted = isFirstPartyPlugin(plugin);
+  return isTrusted ? new Set(declaredAndAllowed(plugin.manifest, allowlist)) : effectiveCapabilities(plugin.manifest, allowlist);
 }
 
 function keptIf<Value>(capabilities: Set<PluginCapability>, kind: ContributionKind, value: Value): Value | undefined {

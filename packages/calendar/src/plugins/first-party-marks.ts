@@ -1,0 +1,13 @@
+import type { CalendarPlugin } from "./types";
+
+const firstPartyPlugins = new WeakSet<CalendarPlugin>();
+
+export function markFirstParty<Plugin extends CalendarPlugin>(plugin: Plugin): Readonly<Plugin> {
+  const frozen = Object.freeze(plugin);
+  firstPartyPlugins.add(frozen);
+  return frozen;
+}
+
+export function isFirstPartyPlugin(plugin: CalendarPlugin): boolean {
+  return firstPartyPlugins.has(plugin);
+}

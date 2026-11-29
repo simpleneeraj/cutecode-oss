@@ -7,6 +7,7 @@ import { Suspense } from "react";
 
 import type { CalendarEventInput } from "../calendar/props";
 import { slotOutput } from "../calendar/lookup";
+import type { CalendarIds } from "../calendar/normalize-event";
 import { sourceIdOf } from "../calendar/normalize-event";
 import type { NewEventSlot, RepeatFieldProps, RepeatSlot } from "../parts/quick-event/target";
 import type { CalendarViewProps } from "../parts/time-grid/props";
@@ -32,6 +33,7 @@ export type RuntimeInput = {
   session: PluginSession;
   engine: RuntimeEngine;
   eventsById: ReadonlyMap<string, CalendarEventInput>;
+  calendarIds: CalendarIds;
   timeZone: string;
   onPluginView: (key: PluginViewKey) => void;
 };
@@ -191,13 +193,13 @@ function ActionButton({ label, icon: ActionIcon, onClick }: ActionButtonProps) {
   );
 }
 
-function slotActionsRenderer(active: ActivePlugin[], timeZone: string) {
+function slotActionsRenderer(active: ActivePlugin[], timeZone: string, calendarIds: CalendarIds) {
   const actions = ordered(active, (contributes) => contributes.actions?.slot);
   return (slot: NewEventSlot) => {
     if (actions.length === 0) {
       return null;
     }
-    const output = slotOutput(slot, timeZone);
+    const output = slotOutput(slot, timeZone, calendarIds);
     return (
       <div className={styles.actions()} data-slot="plugin-slot-actions">
         {actions.map(({ pluginId, contribution, active: owner }) => (
@@ -226,7 +228,7 @@ function toolbarRenderer(active: ActivePlugin[], placement: ToolbarPlacement) {
     );
 }
 
-export function runtimeOf({ session, engine, eventsById, timeZone, onPluginView }: RuntimeInput): PluginRuntime {
+export function runtimeOf({ session, engine, eventsById, calendarIds, timeZone, onPluginView }: RuntimeInput): PluginRuntime {
   const { active, commands } = session;
   return {
     engine,
@@ -237,6 +239,6 @@ export function runtimeOf({ session, engine, eventsById, timeZone, onPluginView 
     renderBelowToolbar: toolbarRenderer(active, ToolbarPlacement.Below),
     renderDecorations: decorationsRenderer(active, eventsById),
     renderEventActions: eventActionsRenderer(active, eventsById),
-    renderSlotActions: slotActionsRenderer(active, timeZone),
+    renderSlotActions: slotActionsRenderer(active, timeZone, calendarIds),
   };
 }

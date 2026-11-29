@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { PluginCapability, allowedContributions, effectiveCapabilities } from "./capabilities";
+import { PluginCapability, allowedContributions, capabilitiesOf, effectiveCapabilities } from "./capabilities";
 import { definePlugin } from "./define-plugin";
+import { defineFirstPartyPlugin } from "./first-party";
+import { isFirstPartyPlugin } from "./first-party-marks";
 
 const load = () => Promise.resolve({ default: () => null });
 
-const sample = definePlugin((id: string) => ({
+const sampleDefinition = (id: string) => ({
   manifest: {
     id,
     name: "Sample",
@@ -18,11 +20,15 @@ const sample = definePlugin((id: string) => ({
     panel: [{ id: "panel", load }],
     engine: { constraints: [] },
   },
-}));
+});
+
+const sample = definePlugin(sampleDefinition);
+
+const firstPartySample = defineFirstPartyPlugin(sampleDefinition);
 
 describe("effectiveCapabilities", () => {
   it("keeps the manifest when the app gives no allowlist", () => {
-    const capabilities = effectiveCapabilities(sample("cutecode.sample").manifest);
+    const capabilities = capabilitiesOf(firstPartySample("cutecode.sample"));
     expect([...capabilities]).toEqual([PluginCapability.UiToolbar, PluginCapability.Network, PluginCapability.Engine]);
   });
 
@@ -31,11 +37,27 @@ describe("effectiveCapabilities", () => {
     expect([...capabilities]).toEqual([PluginCapability.UiToolbar]);
   });
 
-  it("allows engine only for first-party ids or an allowlist", () => {
-    expect(effectiveCapabilities(sample("acme.sample").manifest).has(PluginCapability.Engine)).toBe(false);
-    expect(effectiveCapabilities(sample("cutecode.sample").manifest).has(PluginCapability.Engine)).toBe(true);
+  it("allows engine only for plugins built by the first-party factory or an allowlist", () => {
+    expect(capabilitiesOf(sample("acme.sample")).has(PluginCapability.Engine)).toBe(false);
+    expect(capabilitiesOf(sample("cutecode.sample")).has(PluginCapability.Engine)).toBe(false);
+    expect(capabilitiesOf(firstPartySample("acme.sample")).has(PluginCapability.Engine)).toBe(true);
     const allowed = { "acme.sample": [PluginCapability.Engine, PluginCapability.UiToolbar] };
+    expect(capabilitiesOf(sample("acme.sample"), allowed).has(PluginCapability.Engine)).toBe(true);
     expect(effectiveCapabilities(sample("acme.sample").manifest, allowed).has(PluginCapability.Engine)).toBe(true);
+  });
+
+  it("does not trust a copy of a first-party plugin", () => {
+    const original = firstPartySample("cutecode.sample");
+    const copy = { ...original };
+    expect(isFirstPartyPlugin(original)).toBe(true);
+    expect(isFirstPartyPlugin(copy)).toBe(false);
+    expect(Object.isFrozen(original)).toBe(true);
+    expect(capabilitiesOf(copy).has(PluginCapability.Engine)).toBe(false);
+  });
+
+  it("still lets the allowlist narrow a first-party plugin", () => {
+    const capabilities = capabilitiesOf(firstPartySample("cutecode.sample"), { "cutecode.sample": [PluginCapability.UiToolbar] });
+    expect([...capabilities]).toEqual([PluginCapability.UiToolbar]);
   });
 });
 

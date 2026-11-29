@@ -1,6 +1,7 @@
 import { formatPlainDate } from "../../locale";
 import { RangeValidity, validateRange, type DateRules, type RangeSelection } from "../../picker";
 import { addDays, compareDates, daysBetween } from "../../time";
+import { hasNoOpenDates } from "../../parts/picker-frame/choices";
 import type { PlainDate, ViewSettings } from "../../types";
 
 export type RangeSummary = {
@@ -14,6 +15,8 @@ export const rangePickerCopy = {
   pickStart: "Pick a start date.",
   pickEnd: "Pick an end date.",
   endBeforeStart: "End is before start. Pick a later date.",
+  emptyRange: "This range is empty. Pick a later end date.",
+  noOpenDates: "No dates can be picked. The earliest allowed date is after the latest.",
   unavailable: "Some dates are unavailable. Pick other dates.",
   oneDay: "one day",
   nights: (count: number) => (count === 1 ? "1 night" : `${count} nights`),
@@ -41,14 +44,20 @@ function rangeText(start: PlainDate, end: PlainDate, settings: ViewSettings): st
 
 export function rangeSummary(selection: RangeSelection, rules: DateRules, settings: ViewSettings): RangeSummary {
   const { start, end } = selection;
+  if (hasNoOpenDates(rules)) {
+    return refusal(rangePickerCopy.noOpenDates);
+  }
   if (start === null) {
     return prompt(rangePickerCopy.pickStart);
   }
   if (end === null) {
     return prompt(`${formatPlainDate(start, settings, shortDate)}. ${rangePickerCopy.pickEnd}`);
   }
-  const isEndBeforeStart = compareDates(end, start) <= 0;
-  if (isEndBeforeStart) {
+  const order = compareDates(end, start);
+  if (order === 0) {
+    return refusal(rangePickerCopy.emptyRange);
+  }
+  if (order < 0) {
     return refusal(rangePickerCopy.endBeforeStart);
   }
   const hasDisabled = validateRange(selection, rules) === RangeValidity.ContainsDisabled;

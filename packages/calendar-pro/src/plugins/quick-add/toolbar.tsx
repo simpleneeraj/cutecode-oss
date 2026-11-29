@@ -1,17 +1,20 @@
 "use client";
 
 import type { PluginSlotProps } from "@cutecode/calendar/plugins";
-import type { EventDraft, Instant } from "@cutecode/calendar/types";
+import type { EventDraft } from "@cutecode/calendar/types";
 import { Button } from "@cutecode/ui/components/button";
 import { CalendarAddIcon } from "@solar-icons/react/linear/calendar-add";
-import { Fragment, useState } from "react";
+import { Fragment, useSyncExternalStore } from "react";
 
 import { QuickAddDialog } from "../../parts/quick-add-field/dialog";
 import { eventOfDraft } from "./draft";
 import type { QuickAddSettings } from "./index";
+import { openedAtOf, setOpen, subscribeOpen } from "./open-state";
+
+const closedOnServer = () => null;
 
 function QuickAddToolbar({ context }: PluginSlotProps<QuickAddSettings>) {
-  const [openedAt, setOpenedAt] = useState<Instant | null>(null);
+  const openedAt = useSyncExternalStore(subscribeOpen, () => openedAtOf(context), closedOnServer);
   const create = context.events?.create;
   if (create === undefined) {
     return null;
@@ -19,7 +22,7 @@ function QuickAddToolbar({ context }: PluginSlotProps<QuickAddSettings>) {
   const quickContext = { now: openedAt ?? 0, settings: context.viewSettings, calendarId: context.settings.calendarId };
   const label = context.t("open");
   const createEvent = (draft: EventDraft) => create(eventOfDraft(draft));
-  const changeOpen = (isOpen: boolean) => setOpenedAt(isOpen ? Date.now() : null);
+  const changeOpen = (isOpen: boolean) => setOpen(context, isOpen);
 
   return (
     <Fragment>

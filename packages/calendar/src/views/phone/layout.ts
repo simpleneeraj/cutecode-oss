@@ -19,6 +19,8 @@ export const phoneLayout = {
   listTabs: [ViewKind.Month, ViewKind.Agenda],
 };
 
+const weekLength = 7;
+
 const swipeThreshold = {
   distance: 60,
   velocity: 500,
@@ -39,8 +41,21 @@ export function phoneStripDays(anchor: PlainDate, settings: ViewSettings, now: I
 export function workWeekStart(anchor: PlainDate, settings: ViewSettings): PlainDate {
   const { weekend } = weekInfo(settings.locale);
   const weekStart = startOfWeek(anchor, settings.weekStartsOn);
-  const days = Array.from({ length: 7 }, (_, index) => addDays(weekStart, index));
+  const days = Array.from({ length: weekLength }, (_, index) => addDays(weekStart, index));
   return days.find((date) => !isWeekend(date, weekend)) ?? weekStart;
+}
+
+export function landscapeDateOf(date: PlainDate, shownStart: PlainDate, settings: ViewSettings): PlainDate {
+  const shownEnd = addDays(shownStart, phoneLayout.landscapeDays - 1);
+  const isPastEnd = date > shownEnd && date < addDays(shownStart, weekLength);
+  if (isPastEnd) {
+    return workWeekStart(addDays(shownStart, weekLength), settings);
+  }
+  const isBeforeStart = date < shownStart && date > addDays(shownEnd, -weekLength);
+  if (isBeforeStart) {
+    return workWeekStart(addDays(shownStart, -weekLength), settings);
+  }
+  return date;
 }
 
 export function phoneTabsOf(views: ViewKind[]): ViewKind[] {
@@ -88,6 +103,15 @@ function pinchStep(scale: number): number {
     return -1;
   }
   return 0;
+}
+
+export type ZoomChoice = {
+  given: HourZoom;
+  value: HourZoom;
+};
+
+export function chosenZoom(choice: ZoomChoice, given: HourZoom): HourZoom {
+  return choice.given === given ? choice.value : given;
 }
 
 export function pinchedZoom(zoom: HourZoom, scale: number): HourZoom {

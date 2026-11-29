@@ -7,6 +7,8 @@ export enum HintKind {
   Example = "example",
   Loading = "loading",
   Failed = "failed",
+  SaveFailed = "save-failed",
+  AtLimit = "at-limit",
   MissingTitle = "missing-title",
   MissingDayAndTime = "missing-day-and-time",
   MissingTime = "missing-time",
@@ -19,22 +21,29 @@ export type Hint = {
   text: string;
 };
 
+export const quickAddLimits = {
+  text: 300,
+};
+
 export const hintCopy = {
   placeholder: "Lunch with Ana Fri 1pm",
   [HintKind.Example]: "Type it the way you say it, like Lunch with Ana Fri 1pm.",
   [HintKind.Loading]: "Getting ready to read it.",
   [HintKind.Failed]: "Could not read that just now. Keep typing to try again.",
+  [HintKind.SaveFailed]: "Could not add it. Try again.",
+  [HintKind.AtLimit]: `${quickAddLimits.text} characters max.`,
   [HintKind.MissingTitle]: "Add a title, like Lunch or Gym.",
   [HintKind.MissingDayAndTime]: "No day or time yet. It goes on today as an all-day event.",
   [HintKind.MissingTime]: "No time found. It will be an all-day event.",
   missingDay: (day: string) => `No day found. It goes on ${day}.`,
-  [HintKind.Ready]: "Press Return to add. Tap a chip to fix it.",
+  [HintKind.Ready]: "Ready to add. Pick a chip to fix it.",
 };
 
 export type HintInput = {
   text: string;
   result: QuickAddResult | null;
   hasFailed: boolean;
+  hasSaveFailed: boolean;
   settings: ViewSettings;
 };
 
@@ -57,9 +66,16 @@ function missingHint(result: QuickAddResult, settings: ViewSettings): Hint {
   return { kind: HintKind.Ready, text: hintCopy[HintKind.Ready] };
 }
 
-export function hintOf({ text, result, hasFailed, settings }: HintInput): Hint {
+export function hintOf({ text, result, hasFailed, hasSaveFailed, settings }: HintInput): Hint {
   if (text.trim() === "") {
     return { kind: HintKind.Example, text: hintCopy[HintKind.Example] };
+  }
+  if (hasSaveFailed) {
+    return { kind: HintKind.SaveFailed, text: hintCopy[HintKind.SaveFailed] };
+  }
+  const isAtLimit = text.length >= quickAddLimits.text;
+  if (isAtLimit) {
+    return { kind: HintKind.AtLimit, text: hintCopy[HintKind.AtLimit] };
   }
   if (hasFailed) {
     return { kind: HintKind.Failed, text: hintCopy[HintKind.Failed] };

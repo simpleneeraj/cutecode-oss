@@ -9,7 +9,9 @@ import { dateOf } from "../../time";
 import { AnnouncementKind, type Calendar, type EventOccurrence, type Instant } from "../../types";
 import { upNext } from "../../widgets";
 import { useAnnouncer } from "../live-region/use-announcer";
+import { CalendarStatusKind } from "../state/status";
 import { useMinuteClock } from "../now-line/clock";
+import { pinnedInstant } from "../now-line/today";
 import { groupCalendars, searchEvents, upNextWindow } from "./model";
 import type { CalendarSidebarProps } from "./props";
 import { useMonthSource, type ShownEvents } from "./use-month-source";
@@ -31,9 +33,10 @@ export function usePanelState({ data, visibility, options }: CalendarSidebarProp
   const settings = resolveSettings(options);
   const { message, announce } = useAnnouncer(settings);
   const [query, setQuery] = useState("");
-  const now = useMinuteClock();
+  const now = useMinuteClock(pinnedInstant(options.now, settings.timeZone));
   const hiddenCalendarIds = hiddenCalendarIdsOf(data.calendars);
-  const shown = { data, hiddenCalendarIds, settings };
+  const isLoading = data.status?.kind === CalendarStatusKind.Loading;
+  const shown = { data, hiddenCalendarIds, settings, isLoading };
   const source = useMonthSource(shown, now);
 
   const toggle = (calendar: Calendar, visible: boolean) => {

@@ -5,8 +5,9 @@ import {
   type QuickEventTarget,
 } from "../parts/quick-event/target";
 import type { RuleText } from "../plugins/types";
-import type { EventField, EventMeta, EventOccurrence, Recurrence } from "../types";
+import { ChangeScope, type EventField, type EventMeta, type EventOccurrence, type Recurrence } from "../types";
 import { baseCalendarIdOf, dataOfEvent, publicCalendarIdOf, slotOutput, type EventLookup } from "./lookup";
+import type { CalendarIds } from "./normalize-event";
 import { EventEditorMode, type CalendarProps, type EventEditorDraft, type NewCalendarEvent } from "./props";
 
 export type EditorState = {
@@ -44,11 +45,12 @@ export function editorDraftOf(target: QuickEventTarget, lookup: EventLookup, fie
   if (target.mode === QuickEventMode.Read) {
     return dataOfEvent(target.occurrence.event, lookup);
   }
-  return { title: "", ...slotOutput(target.slot, lookup.timeZone), meta: fieldDefaultsOf(fields) };
+  return { title: "", ...slotOutput(target.slot, lookup.timeZone, lookup.calendarIds), meta: fieldDefaultsOf(fields) };
 }
 
-export function withBaseCalendar(occurrence: EventOccurrence): EventOccurrence {
-  return { ...occurrence, event: { ...occurrence.event, calendarId: baseCalendarIdOf(occurrence.event.calendarId) } };
+export function withBaseCalendar(occurrence: EventOccurrence, calendarIds: CalendarIds): EventOccurrence {
+  const calendarId = baseCalendarIdOf(calendarIds, occurrence.event.calendarId);
+  return { ...occurrence, event: { ...occurrence.event, calendarId } };
 }
 
 export type RuleEditing = {
@@ -62,9 +64,12 @@ export function ruleOutput(
   editing: RuleEditing = {},
 ): EventEditorDraft["rrule"] {
   const isText = typeof previous === "string";
+  const isUntouchedText = isText && recurrence === editing.previousRecurrence;
+  if (isUntouchedText) {
+    return previous;
+  }
   if (recurrence === undefined) {
-    const isUnreadText = isText && editing.previousRecurrence === undefined;
-    return isUnreadText ? previous : undefined;
+    return undefined;
   }
   if (!isText || editing.format === undefined) {
     return recurrence;
@@ -72,19 +77,33 @@ export function ruleOutput(
   return editing.format(recurrence);
 }
 
-export function fromQuickDraft(draft: QuickEventDraft, base: EventEditorDraft, rule?: RuleEditing): EventEditorDraft {
+export function fromQuickDraft(
+  draft: QuickEventDraft,
+  base: EventEditorDraft,
+  calendarIds: CalendarIds,
+  rule?: RuleEditing,
+): EventEditorDraft {
+  const meta = draft.meta === undefined ? base.meta : { ...base.meta, ...draft.meta };
   return {
     ...base,
     title: draft.title,
     start: draft.start,
     end: draft.end,
     allDay: draft.allDay,
-    calendarId: publicCalendarIdOf(draft.calendarId),
+    calendarId: publicCalendarIdOf(calendarIds, draft.calendarId),
     location: draft.location,
     attendees: draft.attendees,
     rrule: ruleOutput(draft.recurrence, base.rrule, rule),
-    meta: draft.meta ?? base.meta,
+    meta,
   };
+}
+
+export function timedForScope(event: EventEditorDraft, base: EventEditorDraft, scope: ChangeScope): EventEditorDraft {
+  const isSeriesWide = scope === ChangeScope.All && base.rrule !== undefined;
+  if (!isSeriesWide) {
+    return event;
+  }
+  return { ...event, start: base.start, end: base.end, allDay: base.allDay };
 }
 
 export function newEventOf(event: EventEditorDraft): NewCalendarEvent {

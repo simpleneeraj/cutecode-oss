@@ -16,9 +16,18 @@ const weekdaysFromSunday: readonly Weekday[] = [
   Weekday.Saturday,
 ];
 
+export const serverSettings: SystemSettings = { locale: "en-US", timeZone: "UTC" };
+
+let systemCache: SystemSettings | null = null;
+
 export function systemSettings(): SystemSettings {
   const { locale, timeZone } = Intl.DateTimeFormat().resolvedOptions();
   return { locale, timeZone };
+}
+
+export function cachedSystemSettings(): SystemSettings {
+  systemCache ??= systemSettings();
+  return systemCache;
 }
 
 export function weekdayOfIndex(index: number | undefined): Weekday | undefined {

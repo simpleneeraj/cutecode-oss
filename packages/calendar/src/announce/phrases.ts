@@ -164,6 +164,8 @@ export function announce(announcement: Announcement, settings: ViewSettings): st
       return `Duplicated ${announcement.title}. ${carryCopy.undo}`;
     case AnnouncementKind.Undone:
       return "Undone.";
+    case AnnouncementKind.SaveRefused:
+      return `Couldn't save ${announcement.title}. It went back.`;
   }
 }
 

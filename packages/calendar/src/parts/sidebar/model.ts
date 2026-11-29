@@ -32,6 +32,7 @@ export const sidebarCopy = {
   calendars: "Calendars",
   mine: "My calendars",
   other: "Other",
+  noCalendars: "No calendars yet.",
   readOnly: "read only",
   upNext: "Up next",
   next: "Next:",

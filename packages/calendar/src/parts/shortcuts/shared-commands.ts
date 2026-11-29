@@ -1,6 +1,7 @@
 import { flushSync } from "react-dom";
 
 import { AnnouncementKind, KeyCommand, type Announcement } from "../../types";
+import { calendarScopeOf, requestSearchOpen, searchFieldIn } from "../sidebar/search-opener";
 import type { CalendarActions } from "../time-grid/props";
 
 export type SharedCommandContext = {
@@ -11,12 +12,14 @@ export type SharedCommandContext = {
   refocus: () => void;
 };
 
-const searchSelector = "[data-calendar-search]";
-
 function focusSearch(root: HTMLElement | null): boolean {
-  const field = root?.ownerDocument.querySelector<HTMLElement>(searchSelector) ?? null;
-  field?.focus();
-  return field !== null;
+  const scope = calendarScopeOf(root);
+  const field = searchFieldIn(scope);
+  if (field === null) {
+    return requestSearchOpen(scope);
+  }
+  field.focus();
+  return true;
 }
 
 function undo(context: SharedCommandContext): boolean {

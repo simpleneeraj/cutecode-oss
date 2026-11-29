@@ -80,6 +80,21 @@ function calendarKeyOf(calendarId: string, color: CalendarTone | undefined): str
   return `${calendarId}${eventDefaults.colorSeparator}${color}`;
 }
 
+export type CalendarIds = {
+  baseOf: ReadonlyMap<string, string>;
+  hasCalendars: boolean;
+};
+
+export function calendarIdsOf(events: CalendarEventInput[], calendars: CalendarInput[] | undefined): CalendarIds {
+  const primaryId = primaryCalendarIdOf(calendars);
+  const baseOf = new Map<string, string>();
+  for (const event of events) {
+    const calendarId = event.calendarId ?? primaryId;
+    baseOf.set(calendarKeyOf(calendarId, event.color), calendarId);
+  }
+  return { baseOf, hasCalendars: calendars !== undefined && calendars.length > 0 };
+}
+
 export function recurrenceOf(rule: CalendarEventInput["rrule"], parseRule: NormalizeContext["parseRule"]): Recurrence | undefined {
   if (typeof rule !== "string") {
     return rule;

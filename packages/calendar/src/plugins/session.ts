@@ -1,17 +1,13 @@
-import type {
-  CalendarEventChange,
-  CalendarEventData,
-  CalendarEventInput,
-  CalendarProps,
-  VisibleRange,
-} from "../calendar/props";
-import { allowedContributions, effectiveCapabilities, type PluginAllowlist } from "./capabilities";
+import type { CalendarEventChange, CalendarEventData, CalendarEventInput, CalendarProps, VisibleRange } from "../calendar/props";
+import { allowedContributions, capabilitiesOf, type PluginAllowlist } from "./capabilities";
+import { changeRunnerOf, type ChangeRunner } from "./change-runner";
 import { boundCommands, type BoundCommand } from "./commands";
 import { createPluginContext, type PluginBridge, type PluginState } from "./context";
 import { createEmitter, type PluginEmitter } from "./emitter";
-import { runAfterChange, runBeforeChange, runRangeLoad } from "./hooks";
+import { runRangeLoad } from "./hooks";
 import { reportDevIssues } from "./report-dev-issues";
 import { safeCall } from "./safe-call";
+import { nextChurn, reportChurn, sessionKeyOf, type SessionChurn } from "./session-key";
 import type { EngineNeeds } from "./dev-checks";
 import type { BoundSource, SourceEntry } from "./sources";
 import type { ViewSettings } from "../types";
@@ -28,6 +24,7 @@ export type SessionLatest = {
 
 export type PluginSession = {
   key: string;
+  churn: SessionChurn;
   active: ActivePlugin[];
   commands: BoundCommand[];
   bounds: BoundSource[];
@@ -42,30 +39,10 @@ export type PluginSession = {
   change: (change: CalendarEventChange) => unknown;
 };
 
-type ChangeRunner = PluginSession["change"];
-
 export const sessionCopy = {
-  denied: "That change is not allowed.",
   sourceFailed: (name: string) => `${name} could not load`,
   sourceFailedDescription: "Your own events are still here.",
 };
-
-const pluginKeys = new WeakMap<CalendarPlugin, number>();
-const pluginKeyCounter = { last: 0 };
-
-function pluginKeyOf(plugin: CalendarPlugin): number {
-  const known = pluginKeys.get(plugin);
-  if (known !== undefined) {
-    return known;
-  }
-  pluginKeyCounter.last += 1;
-  pluginKeys.set(plugin, pluginKeyCounter.last);
-  return pluginKeyCounter.last;
-}
-
-export function sessionKeyOf(plugins: CalendarPlugin[], allowlist: PluginAllowlist | undefined): string {
-  return JSON.stringify([plugins.map(pluginKeyOf), allowlist ?? null]);
-}
 
 function rangeKeyOf(range: VisibleRange | null): string | null {
   return range === null ? null : `${range.startStr}|${range.endStr}|${range.view}|${range.timeZone}`;
@@ -75,7 +52,9 @@ function eventsOf(holder: SessionHolder): () => PluginEvents {
   const helpers: Required<PluginEvents> = {
     list: () => holder.latest.events,
     update: (change) => void holder.change(change),
-    create: (event) => void holder.latest.props.onEventCreate?.(event),
+    create: async (event) => {
+      await holder.latest.props.onEventCreate?.(event);
+    },
     remove: (deletion) => holder.latest.props.onEventDelete?.(deletion),
   };
   return () => {
@@ -102,7 +81,7 @@ function bridgeOf(holder: SessionHolder, state: PluginState): PluginBridge {
 
 function activePluginsOf(plugins: CalendarPlugin[], allowlist: PluginAllowlist | undefined, bridge: PluginBridge): ActivePlugin[] {
   return plugins.map((plugin) => {
-    const capabilities = effectiveCapabilities(plugin.manifest, allowlist);
+    const capabilities = capabilitiesOf(plugin, allowlist);
     const contributes = allowedContributions(plugin, capabilities);
     return { plugin, contributes, capabilities, context: createPluginContext(plugin, capabilities, bridge) };
   });
@@ -136,39 +115,16 @@ function failureNotifier(plugins: CalendarPlugin[], holder: SessionHolder) {
   };
 }
 
-function hookedChange(active: ActivePlugin[], holder: SessionHolder) {
-  return async (proposed: CalendarEventChange) => {
-    const verdict = await runBeforeChange(active, proposed);
-    if (!verdict.allow) {
-      const reason = verdict.reason ?? sessionCopy.denied;
-      holder.latest.speak(reason);
-      holder.latest.toast({ title: reason, kind: PluginToastKind.Warning });
-      throw new Error(reason);
-    }
-    const result = await holder.latest.props.onEventChange?.(proposed);
-    runAfterChange(active, proposed);
-    return result;
-  };
-}
-
-function changeRunnerOf(active: ActivePlugin[], holder: SessionHolder): ChangeRunner {
-  const hasHooks = active.some(({ plugin }) => plugin.hooks.beforeChange !== undefined || plugin.hooks.afterChange !== undefined);
-  if (!hasHooks) {
-    return (proposed) => holder.latest.props.onEventChange?.(proposed);
-  }
-  const run = hookedChange(active, holder);
-  return (proposed) => {
-    const saving = run(proposed);
-    saving.catch(() => undefined);
-    return saving;
-  };
-}
-
-function starterOf(active: ActivePlugin[], holder: SessionHolder, report: () => void) {
+function starterOf(active: ActivePlugin[], holder: SessionHolder, bridge: PluginBridge, report: () => void) {
   let isReported = false;
   return () => {
     holder.controller = new AbortController();
     const cleanups = startPlugins(active);
+    const { range } = bridge.state;
+    if (range !== null) {
+      bridge.emitter.emit("rangeChange", range);
+      runRangeLoad(active, range);
+    }
     if (!isReported) {
       isReported = true;
       report();
@@ -198,7 +154,7 @@ export type SessionInput = {
   plugins: CalendarPlugin[];
   latest: SessionLatest;
   settings: ViewSettings;
-  range: VisibleRange | null;
+  previous: PluginSession | null;
 };
 
 function engineNeedsOf(props: CalendarProps): EngineNeeds {
@@ -208,34 +164,42 @@ function engineNeedsOf(props: CalendarProps): EngineNeeds {
   };
 }
 
-export function createPluginSession({ plugins, latest, settings, range }: SessionInput): PluginSession {
+function syncOf(holder: SessionHolder, bridge: PluginBridge): PluginSession["sync"] {
+  const { state, emitter } = bridge;
+  return (next, nextSettings) => {
+    holder.latest = next;
+    const isNewLocale = state.viewSettings.locale !== nextSettings.locale;
+    state.viewSettings = nextSettings;
+    if (isNewLocale) {
+      emitter.emit("localeChange", nextSettings.locale);
+    }
+  };
+}
+
+export function createPluginSession({ plugins, latest, settings, previous }: SessionInput): PluginSession {
   const allowlist = latest.props.pluginCapabilities;
   const holder: SessionHolder = { latest, controller: new AbortController(), change: () => undefined };
-  const state: PluginState = { range, selectedEvent: null, viewSettings: settings };
+  const state: PluginState = { range: previous?.range() ?? null, selectedEvent: null, viewSettings: settings };
+  const churn = nextChurn(previous?.churn, Date.now());
   const bridge = bridgeOf(holder, state);
   const { emitter } = bridge;
   const active = activePluginsOf(plugins, allowlist, bridge);
-  holder.change = changeRunnerOf(active, holder);
+  holder.change = changeRunnerOf(active, () => holder.latest);
   const report = () => {
     const { props } = holder.latest;
     reportDevIssues({ plugins, calendarVersion, appFields: props.eventFields, allowlist, needs: engineNeedsOf(props) });
+    reportChurn(churn);
   };
   return {
     key: sessionKeyOf(plugins, allowlist),
+    churn,
     active,
     commands: boundCommands(active),
     bounds: boundSourcesOf(active),
     notifyFailed: failureNotifier(plugins, holder),
     on: emitter.on,
-    start: starterOf(active, holder, report),
-    sync: (next, nextSettings) => {
-      holder.latest = next;
-      const isNewLocale = state.viewSettings.locale !== nextSettings.locale;
-      state.viewSettings = nextSettings;
-      if (isNewLocale) {
-        emitter.emit("localeChange", nextSettings.locale);
-      }
-    },
+    start: starterOf(active, holder, bridge, report),
+    sync: syncOf(holder, bridge),
     range: () => state.range,
     rangeChanged: rangeChangerOf(active, holder, bridge),
     viewChanged: (view) => emitter.emit("viewChange", view),

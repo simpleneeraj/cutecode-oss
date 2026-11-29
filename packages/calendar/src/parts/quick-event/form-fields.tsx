@@ -9,6 +9,7 @@ import { Fragment, useState } from "react";
 import type { Calendar } from "../../types";
 import { CalendarSelect } from "./calendar-select";
 import { InviteeField } from "./invitee-field";
+import { InviteeRefusal, inviteeRefusalCopy } from "./invitees";
 import { FormRow } from "./rows";
 import { quickEventErrors, quickEventLimits } from "./schema";
 import { quickEventStyles } from "./style";
@@ -21,6 +22,7 @@ type CalendarRowProps = {
 
 type InviteeRowProps = {
   defaultValue: string[];
+  error: string | undefined;
 };
 
 type PlaceRowProps = {
@@ -49,16 +51,25 @@ function CalendarRow({ calendars, defaultValue, error }: CalendarRowProps) {
   );
 }
 
-function InviteeRow({ defaultValue }: InviteeRowProps) {
+function InviteeRow({ defaultValue, error }: InviteeRowProps) {
   const [invitees, setInvitees] = useState(defaultValue);
+  const [refusal, setRefusal] = useState(InviteeRefusal.None);
+  const hint = refusal === InviteeRefusal.None ? error : inviteeRefusalCopy[refusal];
 
   return (
-    <FormRow icon={UsersGroupRoundedIcon}>
-      <InviteeField invitees={invitees} onInviteesChange={setInvitees} />
-      {invitees.map((name) => (
-        <input key={name} name="invitees" type="hidden" value={name} />
-      ))}
-    </FormRow>
+    <Fragment>
+      <FormRow icon={UsersGroupRoundedIcon}>
+        <InviteeField invitees={invitees} onInviteesChange={setInvitees} onRefusalChange={setRefusal} />
+        {invitees.map((name) => (
+          <input key={name} name="invitees" type="hidden" value={name} />
+        ))}
+      </FormRow>
+      {hint && (
+        <p className={styles.hint()} role="alert">
+          {hint}
+        </p>
+      )}
+    </Fragment>
   );
 }
 

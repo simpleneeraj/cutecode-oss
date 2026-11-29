@@ -1,5 +1,5 @@
 import type { FocusGrid } from "../../keyboard";
-import { dateOf, milliseconds, minutes, parseClockTime, toInstant } from "../../time";
+import { milliseconds, minutes, parseClockTime, toInstant } from "../../time";
 import {
   FocusTarget,
   KeyCommand,
@@ -11,6 +11,7 @@ import {
   type SpanBar,
   type TimedBox,
 } from "../../types";
+import { todayOf } from "../now-line/today";
 import { focusKeyOf, slotKey } from "../roving-focus/focus-key";
 import { AxisSide, sideOf } from "./axis";
 import { anchorColumn, dayColumnKey, type GridColumn } from "./columns";
@@ -173,10 +174,10 @@ export function focusForKey(key: string, model: GridModel, current: GridFocus): 
   return targetForKey(key, model) ?? slotFocusForKey(key, model, current);
 }
 
-export function todaySlot(focus: GridFocus, timeZone: string): SlotFocus {
+export function todaySlot(focus: GridFocus, model: GridModel): SlotFocus {
   return {
     target: FocusTarget.Slot,
-    date: dateOf(Date.now(), timeZone),
+    date: todayOf(model.blockView.now, model.settings.timeZone),
     minute: focus.minute,
     columnKey: dayColumnKey,
   };
@@ -206,7 +207,7 @@ function slotEventFocus(focus: GridFocus, model: GridModel): EventFocus | null {
 
 export function commandFocus(command: KeyCommand, focus: GridFocus, model: GridModel): GridFocus | null {
   if (command === KeyCommand.Today) {
-    return todaySlot(focus, model.settings.timeZone);
+    return todaySlot(focus, model);
   }
   const isSlotOpen = command === KeyCommand.OpenEvent && focus.target === FocusTarget.Slot;
   return isSlotOpen ? slotEventFocus(focus, model) : null;

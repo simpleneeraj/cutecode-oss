@@ -4,10 +4,10 @@ import { flushSync } from "react-dom";
 
 import { minutes } from "../../time";
 import type { GridFocus, KeyCommand, PlainDate, TextDirection } from "../../types";
-import { dayKey, daySlot, moveMonthFocus } from "../month-grid/focus";
+import { dayKey, daySlot } from "../month-grid/focus";
 import { focusElement, useGridFocus } from "../roving-focus/use-grid-focus";
 import { dayColumnKey } from "../time-grid/focus";
-import { moveWithin } from "./move";
+import { moveRevealing, moveWithin } from "./move";
 
 export type DateGridFocusOptions = {
   dates: PlainDate[];
@@ -15,7 +15,10 @@ export type DateGridFocusOptions = {
   direction: TextDirection;
   timeZone: string;
   onReveal?: (date: PlainDate) => void;
+  canReveal?: (date: PlainDate) => boolean;
 };
+
+const revealAny = () => true;
 
 export type DateCellFocus = {
   tabIndex: number;
@@ -23,7 +26,8 @@ export type DateCellFocus = {
   onFocus: () => void;
 };
 
-export function useDateGridFocus({ dates, fallbackDate, direction, timeZone, onReveal }: DateGridFocusOptions) {
+export function useDateGridFocus(options: DateGridFocusOptions) {
+  const { dates, fallbackDate, direction, timeZone, onReveal, canReveal = revealAny } = options;
   const grid = { dates, columnKeys: [dayColumnKey], stepMinutes: minutes.hour, days: [], timeZone };
   const reveal = (date: PlainDate) => {
     const isShown = dates.includes(date);
@@ -34,11 +38,12 @@ export function useDateGridFocus({ dates, fallbackDate, direction, timeZone, onR
     focusElement(gridFocus.gridRef.current, dayKey(date));
   };
   const moveInside = (focus: GridFocus, command: KeyCommand) => moveWithin(focus, command, dates);
+  const moveBeyond = (focus: GridFocus, command: KeyCommand) => moveRevealing(focus, command, dates, canReveal);
   const gridFocus = useGridFocus({
     grid,
     initialFocus: daySlot(fallbackDate),
     direction,
-    move: onReveal === undefined ? moveInside : moveMonthFocus,
+    move: onReveal === undefined ? moveInside : moveBeyond,
     onFocusChange: (focus) => reveal(focus.date),
   });
   const isFocusShown = dates.includes(gridFocus.focus.date);

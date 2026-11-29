@@ -20,7 +20,7 @@ type EventSlotProps = {
   placement: BlockPlacement;
   model: GridModel;
   focusProps: FocusProps;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 function EventSlot({ placement, model, focusProps, onOpen }: EventSlotProps) {

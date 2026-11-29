@@ -7,14 +7,14 @@ import { agendaItems, type AgendaItem } from "../../agenda/virtual";
 import { hiddenCalendarIdsOf } from "../../event";
 import { visibleOccurrences } from "../../layout/visible";
 import { startOfDay } from "../../time";
-import type { DateRange, ViewSettings } from "../../types";
+import type { DateRange, Instant, ViewSettings } from "../../types";
 import { useMinuteClock } from "../now-line/clock";
 import type { CalendarData } from "../time-grid/props";
 import { createExpandRange } from "../time-grid/use-time-grid-model";
 
-export function useAgendaItems(data: CalendarData, settings: ViewSettings) {
+export function useAgendaItems(data: CalendarData, settings: ViewSettings, pinned: Instant | undefined) {
   const [expandRange] = useState(createExpandRange);
-  const now = useMinuteClock();
+  const now = useMinuteClock(pinned);
   const { timeZone } = settings;
   const hiddenCalendarIds = hiddenCalendarIdsOf(data.calendars);
 

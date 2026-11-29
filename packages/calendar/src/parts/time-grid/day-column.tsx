@@ -26,7 +26,7 @@ type DayColumnProps = {
   column: GridColumn;
   model: GridModel;
   focus: ColumnFocus;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 function focusRingOffset(column: GridColumn, model: GridModel, focus: GridFocus): number | null {

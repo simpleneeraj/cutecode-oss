@@ -84,6 +84,7 @@
     "./calendar/example-variants": "./src/calendar/example-variants.ts",
     "./calendar/visible-range": "./src/calendar/get-visible-range.ts",
     "./plugins": "./src/plugins/index.ts",
+    "./plugins/first-party": "./src/plugins/first-party.ts",
     "./plugins/holidays": "./src/plugins/holidays/index.ts",
     "./plugins/holidays/example": "./src/plugins/holidays/example.tsx",
     "./plugins/holidays/example-variants": "./src/plugins/holidays/example-variants.ts",

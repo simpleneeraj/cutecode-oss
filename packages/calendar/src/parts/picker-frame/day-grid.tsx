@@ -14,7 +14,12 @@ type DayGridProps = {
   family: FamilySettings;
   preferred: (PlainDate | null)[];
   onSelect: (date: PlainDate) => void;
-  onReveal: (date: PlainDate) => void;
+  reveal: MonthReveal;
+};
+
+export type MonthReveal = {
+  show: (date: PlainDate) => void;
+  isAllowed: (date: PlainDate) => boolean;
 };
 
 type DayCellProps = {
@@ -59,7 +64,7 @@ function DayCell({ day, settings, focus, onSelect }: DayCellProps) {
   );
 }
 
-function DayGrid({ weeks, family, preferred, onSelect, onReveal }: DayGridProps) {
+function DayGrid({ weeks, family, preferred, onSelect, reveal }: DayGridProps) {
   const { settings, direction } = family;
   const dates = weeks
     .flat()
@@ -71,7 +76,8 @@ function DayGrid({ weeks, family, preferred, onSelect, onReveal }: DayGridProps)
     fallbackDate,
     direction,
     timeZone: settings.timeZone,
-    onReveal,
+    onReveal: reveal.show,
+    canReveal: reveal.isAllowed,
   });
   const title = formatPlainDate(fallbackDate, settings, { month: "long", year: "numeric" });
 

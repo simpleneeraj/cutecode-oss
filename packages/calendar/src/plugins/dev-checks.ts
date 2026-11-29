@@ -1,5 +1,5 @@
 import type { EventField } from "../types";
-import { contributionCapabilities, effectiveCapabilities, type PluginAllowlist } from "./capabilities";
+import { capabilitiesOf, contributionCapabilities, type PluginAllowlist } from "./capabilities";
 import { comboOf, reservedKeys } from "./commands";
 import { satisfiesRange } from "./semver";
 import { ContributionKind, type CalendarPlugin, type PluginContributes } from "./types";
@@ -92,7 +92,7 @@ function manifestIssues(plugin: CalendarPlugin, input: PluginCheckInput): Plugin
 
 function contributionIssues(plugin: CalendarPlugin, input: PluginCheckInput): PluginIssue[] {
   const { id } = plugin.manifest;
-  const granted = effectiveCapabilities(plugin.manifest, input.allowlist);
+  const granted = capabilitiesOf(plugin, input.allowlist);
   const idsByKind = contributionIdsOf(plugin.contributes);
   return Object.values(ContributionKind).flatMap((kind) => {
     const ids = idsByKind[kind] ?? [];

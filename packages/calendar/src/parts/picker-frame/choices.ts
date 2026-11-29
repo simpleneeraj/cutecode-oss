@@ -48,6 +48,14 @@ export function isMonthAllowed(month: PlainDate, rules: DateRules): boolean {
   return !isBeforeMin && !isAfterMax;
 }
 
+export function hasNoOpenDates(rules: DateRules): boolean {
+  return rules.min !== undefined && rules.max !== undefined && compareDates(rules.min, rules.max) > 0;
+}
+
+export function monthRevealOf(show: (date: PlainDate) => void, rules: DateRules) {
+  return { show, isAllowed: (date: PlainDate) => isMonthAllowed(date, rules) };
+}
+
 export function monthChoices(month: PlainDate, rules: DateRules, settings: ViewSettings): MonthChoice[] {
   const first = startOfMonth(month);
   const year = yearOf(month);

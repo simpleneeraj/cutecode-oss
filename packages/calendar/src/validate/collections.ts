@@ -62,8 +62,16 @@ export function record<Output>(item: Schema<Output>): Schema<Record<string, Outp
   });
 }
 
+function requiredKeysOf(shape: Shape): string[] {
+  return Object.entries(shape)
+    .filter(([, entry]) => entry["~standard"].validate(undefined).issues !== undefined)
+    .map(([key]) => key);
+}
+
 export function object<S extends Shape>(shape: S): ObjectSchema<S> {
-  const isComplete = (_output: unknown, issues: StandardIssue[]): _output is ObjectOutput<S> => issues.length === 0;
+  const requiredKeys = requiredKeysOf(shape);
+  const isComplete = (output: Record<string, unknown>): output is ObjectOutput<S> =>
+    requiredKeys.every((key) => key in output);
   const schema = defineSchema<ObjectOutput<S>>((value) => {
     if (!isRecord(value)) {
       return failed(validateCopy.invalid);
@@ -80,7 +88,10 @@ export function object<S extends Shape>(shape: S): ObjectSchema<S> {
         output[key] = result.value;
       }
     }
-    return isComplete(output, issues) ? passed(output) : { issues };
+    if (issues.length > 0) {
+      return { issues };
+    }
+    return isComplete(output) ? passed(output) : failed(validateCopy.invalid);
   });
   return { ...schema, shape };
 }

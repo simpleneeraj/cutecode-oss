@@ -25,6 +25,16 @@ type ContextExtras = Pick<PluginContext, "storage" | "events" | "fetch">;
 
 const noEvents = (): PluginEvents => ({});
 
+const noUnsubscribe = () => undefined;
+
+function listenerOf(capabilities: ReadonlySet<PluginCapability>, emitter: PluginEmitter): PluginEmitter["on"] {
+  const canRead = capabilities.has(PluginCapability.EventsRead);
+  if (canRead) {
+    return emitter.on;
+  }
+  return (name, listener) => (name === "eventSelect" ? noUnsubscribe : emitter.on(name, listener));
+}
+
 function eventsHelper(capabilities: ReadonlySet<PluginCapability>, events: () => PluginEvents): PluginEvents | undefined {
   const canRead = capabilities.has(PluginCapability.EventsRead);
   const canWrite = capabilities.has(PluginCapability.EventsWrite);
@@ -73,6 +83,7 @@ export function createPluginContext<Settings>(
 ): PluginContext<Settings> {
   const { state, emitter } = bridge;
   const messages = plugin.contributes.messages;
+  const canRead = capabilities.has(PluginCapability.EventsRead);
   const context: PluginContext<Settings> = {
     pluginId: plugin.manifest.id,
     get range() {
@@ -80,7 +91,7 @@ export function createPluginContext<Settings>(
     },
     settings: plugin.settings,
     get selectedEvent() {
-      return state.selectedEvent;
+      return canRead ? state.selectedEvent : null;
     },
     get locale() {
       return state.viewSettings.locale;
@@ -91,7 +102,7 @@ export function createPluginContext<Settings>(
     t: (key, values) => messageOf(messages, state.viewSettings.locale, key, values),
     announce: bridge.announce,
     toast: bridge.toast,
-    on: emitter.on,
+    on: listenerOf(capabilities, emitter),
     off: emitter.off,
     ...extrasOf(plugin, capabilities, bridge),
   };

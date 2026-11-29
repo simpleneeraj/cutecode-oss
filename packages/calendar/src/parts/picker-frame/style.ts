@@ -10,7 +10,8 @@ export const pickerFrameStyles = tv(
       headerIcon: "size-4.5",
       body: "flex flex-col gap-2.5 rounded-overlay-inner bg-card p-3 text-foreground",
       footer: "flex items-center gap-2",
-      summary: "min-w-0 flex-1 text-footnote text-muted-foreground",
+      summary: "flex min-w-0 flex-1 items-start gap-1 text-footnote text-muted-foreground",
+      summaryIcon: "mt-px size-4 shrink-0",
     },
     variants: {
       tone: {

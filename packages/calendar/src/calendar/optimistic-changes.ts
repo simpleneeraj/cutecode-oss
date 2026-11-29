@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { applyEventChange } from "../event";
 import type { CalendarEvent, ChangeApplier, EventChange, Instant } from "../types";
 import type { CalendarEventInput } from "./props";
+import { randomId } from "./random-id";
 import type { TrackChange } from "./use-event-editor";
 
 export enum SaveState {
@@ -32,11 +33,29 @@ export function pendingChange(id: string, edit: OptimisticEdit, basis: CalendarE
   return { ...edit, id, state: SaveState.Pending, basis, madeAt };
 }
 
+function changedEventId(change: OptimisticChange): string {
+  return change.kind === OptimisticKind.Move ? change.change.eventId : change.event.id;
+}
+
+function inputOf(events: CalendarEventInput[], id: string): CalendarEventInput | undefined {
+  return events.find((event) => event.id === id);
+}
+
+function hasGainedEvent(basis: CalendarEventInput[], events: CalendarEventInput[]): boolean {
+  const basisIds = new Set(basis.map((event) => event.id));
+  return events.some((event) => !basisIds.has(event.id));
+}
+
 function isShown(change: OptimisticChange, events: CalendarEventInput[]): boolean {
+  const isPending = change.state === SaveState.Pending;
+  if (change.kind === OptimisticKind.Create) {
+    return isPending && !hasGainedEvent(change.basis, events);
+  }
   if (change.basis === events) {
     return true;
   }
-  return change.state === SaveState.Pending && change.kind !== OptimisticKind.Create;
+  const id = changedEventId(change);
+  return isPending && inputOf(change.basis, id) === inputOf(events, id);
 }
 
 export function shownChanges(changes: OptimisticChange[], events: CalendarEventInput[]): OptimisticChange[] {
@@ -78,15 +97,18 @@ export function eventsWithChanges(
   return shown;
 }
 
-export function useOptimisticChanges(inputs: CalendarEventInput[]) {
+export function useOptimisticChanges(inputs: CalendarEventInput[], onRefused: (edit: OptimisticEdit) => void) {
   const [changes, setChanges] = useState<OptimisticChange[]>([]);
   const shown = useMemo(() => shownChanges(changes, inputs), [changes, inputs]);
   const track: TrackChange = (edit, saving) => {
-    const added = pendingChange(crypto.randomUUID(), edit, inputs, Date.now());
+    const added = pendingChange(randomId(), edit, inputs, Date.now());
     setChanges((current) => [...shownChanges(current, inputs), added]);
     saving.then(
       () => setChanges((current) => settleChange(current, added.id)),
-      () => setChanges((current) => dropChange(current, added.id)),
+      () => {
+        setChanges((current) => dropChange(current, added.id));
+        onRefused(edit);
+      },
     );
   };
   return { shown, track };

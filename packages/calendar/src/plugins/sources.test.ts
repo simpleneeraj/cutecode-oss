@@ -8,10 +8,11 @@ import {
   SourceState,
   feedSnapshotOf,
   fetchEntries,
-  isEveryFeedFailed,
+  hasFailedFeed,
   snapshotOf,
   sourceFeedConfig,
   sourceKeyOf,
+  sourceTimeouts,
   type BoundSource,
   type SourceEntry,
 } from "./sources";
@@ -104,6 +105,42 @@ describe("fetchEntries", () => {
   });
 });
 
+describe("source timeouts", () => {
+  it("fails a source that never settles and keeps the others", async () => {
+    vi.useFakeTimers();
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const hanging: PluginSource = { id: "hangs", fetch: () => new Promise<CalendarEventInput[]>(() => undefined) };
+    const { entries, failed } = fetchAll([hanging, { id: "ok", fetch: async () => [event] }]);
+    await vi.advanceTimersByTimeAsync(sourceTimeouts.fetch);
+    const settled = (await entries) ?? [];
+    expect(settled.map((entry) => entry.state)).toEqual([SourceState.Failed, SourceState.Ready]);
+    expect(failed).toHaveBeenCalledOnce();
+    expect(error).toHaveBeenCalledOnce();
+    error.mockRestore();
+    vi.useRealTimers();
+  });
+
+  it("aborts the request signal when the timer wins", async () => {
+    vi.useFakeTimers();
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const signals: AbortSignal[] = [];
+    const { entries } = fetchAll([
+      {
+        id: "hangs",
+        fetch: (_range, request) => {
+          signals.push(request.signal);
+          return new Promise<CalendarEventInput[]>(() => undefined);
+        },
+      },
+    ]);
+    await vi.advanceTimersByTimeAsync(sourceTimeouts.fetch);
+    await entries;
+    expect(signals[0]?.aborted).toBe(true);
+    error.mockRestore();
+    vi.useRealTimers();
+  });
+});
+
 describe("sourceKeyOf", () => {
   it("changes with the session and the range only", () => {
     const base = sourceKeyOf("a", rangeOf(1));
@@ -146,10 +183,11 @@ describe("snapshots", () => {
     expect(feedSnapshotOf(undefined, false).state).toBe(SourceState.Idle);
   });
 
-  it("marks a range as failed only when every feed failed", () => {
+  it("marks a range as failed when any feed failed so it is fetched again", () => {
     const failed = entryOf(SourceState.Failed);
-    expect(isEveryFeedFailed([failed, entryOf(SourceState.Failed)])).toBe(true);
-    expect(isEveryFeedFailed([failed, entryOf(SourceState.Ready, [event])])).toBe(false);
-    expect(isEveryFeedFailed([])).toBe(false);
+    expect(hasFailedFeed([failed, entryOf(SourceState.Failed)])).toBe(true);
+    expect(hasFailedFeed([failed, entryOf(SourceState.Ready, [event])])).toBe(true);
+    expect(hasFailedFeed([entryOf(SourceState.Ready, [event])])).toBe(false);
+    expect(hasFailedFeed([])).toBe(false);
   });
 });

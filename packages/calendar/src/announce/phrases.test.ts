@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { instantAt, makeSettings, testZones } from "../testing";
-import { AnnouncementKind, HourCycle, RefusalReason, ViewKind, Weekday } from "../types";
+import { AnnouncementKind, HourCycle, RefusalReason, ViewKind, Weekday, type Announcement } from "../types";
 import { announce, dayCellName } from "./phrases";
 
 const settings = makeSettings();
@@ -71,6 +71,11 @@ describe("announce, spec phrases", () => {
   it("offers undo after a delete", () => {
     const deleted = { kind: AnnouncementKind.Deleted, title: "Design crit" } as const;
     expect(announce(deleted, settings)).toBe("Deleted Design crit. Press Command Z to undo.");
+  });
+
+  it("says when a save was refused and the event went back", () => {
+    const refused: Announcement = { kind: AnnouncementKind.SaveRefused, title: "Design crit" };
+    expect(announce(refused, settings)).toBe("Couldn't save Design crit. It went back.");
   });
 
   it("guides a keyboard pickup and each step", () => {

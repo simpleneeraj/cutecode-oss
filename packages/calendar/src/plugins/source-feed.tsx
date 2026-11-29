@@ -6,7 +6,7 @@ import useSWR, { SWRConfig } from "swr";
 import type { VisibleRange } from "../calendar/props";
 import { PluginHostBody, type PluginHostBodyProps } from "./plugin-host-body";
 import type { PluginSession } from "./session";
-import { feedSnapshotOf, fetchEntries, isEveryFeedFailed, sourceFeedConfig, sourceKeyOf, type SourceEntry } from "./sources";
+import { feedSnapshotOf, fetchEntries, hasFailedFeed, sourceFeedConfig, sourceKeyOf, type SourceEntry } from "./sources";
 
 type SourcedHostProps = Omit<PluginHostBodyProps, "snapshot">;
 
@@ -18,7 +18,7 @@ class FeedFailure extends Error {
   readonly result: SessionEntries;
 
   constructor(result: SessionEntries) {
-    super("Every source failed");
+    super("A source failed");
     this.result = result;
   }
 }
@@ -37,7 +37,7 @@ function useFeedFetcher(session: PluginSession) {
       return undefined;
     }
     const result = { sessionKey: session.key, entries };
-    if (isEveryFeedFailed(entries)) {
+    if (hasFailedFeed(entries)) {
       throw new FeedFailure(result);
     }
     return result;

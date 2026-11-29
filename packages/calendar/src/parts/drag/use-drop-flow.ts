@@ -101,8 +101,11 @@ function sendHome(flow: FlowContext, session: DragSession) {
 function commitChange(flow: FlowContext, session: DragSession, proposal: ChangeProposal, scope: ChangeScope) {
   releaseElement(session.element, session.blockSize);
   flushSync(() => {
-    flow.actions.onEventChange?.(toEventChange(proposal, scope));
-    endSession(flow, session);
+    try {
+      flow.actions.onEventChange?.(toEventChange(proposal, scope));
+    } finally {
+      endSession(flow, session);
+    }
   });
   session.onEnd(true);
   announceIf(flow.announce, dropAnnouncement({ kind: VerdictKind.Accepted, proposal }));

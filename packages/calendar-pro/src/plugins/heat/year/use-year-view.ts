@@ -46,13 +46,13 @@ function useYearModel({ data, navigation, options }: YearViewProps) {
     [events, expand, calendars, firstDay, timeZone],
   );
   const model = useMemo(() => buildYearModel({ firstDay, counts, settings, today }), [firstDay, counts, settings, today]);
-  return { settings, model, firstDay, today };
+  return { settings, model, firstDay, today, now };
 }
 
 export function useYearView(props: YearViewProps) {
-  const { settings, model, firstDay, today } = useYearModel(props);
+  const { settings, model, firstDay, today, now } = useYearModel(props);
   const { message, announce } = useAnnouncer(settings);
-  const navigation = useGridNavigation({ navigation: props.navigation, kind: ViewKind.Year, timeZone: settings.timeZone, announce });
+  const navigation = useGridNavigation({ navigation: props.navigation, kind: ViewKind.Year, timeZone: settings.timeZone, now, announce });
   const list = useMonthList(model);
   const [hovered, setHovered] = useState<PlainDate | null>(null);
   const direction = textDirectionOf(settings.locale);

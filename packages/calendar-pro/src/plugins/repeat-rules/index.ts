@@ -1,9 +1,10 @@
-import { PluginCapability, definePlugin, pluginApiVersion } from "@cutecode/calendar/plugins";
+import { PluginCapability, pluginApiVersion } from "@cutecode/calendar/plugins";
+import { defineFirstPartyPlugin } from "@cutecode/calendar/plugins/first-party";
 
 import { applyRecurringChange, expandRecurrences } from "../../recurrence";
 import { recurrenceOfText, textOfRecurrence } from "../../recurrence/rule-text";
 
-export const repeatRules = definePlugin(() => ({
+export const repeatRules = defineFirstPartyPlugin(() => ({
   manifest: {
     id: "cutecode.repeat-rules",
     name: "Repeat rules",

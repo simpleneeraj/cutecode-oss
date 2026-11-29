@@ -19,6 +19,7 @@ export enum AnnouncementKind {
   DropCancelled = "dropCancelled",
   Duplicated = "duplicated",
   Undone = "undone",
+  SaveRefused = "saveRefused",
 }
 
 export type Announcement =
@@ -37,4 +38,5 @@ export type Announcement =
   | { kind: AnnouncementKind.Carried; start: Instant; end: Instant; allDay: boolean; isAllowed: boolean }
   | { kind: AnnouncementKind.DropCancelled; title: string }
   | { kind: AnnouncementKind.Duplicated; title: string }
-  | { kind: AnnouncementKind.Undone };
+  | { kind: AnnouncementKind.Undone }
+  | { kind: AnnouncementKind.SaveRefused; title: string };

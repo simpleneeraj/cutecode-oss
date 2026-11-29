@@ -12,7 +12,7 @@ type EventMarkerProps = {
   appearance: BlockAppearance;
   view: BlockView;
   focusProps: FocusProps;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 function EventMarker({ box, appearance, view, focusProps, onOpen }: EventMarkerProps) {
@@ -27,7 +27,7 @@ function EventMarker({ box, appearance, view, focusProps, onOpen }: EventMarkerP
       aria-label={appearance.label}
       className={styles.root()}
       data-slot="event-marker"
-      onClick={() => onOpen(occurrence)}
+      onClick={(event) => onOpen(occurrence, event.currentTarget)}
     >
       <span aria-hidden="true" className={styles.line({ class: tone.bar() })} />
       <span aria-hidden="true" className={styles.label()}>

@@ -74,7 +74,6 @@ function moveGroup(keys: GroupKeys): ShortcutGroup {
       { label: "Pick up the focused event", keys: ["Space"] },
       { label: "Move 15 minutes", keys: ["↑", "↓"] },
       { label: "Move a day", keys: keys.arrows },
-      { label: "Move a week", keys: [keys.shift, ...keys.arrows] },
       { label: "Drop", keys: [keys.enter] },
       { label: "Cancel", keys: ["Esc"] },
     ],

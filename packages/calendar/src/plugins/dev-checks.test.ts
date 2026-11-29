@@ -52,7 +52,7 @@ describe("checkPlugins", () => {
   });
 
   it("finds reserved shortcuts", () => {
-    const commands = [{ id: "c", label: "c", keys: ["mod", "k"], run: () => undefined }];
+    const commands = [{ id: "c", label: "c", keys: ["mod", "d"], run: () => undefined }];
     expect(kindsOf(make({ capabilities: [PluginCapability.Commands] }, { commands }))).toEqual([PluginIssueKind.ReservedShortcut]);
   });
 
@@ -81,7 +81,8 @@ describe("checkPlugins", () => {
     ]);
     const engine = { secondaryZoneOf: (timeZone: string) => ({ timeZone, marksOf: () => [] }), rule: { parse: () => undefined, format: () => "" } };
     const served = make({ id: "cutecode.e", capabilities: [PluginCapability.Engine] }, { engine });
-    expect(checkPlugins({ plugins: [served], calendarVersion, needs })).toEqual([]);
+    const allowlist = { "cutecode.e": [PluginCapability.Engine] };
+    expect(checkPlugins({ plugins: [served], calendarVersion, needs, allowlist })).toEqual([]);
   });
 });
 

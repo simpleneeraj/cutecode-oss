@@ -96,6 +96,11 @@ export function carriedAnnouncement(result: DragResult): Announcement {
   return { kind: AnnouncementKind.Carried, start, end, allDay, isAllowed: !isRefusal(result) };
 }
 
+export function unreachableAnnouncement(result: DragResult): Announcement {
+  const { start, end, allDay } = result.proposal;
+  return { kind: AnnouncementKind.Carried, start, end, allDay, isAllowed: false };
+}
+
 export function movedSelector(session: DragSession, timeZone: string): { date: PlainDate; prefix: string } {
   const { event } = session.occurrence;
   const date = dateOf(session.result.proposal.start, timeZone);

@@ -37,7 +37,7 @@ The view shows in the switcher with its Solar icon, under the key `plugin:<plugi
 
 ## Sources
 
-`sources` add events for the visible range. A sync `fetch` settles at once. An async one marks the Calendar `aria-busy` until it settles, while the app's events and status stay on screen; a failed source shows one toast for that range and the calendar keeps working with the app events. Each source keeps the last three ranges. When every source of a range failed, coming back to that range fetches it again and shows the toast again if it still fails; a range where only some sources failed stays cached. Events get the id `<plugin id>:<source id>:<event id>` and, with `readOnly`, cannot be edited.
+`sources` add events for the visible range. A sync `fetch` settles at once. An async one marks the Calendar `aria-busy` until it settles, while the app's events and status stay on screen; a failed source shows one toast for that range and the calendar keeps working with the app events. Each source keeps one cache entry per visited range until the calendar unmounts. When every source of a range failed, coming back to that range fetches it again and shows the toast again if it still fails; a range where only some sources failed stays cached. Events get the id `<plugin id>:<source id>:<event id>` and, with `readOnly`, cannot be edited.
 
 ## Engine
 

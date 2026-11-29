@@ -31,8 +31,18 @@ describe("plugin commands", () => {
     ]);
   });
 
-  it("knows the built-in keys", () => {
-    expect(reservedKeys).toContain(comboOf(["Mod", "K"]));
+  it("knows the built-in keys and leaves Mod+K to a quick add plugin", () => {
+    expect(reservedKeys).toContain(comboOf(["Mod", "D"]));
+    expect(reservedKeys).not.toContain(comboOf(["Mod", "K"]));
     expect(reservedKeys).not.toContain(comboOf(["mod", "shift", "w"]));
+  });
+
+  it("never lets a plugin take a built-in key", () => {
+    const taker = definePlugin(() => ({
+      manifest: { id: "acme.taker", name: "Taker", version: "1.0.0", apiVersion: 1, capabilities: [] },
+      contributes: { commands: [{ id: "new", label: "new", keys: ["n"], run: () => undefined }] },
+    }))();
+    const bound = boundCommands([{ plugin: taker, context: createTestContext(taker).context, contributes: taker.contributes, capabilities: new Set() }]);
+    expect(matchCommand({ ...keyInput, key: "n", shiftKey: false }, bound, KeyPlatform.Mac)).toBeNull();
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { InviteeKey, inviteeKeyOf, withInvitee } from "./invitees";
+import { InviteeKey, InviteeRefusal, inviteeKeyOf, inviteeRefusalOf, withInvitee } from "./invitees";
 import { quickEventLimits } from "./schema";
 
 describe("invitees", () => {
@@ -13,6 +13,14 @@ describe("invitees", () => {
   it("stops at the invitee limit", () => {
     const full = Array.from({ length: quickEventLimits.invitees }, (_, index) => `Guest ${index}`);
     expect(withInvitee(full, "Leo")).toBe(full);
+  });
+
+  it("names why an entry is refused", () => {
+    const full = Array.from({ length: quickEventLimits.invitees }, (_, index) => `Guest ${index}`);
+    expect(inviteeRefusalOf(["Maya"], " Maya ")).toBe(InviteeRefusal.Duplicate);
+    expect(inviteeRefusalOf(full, "Leo")).toBe(InviteeRefusal.Full);
+    expect(inviteeRefusalOf(["Maya"], "Leo")).toBe(InviteeRefusal.None);
+    expect(inviteeRefusalOf(full, "  ")).toBe(InviteeRefusal.None);
   });
 
   it("maps keys to what they do", () => {

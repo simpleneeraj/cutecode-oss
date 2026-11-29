@@ -30,6 +30,13 @@ const movedPreviews = {
   phone: "calendar-views",
   tablet: "calendar-views",
   "quick-event": "calendar-editor",
+  year: "plugin-heat",
+  "heat-month": "plugin-heat",
+  "quick-add": "plugin-quick-add",
+  recurring: "plugin-repeat-rules",
+  "resources-day": "plugin-resources",
+  "zone-banner": "plugin-time-zones",
+  "zone-column": "plugin-time-zones",
 };
 
 function redirectsFor(moved, base) {

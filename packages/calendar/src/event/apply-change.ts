@@ -70,6 +70,15 @@ function changeSeries(events: CalendarEvent[], series: CalendarEvent, change: Ev
   return events.map((event) => (event.id === series.id ? moved(event, shiftedTimes(series, change), change, now) : event));
 }
 
+export function changedTimesOf(events: CalendarEvent[], change: EventChange): EventTimes {
+  const target = events.find((event) => event.id === change.eventId);
+  const series = target === undefined ? undefined : seriesOf(events, target);
+  if (series === undefined || change.scope !== ChangeScope.All) {
+    return timesOf(change);
+  }
+  return shiftedTimes(series, change);
+}
+
 export function applyEventChange(events: CalendarEvent[], change: EventChange, now: Instant): CalendarEvent[] {
   const target = events.find((event) => event.id === change.eventId);
   const series = target === undefined ? undefined : seriesOf(events, target);

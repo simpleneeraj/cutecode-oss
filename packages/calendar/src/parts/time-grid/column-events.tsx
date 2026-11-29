@@ -12,7 +12,7 @@ type ColumnEventsProps = {
   column: GridColumn;
   model: GridModel;
   focusPropsFor: (key: string) => FocusProps;
-  onOpen: (occurrence: EventOccurrence) => void;
+  onOpen: (occurrence: EventOccurrence, anchor?: HTMLElement | null) => void;
 };
 
 function ColumnEvents({ column, model, focusPropsFor, onOpen }: ColumnEventsProps) {

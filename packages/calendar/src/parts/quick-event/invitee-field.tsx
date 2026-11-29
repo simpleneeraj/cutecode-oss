@@ -5,12 +5,13 @@ import { Input } from "@cutecode/ui/components/input";
 import { CloseIcon } from "@solar-icons/react/linear/close";
 import { useState, type KeyboardEvent } from "react";
 
-import { InviteeKey, inviteeKeyOf, withInvitee } from "./invitees";
+import { InviteeKey, InviteeRefusal, inviteeKeyOf, inviteeRefusalOf, withInvitee } from "./invitees";
 import { inviteeStyles } from "./style";
 
 type InviteeFieldProps = {
   invitees: string[];
   onInviteesChange: (invitees: string[]) => void;
+  onRefusalChange: (refusal: InviteeRefusal) => void;
 };
 
 type InviteeChipProps = {
@@ -43,15 +44,25 @@ function InviteeChip({ name, onRemove }: InviteeChipProps) {
   );
 }
 
-function InviteeField({ invitees, onInviteesChange }: InviteeFieldProps) {
+function useInviteeEntry({ invitees, onInviteesChange, onRefusalChange }: InviteeFieldProps) {
   const [entry, setEntry] = useState("");
 
+  const changeEntry = (value: string) => {
+    setEntry(value);
+    onRefusalChange(InviteeRefusal.None);
+  };
+
   const addEntry = () => {
+    const isEmpty = entry.trim() === "";
+    if (isEmpty) {
+      return;
+    }
+    onRefusalChange(inviteeRefusalOf(invitees, entry));
     onInviteesChange(withInvitee(invitees, entry));
     setEntry("");
   };
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const action = inviteeKeyOf(event.key, entry);
     if (action === InviteeKey.Add) {
       event.preventDefault();
@@ -61,6 +72,13 @@ function InviteeField({ invitees, onInviteesChange }: InviteeFieldProps) {
       onInviteesChange(invitees.slice(0, -1));
     }
   };
+
+  return { entry, changeEntry, addEntry, onKeyDown };
+}
+
+function InviteeField(field: InviteeFieldProps) {
+  const { invitees, onInviteesChange } = field;
+  const { entry, changeEntry, addEntry, onKeyDown } = useInviteeEntry(field);
 
   return (
     <div className={styles.root()}>
@@ -76,8 +94,8 @@ function InviteeField({ invitees, onInviteesChange }: InviteeFieldProps) {
         className={styles.entry()}
         nativeInput
         onBlur={addEntry}
-        onChange={(event) => setEntry(event.target.value)}
-        onKeyDown={handleKeyDown}
+        onChange={(event) => changeEntry(event.target.value)}
+        onKeyDown={onKeyDown}
         placeholder={inviteeCopy.placeholder}
         size="sm"
         unstyled
