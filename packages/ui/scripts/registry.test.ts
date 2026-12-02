@@ -17,7 +17,7 @@ import {
 
 const peerPackages = new Set(["react", "react-dom"]);
 
-const publishedFolders = ["src/components", "src/tactile"];
+const publishedFolders = ["src/components", "src/tactile", "src/blocks"];
 
 const maximumDescriptionWords = 15;
 

@@ -1,0 +1,118 @@
+---
+title: Loader
+seoTitle: React Loader Component With 12 Animations
+description: A React loader with twelve animations, from a ring to a typing indicator, that hold still under Reduce Motion. See usage, sizes, examples and props.
+---
+
+Loader is a small animation that tells the user work is in progress. Use it when you can't show how far along the work is, such as a search, a page load or someone typing.
+
+For a button that waits on a request, use `loading` on [Button](/docs/components/button). For progress you can measure, use [Progress](/docs/components/progress).
+
+<ComponentDemo name="loader/preview" />
+
+## Installation
+
+<ComponentInstall item="loader" from="@cutecode/ui/components/loader" names={["Loader", "LoaderFigure", "LoaderVariant", "LoaderSize"]} />
+
+## Usage
+
+<ComponentSource name="loader/usage" />
+
+The default is the ring at the default size, with the label “Loading…” for screen readers. Pick another look with `variant` and another size with `size`.
+
+## Examples
+
+### Sizes
+
+`LoaderSize.Small`, `LoaderSize.Default` and `LoaderSize.Large` scale the whole animation.
+
+<ComponentDemo name="loader/sizes" />
+
+### Page load
+
+The floating mark shows your logo above a sweep while the app opens. Pass the logo as children.
+
+<ComponentDemo name="loader/page-load" />
+
+### Search
+
+A small ring sits at the end of a search field while results load.
+
+<ComponentDemo name="loader/search" />
+
+### Typing
+
+The typing dots sit in a bubble while someone writes. [Chat](/docs/components/chat) uses them for its typing indicator.
+
+<ComponentDemo name="loader/typing" />
+
+### Upload
+
+The sweep fills the width of its container, so it works under a file name.
+
+<ComponentDemo name="loader/upload" />
+
+### Generating
+
+The aurora and the gradient sweep suit longer work, such as writing a summary or rendering a preview.
+
+<ComponentDemo name="loader/generating" />
+
+### Rows
+
+The shimmer stands in for a row of content, next to a plain [Skeleton](/docs/components/skeleton).
+
+<ComponentDemo name="loader/rows" />
+
+## API reference
+
+### Loader
+
+A `span` with `role="status"`, a visually hidden label and the animation.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `LoaderVariant` | `LoaderVariant.Ring` | One of `Ring`, `GradientRing`, `Aurora`, `Dots`, `Bars`, `Pulse`, `Typing`, `Orbit`, `Sweep`, `GradientSweep`, `FloatingMark` and `Shimmer`. |
+| `size` | `LoaderSize` | `LoaderSize.Default` | `Small`, `Default` or `Large`. |
+| `label` | `string` | `"Loading…"` | Read by screen readers. Say what is happening, ending with “…”. |
+| `children` | `ReactNode` | | The mark inside `FloatingMark`. Other variants ignore it. |
+| `className` | `string` | | Merged after the base classes. |
+
+`Sweep`, `GradientSweep` and `Shimmer` fill the width of their container. The others keep their own size.
+
+### LoaderFigure
+
+The animation alone, hidden from screen readers. It takes `variant`, `size`, `children` and `className`. Use it when visible text next to it already says what is happening, and put `role="status"` on the element that holds both.
+
+## Accessibility
+
+### Keyboard
+
+Loader takes no focus and adds no keys.
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves past the loader to the next control. |
+
+### Screen reader
+
+`Loader` is a status region, so its label is read when it appears. Keep one loader per task, so the user doesn't hear the same message twice.
+
+### Reduce Motion and Reduce Transparency
+
+Under Reduce Motion every variant stops and shows a still frame: the dots and bars rest at a fixed level, and the ring, orbit and sweep stay in place. The figure gets `data-still` so you can style that state. Loader has no glass, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Loader is not built on a Base UI primitive. It animates with the `motion` library.
+
+## Related
+
+- [Progress](/docs/components/progress) for work with a known amount left.
+- [Skeleton](/docs/components/skeleton) for the shape of content that is loading.
+- [Spinner](/docs/components/spinner) for the icon spinner inside buttons and toasts.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

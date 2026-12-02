@@ -1,0 +1,153 @@
+---
+title: Chat
+seoTitle: React Chat Components for Messaging UIs
+description: React chat parts for a conversation log, bubbles, reactions, replies, typing and delivery states. See usage, real screens and props for messaging apps.
+---
+
+Chat is a set of parts for a conversation: a scrolling log, messages, reactions, replies and status. Use it for direct messages, team channels and support threads.
+
+Pair it with [Composer](/docs/components/composer) for the message box.
+
+<ComponentDemo name="chat/preview" />
+
+## Installation
+
+<ComponentInstall item="chat" from="@cutecode/ui/components/chat" names={["ChatConversation", "useChatScroll", "ChatMessage", "ChatSide", "ChatTypingIndicator", "ChatDeliveryIndicator", "ChatDeliveryStatus"]} />
+
+The `chat-demo` registry item adds the full direct message screen from the examples below.
+
+## Usage
+
+<ComponentSource name="chat/usage" />
+
+`useChatScroll` keeps the log at the newest message while the user is at the bottom. Once they scroll up, it stops following and `ChatConversation` shows a button to jump back.
+
+## Examples
+
+### Direct message
+
+A full screen with a header, a date, reactions, read receipts, a typing indicator and a composer with mentions.
+
+<ComponentDemo name="chat/direct-message" />
+
+### Team chat drawer
+
+A channel in a [Drawer](/docs/components/drawer), with an avatar group in the header and @mentions in the text.
+
+<ComponentDemo name="chat/team-drawer" />
+
+### Support side panel
+
+A support thread in a [Sheet](/docs/components/sheet), with delivery ticks and the agent typing.
+
+<ComponentDemo name="chat/support-panel" />
+
+### Message states
+
+Every delivery status, an unread divider, a date pill, a long message that folds and the typing indicator.
+
+<ComponentDemo name="chat/delivery" />
+
+### Empty, loading and offline
+
+The empty state, the loading rows and a status bar for when the connection drops.
+
+<ComponentDemo name="chat/states" />
+
+## API reference
+
+### ChatConversation and useChatScroll
+
+`useChatScroll()` returns the scroll state. Pass it to `ChatConversation`, a scrolling `div` with `role="log"`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `scroll` | `ChatScroll` | | Required. The value from `useChatScroll()`. |
+| `label` | `string` | | Required. The log's accessible name, such as “Messages with Maya”. |
+| `jumpLabel` | `string` | | Required. The text of the jump to latest button. |
+
+Give its parent a height. It fills the space and scrolls inside it.
+
+### ChatMessage
+
+One message with an optional author, avatar and footer. A string child becomes `ChatMessageText`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `side` | `ChatSide` | `ChatSide.Incoming` | `Incoming` sits at the start, `Outgoing` at the end. |
+| `author` | `ReactNode` | | Shown above incoming messages. Leave it out for the next message from the same person. |
+| `avatar` | `ReactNode` | | Shown beside incoming messages. The space stays when you leave it out, so grouped messages line up. |
+| `footer` | `ReactNode` | | A row under the bubble for the time, delivery status or reactions. |
+
+### Message layout parts
+
+Build a custom message from `ChatMessageLayout` (an `article` with `side`), `ChatMessageAvatar`, `ChatMessageContent`, `ChatMessageHeader`, `ChatMessageFooter` and a bubble. `ChatMessageLayout` takes `render` to swap the element.
+
+### ChatBubble and ChatMessageBubble
+
+`ChatBubble` is the rounded surface, colored by `side`. `ChatMessageBubble` adds a small pop when `isNew` is true. `ChatBubbleReactions` is a wrapping row for reaction chips.
+
+### ChatMessageText and ChatCollapsibleMessage
+
+`ChatMessageText` keeps line breaks and sets names listed in `mentions` in medium weight. `ChatCollapsibleMessage` shows the first `maxPreviewLength` characters (500 by default) with a **Show more** button. `showMoreLabel` and `showLessLabel` change the button text.
+
+### ChatMessageActionToolbar and ChatMessageAction
+
+A toolbar that appears when the user hovers the message or moves focus into it, and stays visible on touch screens. `ChatMessageAction` is an icon button with a tooltip, labeled by `label`. Put a `ChatReactionPicker` in the same toolbar.
+
+### Reactions
+
+`ChatReactionPicker` opens a row of emoji. It takes `options` (`{ emoji, label }[]`), `selected`, `label` and `onSelect`. `ChatReactionChip` is a toggle with the emoji and a count. It takes `emoji`, `count`, `pressed`, `label` and `onPressedChange`.
+
+### Replies
+
+`ChatReplyReference` is a button above a reply that names the original author and quotes it. `ChatReplyPreview` sits above the composer while the user writes a reply. It takes `author`, `preview` and `onCancel`, plus `label` and `cancelLabel`.
+
+### Status parts
+
+| Part | Notes |
+|---|---|
+| `ChatTypingIndicator` | Typing dots and a `label`. `visible` slides it in and out. |
+| `ChatDeliveryIndicator` | An icon for `ChatDeliveryStatus` `Sending`, `Sent`, `Delivered`, `Read` or `Failed`, named by `label`. |
+| `ChatDatePill` | A glass pill that sticks to the top of the log. |
+| `ChatUnreadDivider` | A line with text, such as “2 new messages”. |
+| `ChatJumpToLatestButton` | The button `ChatConversation` shows when the user has scrolled up. |
+| `ChatEmptyState` | `title`, `description`, `icon` and optional actions as children. |
+| `ChatLoadingState` | Placeholder rows with a `label` for screen readers. |
+| `ChatStatusBar` | A bar with `title`, `description` and an optional `action`, such as when the user is offline. |
+
+### Members
+
+`ChatMemberList` lists `members`, each with `id`, `name` and optional `avatar`, `badges`, `action` and `isDimmed`. `ChatMemberSection` adds a heading and hides itself when the list is empty. `ChatMessageInfo` shows a message with its metadata and member groups, such as who read it.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next control inside the messages, such as a reaction or an action toolbar. |
+| <Kbd>Left</Kbd> and <Kbd>Right</Kbd> | Move between the `ChatMessageAction` buttons of a toolbar. |
+
+### Screen reader
+
+`ChatConversation` is a `log`, so new messages are read as they arrive. The typing indicator, loading rows, empty state and status bar are `status` regions. `ChatDeliveryIndicator` is an image named by its `label`.
+
+### Reduce Motion and Reduce Transparency
+
+Under Reduce Motion the typing dots stand still, bubbles and reactions don't pop, the jump button and typing indicator appear without sliding, and the jump scrolls without smoothing. The date pill uses glass, which follows Reduce Transparency.
+
+### Base UI
+
+`ChatConversation` is built on the Base UI `ScrollArea`, the action toolbar on `Toolbar`, and the reaction parts on `Popover` and `Toggle`. `ChatCollapsibleMessage` uses [Collapsible](/docs/components/collapsible).
+
+## Related
+
+- [Composer](/docs/components/composer) for writing messages.
+- [Avatar](/docs/components/avatar) for people and groups.
+- [Loader](/docs/components/loader) for the typing dots on their own.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

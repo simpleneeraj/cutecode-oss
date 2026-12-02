@@ -346,6 +346,27 @@ import { SidebarPreview } from "./demos/sidebar/preview";
 import { SidebarUsage } from "./demos/sidebar/usage";
 import { SidebarIcon } from "./demos/sidebar/icon";
 import { SidebarSubmenu } from "./demos/sidebar/submenu";
+import { AvatarGroupDemo } from "./demos/avatar/group";
+import { LoaderPreview } from "./demos/loader/preview";
+import { LoaderUsage } from "./demos/loader/usage";
+import { LoaderSizes } from "./demos/loader/sizes";
+import { LoaderPageLoad } from "./demos/loader/page-load";
+import { LoaderSearch } from "./demos/loader/search";
+import { LoaderTyping } from "./demos/loader/typing";
+import { LoaderUpload } from "./demos/loader/upload";
+import { LoaderGenerating } from "./demos/loader/generating";
+import { LoaderRows } from "./demos/loader/rows";
+import { ChatPreview } from "./demos/chat/preview";
+import { ChatUsage } from "./demos/chat/usage";
+import { ChatTeamDrawer } from "./demos/chat/team-drawer";
+import { ChatSupportPanel } from "./demos/chat/support-panel";
+import { ChatDirectMessage } from "./demos/chat/direct-message";
+import { ChatStates } from "./demos/chat/states";
+import { ChatDelivery } from "./demos/chat/delivery";
+import { ComposerPreview } from "./demos/composer/preview";
+import { ComposerUsage } from "./demos/composer/usage";
+import { ComposerWithActions } from "./demos/composer/actions";
+import { ComposerDisabled } from "./demos/composer/disabled";
 
 export enum DemoName {
   GroupPreview = "group/preview",
@@ -694,6 +715,27 @@ export enum DemoName {
   SidebarUsage = "sidebar/usage",
   SidebarIcon = "sidebar/icon",
   SidebarSubmenu = "sidebar/submenu",
+  AvatarGroup = "avatar/group",
+  LoaderPreview = "loader/preview",
+  LoaderUsage = "loader/usage",
+  LoaderSizes = "loader/sizes",
+  LoaderPageLoad = "loader/page-load",
+  LoaderSearch = "loader/search",
+  LoaderTyping = "loader/typing",
+  LoaderUpload = "loader/upload",
+  LoaderGenerating = "loader/generating",
+  LoaderRows = "loader/rows",
+  ChatPreview = "chat/preview",
+  ChatUsage = "chat/usage",
+  ChatTeamDrawer = "chat/team-drawer",
+  ChatSupportPanel = "chat/support-panel",
+  ChatDirectMessage = "chat/direct-message",
+  ChatStates = "chat/states",
+  ChatDelivery = "chat/delivery",
+  ComposerPreview = "composer/preview",
+  ComposerUsage = "composer/usage",
+  ComposerActions = "composer/actions",
+  ComposerDisabled = "composer/disabled",
 }
 
 export const demos: Record<DemoName, ComponentType> = {
@@ -1043,4 +1085,25 @@ export const demos: Record<DemoName, ComponentType> = {
   [DemoName.SidebarUsage]: SidebarUsage,
   [DemoName.SidebarIcon]: SidebarIcon,
   [DemoName.SidebarSubmenu]: SidebarSubmenu,
+  [DemoName.AvatarGroup]: AvatarGroupDemo,
+  [DemoName.LoaderPreview]: LoaderPreview,
+  [DemoName.LoaderUsage]: LoaderUsage,
+  [DemoName.LoaderSizes]: LoaderSizes,
+  [DemoName.LoaderPageLoad]: LoaderPageLoad,
+  [DemoName.LoaderSearch]: LoaderSearch,
+  [DemoName.LoaderTyping]: LoaderTyping,
+  [DemoName.LoaderUpload]: LoaderUpload,
+  [DemoName.LoaderGenerating]: LoaderGenerating,
+  [DemoName.LoaderRows]: LoaderRows,
+  [DemoName.ChatPreview]: ChatPreview,
+  [DemoName.ChatUsage]: ChatUsage,
+  [DemoName.ChatTeamDrawer]: ChatTeamDrawer,
+  [DemoName.ChatSupportPanel]: ChatSupportPanel,
+  [DemoName.ChatDirectMessage]: ChatDirectMessage,
+  [DemoName.ChatStates]: ChatStates,
+  [DemoName.ChatDelivery]: ChatDelivery,
+  [DemoName.ComposerPreview]: ComposerPreview,
+  [DemoName.ComposerUsage]: ComposerUsage,
+  [DemoName.ComposerActions]: ComposerWithActions,
+  [DemoName.ComposerDisabled]: ComposerDisabled,
 };

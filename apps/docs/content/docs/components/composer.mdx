@@ -1,0 +1,116 @@
+---
+title: Composer
+seoTitle: React Chat Composer With Mentions
+description: A React message composer that grows as you type, sends on Enter and suggests people after @. See usage, keys, examples and props for chat apps.
+---
+
+Composer is a message box with a send button. Use it at the bottom of a chat, a comment thread or a support reply.
+
+It grows with the text, sends on <Kbd>Enter</Kbd> and adds a new line on <KbdGroup><Kbd>Shift</Kbd><Kbd>Enter</Kbd></KbdGroup>. For a plain form field, use [Textarea](/docs/components/textarea).
+
+<ComponentDemo name="composer/preview" />
+
+## Installation
+
+<ComponentInstall item="composer" from="@cutecode/ui/components/composer" names={["Composer", "ComposerInput", "ComposerPopup", "ComposerList", "ComposerItem", "ComposerActions", "ComposerSubmit"]} />
+
+## Usage
+
+<ComponentSource name="composer/usage" />
+
+`onSubmit` gets the trimmed text, and the box clears after it. The send button stays disabled while the box is empty.
+
+## Examples
+
+### Mentions
+
+Pass `mentions` with a trigger and a list of people. Typing the trigger opens the list above the box, filtered by what follows it. Picking a person inserts their name.
+
+<ComponentDemo name="composer/preview" />
+
+### Extra actions
+
+Put more buttons in `ComposerActions` next to `ComposerSubmit`, such as one to attach a file.
+
+<ComponentDemo name="composer/actions" />
+
+### Disabled
+
+`disabled` turns off the text box and the send button, for example in an archived channel.
+
+<ComponentDemo name="composer/disabled" />
+
+## API reference
+
+### Composer
+
+A `form` that holds the text. Pressing <Kbd>Enter</Kbd> or the send button submits it.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `onSubmit` | `(text: string) => void` | | Required. Called with the trimmed text. |
+| `defaultValue` | `string` | `""` | The text the box starts with. |
+| `mentions` | `{ trigger: string; items: ComposerItemValue[] }` | | Turns on suggestions after `trigger`, such as `"@"`. |
+| `disabled` | `boolean` | `false` | Turns off typing and sending. |
+
+It also takes `className` and the native attributes of a `form`.
+
+### ComposerInput
+
+A `textarea` that grows with the text up to a set height, then scrolls. It takes the native attributes of a `textarea` except `value` and `defaultValue`. Give it an `aria-label`, because it has no visible label.
+
+### ComposerPopup
+
+The suggestion list's popup. It opens above the composer while there are matches and closes on <Kbd>Esc</Kbd> or a press outside. It takes `className` and `portalProps`.
+
+### ComposerList
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `(item: ComposerItemValue) => ReactNode` | | Called for each matching item. |
+| `label` | `string` | `"Suggestions"` | The list's accessible name. |
+
+### ComposerItem
+
+One suggestion. `value` is a `ComposerItemValue`, `{ id: string; label: string }`. It shows the label unless you pass children.
+
+### ComposerActions and ComposerSubmit
+
+`ComposerActions` is a row under the text box. `ComposerSubmit` is an icon button labeled “Send” that sits at its end. It takes the props of [Button](/docs/components/button) except `type`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Enter</Kbd> | Sends the message, or picks the highlighted suggestion while the list is open. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Enter</Kbd></KbdGroup> | Adds a new line. |
+| <Kbd>Up</Kbd> and <Kbd>Down</Kbd> | Move through the suggestions. |
+| <Kbd>Tab</Kbd> | Picks the highlighted suggestion while the list is open. |
+| <Kbd>Esc</Kbd> | Closes the suggestions. |
+
+Keys typed while an input method is composing, such as for Japanese, never send.
+
+### Screen reader
+
+While suggestions show, the text box points at the list with `aria-controls` and at the highlighted item with `aria-activedescendant`, so focus stays in the text box. The list is a `listbox` and each item an `option`.
+
+### Reduce Motion and Reduce Transparency
+
+The popup's fade and scale turn off under Reduce Motion. The popup uses glass, which follows Reduce Transparency like other popups.
+
+### Base UI
+
+`ComposerPopup` is built on the Base UI `Popover` primitive. `ComposerSubmit` is our [Button](/docs/components/button).
+
+## Related
+
+- [Chat](/docs/components/chat) for the messages above the composer.
+- [Textarea](/docs/components/textarea) for a multi-line form field.
+- [Combobox](/docs/components/combobox) for picking from a list in a form.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

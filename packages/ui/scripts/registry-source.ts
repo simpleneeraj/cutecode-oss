@@ -14,6 +14,7 @@ const sourceExtensions = [".tsx", ".ts", "/index.tsx", "/index.ts"];
 const publishedFolders = [
   { source: "src/components/", published: "components/ui/" },
   { source: "src/tactile/", published: "components/tactile/" },
+  { source: "src/blocks/", published: "components/" },
   { source: "src/lib/cn.ts", published: "lib/utils.ts" },
   { source: "src/lib/", published: "lib/" },
   { source: "src/tokens/motion.ts", published: "lib/motion-tokens.ts" },

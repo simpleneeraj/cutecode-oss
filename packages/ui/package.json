@@ -19,6 +19,7 @@
   "exports": {
     "./globals.css": "./src/styles/globals.css",
     "./components/*": "./src/components/*.tsx",
+    "./blocks/*": "./src/blocks/*.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./provider": "./src/provider/index.ts",
     "./provider/use-style-settings": "./src/provider/use-style-settings.ts",

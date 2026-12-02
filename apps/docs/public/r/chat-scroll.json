@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-scroll",
+  "description": "A hook that keeps a chat log pinned to the newest message.",
+  "files": [
+    {
+      "path": "lib/chat-scroll.ts",
+      "content": "\"use client\";\n\nimport { type RefObject, type UIEvent, useCallback, useRef, useState } from \"react\";\n\nconst followDistance = 64;\n\nfunction readDistanceFromEnd(viewport: HTMLElement) {\n  return viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;\n}\n\nfunction readScrollBehavior(): ScrollBehavior {\n  const isReducedMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n  return isReducedMotion ? \"auto\" : \"smooth\";\n}\n\nfunction followViewportEnd(viewport: HTMLDivElement, isAtEnd: RefObject<boolean>) {\n  viewport.scrollTop = viewport.scrollHeight;\n  const followEnd = () => {\n    if (isAtEnd.current) {\n      viewport.scrollTop = viewport.scrollHeight;\n    }\n  };\n  const observer = new ResizeObserver(followEnd);\n  observer.observe(viewport);\n  const content = viewport.firstElementChild;\n  if (content) {\n    observer.observe(content);\n  }\n  return () => observer.disconnect();\n}\n\nexport function useChatScroll() {\n  const viewportElement = useRef<HTMLDivElement | null>(null);\n  const isAtEnd = useRef(true);\n  const isJumping = useRef(false);\n  const [isJumpVisible, setJumpVisible] = useState(false);\n\n  const attachViewport = useCallback((viewport: HTMLDivElement | null) => {\n    viewportElement.current = viewport;\n    if (!viewport) {\n      return;\n    }\n    return followViewportEnd(viewport, isAtEnd);\n  }, []);\n\n  function onScroll(event: UIEvent<HTMLDivElement>) {\n    const isNearEnd = readDistanceFromEnd(event.currentTarget) < followDistance;\n    isJumping.current = isJumping.current && !isNearEnd;\n    if (isJumping.current) {\n      return;\n    }\n    isAtEnd.current = isNearEnd;\n    setJumpVisible(!isNearEnd);\n  }\n\n  function scrollToLatest() {\n    const viewport = viewportElement.current;\n    isAtEnd.current = true;\n    isJumping.current = true;\n    viewport?.scrollTo({ top: viewport.scrollHeight, behavior: readScrollBehavior() });\n  }\n\n  return { attachViewport, isJumpVisible, onScroll, scrollToLatest };\n}\n\nexport type ChatScroll = ReturnType<typeof useChatScroll>;\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

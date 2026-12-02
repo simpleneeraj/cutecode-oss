@@ -259,6 +259,53 @@
       "type": "registry:lib"
     },
     {
+      "name": "chat-scroll",
+      "description": "A hook that keeps a chat log pinned to the newest message.",
+      "files": [
+        {
+          "path": "lib/chat-scroll.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
+      "name": "chat-preview",
+      "description": "Splits a long chat message into a preview and the rest.",
+      "files": [
+        {
+          "path": "lib/chat-preview.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
+      "name": "composer-query",
+      "description": "Finds the mention query at the caret and maps composer keys to actions.",
+      "files": [
+        {
+          "path": "lib/composer-query.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
+      "name": "composer-editor",
+      "description": "The state, keys and mention picking behind Composer.",
+      "registryDependencies": [
+        "@cutecode/composer-query"
+      ],
+      "files": [
+        {
+          "path": "lib/composer-editor.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
       "name": "motion-tokens",
       "description": "Shared spring and fade transitions for motion.",
       "dependencies": [
@@ -413,7 +460,7 @@
     },
     {
       "name": "avatar",
-      "description": "A user image with a fallback for initials.",
+      "description": "A user image with a fallback for initials, and an overlapping group.",
       "dependencies": [
         "@base-ui/react"
       ],
@@ -522,6 +569,37 @@
       "type": "registry:ui"
     },
     {
+      "name": "chat",
+      "description": "Messages, bubbles, reactions, replies and delivery states for a chat.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/button",
+        "@cutecode/chat-preview",
+        "@cutecode/chat-scroll",
+        "@cutecode/collapsible",
+        "@cutecode/empty",
+        "@cutecode/loader",
+        "@cutecode/popover",
+        "@cutecode/scroll-area",
+        "@cutecode/skeleton",
+        "@cutecode/toggle",
+        "@cutecode/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/ui/chat.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "checkbox",
       "description": "A box the user ticks to turn an option on or off.",
       "dependencies": [
@@ -619,6 +697,29 @@
       "files": [
         {
           "path": "components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "composer",
+      "description": "A message box that grows, sends on Enter and suggests mentions.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/button",
+        "@cutecode/composer-editor",
+        "@cutecode/popup-classes",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/composer.tsx",
           "type": "registry:ui"
         }
       ],
@@ -869,6 +970,25 @@
       "files": [
         {
           "path": "components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "loader",
+      "description": "Twelve loading animations that hold still under Reduce Motion.",
+      "dependencies": [
+        "@solar-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/loader.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1402,6 +1522,24 @@
         }
       ],
       "type": "registry:ui"
+    },
+    {
+      "name": "chat-demo",
+      "description": "A direct message screen with Chat and Composer.",
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/avatar",
+        "@cutecode/chat",
+        "@cutecode/chat-scroll",
+        "@cutecode/composer"
+      ],
+      "files": [
+        {
+          "path": "components/chat-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
     },
     {
       "name": "tone",

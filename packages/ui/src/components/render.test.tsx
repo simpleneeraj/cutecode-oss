@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "./accordion";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "./alert";
 import { Autocomplete, AutocompleteInput } from "./autocomplete";
-import { Avatar, AvatarFallback } from "./avatar";
+import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount } from "./avatar";
 import { Badge } from "./badge";
 import {
   Breadcrumb,
@@ -29,11 +29,21 @@ import {
   CardPanel,
   CardTitle,
 } from "./card";
+import {
+  ChatConversation,
+  ChatDeliveryIndicator,
+  ChatDeliveryStatus,
+  ChatMessage,
+  ChatSide,
+  ChatTypingIndicator,
+  useChatScroll,
+} from "./chat";
 import { Checkbox } from "./checkbox";
 import { CheckboxGroup } from "./checkbox-group";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "./collapsible";
 import { Combobox, ComboboxInput } from "./combobox";
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList, CommandPanel } from "./command";
+import { Composer, ComposerActions, ComposerInput, ComposerSubmit } from "./composer";
 import { ContextMenu, ContextMenuTrigger } from "./context-menu";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "./empty";
 import { Field, FieldDescription, FieldLabel } from "./field";
@@ -759,5 +769,92 @@ describe("Command", () => {
     const markup = renderCommand("zzz");
     expect(markup).toContain("No commands found.");
     expect(markup).not.toContain('data-slot="command-item"');
+  });
+});
+
+describe("AvatarGroup", () => {
+  it("overlaps avatars and ends with a count", () => {
+    const markup = renderToStaticMarkup(
+      <AvatarGroup>
+        <Avatar>
+          <AvatarFallback>MC</AvatarFallback>
+        </Avatar>
+        <AvatarGroupCount>+3</AvatarGroupCount>
+      </AvatarGroup>,
+    );
+    expect(slotsIn(markup)).toEqual(expect.arrayContaining(["avatar-group", "avatar", "avatar-group-count"]));
+  });
+});
+
+function ChatPreview() {
+  const scroll = useChatScroll();
+  return (
+    <ChatConversation jumpLabel="Latest" label="Messages with Maya" scroll={scroll}>
+      <ChatMessage author="Maya" side={ChatSide.Incoming}>
+        Morning!
+      </ChatMessage>
+      <ChatMessage footer={<ChatDeliveryIndicator label="Read" status={ChatDeliveryStatus.Read} />} side={ChatSide.Outgoing}>
+        Hi
+      </ChatMessage>
+      <ChatTypingIndicator label="Maya is typing…" />
+    </ChatConversation>
+  );
+}
+
+describe("Chat", () => {
+  it("renders a log of messages with their parts", () => {
+    const markup = renderToStaticMarkup(<ChatPreview />);
+    expect(markup).toContain('role="log"');
+    expect(slotsIn(markup)).toEqual(
+      expect.arrayContaining([
+        "chat-conversation",
+        "chat-message",
+        "chat-message-avatar",
+        "chat-message-header",
+        "chat-message-bubble",
+        "chat-message-text",
+        "chat-message-footer",
+        "chat-delivery-indicator",
+        "chat-typing-indicator",
+        "loader-figure",
+      ]),
+    );
+  });
+
+  it("shows the author only on incoming messages", () => {
+    const markup = renderToStaticMarkup(
+      <ChatMessage author="Me" side={ChatSide.Outgoing}>
+        Hi
+      </ChatMessage>,
+    );
+    expect(markup).not.toContain("chat-message-header");
+    expect(markup).toContain('data-side="outgoing"');
+  });
+});
+
+function renderComposer(defaultValue?: string) {
+  return renderToStaticMarkup(
+    <Composer defaultValue={defaultValue} onSubmit={() => undefined}>
+      <ComposerInput aria-label="Message Maya" />
+      <ComposerActions>
+        <ComposerSubmit />
+      </ComposerActions>
+    </Composer>,
+  );
+}
+
+describe("Composer", () => {
+  it("renders a form with a textarea and a send button", () => {
+    const markup = renderComposer();
+    expect(slotsIn(markup)).toEqual(
+      expect.arrayContaining(["composer", "composer-input", "composer-actions", "composer-submit"]),
+    );
+    expect(markup).toContain('type="submit"');
+    expect(markup).toContain('aria-label="Send"');
+  });
+
+  it("disables send until there is text", () => {
+    expect(renderComposer()).toMatch(/data-slot="composer-submit"[^>]*disabled|disabled=""[^>]*data-slot="composer-submit"/);
+    expect(renderComposer("Lunch?")).not.toMatch(/disabled=""/);
   });
 });

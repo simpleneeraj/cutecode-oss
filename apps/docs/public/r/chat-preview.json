@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-preview",
+  "description": "Splits a long chat message into a preview and the rest.",
+  "files": [
+    {
+      "path": "lib/chat-preview.ts",
+      "content": "const defaultPreviewLength = 500;\n\nfunction findSplitIndex(text: string, limit: number) {\n  const paragraphBreak = text.lastIndexOf(\"\\n\\n\", limit);\n  if (paragraphBreak > limit / 2) {\n    return paragraphBreak;\n  }\n  const lastSpace = text.slice(0, limit + 1).search(/\\s\\S*$/u);\n  return lastSpace > 0 ? lastSpace : limit;\n}\n\nfunction snapToGrapheme(text: string, index: number) {\n  const segments = new Intl.Segmenter(undefined, { granularity: \"grapheme\" }).segment(text);\n  for (const { index: start, segment } of segments) {\n    const crossesIndex = start + segment.length > index;\n    if (crossesIndex) {\n      return start || segment.length;\n    }\n  }\n  return index;\n}\n\nexport function splitChatMessagePreview(text: string, maxPreviewLength = defaultPreviewLength) {\n  const limit = Math.max(1, Math.floor(maxPreviewLength));\n  if (text.length <= limit) {\n    return { preview: text, remainder: null };\n  }\n  const splitIndex = snapToGrapheme(text, findSplitIndex(text, limit));\n  return {\n    preview: text.slice(0, splitIndex).trimEnd(),\n    remainder: text.slice(splitIndex).trimStart() || null,\n  };\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

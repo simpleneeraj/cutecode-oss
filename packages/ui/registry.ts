@@ -90,6 +90,31 @@ const baseItems: RegistryItem[] = [
     files: [{ path: "src/lib/sidebar-cookie.ts", type: "registry:lib" }],
   },
   {
+    name: "chat-scroll",
+    type: "registry:lib",
+    description: "A hook that keeps a chat log pinned to the newest message.",
+    files: [{ path: "src/lib/chat-scroll.ts", type: "registry:lib" }],
+  },
+  {
+    name: "chat-preview",
+    type: "registry:lib",
+    description: "Splits a long chat message into a preview and the rest.",
+    files: [{ path: "src/lib/chat-preview.ts", type: "registry:lib" }],
+  },
+  {
+    name: "composer-query",
+    type: "registry:lib",
+    description: "Finds the mention query at the caret and maps composer keys to actions.",
+    files: [{ path: "src/lib/composer-query.ts", type: "registry:lib" }],
+  },
+  {
+    name: "composer-editor",
+    type: "registry:lib",
+    description: "The state, keys and mention picking behind Composer.",
+    registryDependencies: toRegistryNames(["composer-query"]),
+    files: [{ path: "src/lib/composer-editor.ts", type: "registry:lib" }],
+  },
+  {
     name: "motion-tokens",
     type: "registry:lib",
     description: "Shared spring and fade transitions for motion.",
@@ -152,7 +177,11 @@ const componentItems: RegistryItem[] = [
     dependencies: [baseUi, solarIcons],
     registryDependencies: ["input", "input-group", "popup-classes", "scroll-area"],
   }),
-  component({ name: "avatar", description: "A user image with a fallback for initials.", dependencies: [baseUi] }),
+  component({
+    name: "avatar",
+    description: "A user image with a fallback for initials, and an overlapping group.",
+    dependencies: [baseUi],
+  }),
   component({
     name: "badge",
     description: "A small label for status, counts or tags.",
@@ -183,6 +212,24 @@ const componentItems: RegistryItem[] = [
     registryDependencies: ["frame-classes"],
   }),
   component({
+    name: "chat",
+    description: "Messages, bubbles, reactions, replies and delivery states for a chat.",
+    dependencies: [baseUi, solarIcons, motion],
+    registryDependencies: [
+      "button",
+      "chat-preview",
+      "chat-scroll",
+      "collapsible",
+      "empty",
+      "loader",
+      "popover",
+      "scroll-area",
+      "skeleton",
+      "toggle",
+      "tooltip",
+    ],
+  }),
+  component({
     name: "checkbox",
     description: "A box the user ticks to turn an option on or off.",
     dependencies: [baseUi, solarIcons],
@@ -210,6 +257,12 @@ const componentItems: RegistryItem[] = [
     description: "A searchable list of commands, inline or in a dialog.",
     dependencies: [solarIcons, baseUi],
     registryDependencies: ["autocomplete", "dialog", "kbd"],
+  }),
+  component({
+    name: "composer",
+    description: "A message box that grows, sends on Enter and suggests mentions.",
+    dependencies: [baseUi, solarIcons],
+    registryDependencies: ["button", "composer-editor", "popup-classes", "state-classes"],
   }),
   component({
     name: "context-menu",
@@ -271,6 +324,11 @@ const componentItems: RegistryItem[] = [
   }),
   component({ name: "kbd", description: "Shows a keyboard key or shortcut." }),
   component({ name: "label", description: "A text label for a form control.", dependencies: [baseUi] }),
+  component({
+    name: "loader",
+    description: "Twelve loading animations that hold still under Reduce Motion.",
+    dependencies: [solarIcons, motion],
+  }),
   component({
     name: "menu",
     description: "A dropdown list of actions opened from a trigger.",
@@ -413,6 +471,16 @@ const componentItems: RegistryItem[] = [
     dependencies: [baseUi],
   }),
   component({ name: "tooltip", description: "A short hint shown on hover or focus.", dependencies: [baseUi] }),
+];
+
+const blockItems: RegistryItem[] = [
+  {
+    name: "chat-demo",
+    type: "registry:block",
+    description: "A direct message screen with Chat and Composer.",
+    registryDependencies: toRegistryNames(["style", "avatar", "chat", "chat-scroll", "composer"]),
+    files: [{ path: "src/blocks/chat-demo.tsx", type: "registry:component" }],
+  },
 ];
 
 const tactileItems: RegistryItem[] = [
@@ -590,5 +658,5 @@ const tactileItems: RegistryItem[] = [
 export const registry = {
   name: "cutecode",
   homepage: "https://cuteui.dev",
-  items: [...baseItems, ...componentItems, ...tactileItems],
+  items: [...baseItems, ...componentItems, ...blockItems, ...tactileItems],
 } satisfies Registry;

@@ -300,6 +300,20 @@ export const catalog: CatalogEntry[] = [
     ),
   },
   {
+    name: "Chat",
+    slug: "chat",
+    group: ComponentGroup.Collections,
+    description: "Messages, reactions, replies and delivery states for a conversation.",
+    thumbnail: loadThumbnail(() => import("./demos/chat/thumbnail").then((module) => module.ChatThumbnail)),
+  },
+  {
+    name: "Composer",
+    slug: "composer",
+    group: ComponentGroup.Forms,
+    description: "A message box that grows as you type and suggests mentions.",
+    thumbnail: loadThumbnail(() => import("./demos/composer/thumbnail").then((module) => module.ComposerThumbnail)),
+  },
+  {
     name: "Command",
     slug: "command",
     group: ComponentGroup.Overlays,
@@ -604,6 +618,13 @@ export const catalog: CatalogEntry[] = [
     group: ComponentGroup.Feedback,
     description: "A bar that shows how far a task has moved.",
     thumbnail: loadThumbnail(() => import("./demos/progress/thumbnail").then((module) => module.ProgressThumbnail)),
+  },
+  {
+    name: "Loader",
+    slug: "loader",
+    group: ComponentGroup.Feedback,
+    description: "Twelve loading animations that hold still under Reduce Motion.",
+    thumbnail: loadThumbnail(() => import("./demos/loader/thumbnail").then((module) => module.LoaderThumbnail)),
   },
   {
     name: "Skeleton",

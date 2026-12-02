@@ -6,13 +6,13 @@ description: A React avatar on Base UI that shows a person's image and falls bac
 
 Avatar is a round image of a person that falls back to initials or an icon. Use it when a name or account needs a small visual mark.
 
-For several people in one overlapping row, use [Avatar stack](/docs/components/avatar-stack).
+For several people in one overlapping row, use `AvatarGroup` below, or the tactile [Avatar stack](/docs/components/avatar-stack) when you only have initials and tones.
 
 <ComponentDemo name="avatar/preview" />
 
 ## Installation
 
-<ComponentInstall item="avatar" from="@cutecode/ui/components/avatar" names={["Avatar", "AvatarImage", "AvatarFallback"]} />
+<ComponentInstall item="avatar" from="@cutecode/ui/components/avatar" names={["Avatar", "AvatarImage", "AvatarFallback", "AvatarGroup", "AvatarGroupCount"]} />
 
 ## Usage
 
@@ -33,6 +33,12 @@ For several people in one overlapping row, use [Avatar stack](/docs/components/a
 `delay` on `AvatarFallback` waits that many milliseconds before it shows. This avoids a flash of initials when the image loads fast.
 
 <ComponentDemo name="avatar/delay" />
+
+### Group
+
+`AvatarGroup` overlaps its avatars and rings each one in the card color, so the edges stay clear. End it with `AvatarGroupCount` to show how many more there are.
+
+<ComponentDemo name="avatar/group" />
 
 ## Props
 
@@ -57,6 +63,14 @@ For several people in one overlapping row, use [Avatar stack](/docs/components/a
 |---|---|---|---|
 | `delay` | `number` | | Milliseconds to wait before the fallback shows. |
 
+### AvatarGroup
+
+A `div` that lays out its children in an overlapping row. It takes `render`, `className` and the native attributes of a `div`.
+
+### AvatarGroupCount
+
+A round avatar with muted text for the overflow, such as “+2”. It takes the same props as `Avatar`, and its children show as the fallback.
+
 Each part also takes `className`, `render` and the native attributes of its element.
 
 ## Accessibility
@@ -69,7 +83,7 @@ Each part also takes `className`, `render` and the native attributes of its elem
 
 ### Screen reader
 
-`AvatarImage` renders a native `img`, so `alt` is its accessible name. Fallback text such as initials is read as plain text, so add a visible or hidden name nearby.
+`AvatarImage` renders a native `img`, so `alt` is its accessible name. Fallback text such as initials is read as plain text, so add a visible or hidden name nearby. For a group, give `AvatarGroup` an `aria-label` such as “5 reviewers” with `role="img"`, and hide the avatars inside with `aria-hidden`.
 
 ### Reduce Motion and Reduce Transparency
 
