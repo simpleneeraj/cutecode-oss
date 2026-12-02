@@ -1,0 +1,97 @@
+---
+title: Segmented control
+seoTitle: React Segmented Control on Base UI
+description: A React segmented control on Base UI that picks one value from a short list, with a sliding thumb, three sizes and icons. See usage and props.
+---
+
+Segmented control is a row of segments where exactly one is selected, with a thumb that slides to the choice. Use it when the user picks one option from two to five, such as a billing period or a view.
+
+To pick several options, use [Toggle group](/docs/components/toggle-group) with `multiple`. To switch panels of content, use [Tabs](/docs/components/tabs).
+
+<ComponentDemo name="segmented-control/preview" />
+
+## Installation
+
+<ComponentInstall item="segmented-control" from="@cutecode/ui/components/segmented-control" names={["SegmentedControl", "SegmentedControlItem"]} />
+
+## Usage
+
+<ComponentSource name="segmented-control/usage" />
+
+The value is one item value, not an array. Give the control an `aria-label` that names the choice.
+
+## Examples
+
+### Sizes
+
+`size` sets the height of every segment.
+
+<ComponentDemo name="segmented-control/sizes" />
+
+### View switcher
+
+Pass `value` and `onValueChange` to control it. Each segment can hold an icon next to its label.
+
+<ComponentDemo name="segmented-control/view" />
+
+### Disabled
+
+`disabled` on the control turns off every segment. `disabled` on an item turns off only that one.
+
+<ComponentDemo name="segmented-control/disabled" />
+
+## API reference
+
+### SegmentedControl
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `Value` | | The selected value, for a controlled control. |
+| `defaultValue` | `Value` | | The selected value at first render. |
+| `onValueChange` | `(value: Value, eventDetails) => void` | | Runs when the selection changes. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Applies to every segment. |
+| `disabled` | `boolean` | `false` | Turns off every segment. |
+| `name` | `string` | | Sends the value with a form. |
+| `className` | `string` | | Merged after the base classes. |
+
+### SegmentedControlItem
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `Value` | | Names the segment in the control value. |
+| `disabled` | `boolean` | `false` | Turns off this segment. |
+| `className` | `string` | | Merged after the base classes. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the selected segment, then out of the control. |
+| <Kbd>Right</Kbd> or <Kbd>Down</Kbd> | Selects the next segment. |
+| <Kbd>Left</Kbd> or <Kbd>Up</Kbd> | Selects the previous segment. |
+| <Kbd>Space</Kbd> | Selects the focused segment. |
+
+### Screen reader
+
+The control is a radio group and each segment is a radio with `aria-checked`, so the choice and its position are announced. The thumb is hidden from assistive tech.
+
+### Reduce Motion and Reduce Transparency
+
+The thumb slides with a spring. With Reduce Motion on, it jumps to the new segment with no animation. The control has no blur, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Segmented control is built on the Base UI `RadioGroup` and each segment on `Radio`. It also re-exports them as `RadioGroupPrimitive` and `RadioPrimitive`.
+
+## Related
+
+- [Toggle group](/docs/components/toggle-group) to pick several options.
+- [Tabs](/docs/components/tabs) to switch panels of content.
+- [Radio group](/docs/components/radio-group) for a longer list of choices.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "frame",
+  "description": "A muted tray that groups panels under one header and footer.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils",
+    "@cutecode/frame-classes"
+  ],
+  "files": [
+    {
+      "path": "components/ui/frame.tsx",
+      "content": "\"use client\";\n\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\n\nimport { cn } from \"@/lib/utils\";\nimport { frameClassNames } from \"@/components/ui/frame-classes\";\n\nfunction Frame({ className, render, ...props }: useRender.ComponentProps<\"div\">) {\n  const defaultProps = {\n    className: cn(\n      frameClassNames.tray,\n      \"rounded-density-overlay p-1.5 *:data-[slot=frame-footer]:px-4.5 *:data-[slot=frame-header]:px-4.5 *:[[data-slot=frame-panel]+[data-slot=frame-panel]]:mt-1.5\",\n      className,\n    ),\n    \"data-slot\": \"frame\",\n  };\n\n  return useRender({\n    defaultTagName: \"div\",\n    props: mergeProps<\"div\">(defaultProps, props),\n    render,\n  });\n}\n\nfunction FramePanel({ className, render, ...props }: useRender.ComponentProps<\"div\">) {\n  const defaultProps = {\n    className: cn(frameClassNames.panel, \"rounded-density-overlay-inner p-4.5\", className),\n    \"data-slot\": \"frame-panel\",\n  };\n\n  return useRender({\n    defaultTagName: \"div\",\n    props: mergeProps<\"div\">(defaultProps, props),\n    render,\n  });\n}\n\nfunction FrameHeader({ className, render, ...props }: useRender.ComponentProps<\"header\">) {\n  const defaultProps = {\n    className: cn(frameClassNames.header, className),\n    \"data-slot\": \"frame-header\",\n  };\n\n  return useRender({\n    defaultTagName: \"header\",\n    props: mergeProps<\"header\">(defaultProps, props),\n    render,\n  });\n}\n\nfunction FrameTitle({ className, render, ...props }: useRender.ComponentProps<\"div\">) {\n  const defaultProps = {\n    className: cn(frameClassNames.title, className),\n    \"data-slot\": \"frame-title\",\n  };\n\n  return useRender({\n    defaultTagName: \"div\",\n    props: mergeProps<\"div\">(defaultProps, props),\n    render,\n  });\n}\n\nfunction FrameDescription({ className, render, ...props }: useRender.ComponentProps<\"div\">) {\n  const defaultProps = {\n    className: cn(frameClassNames.description, className),\n    \"data-slot\": \"frame-description\",\n  };\n\n  return useRender({\n    defaultTagName: \"div\",\n    props: mergeProps<\"div\">(defaultProps, props),\n    render,\n  });\n}\n\nfunction FrameFooter({ className, render, ...props }: useRender.ComponentProps<\"footer\">) {\n  const defaultProps = {\n    className: cn(frameClassNames.footer, className),\n    \"data-slot\": \"frame-footer\",\n  };\n\n  return useRender({\n    defaultTagName: \"footer\",\n    props: mergeProps<\"footer\">(defaultProps, props),\n    render,\n  });\n}\n\nexport { Frame, FramePanel, FrameHeader, FrameTitle, FrameDescription, FrameFooter };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

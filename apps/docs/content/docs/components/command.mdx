@@ -1,0 +1,115 @@
+---
+title: Command
+seoTitle: React Command Palette Component on Base UI
+description: A React command palette built on the Dialog, Autocomplete and Kbd parts, with filtering, groups, shortcuts and an inline mode. See usage and props.
+---
+
+Command is a search box over a list of actions that filters as the user types. Use it for a command palette, or for a long list of options the user finds faster by name.
+
+For picking a value in a form, use [Combobox](/docs/components/combobox). For a few actions behind a button, use [Menu](/docs/components/menu).
+
+<ComponentDemo name="command/preview" />
+
+## Installation
+
+<ComponentInstall item="command" from="@cutecode/ui/components/command" names={["CommandDialog", "CommandDialogTrigger", "CommandDialogPopup", "Command", "CommandInput", "CommandPanel", "CommandList", "CommandEmpty", "CommandItem"]} />
+
+## Usage
+
+<ComponentSource name="command/usage" />
+
+`Command` is an [Autocomplete](/docs/components/autocomplete) that is always open and draws its list inline. Pass the actions to `items`, and the list filters them as the user types. The first match stays highlighted, so <Kbd>Enter</Kbd> runs it right away.
+
+`CommandDialogPopup` is a [Dialog](/docs/components/dialog) popup without the close button. Add a `DialogTitle` with `className="sr-only"` so screen readers can name the dialog.
+
+## Examples
+
+### Inline
+
+Put `Command` in any box with a fixed height to show the list on the page.
+
+<ComponentDemo name="command/inline" />
+
+### Groups and footer
+
+Pass groups to `items`, then render each with `CommandGroup`, `CommandGroupLabel` and `CommandCollection`. `CommandFooter` sits under the list for key hints.
+
+<ComponentDemo name="command/groups" />
+
+## API reference
+
+### CommandDialog, CommandDialogTrigger and CommandCreateHandle
+
+The Dialog root, trigger and handle under command names. They take the same props as `Dialog`, `DialogTrigger` and `DialogCreateHandle`.
+
+### CommandDialogPopup
+
+A `DialogPopup` with `showCloseButton={false}` and `bottomStickOnMobile={false}`, up to 576 points wide and 420 points tall. It takes every other `DialogPopup` prop, including `portalProps`.
+
+### Command
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `items` | `unknown[]` | | The actions, or groups of actions, to filter. |
+| `value` | `string` | | Controlled query. |
+| `defaultValue` | `string` | | Starting query. |
+| `onValueChange` | `(value: string, eventDetails) => void` | | Called when the query changes. |
+| `autoHighlight` | `boolean \| "always"` | `"always"` | Keeps the first match highlighted. |
+| `keepHighlight` | `boolean` | `true` | Keeps the highlight when the pointer leaves the list. |
+
+`open` and `inline` are always on.
+
+### CommandInput
+
+An `AutocompleteInput` at the `lg` size with a search icon, and no border. In a dialog, focus moves to it when the dialog opens. It takes every `AutocompleteInput` prop, such as `placeholder`.
+
+### CommandPanel, CommandList and CommandEmpty
+
+`CommandPanel` is a `div` with a top border that holds the list and grows to fill the popup. `CommandList` is an `AutocompleteList` that scrolls. `CommandEmpty` shows its children only when nothing matches.
+
+### CommandItem
+
+An `AutocompleteItem`. Pass `value` and use `onClick` to run the action. <Kbd>Enter</Kbd> on the highlighted item runs `onClick` too.
+
+### CommandGroup, CommandGroupLabel, CommandCollection and CommandSeparator
+
+The Autocomplete group parts. `CommandGroup` takes its own `items`, and `CommandCollection` renders them.
+
+### CommandShortcut and CommandFooter
+
+`CommandShortcut` is a [Kbd](/docs/components/kbd) pushed to the end of an item. It only shows the keys: bind the shortcut in your app. `CommandFooter` is a muted bar under the list.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Down</Kbd> | Highlights the next item. |
+| <Kbd>Up</Kbd> | Highlights the previous item. |
+| <Kbd>Enter</Kbd> | Runs the highlighted item. |
+| <Kbd>Esc</Kbd> | Closes the dialog. |
+
+### Screen reader
+
+The input is a combobox that controls the list, and items have the option role. The highlighted item is announced as the user moves. Give the input an `aria-label`, and the dialog a `DialogTitle`.
+
+### Reduce Motion and Reduce Transparency
+
+The dialog fades and scales in like [Dialog](/docs/components/dialog), and the transition is removed when Reduce Motion is on. Command has no blur, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Command is built on the Base UI `Dialog` and `Autocomplete` primitives through the `Dialog` and `Autocomplete` parts.
+
+## Related
+
+- [Autocomplete](/docs/components/autocomplete) for suggestions under an input.
+- [Combobox](/docs/components/combobox) for picking a value.
+- [Dialog](/docs/components/dialog) for the popup.
+- [Kbd](/docs/components/kbd) for shortcut keys.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

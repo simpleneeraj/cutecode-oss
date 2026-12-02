@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "frame-classes",
+  "description": "Tray, panel, header and footer classes shared by Frame and Card.",
+  "files": [
+    {
+      "path": "components/ui/frame-classes.ts",
+      "content": "export const frameClassNames = {\n  tray: \"relative flex flex-col edge bg-muted text-card-foreground shadow-rest squircle\",\n  panel: \"relative edge bg-card text-card-foreground shadow-rest squircle\",\n  header: \"relative grid auto-rows-min items-start gap-x-4 px-6 py-4\",\n  title: \"self-center text-density-subheadline font-semibold\",\n  description: \"self-center text-density-subheadline text-muted-foreground\",\n  footer: \"px-6 py-4\",\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

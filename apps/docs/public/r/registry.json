@@ -273,11 +273,39 @@
       "type": "registry:ui"
     },
     {
+      "name": "frame-classes",
+      "description": "Tray, panel, header and footer classes shared by Frame and Card.",
+      "files": [
+        {
+          "path": "components/ui/frame-classes.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "segment-sizes",
       "description": "Size classes shared by segmented tabs and toggle groups.",
       "files": [
         {
           "path": "components/ui/segment-sizes.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "segment-thumb",
+      "description": "The sliding thumb shared by toggle groups and segmented controls.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@cutecode/motion-tokens"
+      ],
+      "files": [
+        {
+          "path": "components/ui/segment-thumb.tsx",
           "type": "registry:ui"
         }
       ],
@@ -349,9 +377,9 @@
         "@cutecode/style",
         "@cutecode/utils",
         "@cutecode/input",
+        "@cutecode/input-group",
         "@cutecode/popup-classes",
-        "@cutecode/scroll-area",
-        "@cutecode/state-classes"
+        "@cutecode/scroll-area"
       ],
       "files": [
         {
@@ -413,6 +441,25 @@
       "type": "registry:ui"
     },
     {
+      "name": "breadcrumb",
+      "description": "A trail of links that shows where the current page sits.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "button",
       "description": "A button with variants, sizes and a loading state.",
       "dependencies": [
@@ -441,7 +488,8 @@
       ],
       "registryDependencies": [
         "@cutecode/style",
-        "@cutecode/utils"
+        "@cutecode/utils",
+        "@cutecode/frame-classes"
       ],
       "files": [
         {
@@ -472,6 +520,43 @@
       "type": "registry:ui"
     },
     {
+      "name": "checkbox-group",
+      "description": "Groups checkboxes and lets a parent box select them all.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/checkbox"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "collapsible",
+      "description": "A panel that opens and closes from a trigger.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "combobox",
       "description": "A searchable select that filters options as you type.",
       "dependencies": [
@@ -482,6 +567,7 @@
         "@cutecode/style",
         "@cutecode/utils",
         "@cutecode/input",
+        "@cutecode/input-group",
         "@cutecode/popup-classes",
         "@cutecode/scroll-area",
         "@cutecode/state-classes"
@@ -489,6 +575,48 @@
       "files": [
         {
           "path": "components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "command",
+      "description": "A searchable list of commands, inline or in a dialog.",
+      "dependencies": [
+        "@solar-icons/react",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/autocomplete",
+        "@cutecode/dialog",
+        "@cutecode/kbd"
+      ],
+      "files": [
+        {
+          "path": "components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "context-menu",
+      "description": "A menu of actions that opens on right click or long press.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/menu",
+        "@cutecode/popup-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/context-menu.tsx",
           "type": "registry:ui"
         }
       ],
@@ -574,6 +702,24 @@
       "type": "registry:ui"
     },
     {
+      "name": "fieldset",
+      "description": "Groups related fields under one legend.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/fieldset.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "form",
       "description": "A form that shows field errors from validation.",
       "dependencies": [
@@ -586,6 +732,25 @@
       "files": [
         {
           "path": "components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "frame",
+      "description": "A muted tray that groups panels under one header and footer.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/frame-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/frame.tsx",
           "type": "registry:ui"
         }
       ],
@@ -625,6 +790,29 @@
       "files": [
         {
           "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "input-group",
+      "description": "An input or textarea with icons, text and buttons inside its border.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/button",
+        "@cutecode/input",
+        "@cutecode/state-classes",
+        "@cutecode/textarea"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-group.tsx",
           "type": "registry:ui"
         }
       ],
@@ -703,6 +891,26 @@
       "type": "registry:ui"
     },
     {
+      "name": "number-field",
+      "description": "A number input with steppers that stays between a min and a max.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/number-field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "otp-field",
       "description": "Separate boxes for typing a one-time code.",
       "dependencies": [
@@ -723,6 +931,27 @@
       "type": "registry:ui"
     },
     {
+      "name": "pagination",
+      "description": "Links to step through pages of results.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/button"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "popover",
       "description": "A floating panel anchored to a trigger.",
       "dependencies": [
@@ -736,6 +965,45 @@
       "files": [
         {
           "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "preview-card",
+      "description": "A card that previews a link when the user hovers or focuses it.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/popup-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/preview-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "progress",
+      "description": "A bar that shows how far a task has moved toward done.",
+      "dependencies": [
+        "@base-ui/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/meter"
+      ],
+      "files": [
+        {
+          "path": "components/ui/progress.tsx",
           "type": "registry:ui"
         }
       ],
@@ -773,6 +1041,27 @@
       "files": [
         {
           "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "segmented-control",
+      "description": "A row of segments for picking one value, with a sliding thumb.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/segment-sizes",
+        "@cutecode/segment-thumb",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/segmented-control.tsx",
           "type": "registry:ui"
         }
       ],
@@ -850,6 +1139,24 @@
       "files": [
         {
           "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "slider",
+      "description": "A track and thumb for picking a value or a range.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slider.tsx",
           "type": "registry:ui"
         }
       ],
@@ -972,14 +1279,13 @@
       "description": "A segmented set of toggles with a sliding indicator.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority",
-        "motion"
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@cutecode/style",
         "@cutecode/utils",
-        "@cutecode/motion-tokens",
         "@cutecode/segment-sizes",
+        "@cutecode/segment-thumb",
         "@cutecode/separator",
         "@cutecode/toggle"
       ],

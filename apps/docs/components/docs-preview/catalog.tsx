@@ -79,6 +79,13 @@ export const catalog: CatalogEntry[] = [
     thumbnail: loadThumbnail(() => import("./demos/card/thumbnail").then((module) => module.CardThumbnail)),
   },
   {
+    name: "Frame",
+    slug: "frame",
+    group: ComponentGroup.Foundations,
+    description: "A muted tray that groups panels under one header.",
+    thumbnail: loadThumbnail(() => import("./demos/frame/thumbnail").then((module) => module.FrameThumbnail)),
+  },
+  {
     name: "Group",
     slug: "group",
     group: ComponentGroup.Foundations,
@@ -130,6 +137,15 @@ export const catalog: CatalogEntry[] = [
     thumbnail: loadThumbnail(() => import("./demos/toggle/thumbnail").then((module) => module.ToggleThumbnail)),
   },
   {
+    name: "Segmented control",
+    slug: "segmented-control",
+    group: ComponentGroup.Controls,
+    description: "A row of segments for picking one value, with a sliding thumb.",
+    thumbnail: loadThumbnail(() =>
+      import("./demos/segmented-control/thumbnail").then((module) => module.SegmentedControlThumbnail),
+    ),
+  },
+  {
     name: "Toggle group",
     slug: "toggle-group",
     group: ComponentGroup.Controls,
@@ -162,6 +178,15 @@ export const catalog: CatalogEntry[] = [
     thumbnail: loadThumbnail(() => import("./demos/checkbox/thumbnail").then((module) => module.CheckboxThumbnail)),
   },
   {
+    name: "Checkbox group",
+    slug: "checkbox-group",
+    group: ComponentGroup.Forms,
+    description: "Groups checkboxes and lets a parent box select them all.",
+    thumbnail: loadThumbnail(() =>
+      import("./demos/checkbox-group/thumbnail").then((module) => module.CheckboxGroupThumbnail),
+    ),
+  },
+  {
     name: "Combobox",
     slug: "combobox",
     group: ComponentGroup.Forms,
@@ -176,6 +201,13 @@ export const catalog: CatalogEntry[] = [
     thumbnail: loadThumbnail(() => import("./demos/field/thumbnail").then((module) => module.FieldThumbnail)),
   },
   {
+    name: "Fieldset",
+    slug: "fieldset",
+    group: ComponentGroup.Forms,
+    description: "Groups related fields under one legend.",
+    thumbnail: loadThumbnail(() => import("./demos/fieldset/thumbnail").then((module) => module.FieldsetThumbnail)),
+  },
+  {
     name: "Form",
     slug: "form",
     group: ComponentGroup.Forms,
@@ -183,11 +215,36 @@ export const catalog: CatalogEntry[] = [
     thumbnail: loadThumbnail(() => import("./demos/form/thumbnail").then((module) => module.FormThumbnail)),
   },
   {
+    name: "Number field",
+    slug: "number-field",
+    group: ComponentGroup.Forms,
+    description: "A number input with steppers and limits.",
+    thumbnail: loadThumbnail(() =>
+      import("./demos/number-field/thumbnail").then((module) => module.NumberFieldThumbnail),
+    ),
+  },
+  {
+    name: "Slider",
+    slug: "slider",
+    group: ComponentGroup.Forms,
+    description: "A track and thumb for picking a value or a range.",
+    thumbnail: loadThumbnail(() => import("./demos/slider/thumbnail").then((module) => module.SliderThumbnail)),
+  },
+  {
     name: "Input",
     slug: "input",
     group: ComponentGroup.Forms,
     description: "A single line text field in three sizes.",
     thumbnail: loadThumbnail(() => import("./demos/input/thumbnail").then((module) => module.InputThumbnail)),
+  },
+  {
+    name: "Input group",
+    slug: "input-group",
+    group: ComponentGroup.Forms,
+    description: "An input with icons, text or buttons inside its border.",
+    thumbnail: loadThumbnail(() =>
+      import("./demos/input-group/thumbnail").then((module) => module.InputGroupThumbnail),
+    ),
   },
   {
     name: "Label",
@@ -243,6 +300,22 @@ export const catalog: CatalogEntry[] = [
     ),
   },
   {
+    name: "Command",
+    slug: "command",
+    group: ComponentGroup.Overlays,
+    description: "A searchable list of commands in a dialog.",
+    thumbnail: loadThumbnail(() => import("./demos/command/thumbnail").then((module) => module.CommandThumbnail)),
+  },
+  {
+    name: "Context menu",
+    slug: "context-menu",
+    group: ComponentGroup.Overlays,
+    description: "A menu of actions that opens on right click or long press.",
+    thumbnail: loadThumbnail(() =>
+      import("./demos/context-menu/thumbnail").then((module) => module.ContextMenuThumbnail),
+    ),
+  },
+  {
     name: "Dialog",
     slug: "dialog",
     group: ComponentGroup.Overlays,
@@ -271,6 +344,15 @@ export const catalog: CatalogEntry[] = [
     thumbnail: loadThumbnail(() => import("./demos/popover/thumbnail").then((module) => module.PopoverThumbnail)),
   },
   {
+    name: "Preview card",
+    slug: "preview-card",
+    group: ComponentGroup.Overlays,
+    description: "A card that previews a link on hover or focus.",
+    thumbnail: loadThumbnail(() =>
+      import("./demos/preview-card/thumbnail").then((module) => module.PreviewCardThumbnail),
+    ),
+  },
+  {
     name: "Sheet",
     slug: "sheet",
     group: ComponentGroup.Overlays,
@@ -290,6 +372,29 @@ export const catalog: CatalogEntry[] = [
     group: ComponentGroup.Navigation,
     description: "Stacked sections that open and close one at a time or together.",
     thumbnail: loadThumbnail(() => import("./demos/accordion/thumbnail").then((module) => module.AccordionThumbnail)),
+  },
+  {
+    name: "Breadcrumb",
+    slug: "breadcrumb",
+    group: ComponentGroup.Navigation,
+    description: "A trail of links from the top level to the current page.",
+    thumbnail: loadThumbnail(() => import("./demos/breadcrumb/thumbnail").then((module) => module.BreadcrumbThumbnail)),
+  },
+  {
+    name: "Collapsible",
+    slug: "collapsible",
+    group: ComponentGroup.Navigation,
+    description: "A panel that opens and closes from one trigger.",
+    thumbnail: loadThumbnail(() =>
+      import("./demos/collapsible/thumbnail").then((module) => module.CollapsibleThumbnail),
+    ),
+  },
+  {
+    name: "Pagination",
+    slug: "pagination",
+    group: ComponentGroup.Navigation,
+    description: "Links that step through pages of results.",
+    thumbnail: loadThumbnail(() => import("./demos/pagination/thumbnail").then((module) => module.PaginationThumbnail)),
   },
   {
     name: "Tabs",
@@ -485,6 +590,13 @@ export const catalog: CatalogEntry[] = [
     group: ComponentGroup.Feedback,
     description: "A bar that shows a value inside a known range.",
     thumbnail: loadThumbnail(() => import("./demos/meter/thumbnail").then((module) => module.MeterThumbnail)),
+  },
+  {
+    name: "Progress",
+    slug: "progress",
+    group: ComponentGroup.Feedback,
+    description: "A bar that shows how far a task has moved.",
+    thumbnail: loadThumbnail(() => import("./demos/progress/thumbnail").then((module) => module.ProgressThumbnail)),
   },
   {
     name: "Skeleton",

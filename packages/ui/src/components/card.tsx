@@ -4,13 +4,11 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 
 import { cn } from "../lib/cn";
+import { frameClassNames } from "./frame-classes";
 
 function Card({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
-    className: cn(
-      "relative flex flex-col rounded-density-surface edge bg-card text-card-foreground shadow-rest squircle",
-      className,
-    ),
+    className: cn(frameClassNames.panel, "flex flex-col rounded-density-surface", className),
     "data-slot": "card",
   };
 
@@ -24,7 +22,8 @@ function Card({ className, render, ...props }: useRender.ComponentProps<"div">) 
 function CardFrame({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
     className: cn(
-      "relative flex flex-col overflow-clip rounded-density-surface edge bg-muted text-card-foreground shadow-rest squircle *:data-[slot=card]:rounded-none *:data-[slot=card]:shadow-none *:data-[slot=card]:inset-ring *:data-[slot=card]:inset-ring-border *:not-first:data-[slot=card]:rounded-t-density-control *:not-last:data-[slot=card]:rounded-b-density-control",
+      frameClassNames.tray,
+      "overflow-clip rounded-density-surface *:data-[slot=card]:rounded-none *:data-[slot=card]:shadow-none *:data-[slot=card]:inset-ring *:data-[slot=card]:inset-ring-border *:not-first:data-[slot=card]:rounded-t-density-control *:not-last:data-[slot=card]:rounded-b-density-control",
       className,
     ),
     "data-slot": "card-frame",
@@ -39,10 +38,7 @@ function CardFrame({ className, render, ...props }: useRender.ComponentProps<"di
 
 function CardFrameHeader({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
-    className: cn(
-      "relative grid auto-rows-min items-start gap-x-4 px-6 py-4 has-data-[slot=card-frame-action]:grid-cols-fill-auto",
-      className,
-    ),
+    className: cn(frameClassNames.header, "has-data-[slot=card-frame-action]:grid-cols-fill-auto", className),
     "data-slot": "card-frame-header",
   };
 
@@ -55,7 +51,7 @@ function CardFrameHeader({ className, render, ...props }: useRender.ComponentPro
 
 function CardFrameTitle({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
-    className: cn("self-center text-density-subheadline font-semibold", className),
+    className: cn(frameClassNames.title, className),
     "data-slot": "card-frame-title",
   };
 
@@ -68,7 +64,7 @@ function CardFrameTitle({ className, render, ...props }: useRender.ComponentProp
 
 function CardFrameDescription({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
-    className: cn("self-center text-density-subheadline text-muted-foreground", className),
+    className: cn(frameClassNames.description, className),
     "data-slot": "card-frame-description",
   };
 
@@ -94,7 +90,7 @@ function CardFrameAction({ className, render, ...props }: useRender.ComponentPro
 
 function CardFrameFooter({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
-    className: cn("px-6 py-4", className),
+    className: cn(frameClassNames.footer, className),
     "data-slot": "card-frame-footer",
   };
 

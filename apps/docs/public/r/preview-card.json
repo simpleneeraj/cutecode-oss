@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "preview-card",
+  "description": "A card that previews a link when the user hovers or focuses it.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils",
+    "@cutecode/popup-classes"
+  ],
+  "files": [
+    {
+      "path": "components/ui/preview-card.tsx",
+      "content": "\"use client\";\n\nimport { PreviewCard as PreviewCardPrimitive } from \"@base-ui/react/preview-card\";\n\nimport { cn } from \"@/lib/utils\";\nimport { popupClassNames } from \"@/components/ui/popup-classes\";\n\nconst PreviewCardCreateHandle: typeof PreviewCardPrimitive.createHandle = PreviewCardPrimitive.createHandle;\n\nconst PreviewCard: typeof PreviewCardPrimitive.Root = PreviewCardPrimitive.Root;\n\nfunction PreviewCardTrigger(props: PreviewCardPrimitive.Trigger.Props) {\n  return <PreviewCardPrimitive.Trigger data-slot=\"preview-card-trigger\" {...props} />;\n}\n\nfunction PreviewCardPopup({\n  children,\n  className,\n  side = \"bottom\",\n  align = \"center\",\n  sideOffset = 4,\n  alignOffset = 0,\n  anchor,\n  portalProps,\n  ...props\n}: PreviewCardPrimitive.Popup.Props &\n  Pick<PreviewCardPrimitive.Positioner.Props, \"side\" | \"align\" | \"sideOffset\" | \"alignOffset\" | \"anchor\"> & {\n    portalProps?: PreviewCardPrimitive.Portal.Props;\n  }) {\n  return (\n    <PreviewCardPrimitive.Portal {...portalProps}>\n      <PreviewCardPrimitive.Positioner\n        align={align}\n        alignOffset={alignOffset}\n        anchor={anchor}\n        className=\"z-50\"\n        data-slot=\"preview-card-positioner\"\n        side={side}\n        sideOffset={sideOffset}\n      >\n        <PreviewCardPrimitive.Popup\n          className={cn(\n            popupClassNames.glass,\n            \"relative flex w-64 max-w-(--available-width) origin-(--transform-origin) flex-col gap-2 p-4 text-density-subheadline text-balance transition-popup outline-none data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none\",\n            className,\n          )}\n          data-slot=\"preview-card-popup\"\n          {...props}\n        >\n          {children}\n        </PreviewCardPrimitive.Popup>\n      </PreviewCardPrimitive.Positioner>\n    </PreviewCardPrimitive.Portal>\n  );\n}\n\nexport {\n  PreviewCardCreateHandle,\n  PreviewCard,\n  PreviewCard as HoverCard,\n  PreviewCardTrigger,\n  PreviewCardTrigger as HoverCardTrigger,\n  PreviewCardPopup,\n  PreviewCardPopup as HoverCardContent,\n  PreviewCardPrimitive,\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,91 @@
+---
+title: Slider
+seoTitle: React Slider Component on Base UI
+description: A React slider on Base UI to pick a value or a range by dragging a thumb, with keyboard steps and right-to-left support. See usage and props.
+---
+
+Slider is a track with a draggable thumb that picks a value inside a range. Use it when an approximate value is fine, such as volume or a price range.
+
+For an exact number, use [Number field](/docs/components/number-field).
+
+<ComponentDemo name="slider/preview" />
+
+## Installation
+
+<ComponentInstall item="slider" from="@cutecode/ui/components/slider" names={["Slider", "SliderValue"]} />
+
+## Usage
+
+<ComponentSource name="slider/usage" />
+
+Pass a number for one thumb or an array for a range. `Slider` draws one thumb for each value. Name each thumb with `aria-label` or `getAriaLabel`.
+
+## Examples
+
+### Range
+
+An array value draws one thumb per entry. `SliderValue` shows the current values, and `getAriaLabel` names each thumb.
+
+<ComponentDemo name="slider/range" />
+
+### Right to left
+
+Wrap the slider in a `DirectionProvider` and set `dir="rtl"`. The track fills from the right, and the arrow keys follow the reading direction.
+
+<ComponentDemo name="slider/rtl" />
+
+## API reference
+
+### Slider
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `number \| number[]` | | The value when you control the slider. |
+| `defaultValue` | `number \| number[]` | | The value on first render when you do not control it. |
+| `onValueChange` | `(value, eventDetails) => void` | | Runs while the thumb moves. |
+| `onValueCommitted` | `(value, eventDetails) => void` | | Runs when the user lets go. |
+| `min` | `number` | `0` | The lowest value. |
+| `max` | `number` | `100` | The highest value. |
+| `step` | `number` | `1` | How far each key press moves the value. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction of the track. |
+| `getAriaLabel` | `(index: number) => string` | | Builds the accessible name of each thumb. |
+| `disabled` | `boolean` | `false` | Turns the slider off. |
+
+### SliderValue
+
+Shows the formatted value. It takes `className`, `render` and a function child that receives the formatted values and the raw values.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next thumb. |
+| <Kbd>Left</Kbd> or <Kbd>Down</Kbd> | Lowers the value by `step`. |
+| <Kbd>Right</Kbd> or <Kbd>Up</Kbd> | Raises the value by `step`. |
+| <Kbd>Home</Kbd> | Jumps to `min`. |
+| <Kbd>End</Kbd> | Jumps to `max`. |
+
+### Screen reader
+
+Each thumb is a range input with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. Give every thumb a name, or a screen reader announces only the number.
+
+### Reduce Motion and Reduce Transparency
+
+The slider has no motion and no glass, so neither setting changes it.
+
+### Base UI
+
+Slider is built on the Base UI `Slider`, with `Root`, `Control`, `Track`, `Indicator`, `Thumb` and `Value`. It also re-exports the primitive as `SliderPrimitive`.
+
+## Related
+
+- [Number field](/docs/components/number-field) for an exact number.
+- [Progress](/docs/components/progress) for a bar the user does not drag.
+- [Field](/docs/components/field) to add a label and description.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

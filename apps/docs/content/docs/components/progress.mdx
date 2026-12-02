@@ -1,0 +1,84 @@
+---
+title: Progress
+seoTitle: React Progress Bar on Base UI
+description: A React progress bar on Base UI that shows how far a task has moved, with a label, a formatted value and an indeterminate state. See usage and props.
+---
+
+Progress is a bar that shows how far a task has moved toward done. Use it for uploads, exports and steps with a known end.
+
+For a measure such as storage used, use [Meter](/docs/components/meter).
+
+<ComponentDemo name="progress/preview" />
+
+## Installation
+
+<ComponentInstall item="progress" from="@cutecode/ui/components/progress" names={["Progress", "ProgressLabel", "ProgressValue", "ProgressTrack", "ProgressIndicator"]} />
+
+## Usage
+
+<ComponentSource name="progress/usage" />
+
+With no children, `Progress` draws a track and an indicator. Pass `ProgressLabel`, `ProgressValue` and your own `ProgressTrack` with `ProgressIndicator` as children to add text. The track and indicator share their classes with [Meter](/docs/components/meter).
+
+## Examples
+
+### Indeterminate
+
+Set `value` to `null` when the length of the task is unknown. The bar reports no value to assistive tech.
+
+<ComponentDemo name="progress/indeterminate" />
+
+### Format
+
+`format` takes `Intl.NumberFormat` options and `locale` picks the language. `ProgressValue` shows the formatted text.
+
+<ComponentDemo name="progress/format" />
+
+## API reference
+
+### Progress
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `number \| null` | | The current value. Required. `null` means indeterminate. |
+| `min` | `number` | `0` | The lowest value. |
+| `max` | `number` | `100` | The highest value. |
+| `format` | `Intl.NumberFormatOptions` | | How to format the value. |
+| `locale` | `Intl.LocalesArgument` | | The locale for formatting. |
+| `getAriaValueText` | `(formattedValue: string \| null, value: number \| null) => string` | | Builds the `aria-valuetext` string. |
+| `children` | `ReactNode` | track and indicator | Replaces the default track. |
+
+### ProgressLabel, ProgressTrack, ProgressIndicator and ProgressValue
+
+These take `className`, `render` and the native attributes of their element. `ProgressValue` also takes a function child that receives the formatted value and the raw value.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Progress is not interactive and takes no focus. |
+
+### Screen reader
+
+Progress renders with `role="progressbar"` and sets `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. `ProgressLabel` becomes its accessible name. An indeterminate bar omits `aria-valuenow`.
+
+### Reduce Motion and Reduce Transparency
+
+The indicator animates its width over 500 milliseconds. With Reduce Motion on, the transition is removed and the bar jumps to the new value. Progress has no glass, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Progress is built on the Base UI `Progress`, with `Root`, `Label`, `Track`, `Indicator` and `Value`. It also re-exports the primitive as `ProgressPrimitive`.
+
+## Related
+
+- [Meter](/docs/components/meter) for a value inside a known range.
+- [Spinner](/docs/components/spinner) for work of unknown length.
+- [Skeleton](/docs/components/skeleton) for content that is loading.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

@@ -97,10 +97,24 @@ const baseItems: RegistryItem[] = [
     files: [{ path: "src/components/popup-classes.ts", type: "registry:ui" }],
   },
   {
+    name: "frame-classes",
+    type: "registry:ui",
+    description: "Tray, panel, header and footer classes shared by Frame and Card.",
+    files: [{ path: "src/components/frame-classes.ts", type: "registry:ui" }],
+  },
+  {
     name: "segment-sizes",
     type: "registry:ui",
     description: "Size classes shared by segmented tabs and toggle groups.",
     files: [{ path: "src/components/segment-sizes.ts", type: "registry:ui" }],
+  },
+  {
+    name: "segment-thumb",
+    type: "registry:ui",
+    description: "The sliding thumb shared by toggle groups and segmented controls.",
+    dependencies: [motion],
+    registryDependencies: toRegistryNames(["motion-tokens"]),
+    files: [{ path: "src/components/segment-thumb.tsx", type: "registry:ui" }],
   },
 ];
 
@@ -124,7 +138,7 @@ const componentItems: RegistryItem[] = [
     name: "autocomplete",
     description: "A text input that suggests matching options as you type.",
     dependencies: [baseUi, solarIcons],
-    registryDependencies: ["input", "popup-classes", "scroll-area", "state-classes"],
+    registryDependencies: ["input", "input-group", "popup-classes", "scroll-area"],
   }),
   component({ name: "avatar", description: "A user image with a fallback for initials.", dependencies: [baseUi] }),
   component({
@@ -140,6 +154,11 @@ const componentItems: RegistryItem[] = [
     files: [{ path: "src/components/brand-icon.tsx", type: "registry:ui" }],
   },
   component({
+    name: "breadcrumb",
+    description: "A trail of links that shows where the current page sits.",
+    dependencies: [baseUi, solarIcons],
+  }),
+  component({
     name: "button",
     description: "A button with variants, sizes and a loading state.",
     dependencies: [baseUi, classVariance],
@@ -149,6 +168,7 @@ const componentItems: RegistryItem[] = [
     name: "card",
     description: "A surface that groups related content and actions.",
     dependencies: [baseUi],
+    registryDependencies: ["frame-classes"],
   }),
   component({
     name: "checkbox",
@@ -157,10 +177,33 @@ const componentItems: RegistryItem[] = [
     registryDependencies: ["state-classes"],
   }),
   component({
+    name: "checkbox-group",
+    description: "Groups checkboxes and lets a parent box select them all.",
+    dependencies: [baseUi],
+    registryDependencies: ["checkbox"],
+  }),
+  component({
+    name: "collapsible",
+    description: "A panel that opens and closes from a trigger.",
+    dependencies: [baseUi],
+  }),
+  component({
     name: "combobox",
     description: "A searchable select that filters options as you type.",
     dependencies: [baseUi, solarIcons],
-    registryDependencies: ["input", "popup-classes", "scroll-area", "state-classes"],
+    registryDependencies: ["input", "input-group", "popup-classes", "scroll-area", "state-classes"],
+  }),
+  component({
+    name: "command",
+    description: "A searchable list of commands, inline or in a dialog.",
+    dependencies: [solarIcons, baseUi],
+    registryDependencies: ["autocomplete", "dialog", "kbd"],
+  }),
+  component({
+    name: "context-menu",
+    description: "A menu of actions that opens on right click or long press.",
+    dependencies: [baseUi],
+    registryDependencies: ["menu", "popup-classes"],
   }),
   component({
     name: "dialog",
@@ -184,7 +227,18 @@ const componentItems: RegistryItem[] = [
     description: "Label, control, description and error wired together.",
     dependencies: [baseUi],
   }),
+  component({
+    name: "fieldset",
+    description: "Groups related fields under one legend.",
+    dependencies: [baseUi],
+  }),
   component({ name: "form", description: "A form that shows field errors from validation.", dependencies: [baseUi] }),
+  component({
+    name: "frame",
+    description: "A muted tray that groups panels under one header and footer.",
+    dependencies: [baseUi],
+    registryDependencies: ["frame-classes"],
+  }),
   component({
     name: "group",
     description: "Joins buttons and inputs into one connected control.",
@@ -197,6 +251,12 @@ const componentItems: RegistryItem[] = [
     dependencies: [baseUi],
     registryDependencies: ["state-classes"],
   }),
+  component({
+    name: "input-group",
+    description: "An input or textarea with icons, text and buttons inside its border.",
+    dependencies: [baseUi, classVariance],
+    registryDependencies: ["button", "input", "state-classes", "textarea"],
+  }),
   component({ name: "kbd", description: "Shows a keyboard key or shortcut." }),
   component({ name: "label", description: "A text label for a form control.", dependencies: [baseUi] }),
   component({
@@ -207,10 +267,22 @@ const componentItems: RegistryItem[] = [
   }),
   component({ name: "meter", description: "A bar that shows a value within a known range.", dependencies: [baseUi] }),
   component({
+    name: "number-field",
+    description: "A number input with steppers that stays between a min and a max.",
+    dependencies: [baseUi, solarIcons],
+    registryDependencies: ["state-classes"],
+  }),
+  component({
     name: "otp-field",
     description: "Separate boxes for typing a one-time code.",
     dependencies: [baseUi],
     registryDependencies: ["separator", "state-classes"],
+  }),
+  component({
+    name: "pagination",
+    description: "Links to step through pages of results.",
+    dependencies: [baseUi, classVariance, solarIcons],
+    registryDependencies: ["button"],
   }),
   component({
     name: "popover",
@@ -219,12 +291,30 @@ const componentItems: RegistryItem[] = [
     registryDependencies: ["popup-classes"],
   }),
   component({
+    name: "preview-card",
+    description: "A card that previews a link when the user hovers or focuses it.",
+    dependencies: [baseUi],
+    registryDependencies: ["popup-classes"],
+  }),
+  component({
+    name: "progress",
+    description: "A bar that shows how far a task has moved toward done.",
+    dependencies: [baseUi, motion],
+    registryDependencies: ["meter"],
+  }),
+  component({
     name: "radio-group",
     description: "A set of options where only one can be picked.",
     dependencies: [baseUi],
     registryDependencies: ["state-classes"],
   }),
   component({ name: "scroll-area", description: "A scroll container with styled scrollbars.", dependencies: [baseUi] }),
+  component({
+    name: "segmented-control",
+    description: "A row of segments for picking one value, with a sliding thumb.",
+    dependencies: [baseUi],
+    registryDependencies: ["segment-sizes", "segment-thumb", "state-classes"],
+  }),
   component({
     name: "select",
     description: "A dropdown for picking one value from a list.",
@@ -239,6 +329,11 @@ const componentItems: RegistryItem[] = [
     registryDependencies: ["button", "scroll-area"],
   }),
   component({ name: "skeleton", description: "A placeholder shape shown while content loads." }),
+  component({
+    name: "slider",
+    description: "A track and thumb for picking a value or a range.",
+    dependencies: [baseUi],
+  }),
   {
     name: "spinner",
     type: "registry:ui",
@@ -275,8 +370,8 @@ const componentItems: RegistryItem[] = [
   component({
     name: "toggle-group",
     description: "A segmented set of toggles with a sliding indicator.",
-    dependencies: [baseUi, classVariance, motion],
-    registryDependencies: ["motion-tokens", "segment-sizes", "separator", "toggle"],
+    dependencies: [baseUi, classVariance],
+    registryDependencies: ["segment-sizes", "segment-thumb", "separator", "toggle"],
   }),
   component({
     name: "toggle",

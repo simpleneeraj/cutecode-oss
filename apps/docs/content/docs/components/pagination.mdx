@@ -1,0 +1,98 @@
+---
+title: Pagination
+seoTitle: React Pagination Component with Next.js Links
+description: A React pagination bar built on the Button styles, with Next.js links through render, an ellipsis and mobile labels. See usage, examples and props.
+---
+
+Pagination is a row of links to the pages of a long list. Use it when results are split into pages that each have their own URL.
+
+For panels on one page, use [Tabs](/docs/components/tabs). For the trail to the current page, use [Breadcrumb](/docs/components/breadcrumb).
+
+<ComponentDemo name="pagination/preview" />
+
+## Installation
+
+<ComponentInstall item="pagination" from="@cutecode/ui/components/pagination" names={["Pagination", "PaginationContent", "PaginationItem", "PaginationLink", "PaginationPrevious", "PaginationNext", "PaginationEllipsis"]} />
+
+## Usage
+
+<ComponentSource name="pagination/usage" />
+
+Each page is a `PaginationLink` inside a `PaginationItem`. `isActive` marks the current page with the outline style and `aria-current="page"`. The other pages use the ghost style.
+
+## Examples
+
+### Next.js links
+
+Pass a Next.js `Link` to `render` for client side routing. The Button styles stay on the link.
+
+<ComponentSource name="pagination/link" />
+
+### Long lists with an ellipsis
+
+Show the first page, the last page and the pages next to the current one, with `PaginationEllipsis` in the gaps. This demo keeps the page in state, so you can try it here.
+
+<ComponentDemo name="pagination/ellipsis" />
+
+## API reference
+
+### Pagination
+
+A `nav` with `aria-label="Pagination"`. Pass your own `aria-label` to rename it. It takes `className`, `render` and the native `nav` attributes.
+
+### PaginationContent and PaginationItem
+
+A `ul` and its `li` items. `PaginationContent` takes `render`.
+
+### PaginationLink
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `href` | `string` | | The page this link opens. |
+| `isActive` | `boolean` | `false` | Marks the current page with `aria-current="page"`, `data-active` and the outline style. |
+| `size` | Button `size` | `"icon"` | Any size from [Button](/docs/components/button). |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `a` for another element, such as a Next.js `Link` or a `button`. |
+| `className` | `string` | | Merged after the Button classes. |
+
+### PaginationPrevious and PaginationNext
+
+A `PaginationLink` at the default Button size with a chevron and the text “Previous” or “Next”. Below the `sm` breakpoint the text hides and the link turns square. The chevrons flip for right to left text. They take every `PaginationLink` prop except `size`. Pass `children` to change the text and `aria-label` to change the name, for example in another language.
+
+On the first or last page, turn the end link off. For a link, pass `aria-disabled` and `tabIndex={-1}`, which also applies the Button disabled style. For a button through `render`, pass `disabled`, as the demo at the top does.
+
+### PaginationEllipsis
+
+A `span` with a dots icon and the hidden text “More pages”.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next page link. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Enter</Kbd> | Opens the focused page. |
+
+### Screen reader
+
+The bar is a `nav` landmark named “Pagination”, with the pages in a list. The current page carries `aria-current="page"`. The previous and next links are named “Go to previous page” and “Go to next page”, so they keep a name when their text hides on phones.
+
+### Reduce Motion and Reduce Transparency
+
+The links share the Button press and hover styles. Pagination has no blur, so Reduce Transparency changes nothing.
+
+### Base UI
+
+`Pagination`, `PaginationContent` and `PaginationLink` are built with the Base UI `useRender` and `mergeProps` helpers. That is why `render` can swap the element.
+
+## Related
+
+- [Button](/docs/components/button) for the styles each link uses.
+- [Breadcrumb](/docs/components/breadcrumb) for the trail to the current page.
+- [Table](/docs/components/table) for the rows you page through.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

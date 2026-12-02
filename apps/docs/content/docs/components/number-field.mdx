@@ -1,0 +1,92 @@
+---
+title: Number field
+seoTitle: React Number Field on Base UI
+description: A React number field on Base UI with steppers, min and max limits, formatting and keyboard control. See usage, examples and props.
+---
+
+Number field is an input for a number, with buttons that step it up and down. Use it for quantities, counts and amounts where the value has limits.
+
+For free text, use [Input](/docs/components/input).
+
+<ComponentDemo name="number-field/preview" />
+
+## Installation
+
+<ComponentInstall item="number-field" from="@cutecode/ui/components/number-field" names={["NumberField", "NumberFieldGroup", "NumberFieldDecrement", "NumberFieldInput", "NumberFieldIncrement"]} />
+
+## Usage
+
+<ComponentSource name="number-field/usage" />
+
+`NumberFieldGroup` draws the field box with its focus ring. Put the input between the two steppers. Wrap the field in [Field](/docs/components/field) to give it a visible label.
+
+## Examples
+
+### Range
+
+`min` and `max` keep the value in range. A stepper turns off at its limit, and a typed value outside the range snaps back when the field loses focus.
+
+<ComponentDemo name="number-field/range" />
+
+### Format
+
+`format` takes `Intl.NumberFormat` options and `locale` picks the language. `step` sets how far each press moves.
+
+<ComponentDemo name="number-field/format" />
+
+## API reference
+
+### NumberField
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `number \| null` | | The value when you control the field. |
+| `defaultValue` | `number` | | The value on first render when you do not control it. |
+| `onValueChange` | `(value: number \| null, eventDetails) => void` | | Runs when the value changes. |
+| `min` | `number` | | The lowest value. |
+| `max` | `number` | | The highest value. |
+| `step` | `number \| "any"` | `1` | How far a stepper moves the value. |
+| `smallStep` | `number` | `0.1` | The step while <Kbd>Alt</Kbd> is held. |
+| `largeStep` | `number` | `10` | The step while <Kbd>Shift</Kbd> is held. |
+| `format` | `Intl.NumberFormatOptions` | | How to format the value. |
+| `locale` | `Intl.LocalesArgument` | | The locale for formatting. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | The height of the field. |
+| `disabled` | `boolean` | `false` | Turns the field off. |
+
+### NumberFieldGroup, NumberFieldDecrement, NumberFieldIncrement and NumberFieldInput
+
+These take `className`, `render` and the native attributes of their element. The steppers hold a Solar minus and plus icon.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Up</Kbd> | Raises the value by `step`. |
+| <Kbd>Down</Kbd> | Lowers the value by `step`. |
+| <Kbd>Home</Kbd> | Jumps to `min`. |
+| <Kbd>End</Kbd> | Jumps to `max`. |
+
+### Screen reader
+
+The input is announced as a spin button. The steppers are plain buttons that are out of the tab order, so keyboard users change the value from the input. On touch screens each stepper has a 44 point target.
+
+### Reduce Motion and Reduce Transparency
+
+The field has no motion and no glass, so neither setting changes it.
+
+### Base UI
+
+Number field is built on the Base UI `NumberField`, with `Root`, `Group`, `Decrement`, `Increment` and `Input`. It also re-exports the primitive as `NumberFieldPrimitive`.
+
+## Related
+
+- [Input](/docs/components/input) for free text.
+- [Field](/docs/components/field) to add a label, description and error.
+- [Slider](/docs/components/slider) to pick a number by dragging.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

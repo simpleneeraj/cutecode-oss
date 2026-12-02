@@ -4,6 +4,11 @@ import { Meter as MeterPrimitive } from "@base-ui/react/meter";
 
 import { cn } from "../lib/cn";
 
+const meterClassNames = {
+  track: "block h-2 w-full overflow-hidden rounded-full bg-muted",
+  indicator: "rounded-full bg-brand transition-all duration-500 motion-reduce:transition-none",
+};
+
 function Meter({ className, children, ...props }: MeterPrimitive.Root.Props) {
   return (
     <MeterPrimitive.Root className={cn("flex w-full flex-col gap-2", className)} {...props}>
@@ -29,19 +34,13 @@ function MeterLabel({ className, ...props }: MeterPrimitive.Label.Props) {
 }
 
 function MeterTrack({ className, ...props }: MeterPrimitive.Track.Props) {
-  return (
-    <MeterPrimitive.Track
-      className={cn("block h-2 w-full overflow-hidden rounded-full bg-muted", className)}
-      data-slot="meter-track"
-      {...props}
-    />
-  );
+  return <MeterPrimitive.Track className={cn(meterClassNames.track, className)} data-slot="meter-track" {...props} />;
 }
 
 function MeterIndicator({ className, ...props }: MeterPrimitive.Indicator.Props) {
   return (
     <MeterPrimitive.Indicator
-      className={cn("rounded-full bg-brand transition-all duration-500 motion-reduce:transition-none", className)}
+      className={cn(meterClassNames.indicator, className)}
       data-slot="meter-indicator"
       {...props}
     />
@@ -58,4 +57,4 @@ function MeterValue({ className, ...props }: MeterPrimitive.Value.Props) {
   );
 }
 
-export { Meter, MeterLabel, MeterTrack, MeterIndicator, MeterValue, MeterPrimitive };
+export { Meter, meterClassNames, MeterLabel, MeterTrack, MeterIndicator, MeterValue, MeterPrimitive };

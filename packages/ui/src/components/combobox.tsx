@@ -7,25 +7,26 @@ import { SortVerticalIcon } from "@solar-icons/react/linear/sort-vertical";
 import * as React from "react";
 
 import { cn } from "../lib/cn";
-import { Input } from "./input";
+import type { InputProps } from "./input";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group";
 import { popupClassNames } from "./popup-classes";
 import { stateClassNames } from "./state-classes";
 import { ScrollArea } from "./scroll-area";
 
 const ComboboxContext = React.createContext<{
-  chipsRef: React.RefObject<HTMLDivElement | null> | null;
-  multiple: boolean;
+  chipsElement: HTMLDivElement | null;
+  setChipsElement: (element: HTMLDivElement | null) => void;
 }>({
-  chipsRef: null,
-  multiple: false,
+  chipsElement: null,
+  setChipsElement: () => {},
 });
 
 function Combobox<Value, Multiple extends boolean | undefined = false>(
   props: ComboboxPrimitive.Root.Props<Value, Multiple>,
 ) {
-  const chipsRef = React.useRef<HTMLDivElement | null>(null);
+  const [chipsElement, setChipsElement] = React.useState<HTMLDivElement | null>(null);
   return (
-    <ComboboxContext.Provider value={{ chipsRef, multiple: !!props.multiple }}>
+    <ComboboxContext.Provider value={{ chipsElement, setChipsElement }}>
       <ComboboxPrimitive.Root {...props} />
     </ComboboxContext.Provider>
   );
@@ -56,41 +57,44 @@ function ComboboxChipsInput({
   );
 }
 
-const comboboxInputButtonClassName = cn(
-  popupClassNames.inputButton,
-  "inset-y-0.5 end-0.5 has-[+[data-slot=combobox-clear]]:hidden [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
-);
-
 type ComboboxInputButtonsProps = {
   showTrigger: boolean;
   showClear: boolean;
+  size: InputProps["size"];
   triggerProps?: ComboboxPrimitive.Trigger.Props;
   clearProps?: ComboboxPrimitive.Clear.Props;
 };
 
-function ComboboxInputButtons({ showTrigger, showClear, triggerProps, clearProps }: ComboboxInputButtonsProps) {
+function ComboboxInputButtons({ showTrigger, showClear, size, triggerProps, clearProps }: ComboboxInputButtonsProps) {
+  const buttonSize = size === "sm" ? "icon-xs" : "icon-sm";
+
   return (
-    <React.Fragment>
+    <InputGroupAddon align="inline-end">
       {showTrigger && (
-        <ComboboxTrigger className={comboboxInputButtonClassName} {...triggerProps}>
+        <ComboboxTrigger
+          className="has-[+[data-slot=combobox-clear]]:hidden"
+          render={<InputGroupButton size={buttonSize} />}
+          {...triggerProps}
+        >
           <ComboboxPrimitive.Icon data-slot="combobox-icon">
             <SortVerticalIcon aria-hidden="true" />
           </ComboboxPrimitive.Icon>
         </ComboboxTrigger>
       )}
       {showClear && (
-        <ComboboxClear aria-label="Clear" className={comboboxInputButtonClassName} {...clearProps}>
+        <ComboboxClear aria-label="Clear" render={<InputGroupButton size={buttonSize} />} {...clearProps}>
           <CloseIcon aria-hidden="true" />
         </ComboboxClear>
       )}
-    </React.Fragment>
+    </InputGroupAddon>
   );
 }
 
-type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, "size"> &
-  Partial<ComboboxInputButtonsProps> & {
+type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, "size" | "className"> &
+  Partial<Omit<ComboboxInputButtonsProps, "size">> & {
+    className?: string;
     startAddon?: React.ReactNode;
-    size?: "sm" | "default" | "lg" | number;
+    size?: InputProps["size"];
     ref?: React.Ref<HTMLInputElement>;
   };
 
@@ -104,37 +108,30 @@ function ComboboxInput({
   clearProps,
   ...props
 }: ComboboxInputProps) {
+  const hasButtons = showTrigger || showClear;
+
   return (
-    <div className={cn(popupClassNames.inputShell, stateClassNames.disabledWithin)}>
+    <ComboboxPrimitive.InputGroup className={className} render={<InputGroup />}>
       {startAddon && (
-        <div
-          aria-hidden="true"
-          className={cn(
-            popupClassNames.inputStartAddon,
-            "ps-control-inset-medium [&_svg]:-mx-0.5 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
-          )}
-          data-slot="combobox-start-addon"
-        >
+        <InputGroupAddon aria-hidden="true" data-slot="combobox-start-addon">
           {startAddon}
-        </div>
+        </InputGroupAddon>
       )}
       <ComboboxPrimitive.Input
-        className={cn(
-          startAddon && "*:data-[slot=combobox-input]:ps-8.5 sm:*:data-[slot=combobox-input]:ps-8",
-          "has-[+[data-slot=combobox-trigger],+[data-slot=combobox-clear]]:*:data-[slot=combobox-input]:pe-field",
-          className,
-        )}
         data-slot="combobox-input"
-        render={<Input className="has-disabled:opacity-100" nativeInput size={size} />}
+        render={<InputGroupInput nativeInput size={size} />}
         {...props}
       />
-      <ComboboxInputButtons
-        clearProps={clearProps}
-        showClear={showClear}
-        showTrigger={showTrigger}
-        triggerProps={triggerProps}
-      />
-    </div>
+      {hasButtons && (
+        <ComboboxInputButtons
+          clearProps={clearProps}
+          showClear={showClear}
+          showTrigger={showTrigger}
+          size={size}
+          triggerProps={triggerProps}
+        />
+      )}
+    </ComboboxPrimitive.InputGroup>
   );
 }
 
@@ -162,8 +159,8 @@ function ComboboxPopup({
   portalProps,
   ...props
 }: ComboboxPopupProps) {
-  const { chipsRef } = React.useContext(ComboboxContext);
-  const anchor = anchorProp ?? chipsRef;
+  const { chipsElement } = React.useContext(ComboboxContext);
+  const anchor = anchorProp ?? chipsElement ?? undefined;
 
   return (
     <ComboboxPrimitive.Portal {...portalProps}>
@@ -294,7 +291,7 @@ function ComboboxChips({
 }: ComboboxPrimitive.Chips.Props & {
   startAddon?: React.ReactNode;
 }) {
-  const { chipsRef } = React.useContext(ComboboxContext);
+  const { setChipsElement } = React.useContext(ComboboxContext);
 
   return (
     <ComboboxPrimitive.Chips
@@ -305,7 +302,7 @@ function ComboboxChips({
         className,
       )}
       data-slot="combobox-chips"
-      ref={chipsRef}
+      ref={setChipsElement}
       {...props}
     >
       {startAddon && (

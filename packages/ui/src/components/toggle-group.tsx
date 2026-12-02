@@ -3,12 +3,11 @@
 import type { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group";
 import type { VariantProps } from "class-variance-authority";
-import { motion, useReducedMotion } from "motion/react";
 import * as React from "react";
 
 import { cn } from "../lib/cn";
-import { motion as motionTokens } from "../tokens/motion";
 import { SegmentSize, segmentSizeClassNames } from "./segment-sizes";
+import { SegmentThumb } from "./segment-thumb";
 import { Separator } from "./separator";
 import { Toggle as ToggleComponent, type toggleVariants } from "./toggle";
 
@@ -20,22 +19,6 @@ const ToggleGroupContext = React.createContext<ToggleGroupContextValue>({
   size: "default",
   variant: "default",
 });
-
-const instantTransition = { duration: 0 };
-
-function SegmentThumb({ thumbId }: { thumbId?: string }) {
-  const isReducedMotion = useReducedMotion();
-  const transition = isReducedMotion ? instantTransition : motionTokens.springSnappy;
-
-  return (
-    <motion.span
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-10 rounded-density-control-inner bg-segment-thumb shadow-thumb"
-      layoutId={thumbId}
-      transition={transition}
-    />
-  );
-}
 
 function ToggleGroup({
   className,

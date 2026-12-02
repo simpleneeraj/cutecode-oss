@@ -9,6 +9,12 @@ import type * as React from "react";
 import { cn } from "../lib/cn";
 import { popupClassNames } from "./popup-classes";
 
+const menuClassNames = {
+  popup:
+    "relative flex origin-(--transform-origin) overflow-hidden transition-popup outline-none not-[class*='w-']:min-w-48 data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none",
+  viewport: "max-h-(--available-height) w-full overflow-y-auto p-1",
+};
+
 const MenuCreateHandle: typeof MenuPrimitive.createHandle = MenuPrimitive.createHandle;
 
 const Menu: typeof MenuPrimitive.Root = MenuPrimitive.Root;
@@ -53,15 +59,11 @@ function MenuPopup({
         sideOffset={sideOffset}
       >
         <MenuPrimitive.Popup
-          className={cn(
-            popupClassNames.glass,
-            "relative flex origin-(--transform-origin) overflow-hidden transition-popup outline-none not-[class*='w-']:min-w-48 data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none",
-            className,
-          )}
+          className={cn(popupClassNames.glass, menuClassNames.popup, className)}
           data-slot="menu-popup"
           {...props}
         >
-          <div className="max-h-(--available-height) w-full overflow-y-auto p-1">{children}</div>
+          <div className={menuClassNames.viewport}>{children}</div>
         </MenuPrimitive.Popup>
       </MenuPrimitive.Positioner>
     </MenuPrimitive.Portal>
@@ -257,6 +259,7 @@ function MenuSubPopup({
 }
 
 export {
+  menuClassNames,
   MenuCreateHandle,
   MenuCreateHandle as DropdownMenuCreateHandle,
   Menu,

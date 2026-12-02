@@ -1,0 +1,94 @@
+---
+title: Frame
+seoTitle: React Frame Component for Grouped Panels
+description: A React frame that sets panels in a muted tray with a header and a footer, for settings and billing sections. See usage, examples and props.
+---
+
+Frame is a muted tray that holds one or more panels under a shared header and footer. Use it when a section of a page, such as billing or a profile form, needs its own title and actions.
+
+To group whole cards with their own headers, use `CardFrame` in [Card](/docs/components/card).
+
+<ComponentDemo name="frame/preview" />
+
+## Installation
+
+<ComponentInstall item="frame" from="@cutecode/ui/components/frame" names={["Frame", "FramePanel", "FrameHeader", "FrameTitle", "FrameDescription", "FrameFooter"]} />
+
+## Usage
+
+<ComponentSource name="frame/usage" />
+
+`FramePanel` is the raised surface inside the tray. Put `FrameHeader` before the panels and `FrameFooter` after them. Panels that sit next to each other get a small gap.
+
+## Examples
+
+### Several panels
+
+Stack panels in one frame to show a list under one heading.
+
+<ComponentDemo name="frame/panels" />
+
+### Form with a footer
+
+Put a form in the panel and its save button in `FrameFooter`.
+
+<ComponentDemo name="frame/form" />
+
+## API reference
+
+Every part takes the same two props, plus the native attributes of its element.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
+| `className` | `string` | | Merged after the base classes. |
+
+### Frame
+
+The tray, a `div`. Its corners follow the overlay radius and it pads its panels so their corners nest inside.
+
+### FramePanel
+
+The raised surface, a `div` with the card background and an inner radius.
+
+### FrameHeader, FrameTitle and FrameDescription
+
+`FrameHeader` is a `header` that stacks `FrameTitle` and `FrameDescription`, both `div` elements. They share their spacing and type with the `CardFrame` header.
+
+### FrameFooter
+
+A `footer` with the same padding as the header.
+
+## Accessibility
+
+### Keyboard
+
+Frame is a plain container, so it adds no keys of its own. Focus moves through the controls inside it.
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next control inside the frame. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+
+### Screen reader
+
+`FrameHeader` and `FrameFooter` render `header` and `footer`, which are not landmarks inside a page section. `FrameTitle` is a `div`, so pass `render={<h2 />}` when the frame starts a section of the page.
+
+### Reduce Motion and Reduce Transparency
+
+Frame has no motion and no blur, so neither setting changes it.
+
+### Base UI
+
+Every part is built with the Base UI `useRender` and `mergeProps` helpers. That is why `render` can swap the element and your props merge with the defaults.
+
+## Related
+
+- [Card](/docs/components/card) for a single surface, and `CardFrame` for a group of cards.
+- [Field](/docs/components/field) for the form controls inside a panel.
+- [Separator](/docs/components/separator) to divide content inside a panel.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

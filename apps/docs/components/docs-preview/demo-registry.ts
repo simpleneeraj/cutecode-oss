@@ -283,6 +283,65 @@ import { EmptyPreview } from "./demos/empty/preview";
 import { EmptyUsage } from "./demos/empty/usage";
 import { EmptyMediaVariants } from "./demos/empty/media";
 import { EmptyAction } from "./demos/empty/action";
+import { FramePreview } from "./demos/frame/preview";
+import { FrameUsage } from "./demos/frame/usage";
+import { FramePanels } from "./demos/frame/panels";
+import { FrameForm } from "./demos/frame/form";
+import { CollapsiblePreview } from "./demos/collapsible/preview";
+import { CollapsibleUsage } from "./demos/collapsible/usage";
+import { CollapsibleOpen } from "./demos/collapsible/open";
+import { CollapsibleAdvanced } from "./demos/collapsible/advanced";
+import { BreadcrumbPreview } from "./demos/breadcrumb/preview";
+import { BreadcrumbUsage } from "./demos/breadcrumb/usage";
+import { BreadcrumbNextLink } from "./demos/breadcrumb/link";
+import { FieldsetPreview } from "./demos/fieldset/preview";
+import { FieldsetUsage } from "./demos/fieldset/usage";
+import { FieldsetRadios } from "./demos/fieldset/radios";
+import { FieldsetCheckboxes } from "./demos/fieldset/checkboxes";
+import { CheckboxGroupPreview } from "./demos/checkbox-group/preview";
+import { CheckboxGroupUsage } from "./demos/checkbox-group/usage";
+import { CheckboxGroupParent } from "./demos/checkbox-group/parent";
+import { CheckboxGroupDisabled } from "./demos/checkbox-group/disabled";
+import { NumberFieldPreview } from "./demos/number-field/preview";
+import { NumberFieldUsage } from "./demos/number-field/usage";
+import { NumberFieldRange } from "./demos/number-field/range";
+import { NumberFieldFormat } from "./demos/number-field/format";
+import { SliderPreview } from "./demos/slider/preview";
+import { SliderUsage } from "./demos/slider/usage";
+import { SliderRange } from "./demos/slider/range";
+import { SliderRtl } from "./demos/slider/rtl";
+import { ProgressPreview } from "./demos/progress/preview";
+import { ProgressUsage } from "./demos/progress/usage";
+import { ProgressIndeterminate } from "./demos/progress/indeterminate";
+import { ProgressFormat } from "./demos/progress/format";
+import { BreadcrumbCollapsed } from "./demos/breadcrumb/collapsed";
+import { SegmentedControlPreview } from "./demos/segmented-control/preview";
+import { SegmentedControlUsage } from "./demos/segmented-control/usage";
+import { SegmentedControlSizes } from "./demos/segmented-control/sizes";
+import { SegmentedControlView } from "./demos/segmented-control/view";
+import { SegmentedControlDisabled } from "./demos/segmented-control/disabled";
+import { InputGroupPreview } from "./demos/input-group/preview";
+import { InputGroupUsage } from "./demos/input-group/usage";
+import { InputGroupTextAddon } from "./demos/input-group/text";
+import { InputGroupCopyButton } from "./demos/input-group/button";
+import { InputGroupTextareaFooter } from "./demos/input-group/textarea";
+import { InputGroupDisabled } from "./demos/input-group/disabled";
+import { PaginationPreview } from "./demos/pagination/preview";
+import { PaginationUsage } from "./demos/pagination/usage";
+import { PaginationNextLink } from "./demos/pagination/link";
+import { PaginationEllipsisPages } from "./demos/pagination/ellipsis";
+import { ContextMenuPreview } from "./demos/context-menu/preview";
+import { ContextMenuUsage } from "./demos/context-menu/usage";
+import { ContextMenuOptions } from "./demos/context-menu/options";
+import { ContextMenuSubmenu } from "./demos/context-menu/submenu";
+import { PreviewCardPreview } from "./demos/preview-card/preview";
+import { PreviewCardUsage } from "./demos/preview-card/usage";
+import { PreviewCardDelay } from "./demos/preview-card/delay";
+import { PreviewCardPlacement } from "./demos/preview-card/placement";
+import { CommandPreview } from "./demos/command/preview";
+import { CommandUsage } from "./demos/command/usage";
+import { CommandInline } from "./demos/command/inline";
+import { CommandGroups } from "./demos/command/groups";
 
 export enum DemoName {
   GroupPreview = "group/preview",
@@ -568,6 +627,65 @@ export enum DemoName {
   EmptyUsage = "empty/usage",
   EmptyMedia = "empty/media",
   EmptyAction = "empty/action",
+  FramePreview = "frame/preview",
+  FrameUsage = "frame/usage",
+  FramePanels = "frame/panels",
+  FrameForm = "frame/form",
+  CollapsiblePreview = "collapsible/preview",
+  CollapsibleUsage = "collapsible/usage",
+  CollapsibleOpen = "collapsible/open",
+  CollapsibleAdvanced = "collapsible/advanced",
+  BreadcrumbPreview = "breadcrumb/preview",
+  BreadcrumbUsage = "breadcrumb/usage",
+  BreadcrumbLink = "breadcrumb/link",
+  BreadcrumbCollapsed = "breadcrumb/collapsed",
+  FieldsetPreview = "fieldset/preview",
+  FieldsetUsage = "fieldset/usage",
+  FieldsetRadios = "fieldset/radios",
+  FieldsetCheckboxes = "fieldset/checkboxes",
+  CheckboxGroupPreview = "checkbox-group/preview",
+  CheckboxGroupUsage = "checkbox-group/usage",
+  CheckboxGroupParent = "checkbox-group/parent",
+  CheckboxGroupDisabled = "checkbox-group/disabled",
+  NumberFieldPreview = "number-field/preview",
+  NumberFieldUsage = "number-field/usage",
+  NumberFieldRange = "number-field/range",
+  NumberFieldFormat = "number-field/format",
+  SliderPreview = "slider/preview",
+  SliderUsage = "slider/usage",
+  SliderRange = "slider/range",
+  SliderRtl = "slider/rtl",
+  ProgressPreview = "progress/preview",
+  ProgressUsage = "progress/usage",
+  ProgressIndeterminate = "progress/indeterminate",
+  ProgressFormat = "progress/format",
+  SegmentedControlPreview = "segmented-control/preview",
+  SegmentedControlUsage = "segmented-control/usage",
+  SegmentedControlSizes = "segmented-control/sizes",
+  SegmentedControlView = "segmented-control/view",
+  SegmentedControlDisabled = "segmented-control/disabled",
+  InputGroupPreview = "input-group/preview",
+  InputGroupUsage = "input-group/usage",
+  InputGroupText = "input-group/text",
+  InputGroupButton = "input-group/button",
+  InputGroupTextarea = "input-group/textarea",
+  InputGroupDisabled = "input-group/disabled",
+  PaginationPreview = "pagination/preview",
+  PaginationUsage = "pagination/usage",
+  PaginationLink = "pagination/link",
+  PaginationEllipsis = "pagination/ellipsis",
+  ContextMenuPreview = "context-menu/preview",
+  ContextMenuUsage = "context-menu/usage",
+  ContextMenuOptions = "context-menu/options",
+  ContextMenuSubmenu = "context-menu/submenu",
+  PreviewCardPreview = "preview-card/preview",
+  PreviewCardUsage = "preview-card/usage",
+  PreviewCardDelay = "preview-card/delay",
+  PreviewCardPlacement = "preview-card/placement",
+  CommandPreview = "command/preview",
+  CommandUsage = "command/usage",
+  CommandInline = "command/inline",
+  CommandGroups = "command/groups",
 }
 
 export const demos: Record<DemoName, ComponentType> = {
@@ -854,4 +972,63 @@ export const demos: Record<DemoName, ComponentType> = {
   [DemoName.EmptyUsage]: EmptyUsage,
   [DemoName.EmptyMedia]: EmptyMediaVariants,
   [DemoName.EmptyAction]: EmptyAction,
+  [DemoName.FramePreview]: FramePreview,
+  [DemoName.FrameUsage]: FrameUsage,
+  [DemoName.FramePanels]: FramePanels,
+  [DemoName.FrameForm]: FrameForm,
+  [DemoName.CollapsiblePreview]: CollapsiblePreview,
+  [DemoName.CollapsibleUsage]: CollapsibleUsage,
+  [DemoName.CollapsibleOpen]: CollapsibleOpen,
+  [DemoName.CollapsibleAdvanced]: CollapsibleAdvanced,
+  [DemoName.BreadcrumbPreview]: BreadcrumbPreview,
+  [DemoName.BreadcrumbUsage]: BreadcrumbUsage,
+  [DemoName.BreadcrumbLink]: BreadcrumbNextLink,
+  [DemoName.BreadcrumbCollapsed]: BreadcrumbCollapsed,
+  [DemoName.FieldsetPreview]: FieldsetPreview,
+  [DemoName.FieldsetUsage]: FieldsetUsage,
+  [DemoName.FieldsetRadios]: FieldsetRadios,
+  [DemoName.FieldsetCheckboxes]: FieldsetCheckboxes,
+  [DemoName.CheckboxGroupPreview]: CheckboxGroupPreview,
+  [DemoName.CheckboxGroupUsage]: CheckboxGroupUsage,
+  [DemoName.CheckboxGroupParent]: CheckboxGroupParent,
+  [DemoName.CheckboxGroupDisabled]: CheckboxGroupDisabled,
+  [DemoName.NumberFieldPreview]: NumberFieldPreview,
+  [DemoName.NumberFieldUsage]: NumberFieldUsage,
+  [DemoName.NumberFieldRange]: NumberFieldRange,
+  [DemoName.NumberFieldFormat]: NumberFieldFormat,
+  [DemoName.SliderPreview]: SliderPreview,
+  [DemoName.SliderUsage]: SliderUsage,
+  [DemoName.SliderRange]: SliderRange,
+  [DemoName.SliderRtl]: SliderRtl,
+  [DemoName.ProgressPreview]: ProgressPreview,
+  [DemoName.ProgressUsage]: ProgressUsage,
+  [DemoName.ProgressIndeterminate]: ProgressIndeterminate,
+  [DemoName.ProgressFormat]: ProgressFormat,
+  [DemoName.SegmentedControlPreview]: SegmentedControlPreview,
+  [DemoName.SegmentedControlUsage]: SegmentedControlUsage,
+  [DemoName.SegmentedControlSizes]: SegmentedControlSizes,
+  [DemoName.SegmentedControlView]: SegmentedControlView,
+  [DemoName.SegmentedControlDisabled]: SegmentedControlDisabled,
+  [DemoName.InputGroupPreview]: InputGroupPreview,
+  [DemoName.InputGroupUsage]: InputGroupUsage,
+  [DemoName.InputGroupText]: InputGroupTextAddon,
+  [DemoName.InputGroupButton]: InputGroupCopyButton,
+  [DemoName.InputGroupTextarea]: InputGroupTextareaFooter,
+  [DemoName.InputGroupDisabled]: InputGroupDisabled,
+  [DemoName.PaginationPreview]: PaginationPreview,
+  [DemoName.PaginationUsage]: PaginationUsage,
+  [DemoName.PaginationLink]: PaginationNextLink,
+  [DemoName.PaginationEllipsis]: PaginationEllipsisPages,
+  [DemoName.ContextMenuPreview]: ContextMenuPreview,
+  [DemoName.ContextMenuUsage]: ContextMenuUsage,
+  [DemoName.ContextMenuOptions]: ContextMenuOptions,
+  [DemoName.ContextMenuSubmenu]: ContextMenuSubmenu,
+  [DemoName.PreviewCardPreview]: PreviewCardPreview,
+  [DemoName.PreviewCardUsage]: PreviewCardUsage,
+  [DemoName.PreviewCardDelay]: PreviewCardDelay,
+  [DemoName.PreviewCardPlacement]: PreviewCardPlacement,
+  [DemoName.CommandPreview]: CommandPreview,
+  [DemoName.CommandUsage]: CommandUsage,
+  [DemoName.CommandInline]: CommandInline,
+  [DemoName.CommandGroups]: CommandGroups,
 };

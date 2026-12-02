@@ -1,0 +1,100 @@
+---
+title: Preview card
+seoTitle: React Preview Card and Hover Card on Base UI
+description: A React preview card on Base UI that shows a glass card about a link when the user hovers or focuses it, with delays and placement. See usage and props.
+---
+
+Preview card is a small card that shows what a link points to before the user opens it. Use it for links to profiles, pages or repos where a short preview saves a trip.
+
+The card opens on hover and on keyboard focus, not on touch, so never put the only copy of anything there. For content the user opens on purpose, use [Popover](/docs/components/popover).
+
+<ComponentDemo name="preview-card/preview" />
+
+## Installation
+
+<ComponentInstall item="preview-card" from="@cutecode/ui/components/preview-card" names={["PreviewCard", "PreviewCardTrigger", "PreviewCardPopup"]} />
+
+## Usage
+
+<ComponentSource name="preview-card/usage" />
+
+`PreviewCardTrigger` renders an `a`, so it needs an `href`. The card opens 600 ms after the pointer rests on the link and closes 300 ms after it leaves. `PreviewCardPopup` places itself below the link, centered, with a 4 point offset.
+
+## Examples
+
+### Delay
+
+`delay` and `closeDelay` on the trigger set the wait in milliseconds.
+
+<ComponentDemo name="preview-card/delay" />
+
+### Placement
+
+`side`, `align` and `sideOffset` on the popup move the card around the link.
+
+<ComponentDemo name="preview-card/placement" />
+
+## API reference
+
+### PreviewCard
+
+The Base UI root, also exported as `HoverCard`. It takes `open`, `defaultOpen` and `onOpenChange`.
+
+### PreviewCardTrigger
+
+Also exported as `HoverCardTrigger`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `href` | `string` | | The page the link opens. |
+| `delay` | `number` | `600` | Milliseconds before the card opens. |
+| `closeDelay` | `number` | `300` | Milliseconds before the card closes. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `a` for another element, such as a Next.js `Link`. |
+
+### PreviewCardPopup
+
+Also exported as `HoverCardContent`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` | Which side of the link it opens on. |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | Alignment along that side. |
+| `sideOffset` | `number` | `4` | Gap to the link in points. |
+| `alignOffset` | `number` | `0` | Shift along the alignment axis. |
+| `anchor` | `Element \| RefObject \| null` | | Positions against another element. |
+| `portalProps` | `PreviewCardPrimitive.Portal.Props` | | Passed to the portal, such as `container`. |
+| `className` | `string` | | Merged after the glass classes. The card is 256 points wide by default. |
+
+`PreviewCardCreateHandle` creates a handle so one card can serve several triggers.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Focuses the link and opens the card after the delay. |
+| <Kbd>Enter</Kbd> | Follows the link. |
+| <Kbd>Esc</Kbd> | Closes the card. |
+
+### Screen reader
+
+The trigger is a plain link and reads as one. The card is extra detail, so keep the link text clear on its own.
+
+### Reduce Motion and Reduce Transparency
+
+The card fades and scales in from 98 percent, and the transition is removed when Reduce Motion is on. The card uses the glass look, so with Reduce Transparency on it shows a solid fill instead of a blur.
+
+### Base UI
+
+Preview card is built on the Base UI `PreviewCard` primitive. It uses `Root`, `Trigger`, `Portal`, `Positioner` and `Popup`.
+
+## Related
+
+- [Popover](/docs/components/popover) for content the user opens with a press.
+- [Tooltip](/docs/components/tooltip) for a short hint on a control.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segment-thumb",
+  "description": "The sliding thumb shared by toggle groups and segmented controls.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@cutecode/motion-tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/segment-thumb.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\n\nimport { motion as motionTokens } from \"@/lib/motion-tokens\";\n\nconst instantTransition = { duration: 0 };\n\nfunction SegmentThumb({ thumbId }: { thumbId?: string }) {\n  const isReducedMotion = useReducedMotion();\n  const transition = isReducedMotion ? instantTransition : motionTokens.springSnappy;\n\n  return (\n    <motion.span\n      aria-hidden=\"true\"\n      className=\"pointer-events-none absolute inset-0 -z-10 rounded-density-control-inner bg-segment-thumb shadow-thumb\"\n      data-slot=\"segment-thumb\"\n      layoutId={thumbId}\n      transition={transition}\n    />\n  );\n}\n\nexport { SegmentThumb };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

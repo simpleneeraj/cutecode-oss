@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command",
+  "description": "A searchable list of commands, inline or in a dialog.",
+  "dependencies": [
+    "@solar-icons/react",
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils",
+    "@cutecode/autocomplete",
+    "@cutecode/dialog",
+    "@cutecode/kbd"
+  ],
+  "files": [
+    {
+      "path": "components/ui/command.tsx",
+      "content": "\"use client\";\n\nimport { MagnifierIcon } from \"@solar-icons/react/linear/magnifier\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport type * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport {\n  Autocomplete,\n  AutocompleteCollection,\n  AutocompleteEmpty,\n  AutocompleteGroup,\n  AutocompleteGroupLabel,\n  AutocompleteInput,\n  AutocompleteItem,\n  AutocompleteList,\n  AutocompleteSeparator,\n} from \"@/components/ui/autocomplete\";\nimport { Dialog, DialogCreateHandle, DialogPopup, DialogTrigger } from \"@/components/ui/dialog\";\nimport { Kbd } from \"@/components/ui/kbd\";\n\nfunction CommandDialogPopup({ className, ...props }: React.ComponentProps<typeof DialogPopup>) {\n  return (\n    <DialogPopup\n      bottomStickOnMobile={false}\n      className={cn(\"max-h-105 max-w-xl\", className)}\n      showCloseButton={false}\n      {...props}\n    />\n  );\n}\n\nfunction Command({\n  autoHighlight = \"always\",\n  keepHighlight = true,\n  ...props\n}: React.ComponentProps<typeof Autocomplete>) {\n  return <Autocomplete autoHighlight={autoHighlight} inline keepHighlight={keepHighlight} open {...props} />;\n}\n\nfunction CommandInput({ className, ...props }: React.ComponentProps<typeof AutocompleteInput>) {\n  return (\n    <div className=\"shrink-0 p-2\" data-slot=\"command-input\">\n      <AutocompleteInput\n        className={cn(\n          \"border-transparent! bg-transparent inset-ring-0 has-[input:focus-visible,textarea:focus-visible]:shadow-none\",\n          className,\n        )}\n        size=\"lg\"\n        startAddon={<MagnifierIcon />}\n        {...props}\n      />\n    </div>\n  );\n}\n\nfunction CommandPanel({ className, render, ...props }: useRender.ComponentProps<\"div\">) {\n  const defaultProps = {\n    className: cn(\"flex min-h-0 flex-1 flex-col border-t\", className),\n    \"data-slot\": \"command-panel\",\n  };\n  return useRender({ defaultTagName: \"div\", props: mergeProps<\"div\">(defaultProps, props), render });\n}\n\nfunction CommandList({ className, ...props }: React.ComponentProps<typeof AutocompleteList>) {\n  return (\n    <AutocompleteList\n      className={cn(\"not-empty:scroll-py-2 not-empty:p-2\", className)}\n      data-slot=\"command-list\"\n      {...props}\n    />\n  );\n}\n\nfunction CommandEmpty({ className, ...props }: React.ComponentProps<typeof AutocompleteEmpty>) {\n  return <AutocompleteEmpty className={cn(\"not-empty:py-6\", className)} data-slot=\"command-empty\" {...props} />;\n}\n\nfunction CommandGroup(props: React.ComponentProps<typeof AutocompleteGroup>) {\n  return <AutocompleteGroup data-slot=\"command-group\" {...props} />;\n}\n\nfunction CommandGroupLabel(props: React.ComponentProps<typeof AutocompleteGroupLabel>) {\n  return <AutocompleteGroupLabel data-slot=\"command-group-label\" {...props} />;\n}\n\nfunction CommandItem({ className, ...props }: React.ComponentProps<typeof AutocompleteItem>) {\n  return <AutocompleteItem className={cn(\"gap-2\", className)} data-slot=\"command-item\" {...props} />;\n}\n\nfunction CommandSeparator({ className, ...props }: React.ComponentProps<typeof AutocompleteSeparator>) {\n  return <AutocompleteSeparator className={cn(\"my-2\", className)} data-slot=\"command-separator\" {...props} />;\n}\n\nfunction CommandShortcut({ className, ...props }: React.ComponentProps<typeof Kbd>) {\n  return <Kbd className={cn(\"ms-auto\", className)} data-slot=\"command-shortcut\" {...props} />;\n}\n\nfunction CommandFooter({ className, render, ...props }: useRender.ComponentProps<\"div\">) {\n  const defaultProps = {\n    className: cn(\n      \"flex shrink-0 items-center justify-between gap-2 border-t bg-muted/72 px-4 py-3 text-density-footnote text-muted-foreground\",\n      className,\n    ),\n    \"data-slot\": \"command-footer\",\n  };\n  return useRender({ defaultTagName: \"div\", props: mergeProps<\"div\">(defaultProps, props), render });\n}\n\nexport {\n  Dialog as CommandDialog,\n  DialogTrigger as CommandDialogTrigger,\n  DialogCreateHandle as CommandCreateHandle,\n  CommandDialogPopup,\n  Command,\n  CommandInput,\n  CommandPanel,\n  CommandList,\n  CommandEmpty,\n  CommandGroup,\n  CommandGroupLabel,\n  AutocompleteCollection as CommandCollection,\n  CommandItem,\n  CommandSeparator,\n  CommandShortcut,\n  CommandFooter,\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

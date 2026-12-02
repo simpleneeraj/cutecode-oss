@@ -1,0 +1,111 @@
+---
+title: Context menu
+seoTitle: React Context Menu Component on Base UI
+description: A React context menu on Base UI that opens on right click or long press, with checkbox, radio and submenu items in a glass popup. See usage and props.
+---
+
+Context menu is a list of actions that opens where the user right clicks or long presses. Use it for shortcuts on an item, such as a card, a file or a row, that also live somewhere else in the UI.
+
+A context menu is hard to find, so never hide an action only there. For actions behind a visible button, use [Menu](/docs/components/menu).
+
+<ComponentDemo name="context-menu/preview" />
+
+## Installation
+
+<ComponentInstall item="context-menu" from="@cutecode/ui/components/context-menu" names={["ContextMenu", "ContextMenuTrigger", "ContextMenuPopup", "ContextMenuItem"]} />
+
+## Usage
+
+<ComponentSource name="context-menu/usage" />
+
+`ContextMenuTrigger` is the area that opens the menu. It renders a `div`, so give it `tabIndex={0}` when keyboard users should reach it. The popup opens at the pointer, or at the press point on touch screens.
+
+## Examples
+
+### Checkbox and radio items
+
+`ContextMenuCheckboxItem` toggles a value. `ContextMenuRadioGroup` holds `ContextMenuRadioItem` options where one is chosen.
+
+<ComponentDemo name="context-menu/options" />
+
+### Submenu
+
+`ContextMenuSub`, `ContextMenuSubTrigger` and `ContextMenuSubPopup` open a nested list to the side.
+
+<ComponentDemo name="context-menu/submenu" />
+
+## API reference
+
+### ContextMenu
+
+The Base UI root. It takes `open`, `defaultOpen`, `onOpenChange` and `disabled`.
+
+### ContextMenuTrigger
+
+A `div` that opens the menu on right click, and on a long press of 500 ms on touch screens. It takes `className`, `render` and the native `div` attributes.
+
+### ContextMenuPopup
+
+Also exported as `ContextMenuContent`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | | Leave it unset to open at the pointer. |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | Alignment against the pointer. |
+| `sideOffset` | `number` | | Gap to the pointer in points. |
+| `alignOffset` | `number` | | Shift along the alignment axis. |
+| `anchor` | `Element \| RefObject \| null` | | Positions against another element instead of the pointer. |
+| `portalProps` | `ContextMenuPrimitive.Portal.Props` | | Passed to the portal, such as `container`. |
+| `className` | `string` | | Merged after the glass classes. |
+
+### Items
+
+The items are the [Menu](/docs/components/menu) parts under context menu names, so they share their props, styles and `data-slot` values:
+
+| Context menu part | Menu part |
+|---|---|
+| `ContextMenuItem` | `MenuItem` |
+| `ContextMenuCheckboxItem` | `MenuCheckboxItem` |
+| `ContextMenuRadioGroup` and `ContextMenuRadioItem` | `MenuRadioGroup` and `MenuRadioItem` |
+| `ContextMenuGroup` and `ContextMenuGroupLabel` | `MenuGroup` and `MenuGroupLabel` |
+| `ContextMenuSeparator` and `ContextMenuShortcut` | `MenuSeparator` and `MenuShortcut` |
+| `ContextMenuSub`, `ContextMenuSubTrigger` and `ContextMenuSubPopup` | `MenuSub`, `MenuSubTrigger` and `MenuSubPopup` |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>F10</Kbd></KbdGroup> | Opens the menu from a focused trigger, where the browser and system send a context menu event for it, such as on Windows and Linux. |
+| <Kbd>Down</Kbd> | Moves to the next item. |
+| <Kbd>Up</Kbd> | Moves to the previous item. |
+| <Kbd>Enter</Kbd> | Chooses the focused item. |
+| <Kbd>Right</Kbd> | Opens a submenu from its trigger. |
+| <Kbd>Left</Kbd> | Closes a submenu. |
+| <Kbd>Esc</Kbd> | Closes the menu. |
+
+The keyboard Menu key works the same way as <KbdGroup><Kbd>Shift</Kbd><Kbd>F10</Kbd></KbdGroup> where the keyboard has one. Because these keys depend on the system, put every action in the menu somewhere else too.
+
+### Screen reader
+
+The popup has the menu role and items have the menuitem, menuitemcheckbox or menuitemradio role. Checkbox and radio items announce their checked state.
+
+### Reduce Motion and Reduce Transparency
+
+The popup fades and scales in from 98 percent, and the transition is removed when Reduce Motion is on. The popup uses the glass look, so with Reduce Transparency on it shows a solid fill instead of a blur.
+
+### Base UI
+
+Context menu is built on the Base UI `ContextMenu` primitive. It uses `Root`, `Trigger`, `Portal`, `Positioner` and `Popup`, and the shared menu item parts.
+
+## Related
+
+- [Menu](/docs/components/menu) for actions behind a button.
+- [Popover](/docs/components/popover) for free content from a trigger.
+- [Kbd](/docs/components/kbd) for shortcut keys.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

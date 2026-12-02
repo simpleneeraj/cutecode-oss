@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "description": "A menu of actions that opens on right click or long press.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils",
+    "@cutecode/menu",
+    "@cutecode/popup-classes"
+  ],
+  "files": [
+    {
+      "path": "components/ui/context-menu.tsx",
+      "content": "\"use client\";\n\nimport { ContextMenu as ContextMenuPrimitive } from \"@base-ui/react/context-menu\";\n\nimport { cn } from \"@/lib/utils\";\nimport {\n  menuClassNames,\n  MenuCheckboxItem,\n  MenuGroup,\n  MenuGroupLabel,\n  MenuItem,\n  MenuRadioGroup,\n  MenuRadioItem,\n  MenuSeparator,\n  MenuShortcut,\n  MenuSub,\n  MenuSubPopup,\n  MenuSubTrigger,\n} from \"@/components/ui/menu\";\nimport { popupClassNames } from \"@/components/ui/popup-classes\";\n\nconst ContextMenu: typeof ContextMenuPrimitive.Root = ContextMenuPrimitive.Root;\n\nconst ContextMenuPortal: typeof ContextMenuPrimitive.Portal = ContextMenuPrimitive.Portal;\n\nfunction ContextMenuTrigger(props: ContextMenuPrimitive.Trigger.Props) {\n  return <ContextMenuPrimitive.Trigger data-slot=\"context-menu-trigger\" {...props} />;\n}\n\nfunction ContextMenuPopup({\n  children,\n  className,\n  side,\n  align,\n  sideOffset,\n  alignOffset,\n  anchor,\n  portalProps,\n  ...props\n}: ContextMenuPrimitive.Popup.Props &\n  Pick<ContextMenuPrimitive.Positioner.Props, \"side\" | \"align\" | \"sideOffset\" | \"alignOffset\" | \"anchor\"> & {\n    portalProps?: ContextMenuPrimitive.Portal.Props;\n  }) {\n  return (\n    <ContextMenuPrimitive.Portal {...portalProps}>\n      <ContextMenuPrimitive.Positioner\n        align={align}\n        alignOffset={alignOffset}\n        anchor={anchor}\n        className=\"z-50\"\n        data-slot=\"context-menu-positioner\"\n        side={side}\n        sideOffset={sideOffset}\n      >\n        <ContextMenuPrimitive.Popup\n          className={cn(popupClassNames.glass, menuClassNames.popup, className)}\n          data-slot=\"context-menu-popup\"\n          {...props}\n        >\n          <div className={menuClassNames.viewport}>{children}</div>\n        </ContextMenuPrimitive.Popup>\n      </ContextMenuPrimitive.Positioner>\n    </ContextMenuPrimitive.Portal>\n  );\n}\n\nexport {\n  ContextMenu,\n  ContextMenuPortal,\n  ContextMenuTrigger,\n  ContextMenuPopup,\n  ContextMenuPopup as ContextMenuContent,\n  MenuGroup as ContextMenuGroup,\n  MenuGroupLabel as ContextMenuGroupLabel,\n  MenuGroupLabel as ContextMenuLabel,\n  MenuItem as ContextMenuItem,\n  MenuCheckboxItem as ContextMenuCheckboxItem,\n  MenuRadioGroup as ContextMenuRadioGroup,\n  MenuRadioItem as ContextMenuRadioItem,\n  MenuSeparator as ContextMenuSeparator,\n  MenuShortcut as ContextMenuShortcut,\n  MenuSub as ContextMenuSub,\n  MenuSubTrigger as ContextMenuSubTrigger,\n  MenuSubPopup as ContextMenuSubPopup,\n  MenuSubPopup as ContextMenuSubContent,\n  ContextMenuPrimitive,\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

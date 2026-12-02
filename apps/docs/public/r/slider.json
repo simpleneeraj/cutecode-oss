@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "description": "A track and thumb for picking a value or a range.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/slider.tsx",
+      "content": "\"use client\";\n\nimport { Slider as SliderPrimitive } from \"@base-ui/react/slider\";\n\nimport { cn } from \"@/lib/utils\";\n\ntype SliderProps = SliderPrimitive.Root.Props & Pick<SliderPrimitive.Thumb.Props, \"getAriaLabel\">;\n\nfunction readThumbCount({ value, defaultValue }: Pick<SliderProps, \"value\" | \"defaultValue\">) {\n  const current = value ?? defaultValue;\n  return Array.isArray(current) ? current.length : 1;\n}\n\nfunction labelThumb(index: number) {\n  return `Thumb ${index + 1}`;\n}\n\nfunction Slider({ className, children, getAriaLabel, ...props }: SliderProps) {\n  const thumbCount = readThumbCount(props);\n  const thumbLabel = getAriaLabel ?? (thumbCount > 1 ? labelThumb : undefined);\n\n  return (\n    <SliderPrimitive.Root\n      className={cn(\"data-[orientation=horizontal]:w-full\", className)}\n      data-slot=\"slider\"\n      thumbAlignment=\"edge\"\n      {...props}\n    >\n      {children}\n      <SliderPrimitive.Control\n        className=\"flex touch-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 data-[orientation=horizontal]:w-full data-[orientation=horizontal]:min-w-44 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:flex-col\"\n        data-slot=\"slider-control\"\n      >\n        <SliderPrimitive.Track\n          className=\"relative grow rounded-full bg-muted select-none data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5\"\n          data-slot=\"slider-track\"\n        >\n          <SliderPrimitive.Indicator className=\"rounded-full bg-brand select-none\" data-slot=\"slider-indicator\" />\n          {Array.from({ length: thumbCount }, (_, index) => (\n            <SliderPrimitive.Thumb\n              className=\"block size-5 shrink-0 rounded-full bg-on-fill shadow-thumb outline-none select-none has-focus-visible:shadow-focus-offset sm:size-4\"\n              data-slot=\"slider-thumb\"\n              getAriaLabel={thumbLabel}\n              index={index}\n              key={String(index)}\n            />\n          ))}\n        </SliderPrimitive.Track>\n      </SliderPrimitive.Control>\n    </SliderPrimitive.Root>\n  );\n}\n\nfunction SliderValue({ className, ...props }: SliderPrimitive.Value.Props) {\n  return (\n    <SliderPrimitive.Value\n      className={cn(\"flex justify-end text-density-subheadline text-foreground tabular-nums\", className)}\n      data-slot=\"slider-value\"\n      {...props}\n    />\n  );\n}\n\nexport { Slider, SliderValue, SliderPrimitive };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,91 @@
+---
+title: Collapsible
+seoTitle: React Collapsible Component on Base UI
+description: A React collapsible on Base UI that shows and hides one panel from a trigger, with a height animation that respects Reduce Motion. See usage and props.
+---
+
+Collapsible is a panel that opens and closes from one trigger. Use it to tuck away details the user needs only now and then, such as advanced options or recovery codes.
+
+For several sections where opening one can close another, use [Accordion](/docs/components/accordion).
+
+<ComponentDemo name="collapsible/preview" />
+
+## Installation
+
+<ComponentInstall item="collapsible" from="@cutecode/ui/components/collapsible" names={["Collapsible", "CollapsibleTrigger", "CollapsiblePanel"]} />
+
+## Usage
+
+<ComponentSource name="collapsible/usage" />
+
+The panel starts closed and animates its height when it opens. The trigger has no styles of its own, so pass `render={<Button />}` to give it a button look. `CollapsibleContent` is another name for `CollapsiblePanel`.
+
+## Examples
+
+### Open by default
+
+`defaultOpen` starts the panel open. Use `open` and `onOpenChange` to control it yourself.
+
+<ComponentDemo name="collapsible/open" />
+
+### Advanced options
+
+Hide the rarely used fields of a form behind a plain trigger.
+
+<ComponentDemo name="collapsible/advanced" />
+
+## API reference
+
+### Collapsible
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `open` | `boolean` | | Controls the open state. |
+| `defaultOpen` | `boolean` | `false` | The open state on first render when you do not control it. |
+| `onOpenChange` | `(open: boolean, eventDetails) => void` | | Runs when the trigger opens or closes the panel. |
+| `disabled` | `boolean` | `false` | Stops the trigger from opening or closing the panel. |
+
+### CollapsibleTrigger
+
+A `button` that toggles the panel. It takes `className`, `render` and the native `button` attributes, and sets `data-panel-open` while the panel is open.
+
+### CollapsiblePanel
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `keepMounted` | `boolean` | `false` | Keeps the panel in the DOM while it is closed. |
+| `hiddenUntilFound` | `boolean` | `false` | Lets the browser's find in page open the panel. Overrides `keepMounted`. |
+| `className` | `string` | | Merged after the base classes. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the trigger. |
+| <Kbd>Enter</Kbd> | Opens or closes the panel. |
+| <Kbd>Space</Kbd> | Opens or closes the panel. |
+
+### Screen reader
+
+The trigger carries `aria-expanded` and points at the panel with `aria-controls`, so its state is announced. Give the trigger a label that names what it shows, such as “Recovery codes”.
+
+### Reduce Motion and Reduce Transparency
+
+The panel animates its height over 200 milliseconds. With Reduce Motion on, the transition is dropped and the panel opens at once. Collapsible has no blur, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Collapsible is built on the Base UI `Collapsible`, with `Root`, `Trigger` and `Panel`. It also re-exports the primitive as `CollapsiblePrimitive`.
+
+## Related
+
+- [Accordion](/docs/components/accordion) for a set of sections.
+- [Tabs](/docs/components/tabs) to switch between panels in one place.
+- [Button](/docs/components/button) to style the trigger.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

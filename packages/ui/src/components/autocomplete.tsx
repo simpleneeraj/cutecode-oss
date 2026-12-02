@@ -4,51 +4,57 @@ import type * as React from "react";
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete";
 import { CloseIcon } from "@solar-icons/react/linear/close";
 import { SortVerticalIcon } from "@solar-icons/react/linear/sort-vertical";
-import { Fragment } from "react";
 
 import { cn } from "../lib/cn";
-import { Input } from "./input";
+import type { InputProps } from "./input";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group";
 import { popupClassNames } from "./popup-classes";
-import { stateClassNames } from "./state-classes";
 import { ScrollArea } from "./scroll-area";
 
 const Autocomplete: typeof AutocompletePrimitive.Root = AutocompletePrimitive.Root;
 
-const autocompleteInputButtonClassName = cn(
-  popupClassNames.inputButton,
-  "inset-y-0.5 end-0.5 has-[+[data-slot=autocomplete-clear]]:hidden [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
-);
-
 type AutocompleteInputButtonsProps = {
   showTrigger: boolean;
   showClear: boolean;
+  size: InputProps["size"];
   triggerProps?: AutocompletePrimitive.Trigger.Props;
   clearProps?: AutocompletePrimitive.Clear.Props;
 };
 
-function AutocompleteInputButtons({ showTrigger, showClear, triggerProps, clearProps }: AutocompleteInputButtonsProps) {
+function AutocompleteInputButtons({
+  showTrigger,
+  showClear,
+  size,
+  triggerProps,
+  clearProps,
+}: AutocompleteInputButtonsProps) {
+  const buttonSize = size === "sm" ? "icon-xs" : "icon-sm";
+
   return (
-    <Fragment>
+    <InputGroupAddon align="inline-end">
       {showTrigger && (
-        <AutocompleteTrigger className={autocompleteInputButtonClassName} {...triggerProps}>
+        <AutocompleteTrigger
+          className="has-[+[data-slot=autocomplete-clear]]:hidden"
+          render={<InputGroupButton size={buttonSize} />}
+          {...triggerProps}
+        >
           <AutocompletePrimitive.Icon data-slot="autocomplete-icon">
             <SortVerticalIcon aria-hidden="true" />
           </AutocompletePrimitive.Icon>
         </AutocompleteTrigger>
       )}
       {showClear && (
-        <AutocompleteClear aria-label="Clear" className={autocompleteInputButtonClassName} {...clearProps}>
-          <CloseIcon aria-hidden="true" />
-        </AutocompleteClear>
+        <AutocompleteClear aria-label="Clear" render={<InputGroupButton size={buttonSize} />} {...clearProps} />
       )}
-    </Fragment>
+    </InputGroupAddon>
   );
 }
 
-type AutocompleteInputProps = Omit<AutocompletePrimitive.Input.Props, "size"> &
-  Partial<AutocompleteInputButtonsProps> & {
+type AutocompleteInputProps = Omit<AutocompletePrimitive.Input.Props, "size" | "className"> &
+  Partial<Omit<AutocompleteInputButtonsProps, "size">> & {
+    className?: string;
     startAddon?: React.ReactNode;
-    size?: "sm" | "default" | "lg" | number;
+    size?: InputProps["size"];
     ref?: React.Ref<HTMLInputElement>;
   };
 
@@ -62,37 +68,30 @@ function AutocompleteInput({
   clearProps,
   ...props
 }: AutocompleteInputProps) {
+  const hasButtons = showTrigger || showClear;
+
   return (
-    <div className={cn(popupClassNames.inputShell, stateClassNames.disabledWithin)}>
+    <AutocompletePrimitive.InputGroup className={className} render={<InputGroup />}>
       {startAddon && (
-        <div
-          aria-hidden="true"
-          className={cn(
-            popupClassNames.inputStartAddon,
-            "ps-control-inset-medium [&_svg]:-mx-0.5 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
-          )}
-          data-slot="autocomplete-start-addon"
-        >
+        <InputGroupAddon aria-hidden="true" data-slot="autocomplete-start-addon">
           {startAddon}
-        </div>
+        </InputGroupAddon>
       )}
       <AutocompletePrimitive.Input
-        className={cn(
-          startAddon && "*:data-[slot=autocomplete-input]:ps-8.5 sm:*:data-[slot=autocomplete-input]:ps-8",
-          "has-[+[data-slot=autocomplete-trigger],+[data-slot=autocomplete-clear]]:*:data-[slot=autocomplete-input]:pe-field",
-          className,
-        )}
         data-slot="autocomplete-input"
-        render={<Input className="has-disabled:opacity-100" nativeInput size={size} />}
+        render={<InputGroupInput nativeInput size={size} />}
         {...props}
       />
-      <AutocompleteInputButtons
-        clearProps={clearProps}
-        showClear={showClear}
-        showTrigger={showTrigger}
-        triggerProps={triggerProps}
-      />
-    </div>
+      {hasButtons && (
+        <AutocompleteInputButtons
+          clearProps={clearProps}
+          showClear={showClear}
+          showTrigger={showTrigger}
+          size={size}
+          triggerProps={triggerProps}
+        />
+      )}
+    </AutocompletePrimitive.InputGroup>
   );
 }
 
@@ -215,8 +214,9 @@ function AutocompleteList({ className, ...props }: AutocompletePrimitive.List.Pr
 function AutocompleteClear({ className, ...props }: AutocompletePrimitive.Clear.Props) {
   return (
     <AutocompletePrimitive.Clear
-      className={cn(autocompleteInputButtonClassName, className)}
+      className={className}
       data-slot="autocomplete-clear"
+      render={<InputGroupButton />}
       {...props}
     >
       <CloseIcon aria-hidden="true" />

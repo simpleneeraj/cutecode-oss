@@ -1,0 +1,98 @@
+---
+title: Breadcrumb
+seoTitle: React Breadcrumb Component with Next.js Links
+description: A React breadcrumb that shows where a page sits, with Next.js links through render and a menu for long trails. See usage, examples and props.
+---
+
+Breadcrumb is a trail of links from the top level down to the current page. Use it when your pages nest more than two levels deep, such as folders or settings.
+
+For switching between sibling pages, use [Tabs](/docs/components/tabs).
+
+<ComponentDemo name="breadcrumb/preview" />
+
+## Installation
+
+<ComponentInstall item="breadcrumb" from="@cutecode/ui/components/breadcrumb" names={["Breadcrumb", "BreadcrumbList", "BreadcrumbItem", "BreadcrumbLink", "BreadcrumbPage", "BreadcrumbSeparator", "BreadcrumbEllipsis"]} />
+
+## Usage
+
+<ComponentSource name="breadcrumb/usage" />
+
+Each step is a `BreadcrumbItem` that holds a `BreadcrumbLink`, with a `BreadcrumbSeparator` between steps. The last step is a `BreadcrumbPage`, which marks the current page.
+
+## Examples
+
+### Next.js links
+
+Pass a Next.js `Link` to `render` on `BreadcrumbLink` for client side routing.
+
+<ComponentSource name="breadcrumb/link" />
+
+### Long trail in a menu
+
+Put `BreadcrumbEllipsis` in a [Menu](/docs/components/menu) trigger to fold the middle steps of a long trail.
+
+<ComponentSource name="breadcrumb/collapsed" />
+
+## API reference
+
+### Breadcrumb
+
+A `nav` with `aria-label="Breadcrumb"`. Pass your own `aria-label` to rename it. It takes `render` and the native `nav` attributes.
+
+### BreadcrumbList and BreadcrumbItem
+
+An `ol` and its `li` steps. Both take `className`, `render` and the native attributes of their element.
+
+### BreadcrumbLink
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `href` | `string` | | The page this step links to. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `a` for another element, such as a Next.js `Link`. |
+| `className` | `string` | | Merged after the base classes. |
+
+### BreadcrumbPage
+
+A `span` with `aria-current="page"` for the step the user is on. It takes `className`, `render` and the native `span` attributes.
+
+### BreadcrumbSeparator
+
+An `li` hidden from screen readers. It shows a chevron that flips for right to left text. Pass children to use another mark, such as a slash.
+
+### BreadcrumbEllipsis
+
+A `span` with a dots icon and the hidden text “More pages”. Put it inside a menu trigger so the button gets that name.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next link in the trail. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Enter</Kbd> | Follows the focused link. |
+
+### Screen reader
+
+The trail is a `nav` landmark named “Breadcrumb”, with the steps in an ordered list. The current page carries `aria-current="page"`, and the separators are hidden.
+
+### Reduce Motion and Reduce Transparency
+
+The link color fades on hover. With Reduce Motion on, the color still changes. Breadcrumb has no blur, so Reduce Transparency changes nothing.
+
+### Base UI
+
+`Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink` and `BreadcrumbPage` are built with the Base UI `useRender` and `mergeProps` helpers. That is why `render` can swap the element.
+
+## Related
+
+- [Menu](/docs/components/menu) for the folded steps of a long trail.
+- [Tabs](/docs/components/tabs) to switch between sibling pages.
+- [Button](/docs/components/button) for links that look like buttons.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

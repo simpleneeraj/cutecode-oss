@@ -4,10 +4,12 @@ import { describe, expect, it } from "vitest";
 
 import { AlertDialogPopup, AlertDialogPrimitive } from "./alert-dialog";
 import { AutocompletePopup, AutocompletePrimitive } from "./autocomplete";
+import { ContextMenuPopup, ContextMenuPrimitive } from "./context-menu";
 import { DialogPopup, DialogPortal } from "./dialog";
 import { DrawerPopup, DrawerPrimitive } from "./drawer";
 import { MenuPopup, MenuPrimitive } from "./menu";
 import { PopoverPopup, PopoverPrimitive } from "./popover";
+import { PreviewCardPopup, PreviewCardPrimitive } from "./preview-card";
 import { SelectPopup, SelectPrimitive } from "./select";
 import { SheetPopup, SheetPrimitive } from "./sheet";
 import { AnchoredToastProvider, ToastProvider } from "./toast";
@@ -48,6 +50,8 @@ const popupCases: [string, () => ReactNode, ElementType][] = [
   ["Tooltip", () => TooltipPopup({ portalProps: { container } }), TooltipPrimitive.Portal],
   ["Popover", () => PopoverPopup({ portalProps: { container } }), PopoverPrimitive.Portal],
   ["Menu", () => MenuPopup({ portalProps: { container } }), MenuPrimitive.Portal],
+  ["Context menu", () => ContextMenuPopup({ portalProps: { container } }), ContextMenuPrimitive.Portal],
+  ["Preview card", () => PreviewCardPopup({ portalProps: { container } }), PreviewCardPrimitive.Portal],
   ["Select", () => SelectPopup({ portalProps: { container } }), SelectPrimitive.Portal],
   ["Autocomplete", () => AutocompletePopup({ portalProps: { container } }), AutocompletePrimitive.Portal],
   ["Dialog", () => DialogPopup({ portalProps: { container } }), DialogPortal],

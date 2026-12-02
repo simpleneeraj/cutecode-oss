@@ -1,0 +1,81 @@
+---
+title: Fieldset
+seoTitle: React Fieldset Component on Base UI
+description: A React fieldset on Base UI that groups related fields under one legend, so assistive tech announces the group name. See usage and props.
+---
+
+Fieldset is a group of related fields under one legend. Use it for a set of inputs that belong together, such as an address or a list of options.
+
+To pair one control with its own label, use [Field](/docs/components/field).
+
+<ComponentDemo name="fieldset/preview" />
+
+## Installation
+
+<ComponentInstall item="fieldset" from="@cutecode/ui/components/fieldset" names={["Fieldset", "FieldsetLegend"]} />
+
+## Usage
+
+<ComponentSource name="fieldset/usage" />
+
+`Fieldset` stacks its children with a gap, and `FieldsetLegend` names the group. Put the legend first.
+
+## Examples
+
+### Radio group
+
+Pass `render` to make the fieldset the group itself, so the legend names the radios.
+
+<ComponentDemo name="fieldset/radios" />
+
+### Checkbox group
+
+The same pattern names a set of checkboxes.
+
+<ComponentDemo name="fieldset/checkboxes" />
+
+## API reference
+
+### Fieldset
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement` | | Replaces the `fieldset` element, for example with a group. |
+| `className` | `string` | | Merged after the base classes. |
+
+It also takes the native attributes of `fieldset`.
+
+### FieldsetLegend
+
+A `div` that labels the group. It takes `className`, `render` and the native attributes of its element.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves through the controls in the group. The fieldset itself takes no focus. |
+
+### Screen reader
+
+The legend becomes the accessible name of the group, so a screen reader announces it when focus enters the first control.
+
+### Reduce Motion and Reduce Transparency
+
+Fieldset has no motion and no glass, so neither setting changes it.
+
+### Base UI
+
+Fieldset is built on the Base UI `Fieldset`, with `Root` and `Legend`. It also re-exports the primitive as `FieldsetPrimitive`.
+
+## Related
+
+- [Field](/docs/components/field) for one control with a label, description and error.
+- [Checkbox group](/docs/components/checkbox-group) for a set of options.
+- [Radio group](/docs/components/radio-group) for one choice from a set.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

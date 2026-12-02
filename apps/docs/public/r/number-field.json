@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-field",
+  "description": "A number input with steppers that stays between a min and a max.",
+  "dependencies": [
+    "@base-ui/react",
+    "@solar-icons/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils",
+    "@cutecode/state-classes"
+  ],
+  "files": [
+    {
+      "path": "components/ui/number-field.tsx",
+      "content": "\"use client\";\n\nimport { NumberField as NumberFieldPrimitive } from \"@base-ui/react/number-field\";\nimport { AddIcon } from \"@solar-icons/react/linear/add\";\nimport { MinusIcon } from \"@solar-icons/react/linear/minus\";\n\nimport { cn } from \"@/lib/utils\";\nimport { stateClassNames } from \"@/components/ui/state-classes\";\n\ntype NumberFieldProps = NumberFieldPrimitive.Root.Props & {\n  size?: \"sm\" | \"default\" | \"lg\";\n};\n\nconst stepperClassName =\n  \"hit-area relative flex aspect-square h-full shrink-0 items-center justify-center rounded-density-control-inner text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:shadow-focus data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg]:size-4.5 sm:[&_svg]:size-4\";\n\nfunction NumberField({ className, size = \"default\", ...props }: NumberFieldProps) {\n  return (\n    <NumberFieldPrimitive.Root\n      className={cn(\"flex w-full flex-col items-start gap-2\", className)}\n      data-size={size}\n      data-slot=\"number-field\"\n      {...props}\n    />\n  );\n}\n\nfunction NumberFieldGroup({ className, ...props }: NumberFieldPrimitive.Group.Props) {\n  return (\n    <NumberFieldPrimitive.Group\n      className={cn(\n        \"relative flex h-control-medium w-full items-center rounded-density-field edge bg-card p-0.5 text-density-body text-foreground inset-ring inset-ring-input transition-shadow in-data-[size=lg]:h-9.5 in-data-[size=sm]:h-7.5 has-focus-visible:shadow-focus sm:in-data-[size=lg]:h-8.5 sm:in-data-[size=sm]:h-6.5\",\n        stateClassNames.invalidWithin,\n        stateClassNames.disabledWithin,\n        className,\n      )}\n      data-slot=\"number-field-group\"\n      {...props}\n    />\n  );\n}\n\nfunction NumberFieldDecrement({ className, ...props }: NumberFieldPrimitive.Decrement.Props) {\n  return (\n    <NumberFieldPrimitive.Decrement\n      className={cn(stepperClassName, className)}\n      data-slot=\"number-field-decrement\"\n      {...props}\n    >\n      <MinusIcon aria-hidden=\"true\" />\n    </NumberFieldPrimitive.Decrement>\n  );\n}\n\nfunction NumberFieldIncrement({ className, ...props }: NumberFieldPrimitive.Increment.Props) {\n  return (\n    <NumberFieldPrimitive.Increment\n      className={cn(stepperClassName, className)}\n      data-slot=\"number-field-increment\"\n      {...props}\n    >\n      <AddIcon aria-hidden=\"true\" />\n    </NumberFieldPrimitive.Increment>\n  );\n}\n\nfunction NumberFieldInput({ className, ...props }: NumberFieldPrimitive.Input.Props) {\n  return (\n    <NumberFieldPrimitive.Input\n      className={cn(\n        \"h-full w-full min-w-0 grow bg-transparent px-control-inset-small text-center text-foreground tabular-nums outline-none\",\n        className,\n      )}\n      data-slot=\"number-field-input\"\n      {...props}\n    />\n  );\n}\n\nexport {\n  NumberField,\n  NumberFieldGroup,\n  NumberFieldDecrement,\n  NumberFieldIncrement,\n  NumberFieldInput,\n  NumberFieldPrimitive,\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

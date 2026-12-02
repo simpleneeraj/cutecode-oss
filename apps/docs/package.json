@@ -10,6 +10,7 @@
     "postinstall": "fumadocs-mdx"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@cutecode/calendar": "*",
     "@cutecode/calendar-pro": "*",
     "@cutecode/ui": "*",

@@ -1,0 +1,83 @@
+---
+title: Checkbox group
+seoTitle: React Checkbox Group on Base UI
+description: A React checkbox group on Base UI that shares one list of values across checkboxes, with a parent box that selects all. See usage and props.
+---
+
+Checkbox group is a set of checkboxes that share one list of checked values. Use it when the user can pick several options, and when one box should select or clear them all.
+
+For a single option, use [Checkbox](/docs/components/checkbox).
+
+<ComponentDemo name="checkbox-group/preview" />
+
+## Installation
+
+<ComponentInstall item="checkbox-group" from="@cutecode/ui/components/checkbox-group" names={["CheckboxGroup"]} />
+
+## Usage
+
+<ComponentSource name="checkbox-group/usage" />
+
+Give each `Checkbox` a `value`. The group keeps the list of checked values and passes it to `onValueChange`. Name the group with `aria-label`, or wrap it in a [Fieldset](/docs/components/fieldset).
+
+## Examples
+
+### Parent checkbox
+
+Set `allValues` on the group and `parent` on one checkbox. The parent selects or clears every box, and shows the mixed state while only some are checked.
+
+<ComponentDemo name="checkbox-group/parent" />
+
+### Disabled
+
+`disabled` on the group turns off every checkbox in it.
+
+<ComponentDemo name="checkbox-group/disabled" />
+
+## API reference
+
+### CheckboxGroup
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `string[]` | | The checked values when you control the group. |
+| `defaultValue` | `string[]` | | The checked values on first render when you do not control it. |
+| `onValueChange` | `(value: string[], eventDetails) => void` | | Runs when the checked values change. |
+| `allValues` | `string[]` | | Every value in the group. Required for a parent checkbox. |
+| `disabled` | `boolean` | `false` | Disables every checkbox in the group. |
+
+### Checkbox
+
+Inside a group, `Checkbox` reads its checked state from the group. It takes `value` to join the list, and `parent` to act as the select all box.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next checkbox. |
+| <Kbd>Space</Kbd> | Checks or clears the focused checkbox. |
+
+### Screen reader
+
+Each box is announced as a checkbox with its label and state. The parent box reports the mixed state with `aria-checked="mixed"` when only some children are checked.
+
+### Reduce Motion and Reduce Transparency
+
+The checkbox fades its color over a short transition and has no glass, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Checkbox group is built on the Base UI `CheckboxGroup`, and re-exports it as `CheckboxGroupPrimitive`.
+
+## Related
+
+- [Checkbox](/docs/components/checkbox) for one on or off option.
+- [Fieldset](/docs/components/fieldset) to give the group a legend.
+- [Radio group](/docs/components/radio-group) for one choice from a set.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
