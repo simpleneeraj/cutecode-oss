@@ -17,10 +17,15 @@ type WidgetExampleProps = WidgetVariantProps & {
 
 const styles = widgetExampleStyles();
 
-function WidgetExample({ variant = WidgetExampleState.Ready, children }: WidgetExampleProps) {
+function WidgetExample({
+  variant = WidgetExampleState.Ready,
+  children,
+}: WidgetExampleProps) {
   return (
     <div className={styles.root()}>
-      <div className={styles.stage()}>{children(widgetExampleProps(variant), variant)}</div>
+      <div className={styles.stage()}>
+        {children(widgetExampleProps(variant), variant)}
+      </div>
     </div>
   );
 }

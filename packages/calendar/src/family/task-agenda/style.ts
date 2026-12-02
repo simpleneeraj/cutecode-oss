@@ -98,7 +98,7 @@ export const taskExampleStyles = tv(
   {
     slots: {
       root: "flex min-h-0 min-w-0 flex-col gap-4 p-4",
-      stage: "wallpaper flex min-h-0 min-w-0 justify-center rounded-overlay p-4 sm:p-7",
+      stage: "flex min-h-0 min-w-0 justify-center",
     },
   },
   { twMerge: false },

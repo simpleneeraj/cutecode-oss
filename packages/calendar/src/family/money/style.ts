@@ -17,7 +17,7 @@ export const moneyStyles = tv(
       chip: "hit-area press flex min-h-8.5 shrink-0 items-center rounded-control bg-foreground/5 px-3 font-semibold text-footnote text-muted-foreground outline-none focus-visible:shadow-focus aria-pressed:bg-foreground aria-pressed:text-background",
       grid: "flex flex-col gap-1.25 outline-none",
       row: "grid grid-cols-7 gap-1.25",
-      weekdays: "sticky top-0 z-1 grid grid-cols-7 gap-1.25 bg-card",
+      weekdays: "sticky -top-1 z-1 -mx-1 grid grid-cols-7 gap-1.25 bg-card px-1 py-1.5",
       weekday: "text-center font-semibold text-caption2 text-muted-foreground tracking-wide",
       dayTitle: "font-semibold text-body",
       list: "flex flex-col",
@@ -80,7 +80,7 @@ export const moneyExampleStyles = tv(
   {
     slots: {
       root: "flex min-h-0 min-w-0 flex-col gap-4 p-4",
-      stage: "wallpaper flex min-h-0 min-w-0 justify-center rounded-overlay p-4 sm:p-7",
+      stage: "flex min-h-0 min-w-0 justify-center",
     },
   },
   { twMerge: false },

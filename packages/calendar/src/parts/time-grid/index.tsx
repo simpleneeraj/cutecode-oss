@@ -52,9 +52,9 @@ function TimeGrid({ view }: TimeGridProps) {
         <AllDayRow focus={keyboard.focus} model={model} onOpen={actions.onOpen} />
       </div>
       <div ref={scrollAreaRef} className={styles.scrollArea()} role="rowgroup">
-        {earlier && <FoldPill columnCount={columnCount} onToggle={actions.onToggleFold} pill={earlier} />}
+        {earlier && <FoldPill columnCount={columnCount} hasSecondaryZone={model.secondary !== null} onToggle={actions.onToggleFold} pill={earlier} />}
         <BodyRow columnsRef={columnsRef} focus={keyboard.focus} isBusy={isBusy} model={model} onOpen={actions.onOpen} />
-        {later && <FoldPill columnCount={columnCount} onToggle={actions.onToggleFold} pill={later} />}
+        {later && <FoldPill columnCount={columnCount} hasSecondaryZone={model.secondary !== null} onToggle={actions.onToggleFold} pill={later} />}
       </div>
     </div>
   );

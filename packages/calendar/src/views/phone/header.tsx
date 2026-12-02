@@ -51,13 +51,15 @@ function PhoneHeader({ view, date, zoom }: PhoneHeaderProps) {
       </div>
       {runtime.renderToolbar()}
       <div className={styles.controls()}>
-        <Button aria-label={headerCopy.previousWeek} onClick={() => stepWeek(-1)} size="icon" variant="ghost">
-          <AltArrowLeftIcon aria-hidden="true" className={styles.arrow()} />
-        </Button>
         <ZoomPicker zoom={zoom} />
-        <Button aria-label={headerCopy.nextWeek} onClick={() => stepWeek(1)} size="icon" variant="ghost">
-          <AltArrowRightIcon aria-hidden="true" className={styles.arrow()} />
-        </Button>
+        <div className={styles.arrows()}>
+          <Button aria-label={headerCopy.previousWeek} onClick={() => stepWeek(-1)} size="icon" variant="ghost">
+            <AltArrowLeftIcon aria-hidden="true" className={styles.arrow()} />
+          </Button>
+          <Button aria-label={headerCopy.nextWeek} onClick={() => stepWeek(1)} size="icon" variant="ghost">
+            <AltArrowRightIcon aria-hidden="true" className={styles.arrow()} />
+          </Button>
+        </div>
       </div>
       <DayStrip
         days={phoneStripDays(date, model.settings, model.blockView.now)}

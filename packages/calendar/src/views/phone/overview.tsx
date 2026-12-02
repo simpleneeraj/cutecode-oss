@@ -30,7 +30,7 @@ function PhoneOverview({ phone }: PhoneShellProps) {
   };
 
   return (
-    <div className={styles.overview()} data-slot="phone-overview">
+    <div className={styles.overview()} data-phone-overview="" data-slot="phone-overview">
       {view === ViewKind.Month ? <MonthGridView calendar={phone} /> : <AgendaListView calendar={phone} />}
       <PhoneFooter onAdd={addEvent} tabs={tabs} />
       {message && <LiveRegion message={message} />}

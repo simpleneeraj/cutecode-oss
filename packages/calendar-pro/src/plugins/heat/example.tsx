@@ -9,7 +9,11 @@ import {
 } from "@cutecode/calendar/calendar";
 import { pluginViewKeyOf } from "@cutecode/calendar/plugins";
 import { eachDate, weekdayOf } from "@cutecode/calendar/time";
-import { CalendarTone, Weekday, type PlainDate } from "@cutecode/calendar/types";
+import {
+  CalendarTone,
+  Weekday,
+  type PlainDate,
+} from "@cutecode/calendar/types";
 import { useState } from "react";
 
 import { HeatExampleState } from "./example-variants";
@@ -39,7 +43,10 @@ function busyCount(date: PlainDate, index: number): number {
   const isWeekend = weekday === Weekday.Saturday || weekday === Weekday.Sunday;
   const seed = (index * 31 + month * 17) % 11;
   const boost = busyMonths.has(month) ? 2 : 0;
-  return Math.max(0, Math.min(hours.length, Math.round(seed / 3) + boost - (isWeekend ? 3 : 0)));
+  return Math.max(
+    0,
+    Math.min(hours.length, Math.round(seed / 3) + boost - (isWeekend ? 3 : 0)),
+  );
 }
 
 function eventsOn(date: PlainDate, index: number): CalendarEventInput[] {
@@ -54,7 +61,14 @@ function eventsOn(date: PlainDate, index: number): CalendarEventInput[] {
 
 const exampleEvents: CalendarEventInput[] = [
   ...eachDate({ start: "2026-01-01", end: "2027-01-01" }).flatMap(eventsOn),
-  { id: "summer", title: "Summer trip", calendarId: "personal", start: "2026-07-06", end: "2026-07-11", allDay: true },
+  {
+    id: "summer",
+    title: "Summer trip",
+    calendarId: "personal",
+    start: "2026-07-06",
+    end: "2026-07-11",
+    allDay: true,
+  },
 ];
 
 const noEvents: CalendarEventInput[] = [];
@@ -67,7 +81,8 @@ const exampleViews = {
 };
 
 function HeatExample({ variant = HeatExampleState.Count }: HeatExampleProps) {
-  const look = variant === HeatExampleState.Heat ? HeatLook.Heat : HeatLook.Count;
+  const look =
+    variant === HeatExampleState.Heat ? HeatLook.Heat : HeatLook.Count;
   const [plugins] = useState(() => [heat({ look })]);
   const events = variant === HeatExampleState.Quiet ? noEvents : exampleEvents;
 
@@ -75,7 +90,11 @@ function HeatExample({ variant = HeatExampleState.Count }: HeatExampleProps) {
     <Calendar
       calendars={exampleCalendars}
       defaultDate={exampleDate}
-      defaultView={variant === HeatExampleState.Year ? exampleViews.year : exampleViews.month}
+      defaultView={
+        variant === HeatExampleState.Year
+          ? exampleViews.year
+          : exampleViews.month
+      }
       events={events}
       plugins={plugins}
       status={variant === HeatExampleState.Loading ? loadingStatus : undefined}

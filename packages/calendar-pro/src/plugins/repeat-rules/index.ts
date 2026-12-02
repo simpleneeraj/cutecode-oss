@@ -11,14 +11,19 @@ export const repeatRules = defineFirstPartyPlugin(() => ({
     version: "1.0.0",
     apiVersion: pluginApiVersion,
     requires: { calendar: ">=1.0 <2" },
-    capabilities: [PluginCapability.Engine, PluginCapability.UiEditor, PluginCapability.EventsWrite],
+    capabilities: [
+      PluginCapability.Engine,
+      PluginCapability.UiEditor,
+      PluginCapability.EventsWrite,
+    ],
   },
   contributes: {
     engine: {
       expand: expandRecurrences,
       applyChange: applyRecurringChange,
       rule: { parse: recurrenceOfText, format: textOfRecurrence },
-      repeatField: () => import("./field").then((module) => ({ default: module.RepeatField })),
+      repeatField: () =>
+        import("./field").then((module) => ({ default: module.RepeatField })),
     },
   },
 }));

@@ -1,6 +1,10 @@
 "use client";
 
-import { Calendar, ViewKind, type CalendarEventInput } from "@cutecode/calendar/calendar";
+import {
+  Calendar,
+  ViewKind,
+  type CalendarEventInput,
+} from "@cutecode/calendar/calendar";
 import { useState } from "react";
 
 import { TimeZonesExampleState } from "./example-variants";
@@ -22,16 +26,30 @@ const exampleDates = {
 };
 
 const events: CalendarEventInput[] = [
-  { id: "sync", title: "Sync with LA", start: "2026-11-18T08:00", end: "2026-11-18T09:00" },
-  { id: "review", title: "Design review", start: "2026-11-19T13:00", end: "2026-11-19T14:00" },
+  {
+    id: "sync",
+    title: "Sync with LA",
+    start: "2026-11-18T08:00",
+    end: "2026-11-18T09:00",
+  },
+  {
+    id: "review",
+    title: "Design review",
+    start: "2026-11-19T13:00",
+    end: "2026-11-19T14:00",
+  },
 ];
 
-function TimeZonesExample({ variant = TimeZonesExampleState.Banner }: TimeZonesExampleProps) {
+function TimeZonesExample({
+  variant = TimeZonesExampleState.Banner,
+}: TimeZonesExampleProps) {
   const isClockChange = variant === TimeZonesExampleState.ClockChange;
   const [timeZone, setTimeZone] = useState(exampleZones.calendar);
   const [plugins] = useState(() => [
     timeZones({
-      secondaryTimeZone: isClockChange ? exampleZones.clockChange : exampleZones.secondary,
+      secondaryTimeZone: isClockChange
+        ? exampleZones.clockChange
+        : exampleZones.secondary,
       showBanner: variant === TimeZonesExampleState.Banner,
       onTimeZoneChange: setTimeZone,
     }),
@@ -39,7 +57,9 @@ function TimeZonesExample({ variant = TimeZonesExampleState.Banner }: TimeZonesE
 
   return (
     <Calendar
-      defaultDate={isClockChange ? exampleDates.londonFallBack : exampleDates.plain}
+      defaultDate={
+        isClockChange ? exampleDates.londonFallBack : exampleDates.plain
+      }
       defaultView={ViewKind.Week}
       events={events}
       plugins={plugins}

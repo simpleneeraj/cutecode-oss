@@ -78,8 +78,10 @@ function NextUp({ occurrence, body }: NextUpProps) {
   return (
     <Fragment>
       <NotchHead detail={startsIn(occurrence, body.now, body.settings)} />
-      <EventLine line={lineOf(occurrence, body.data, placeWithRange(occurrence, body.settings))} />
-      {people.length > 0 && <AvatarStack people={people} />}
+      <div className={styles.foot()}>
+        <EventLine line={lineOf(occurrence, body.data, placeWithRange(occurrence, body.settings))} />
+        {people.length > 0 && <AvatarStack people={people} />}
+      </div>
     </Fragment>
   );
 }
@@ -92,7 +94,13 @@ function NotchBody(props: NotchBodyProps) {
   return (
     <Fragment>
       <NotchHead detail={restingNote(props.day)} />
-      {props.day.tomorrow && <EventLine line={tomorrowLine(props.day.tomorrow, props.data, props.settings)} />}
+      {props.day.tomorrow ? (
+        <div className={styles.foot()}>
+          <EventLine line={tomorrowLine(props.day.tomorrow, props.data, props.settings)} />
+        </div>
+      ) : (
+        <p className={styles.free()}>{widgetCopy.free}</p>
+      )}
     </Fragment>
   );
 }

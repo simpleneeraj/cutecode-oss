@@ -13,7 +13,10 @@ type DatePickerExampleProps = {
   variant?: DatePickerVariant;
 };
 
-type DatePickerSetup = Pick<DatePickerProps, "label" | "tone" | "min" | "isDateDisabled">;
+type DatePickerSetup = Pick<
+  DatePickerProps,
+  "label" | "tone" | "min" | "isDateDisabled"
+>;
 
 function isBookingClosed(date: string) {
   return weekdayOf(date) === Weekday.Sunday || date === "2026-11-26";
@@ -22,7 +25,11 @@ function isBookingClosed(date: string) {
 const setups: Record<DatePickerVariant, DatePickerSetup> = {
   [DatePickerVariant.Single]: { label: "Start date" },
   [DatePickerVariant.Neutral]: { label: "Start date", tone: FrameTone.Neutral },
-  [DatePickerVariant.Disabled]: { label: "Booking date", min: "2026-11-18", isDateDisabled: isBookingClosed },
+  [DatePickerVariant.Disabled]: {
+    label: "Booking date",
+    min: "2026-11-18",
+    isDateDisabled: isBookingClosed,
+  },
 };
 
 const exampleCopy = {
@@ -32,7 +39,9 @@ const exampleCopy = {
 
 const styles = familyExampleStyles();
 
-function DatePickerExample({ variant = DatePickerVariant.Single }: DatePickerExampleProps) {
+function DatePickerExample({
+  variant = DatePickerVariant.Single,
+}: DatePickerExampleProps) {
   const [value, setValue] = useState<string | null>("2026-11-24");
   const [result, setResult] = useState("");
   const pick = (date: string) => {

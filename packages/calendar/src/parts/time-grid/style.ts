@@ -179,7 +179,7 @@ export const foldPillStyles = tv(
     slots: {
       row: "flex",
       cell: "flex min-w-0 flex-1 justify-center",
-      pill: "hit-area press relative m-1.5 flex h-6.5 w-full cursor-pointer items-center justify-center gap-1.5 rounded-density-overlay-inner bg-foreground/5 font-semibold text-caption1 text-muted-foreground outline-none hover:bg-foreground/8 focus-visible:shadow-focus",
+      pill: "hit-area press relative my-1.5 flex h-6.5 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 bg-foreground/5 font-semibold text-caption1 text-muted-foreground outline-none hover:bg-foreground/8 focus-visible:shadow-focus",
       icon: "size-3.5",
     },
   },

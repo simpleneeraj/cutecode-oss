@@ -20,16 +20,10 @@ function WidgetWallExample({ variant }: WidgetVariantProps) {
           <div className={styles.wide()}>
             <UpNextWidget {...props} tasks={widgetExampleTasks(state)} />
           </div>
-          <div className={styles.tile()}>
+          <div className={styles.cluster()}>
             <DateWidget {...props} />
-          </div>
-          <div className={styles.tile()}>
             <MonthWidget {...props} />
-          </div>
-          <div className={styles.tile()}>
             <CountdownWidget {...props} />
-          </div>
-          <div className={styles.tile()}>
             <SmallWidget {...props} />
           </div>
           <div className={styles.pair()}>

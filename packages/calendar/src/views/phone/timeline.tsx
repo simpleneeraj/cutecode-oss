@@ -104,7 +104,7 @@ function PhoneTimeline({ view, zoom }: PhoneTimelineProps) {
       <SpokenHeaderRow model={model} />
       {bars.length > 0 && <AllDayRow bars={bars} view={view} />}
       <div role="rowgroup">
-        {earlier && <FoldPill columnCount={columnCount} onToggle={actions.onToggleFold} pill={earlier} />}
+        {earlier && <FoldPill columnCount={columnCount} hasSecondaryZone={model.secondary !== null} onToggle={actions.onToggleFold} pill={earlier} />}
         <BodyRow
           columnsRef={columnsRef}
           focus={keyboard.focus}
@@ -112,7 +112,7 @@ function PhoneTimeline({ view, zoom }: PhoneTimelineProps) {
           model={model}
           onOpen={actions.onOpen}
         />
-        {later && <FoldPill columnCount={columnCount} onToggle={actions.onToggleFold} pill={later} />}
+        {later && <FoldPill columnCount={columnCount} hasSecondaryZone={model.secondary !== null} onToggle={actions.onToggleFold} pill={later} />}
       </div>
     </div>
     </div>

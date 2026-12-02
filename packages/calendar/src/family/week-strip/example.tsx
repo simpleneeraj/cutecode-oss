@@ -16,10 +16,17 @@ type WeekStripExampleProps = {
 
 const styles = familyExampleStyles();
 
-function WeekStripExample({ variant = WeekStripVariant.Selected }: WeekStripExampleProps) {
+function WeekStripExample({
+  variant = WeekStripVariant.Selected,
+}: WeekStripExampleProps) {
   const [date, setDate] = useState(exampleDate);
   const isPastLocked = variant === WeekStripVariant.PastLocked;
-  const strip = { ...familyExampleOptions, value: date, onValueChange: setDate, isPastLocked };
+  const strip = {
+    ...familyExampleOptions,
+    value: date,
+    onValueChange: setDate,
+    isPastLocked,
+  };
 
   return (
     <div className={styles.root()}>

@@ -15,18 +15,39 @@ const regionMonths: Record<HolidayRegion, string> = {
 };
 
 const regionPlugins = {
-  [HolidayRegion.UnitedStates]: [holidays({ region: HolidayRegion.UnitedStates })],
-  [HolidayRegion.UnitedKingdom]: [holidays({ region: HolidayRegion.UnitedKingdom })],
+  [HolidayRegion.UnitedStates]: [
+    holidays({ region: HolidayRegion.UnitedStates }),
+  ],
+  [HolidayRegion.UnitedKingdom]: [
+    holidays({ region: HolidayRegion.UnitedKingdom }),
+  ],
   [HolidayRegion.Germany]: [holidays({ region: HolidayRegion.Germany })],
 };
 
 const events: CalendarEventInput[] = [
-  { id: "planning", title: "Quarter planning", start: "2026-10-14T10:00", end: "2026-10-14T11:30" },
-  { id: "review", title: "Design review", start: "2026-11-18T14:00", end: "2026-11-18T15:00" },
-  { id: "party", title: "Year end party", start: "2026-12-18T18:00", end: "2026-12-18T21:00" },
+  {
+    id: "planning",
+    title: "Quarter planning",
+    start: "2026-10-14T10:00",
+    end: "2026-10-14T11:30",
+  },
+  {
+    id: "review",
+    title: "Design review",
+    start: "2026-11-18T14:00",
+    end: "2026-11-18T15:00",
+  },
+  {
+    id: "party",
+    title: "Year end party",
+    start: "2026-12-18T18:00",
+    end: "2026-12-18T21:00",
+  },
 ];
 
-function HolidaysExample({ variant = HolidayRegion.UnitedStates }: HolidaysExampleProps) {
+function HolidaysExample({
+  variant = HolidayRegion.UnitedStates,
+}: HolidaysExampleProps) {
   return (
     <Calendar
       key={variant}

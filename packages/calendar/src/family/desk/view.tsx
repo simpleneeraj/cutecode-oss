@@ -69,32 +69,17 @@ function FlipFace({ faceKey, label, number }: FlipFaceProps) {
 }
 
 function Flips({ value, settings, onFlip }: FlipsProps) {
-  const month = formatPlainDate(value, settings, { month: "2-digit" });
-  const day = formatPlainDate(value, settings, { day: "2-digit" });
-
   return (
-    <div className={styles.flips()}>
+    <div className={styles.flip()}>
       <span aria-hidden="true" className={styles.rings()}>
         <i className={styles.ring()} />
         <i className={styles.ring()} />
       </span>
-      <span aria-hidden="true" className={styles.tile()}>
-        <FlipFace
-          faceKey={month}
-          label={upper(formatPlainDate(value, settings, { month: "short" }), settings)}
-          number={month}
-        />
-      </span>
-      <button
-        aria-label={deskCopy.nextDay}
-        className={styles.tile({ class: styles.flipTile() })}
-        onClick={onFlip}
-        type="button"
-      >
+      <button aria-label={deskCopy.nextDay} className={styles.tile()} onClick={onFlip} type="button">
         <FlipFace
           faceKey={value}
           label={upper(formatPlainDate(value, settings, { weekday: "short" }), settings)}
-          number={day}
+          number={formatPlainDate(value, settings, { day: "numeric" })}
         />
       </button>
     </div>

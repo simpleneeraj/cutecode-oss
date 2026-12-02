@@ -25,7 +25,9 @@ const exampleCopy = {
 
 const styles = familyExampleStyles();
 
-function DeskCalendarExample({ variant = DeskVariant.Today }: DeskCalendarExampleProps) {
+function DeskCalendarExample({
+  variant = DeskVariant.Today,
+}: DeskCalendarExampleProps) {
   const [date, setDate] = useState(variantDates[variant]);
   const [result, setResult] = useState("");
 

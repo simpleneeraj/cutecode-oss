@@ -1,7 +1,13 @@
 import type { CalendarEventInput, VisibleRange } from "../../calendar/props";
 import { addDays, dateOf } from "../../time";
 import { CalendarTone } from "../../types";
-import { object, oneOf, optional, text, type InferOutput } from "../../validate";
+import {
+  object,
+  oneOf,
+  optional,
+  text,
+  type InferOutput,
+} from "../../validate";
 import { PluginCapability } from "../capabilities";
 import { definePlugin } from "../define-plugin";
 import { calendarVersion, pluginApiVersion } from "../version";
@@ -19,10 +25,18 @@ export const holidaysSettingsSchema = object({
 
 export type HolidaysSettings = InferOutput<typeof holidaysSettingsSchema>;
 
-export const holidaysDefaults: HolidaysSettings = { region: HolidayRegion.UnitedStates };
+export const holidaysDefaults: HolidaysSettings = {
+  region: HolidayRegion.UnitedStates,
+};
 
-export function holidayEvents(settings: HolidaysSettings, range: VisibleRange): CalendarEventInput[] {
-  const dates = { start: dateOf(range.start.getTime(), range.timeZone), end: dateOf(range.end.getTime(), range.timeZone) };
+export function holidayEvents(
+  settings: HolidaysSettings,
+  range: VisibleRange,
+): CalendarEventInput[] {
+  const dates = {
+    start: dateOf(range.start.getTime(), range.timeZone),
+    end: dateOf(range.end.getTime(), range.timeZone),
+  };
   return holidaysIn(settings.region, dates).map((holiday) => ({
     id: `${settings.region}-${holiday.date}`,
     title: holiday.name,
@@ -49,7 +63,8 @@ export const holidays = definePlugin((options: HolidaysOptions = {}) => ({
         id: "holidays",
         readOnly: true,
         calendar: options.calendar,
-        fetch: (range, _request, context) => holidayEvents(context.settings, range),
+        fetch: (range, _request, context) =>
+          holidayEvents(context.settings, range),
       },
     ],
   },

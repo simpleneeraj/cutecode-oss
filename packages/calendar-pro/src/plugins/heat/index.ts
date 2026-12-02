@@ -1,4 +1,9 @@
-import { PluginCapability, RangeRuleKind, definePlugin, pluginApiVersion } from "@cutecode/calendar/plugins";
+import {
+  PluginCapability,
+  RangeRuleKind,
+  definePlugin,
+  pluginApiVersion,
+} from "@cutecode/calendar/plugins";
 import { ViewKind } from "@cutecode/calendar/types";
 import { object, oneOf, type InferOutput } from "@cutecode/calendar/validate";
 import { CalendarMarkIcon } from "@solar-icons/react/linear/calendar-mark";
@@ -32,7 +37,10 @@ export const heat = definePlugin((options: HeatOptions = {}) => ({
     requires: { calendar: ">=1.3 <2" },
     capabilities: [PluginCapability.UiView, PluginCapability.EventsRead],
   },
-  settings: { schema: heatSettingsSchema, defaults: { look: options.look ?? HeatLook.Count } },
+  settings: {
+    schema: heatSettingsSchema,
+    defaults: { look: options.look ?? HeatLook.Count },
+  },
   contributes: {
     views: [
       {

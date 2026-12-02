@@ -6,7 +6,11 @@ import { UpNextWidget } from "./index";
 
 function UpNextWidgetExample({ variant }: WidgetVariantProps) {
   return (
-    <WidgetExample variant={variant}>{(props, state) => <UpNextWidget {...props} tasks={widgetExampleTasks(state)} />}</WidgetExample>
+    <WidgetExample variant={variant}>
+      {(props, state) => (
+        <UpNextWidget {...props} tasks={widgetExampleTasks(state)} />
+      )}
+    </WidgetExample>
   );
 }
 

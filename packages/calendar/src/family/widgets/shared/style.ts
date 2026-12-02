@@ -4,14 +4,14 @@ import { WidgetSize } from "./props";
 
 export const widgetCardStyles = tv(
   {
-    base: "relative flex min-w-0 max-w-full flex-col gap-2 rounded-surface p-3.5 text-foreground shadow-raised edge",
+    base: "relative flex min-w-0 max-w-full flex-col gap-2 rounded-surface p-3.5 text-foreground edge",
     variants: {
       size: {
-        [WidgetSize.Small]: "glass aspect-square w-42.5 overflow-hidden",
-        [WidgetSize.Medium]: "glass h-42.5 w-91 overflow-hidden",
-        [WidgetSize.Notch]: "mt-6.5 h-42.5 w-91 rounded-se-none bg-card",
-        [WidgetSize.Large]: "glass h-95.5 w-91 overflow-hidden",
-        [WidgetSize.Wide]: "glass h-91 w-188 overflow-hidden",
+        [WidgetSize.Small]: "shadow-raised glass aspect-square w-42.5 overflow-hidden",
+        [WidgetSize.Medium]: "shadow-raised glass h-42.5 w-91 overflow-hidden",
+        [WidgetSize.Notch]: "mt-6.5 h-42.5 w-91 rounded-se-none bg-card drop-shadow-lg",
+        [WidgetSize.Large]: "shadow-raised glass h-95.5 w-91 overflow-hidden",
+        [WidgetSize.Wide]: "shadow-raised glass h-91 w-188 overflow-hidden",
       },
     },
   },
@@ -59,7 +59,7 @@ export const widgetExampleStyles = tv(
   {
     slots: {
       root: "flex min-w-0 flex-col gap-4 p-4",
-      stage: "wallpaper flex min-w-0 flex-wrap items-start gap-4 rounded-overlay p-4 sm:p-7",
+      stage: "flex min-w-0 flex-wrap items-start justify-center gap-4",
     },
   },
   { twMerge: false },

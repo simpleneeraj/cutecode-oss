@@ -14,7 +14,10 @@ export const resources = defineFirstPartyPlugin(() => ({
   },
   contributes: {
     engine: {
-      dayView: () => import("./day-view").then((module) => ({ default: module.ResourcesDayView })),
+      dayView: () =>
+        import("./day-view").then((module) => ({
+          default: module.ResourcesDayView,
+        })),
     },
   },
 }));

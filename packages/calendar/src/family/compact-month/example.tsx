@@ -4,7 +4,10 @@ import { useState } from "react";
 
 import { familyExampleOptions } from "../../parts/family-options/example-options";
 import { familyExampleStyles } from "../../parts/family-options/style";
-import { familyExampleCalendars, familyExampleEvents } from "../../parts/family-options/example-events";
+import {
+  familyExampleCalendars,
+  familyExampleEvents,
+} from "../../parts/family-options/example-events";
 import { exampleDate } from "../../parts/time-grid/example-data";
 import { CompactMonthVariant } from "./example-variants";
 import { CompactMonth } from "./index";
@@ -21,7 +24,9 @@ const variantDates: Record<CompactMonthVariant, string> = {
 
 const styles = familyExampleStyles();
 
-function CompactMonthExample({ variant = CompactMonthVariant.Selected }: CompactMonthExampleProps) {
+function CompactMonthExample({
+  variant = CompactMonthVariant.Selected,
+}: CompactMonthExampleProps) {
   const [date, setDate] = useState(variantDates[variant]);
 
   return (

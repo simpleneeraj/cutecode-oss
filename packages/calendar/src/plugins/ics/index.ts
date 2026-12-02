@@ -44,11 +44,16 @@ export const ics = definePlugin((options: IcsOptions) => ({
           if (context.fetch === undefined) {
             throw new Error(icsCopy.noNetwork);
           }
-          const response = await context.fetch(context.settings.url, { signal: request.signal });
+          const response = await context.fetch(context.settings.url, {
+            signal: request.signal,
+          });
           if (!response.ok) {
             throw new Error(icsCopy.failed(response.status));
           }
-          const [text, { parseIcs }] = await Promise.all([response.text(), import("./parse")]);
+          const [text, { parseIcs }] = await Promise.all([
+            response.text(),
+            import("./parse"),
+          ]);
           return parseIcs(text, range);
         },
       },

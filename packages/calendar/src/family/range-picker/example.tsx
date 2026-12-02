@@ -7,21 +7,35 @@ import { familyExampleStyles } from "../../parts/family-options/style";
 import { weekdayOf } from "../../time";
 import { Weekday } from "../../types";
 import { RangePickerVariant } from "./example-variants";
-import { FrameTone, RangePicker, type DateRangeValue, type RangePickerProps } from "./index";
+import {
+  FrameTone,
+  RangePicker,
+  type DateRangeValue,
+  type RangePickerProps,
+} from "./index";
 
 type RangePickerExampleProps = {
   variant?: RangePickerVariant;
 };
 
-type RangeState = Pick<RangePickerProps, "value" | "label" | "tone" | "min" | "isDateDisabled">;
+type RangeState = Pick<
+  RangePickerProps,
+  "value" | "label" | "tone" | "min" | "isDateDisabled"
+>;
 
 function isStayClosed(date: string) {
   return weekdayOf(date) === Weekday.Saturday || date === "2026-11-26";
 }
 
 const states: Record<RangePickerVariant, RangeState> = {
-  [RangePickerVariant.Range]: { value: { start: "2026-11-20", end: "2026-11-28" }, label: "Trip dates" },
-  [RangePickerVariant.StartOnly]: { value: { start: "2026-11-20" }, label: "Trip dates" },
+  [RangePickerVariant.Range]: {
+    value: { start: "2026-11-20", end: "2026-11-28" },
+    label: "Trip dates",
+  },
+  [RangePickerVariant.StartOnly]: {
+    value: { start: "2026-11-20" },
+    label: "Trip dates",
+  },
   [RangePickerVariant.Disabled]: {
     value: null,
     label: "Stay",
@@ -29,7 +43,10 @@ const states: Record<RangePickerVariant, RangeState> = {
     min: "2026-11-18",
     isDateDisabled: isStayClosed,
   },
-  [RangePickerVariant.Invalid]: { value: { start: "2026-11-27", end: "2026-11-20" }, label: "Trip dates" },
+  [RangePickerVariant.Invalid]: {
+    value: { start: "2026-11-27", end: "2026-11-20" },
+    label: "Trip dates",
+  },
 };
 
 const exampleCopy = {
@@ -39,7 +56,9 @@ const exampleCopy = {
 
 const styles = familyExampleStyles();
 
-function RangePickerExample({ variant = RangePickerVariant.Range }: RangePickerExampleProps) {
+function RangePickerExample({
+  variant = RangePickerVariant.Range,
+}: RangePickerExampleProps) {
   const { value: initialValue, ...setup } = states[variant];
   const [value, setValue] = useState(initialValue);
   const [result, setResult] = useState("");
