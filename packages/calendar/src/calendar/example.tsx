@@ -95,6 +95,18 @@ function CalendarEditorExample() {
   );
 }
 
+const rangeFormatOptions = { day: "numeric", month: "long", year: "numeric" } satisfies Intl.DateTimeFormatOptions;
+
+function rangeLabelOf(range: VisibleRange | null) {
+  const isEmpty = range === null;
+  if (isEmpty) {
+    return "";
+  }
+  const lastVisibleMoment = new Date(range.end.getTime() - 1);
+  const format = new Intl.DateTimeFormat("en-GB", { ...rangeFormatOptions, timeZone: range.timeZone });
+  return `Showing ${format.formatRange(range.start, lastVisibleMoment)}`;
+}
+
 function CalendarControlledExample() {
   const { items, saveChange, addEvent, removeEvent } = useExampleEvents();
   const [date, setDate] = useState<DateInput>(() => new Date());
@@ -103,7 +115,7 @@ function CalendarControlledExample() {
 
   return (
     <div className={styles.root()}>
-      <p className={styles.range()}>{range && `${range.startStr} to ${range.endStr}`}</p>
+      <p className={styles.range()}>{rangeLabelOf(range)}</p>
       <Calendar
         date={date}
         eventFields={exampleFields}

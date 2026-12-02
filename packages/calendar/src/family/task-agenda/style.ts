@@ -26,10 +26,10 @@ export const taskAgendaStyles = tv(
 export const weekStripStyles = tv(
   {
     slots: {
-      root: "rounded-surface bg-foreground/5 p-1",
+      root: "rounded-density-surface edge bg-foreground/5 p-1",
       row: "grid grid-cols-7 gap-0.5",
-      day: "hit-area press relative isolate flex min-h-14 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-surface-inner font-semibold text-caption2 text-muted-foreground outline-none focus-visible:shadow-focus aria-selected:text-foreground",
-      thumb: "-z-10 absolute inset-0 rounded-surface-inner bg-card shadow-thumb",
+      day: "hit-area press relative isolate flex min-h-14 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-density-surface-inner font-semibold text-caption2 text-muted-foreground outline-none focus-visible:shadow-focus aria-selected:text-foreground",
+      thumb: "-z-10 absolute inset-0 rounded-density-surface-inner bg-card shadow-thumb",
       number: "font-medium text-body tabular-nums",
     },
     variants: {

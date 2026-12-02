@@ -36,6 +36,8 @@ type StripPillProps = {
 
 const dotSlots = [1, 2, 3];
 
+const dayDot = dayDotStyles();
+
 const instant = { duration: 0 };
 
 function pillLabel(day: StripDay, count: number, settings: ViewSettings): string {
@@ -72,9 +74,11 @@ function StripPill({ day, count, focus, strip }: StripPillProps) {
           {formatPlainDate(day.date, strip.settings, { day: "numeric" })}
         </span>
         <span aria-hidden="true" className={styles.dots()}>
-          {dotSlots.map((slot) => (
-            <span key={slot} className={dayDotStyles({ isOn: count >= slot })} />
-          ))}
+          {dotSlots
+            .filter((slot) => count >= slot)
+            .map((slot) => (
+              <span key={slot} className={dayDot} />
+            ))}
         </span>
       </button>
     </div>

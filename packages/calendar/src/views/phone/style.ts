@@ -54,8 +54,8 @@ export const addButtonStyles = tv(
 export const dayStripStyles = tv(
   {
     slots: {
-      root: "glass grid grid-cols-7 gap-0.5 rounded-surface p-1 shadow-glass",
-      day: "hit-area press relative flex min-h-14 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-surface-inner font-semibold text-caption2 text-muted-foreground outline-none focus-visible:shadow-focus aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-thumb",
+      root: "glass grid grid-cols-7 gap-0.5 rounded-density-surface edge p-1 shadow-glass",
+      day: "hit-area press relative flex min-h-14 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-density-surface-inner font-semibold text-caption2 text-muted-foreground outline-none focus-visible:shadow-focus aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-thumb",
       number: "grid size-7.5 place-items-center rounded-full font-medium text-body tabular-nums",
       spoken: "sr-only",
     },

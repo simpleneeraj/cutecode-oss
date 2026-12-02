@@ -23,7 +23,7 @@ export const pluginViewStyles = tv(
   {
     slots: {
       root: "@container flex min-h-0 min-w-0 flex-col gap-3.5",
-      surface: "glass flex min-h-0 min-w-0 flex-col overflow-clip rounded-density-overlay shadow-glass",
+      surface: "glass-clip flex min-h-0 min-w-0 flex-col overflow-clip rounded-density-overlay shadow-glass",
       fallback: "h-96 w-full rounded-density-overlay",
     },
   },

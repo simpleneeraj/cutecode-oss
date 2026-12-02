@@ -74,7 +74,7 @@ export const draftGhostStyles = tv(
     variants: {
       isRefused: {
         true: { root: "hatch bg-card text-foreground ring-foreground/40" },
-        false: { root: "bg-brand-soft text-brand-ink ring-brand" },
+        false: { root: "bg-card bg-linear-to-b from-brand-soft to-brand-soft text-brand-ink ring-brand" },
       },
     },
   },

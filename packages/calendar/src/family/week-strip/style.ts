@@ -19,10 +19,10 @@ export const weekStripStyles = tv(
     variants: {
       look: {
         [WeekStripLook.Soft]: {
-          root: "rounded-surface bg-foreground/5 p-1",
-          day: "min-h-14 flex-1 rounded-surface-inner",
+          root: "rounded-density-surface edge bg-foreground/5 p-1",
+          day: "min-h-14 flex-1 rounded-density-surface-inner",
           number: "text-body",
-          thumb: "rounded-surface-inner bg-card shadow-thumb",
+          thumb: "rounded-density-surface-inner bg-card shadow-thumb",
         },
         [WeekStripLook.Island]: {
           root: "gap-2 rounded-overlay bg-island px-3.5 py-3 text-island-ink shadow-raised",
