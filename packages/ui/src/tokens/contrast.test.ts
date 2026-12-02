@@ -62,11 +62,11 @@ const contrastPairs = [
   ...pairLayered(
     ["foreground", "mutedForeground"],
     [
-      ["wallpaperTop", "glow"],
+      ["wallpaperTop"],
       ["wallpaperBottom"],
-      ["wallpaperTop", "glow", "glass"],
+      ["wallpaperTop", "glass"],
       ["wallpaperBottom", "glass"],
-      ["wallpaperTop", "glow", "glass", "glassSheen"],
+      ["wallpaperTop", "glass", "glassSheen"],
       ["wallpaperBottom", "glass", "glassSheen"],
     ],
     minimumContrast.text,

@@ -41,9 +41,7 @@
 
 @utility wallpaper {
   background-color: var(--wallpaper-bottom);
-  background-image:
-    radial-gradient(70% 60% at 50% 0%, var(--glow), transparent 72%),
-    linear-gradient(180deg, var(--wallpaper-top), var(--wallpaper-bottom));
+  background-image: linear-gradient(180deg, var(--wallpaper-top), var(--wallpaper-bottom));
   box-shadow: inset 0 0 0 0.5px color-mix(in oklab, var(--foreground) 8%, transparent);
 }
 

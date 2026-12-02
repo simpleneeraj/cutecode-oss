@@ -24,7 +24,7 @@ function Card({ className, render, ...props }: useRender.ComponentProps<"div">) 
 function CardFrame({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
     className: cn(
-      "squircle relative flex flex-col gap-1.5 rounded-density-overlay edge bg-muted p-1.5 text-card-foreground shadow-rest *:data-[slot=card]:rounded-density-overlay-inner *:data-[slot=card]:shadow-none",
+      "squircle relative flex flex-col overflow-clip rounded-density-surface edge bg-muted text-card-foreground shadow-rest *:data-[slot=card]:rounded-none *:data-[slot=card]:shadow-none *:data-[slot=card]:inset-ring *:data-[slot=card]:inset-ring-border *:not-first:data-[slot=card]:rounded-t-density-control *:not-last:data-[slot=card]:rounded-b-density-control",
       className,
     ),
     "data-slot": "card-frame",
@@ -40,7 +40,7 @@ function CardFrame({ className, render, ...props }: useRender.ComponentProps<"di
 function CardFrameHeader({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
     className: cn(
-      "relative grid auto-rows-min items-start gap-x-4 px-4.5 py-2.5 has-data-[slot=card-frame-action]:grid-cols-fill-auto",
+      "relative grid auto-rows-min items-start gap-x-4 px-6 py-4 has-data-[slot=card-frame-action]:grid-cols-fill-auto",
       className,
     ),
     "data-slot": "card-frame-header",
@@ -94,7 +94,7 @@ function CardFrameAction({ className, render, ...props }: useRender.ComponentPro
 
 function CardFrameFooter({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
-    className: cn("px-4.5 py-2.5", className),
+    className: cn("px-6 py-4", className),
     "data-slot": "card-frame-footer",
   };
 

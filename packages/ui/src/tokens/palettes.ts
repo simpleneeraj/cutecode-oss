@@ -129,7 +129,7 @@ export const palettes = {
     brandInk: { light: "#6b6b6f", dark: "#aeaeb2" },
     brandSoft: { light: "#ededee", dark: "rgba(174, 174, 178, 0.08)" },
     brandSoftHover: { light: brandSoftHoverLight, dark: "rgba(174, 174, 178, 0.1)" },
-    primary: "#76767c",
+    primary: "#545458",
     primaryForeground: "#ffffff",
     ring: { light: "#8b8b91", dark: "#98989d" },
     toneAccent: { light: "var(--primary)", dark: "var(--primary)" },
