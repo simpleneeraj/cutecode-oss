@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "turbo": "^2.11.8"
   },
   "resolutions": {
@@ -37,6 +38,16 @@
   "prettier": {
     "printWidth": 120,
     "singleQuote": false,
+    "plugins": [
+      "prettier-plugin-tailwindcss"
+    ],
+    "tailwindStylesheet": "./apps/docs/app/globals.css",
+    "tailwindFunctions": [
+      "cn",
+      "cva",
+      "tv",
+      "clsx"
+    ],
     "overrides": [
       {
         "files": [
