@@ -53,10 +53,6 @@ function createSidebarEvents(): CalendarEventInput[] {
   ];
 }
 
-type CalendarViewsExampleProps = {
-  variant?: ViewKind;
-};
-
 const events = createEvents();
 
 function useExampleEvents(create = createEvents) {
@@ -72,9 +68,9 @@ function CalendarExample() {
   return <Calendar events={events} />;
 }
 
-function CalendarViewsExample({ variant = ViewKind.Week }: CalendarViewsExampleProps) {
+function CalendarViewsExample() {
   const { items, saveChange, addEvent } = useExampleEvents();
-  return <Calendar defaultView={variant} events={items} onEventChange={saveChange} onEventCreate={addEvent} />;
+  return <Calendar defaultView={ViewKind.Week} events={items} onEventChange={saveChange} onEventCreate={addEvent} />;
 }
 
 function CalendarSidebarExample() {

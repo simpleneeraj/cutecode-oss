@@ -321,6 +321,10 @@
   }
 }
 
+@utility min-h-stage {
+  min-height: var(--stage-height, 100dvh);
+}
+
 @utility pb-safe {
   padding-bottom: max(calc(var(--spacing) * 6), env(safe-area-inset-bottom));
 }

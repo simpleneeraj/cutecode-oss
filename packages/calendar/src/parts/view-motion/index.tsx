@@ -15,18 +15,17 @@ type ViewSwitchProps = {
 
 function ViewSwitch({ viewKey, kind, surfaceRef, children }: ViewSwitchProps) {
   const reduceMotion = useReducedMotion() ?? false;
-  const entrance = reduceMotion ? viewSwitchMotion.reduced : viewSwitchMotion.full;
-  const isMotionSwitch = kind === SwitchKind.Motion;
+  const isMotionSwitch = kind === SwitchKind.Motion && !reduceMotion;
   const styles = viewSwitchStyles();
 
   return (
     <div ref={surfaceRef} className={styles.root()} data-slot="view-switch">
       <motion.div
         key={viewKey}
-        animate={entrance.animate}
+        animate={viewSwitchMotion.animate}
         className={styles.view()}
-        initial={isMotionSwitch ? entrance.initial : false}
-        transition={entrance.transition}
+        initial={isMotionSwitch ? viewSwitchMotion.initial : false}
+        transition={viewSwitchMotion.transition}
       >
         {children}
       </motion.div>

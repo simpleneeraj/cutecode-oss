@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { CalendarEmpty } from "../../parts/state/empty";
 import { stateCopy } from "../../parts/state/copy";
 import { ContentSwap } from "../../parts/view-motion/content-swap";
-import { viewSwitchMotion } from "../../parts/view-motion/presets";
+import { leafFade } from "../../parts/view-motion/presets";
 import type { FamilyOptions } from "../../parts/family-options/use-family-settings";
 import type { PlainDate } from "../../types";
 import { FilterChips } from "./filter-chips";
@@ -71,11 +71,11 @@ function MonthEmpty({ isEmpty, title }: MonthEmptyProps) {
     <AnimatePresence>
       {isEmpty && (
         <motion.div
-          animate={viewSwitchMotion.reduced.animate}
+          animate={leafFade.animate}
           className={styles.empty()}
-          exit={viewSwitchMotion.reduced.initial}
-          initial={viewSwitchMotion.reduced.initial}
-          transition={viewSwitchMotion.reduced.transition}
+          exit={leafFade.initial}
+          initial={leafFade.initial}
+          transition={leafFade.transition}
         >
           <CalendarEmpty description={compactMonthCopy.emptyDescription(title)} title={stateCopy.emptyTitle} />
         </motion.div>

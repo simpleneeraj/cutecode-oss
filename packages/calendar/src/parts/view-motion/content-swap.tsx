@@ -1,7 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { type ReactNode, useState } from "react";
 
 import { viewSwitchMotion } from "./presets";
 import { contentSwapStyles } from "./style";
@@ -11,25 +11,21 @@ type ContentSwapProps = {
   children: ReactNode;
 };
 
-const exit = { opacity: 0 };
-
 function ContentSwap({ swapKey, children }: ContentSwapProps) {
   const reduceMotion = useReducedMotion() ?? false;
-  const entrance = reduceMotion ? viewSwitchMotion.reduced : viewSwitchMotion.full;
+  const [mountedKey] = useState(swapKey);
+  const isStill = reduceMotion || swapKey === mountedKey;
 
   return (
-    <AnimatePresence initial={false} mode="wait">
-      <motion.div
-        key={swapKey}
-        animate={entrance.animate}
-        className={contentSwapStyles()}
-        exit={exit}
-        initial={entrance.initial}
-        transition={entrance.transition}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      key={swapKey}
+      animate={viewSwitchMotion.animate}
+      className={contentSwapStyles()}
+      initial={isStill ? false : viewSwitchMotion.initial}
+      transition={viewSwitchMotion.transition}
+    >
+      {children}
+    </motion.div>
   );
 }
 

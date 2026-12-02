@@ -81,7 +81,6 @@
     "./money/example-variants": "./src/family/money/example-variants.ts",
     "./calendar": "./src/calendar/index.tsx",
     "./calendar/example": "./src/calendar/example.tsx",
-    "./calendar/example-variants": "./src/calendar/example-variants.ts",
     "./calendar/visible-range": "./src/calendar/get-visible-range.ts",
     "./plugins": "./src/plugins/index.ts",
     "./plugins/first-party": "./src/plugins/first-party.ts",
