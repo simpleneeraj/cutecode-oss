@@ -22,10 +22,10 @@ const movedCalendarPages = {
 };
 
 const movedPreviews = {
-  week: "calendar-views?variant=week",
-  day: "calendar-views?variant=day",
-  month: "calendar-views?variant=month",
-  agenda: "calendar-views?variant=agenda",
+  week: "calendar-views",
+  day: "calendar-views",
+  month: "calendar-views",
+  agenda: "calendar-views",
   sidebar: "calendar-sidebar",
   phone: "calendar-views",
   tablet: "calendar-views",

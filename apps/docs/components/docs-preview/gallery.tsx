@@ -8,7 +8,8 @@ import { motion as motionTokens } from "@cutecode/ui/tokens/motion";
 import { CloseCircleIcon } from "@solar-icons/react/linear/close-circle";
 import { MagnifierIcon } from "@solar-icons/react/linear/magnifier";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { type KeyboardEvent, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { type KeyboardEvent, Suspense, useState } from "react";
 
 import { type CatalogEntry, catalog, ComponentGroup, groupLabels, hrefOf } from "./catalog";
 import { GalleryCard } from "./gallery-card";
@@ -22,6 +23,11 @@ type Filter = GroupFilter | ComponentGroup;
 
 type GalleryProps = {
   readyHrefs: string[];
+};
+
+type GalleryBodyProps = {
+  readyHrefs: string[];
+  initialFilter: Filter;
 };
 
 type GallerySearchProps = {
@@ -174,9 +180,14 @@ function GalleryEmpty({ isShown, query, onClear }: GalleryEmptyProps) {
   );
 }
 
-export function Gallery({ readyHrefs }: GalleryProps) {
+function filterOf(groupParam: string | null) {
+  const group = Object.values(ComponentGroup).find((value) => value === groupParam);
+  return group ?? GroupFilter.All;
+}
+
+function GalleryBody({ readyHrefs, initialFilter }: GalleryBodyProps) {
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<Filter>(GroupFilter.All);
+  const [filter, setFilter] = useState<Filter>(initialFilter);
   const entries = filterCatalog(query, filter);
   const isEmpty = entries.length === 0;
 
@@ -203,5 +214,18 @@ export function Gallery({ readyHrefs }: GalleryProps) {
         ))}
       </ul>
     </div>
+  );
+}
+
+function GalleryFromSearchParams({ readyHrefs }: GalleryProps) {
+  const initialFilter = filterOf(useSearchParams().get("group"));
+  return <GalleryBody initialFilter={initialFilter} key={initialFilter} readyHrefs={readyHrefs} />;
+}
+
+export function Gallery({ readyHrefs }: GalleryProps) {
+  return (
+    <Suspense fallback={<GalleryBody initialFilter={GroupFilter.All} readyHrefs={readyHrefs} />}>
+      <GalleryFromSearchParams readyHrefs={readyHrefs} />
+    </Suspense>
   );
 }

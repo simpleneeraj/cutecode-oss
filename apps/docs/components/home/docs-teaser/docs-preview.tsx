@@ -2,7 +2,7 @@
 
 import { ToggleGroup, ToggleGroupItem } from "@cutecode/ui/components/toggle-group";
 import { Window } from "@cutecode/ui/tactile/window";
-import { useState } from "react";
+import { startTransition, useState } from "react";
 
 import { PreviewTab, previewTabs } from "./constants";
 import { PreviewStage } from "./preview-stage";
@@ -16,7 +16,7 @@ export function DocsPreview() {
   function selectTab(values: string[]) {
     const selected = previewTabs.find((option) => values.includes(option.value));
     if (selected) {
-      setTab(selected.value);
+      startTransition(() => setTab(selected.value));
     }
   }
 

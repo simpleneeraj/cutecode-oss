@@ -3,7 +3,7 @@
 import { Button } from "@cutecode/ui/components/button";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@cutecode/ui/components/tabs";
 import { SquareTopDownIcon } from "@solar-icons/react/linear/square-top-down";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, startTransition, useState } from "react";
 
 import { DemoTab, type ExampleId, FrameWidth } from "./example-id";
 import { findVariant, previewHref, variantsOf } from "./example-variants";
@@ -27,6 +27,10 @@ export function PreviewCard({ id, code, canResize = false, startWidth = FrameWid
   const [variant, setVariant] = useState(findVariant(id, undefined));
   const variants = variantsOf(id);
 
+  function switchWidth(next: FrameWidth) {
+    startTransition(() => setWidth(next));
+  }
+
   return (
     <Tabs className={styles.root()} data-docs-demo="" defaultValue={DemoTab.Preview}>
       <div className={styles.header()} data-demo-header="">
@@ -38,7 +42,7 @@ export function PreviewCard({ id, code, canResize = false, startWidth = FrameWid
           {variant === undefined ? null : (
             <VariantSwitch onValueChange={setVariant} value={variant} variants={variants} />
           )}
-          {canResize ? <WidthSwitch onValueChange={setWidth} value={width} /> : null}
+          {canResize ? <WidthSwitch onValueChange={switchWidth} value={width} /> : null}
           <FullScreenButton id={id} variant={variant} />
           <Button
             aria-label="Open in new tab"

@@ -1,6 +1,5 @@
 "use client";
 
-import { calendarViewVariants } from "@cutecode/calendar/calendar/example-variants";
 import { compactMonthVariants } from "@cutecode/calendar/compact-month/example-variants";
 import { datePickerVariants } from "@cutecode/calendar/date-picker/example-variants";
 import { deskVariants } from "@cutecode/calendar/desk/example-variants";
@@ -62,7 +61,7 @@ export const examplePreviews: Record<ExampleId, ComponentType<ExampleProps>> = {
   [ExampleId.CalendarControlled]: loadExample(() =>
     import("@cutecode/calendar/calendar/example").then((m) => m.CalendarControlledExample),
   ),
-  [ExampleId.CalendarViews]: loadVariantExample(() => import("@cutecode/calendar/calendar/example").then((m) => m.CalendarViewsExample), calendarViewVariants),
+  [ExampleId.CalendarViews]: loadExample(() => import("@cutecode/calendar/calendar/example").then((m) => m.CalendarViewsExample)),
   [ExampleId.CalendarEditor]: loadExample(() => import("@cutecode/calendar/calendar/example").then((m) => m.CalendarEditorExample)),
   [ExampleId.CalendarSidebar]: loadExample(() => import("@cutecode/calendar/calendar/example").then((m) => m.CalendarSidebarExample)),
   [ExampleId.States]: loadVariantExample(() => import("@cutecode/calendar/parts/state/example").then((m) => m.CalendarStatesExample), calendarStatesVariants),

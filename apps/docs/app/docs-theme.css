@@ -69,7 +69,7 @@
     }
 
     & a[data-active="true"] {
-      @apply bg-muted font-medium text-foreground;
+      @apply bg-foreground/7 font-medium text-foreground;
 
       &::before {
         content: none;
@@ -138,10 +138,14 @@
     & :is(path, line) {
       stroke-width: 1.5;
     }
+
+    & svg[class*="clip-path"] + div {
+      display: none;
+    }
   }
 
   #nd-toc {
-    @apply gap-2 pt-12;
+    @apply gap-2 ps-6 pt-12;
   }
 
   #toc-title {
@@ -265,10 +269,15 @@
     }
 
     & table:not(.not-prose *) {
-      @apply my-0 edge rounded-surface squircle bg-card text-subheadline shadow-rest;
+      @apply my-0 w-full edge rounded-surface squircle bg-card text-subheadline shadow-rest;
       border-collapse: separate;
       border-spacing: 0;
       overflow: hidden;
+      table-layout: fixed;
+    }
+
+    & :is(th, td):first-child:not(.not-prose *) {
+      width: 32%;
     }
 
     & th:not(.not-prose *) {
@@ -292,6 +301,7 @@
 
     & td:first-child > code:not(.not-prose *) {
       @apply bg-transparent p-0 font-semibold text-brand-ink;
+      overflow-wrap: anywhere;
     }
 
     & td:nth-child(2) > code:not(.not-prose *) {
@@ -481,8 +491,14 @@
       @apply rounded-density-field;
 
       &[aria-selected="true"] {
-        @apply bg-brand-soft text-brand-ink;
+        @apply bg-foreground/7 text-foreground;
       }
+    }
+
+    & ::highlight(fd-search) {
+      background-color: var(--brand-soft);
+      color: var(--brand-ink);
+      text-decoration: none;
     }
   }
 

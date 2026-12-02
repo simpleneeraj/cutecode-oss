@@ -34,7 +34,7 @@ export const deviceStyles = tv(
       tabletBezel: "relative rounded-tablet bg-island p-3",
       camera: "absolute top-0.75 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-island-ink/20",
       tabletScreen: "relative flex aspect-tablet w-tablet flex-col overflow-hidden rounded-tablet-screen bg-background text-foreground",
-      viewport: "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-6",
+      viewport: "stage-viewport flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-6",
       glare: "device-glare pointer-events-none absolute inset-0",
       status: "flex items-center gap-1.5",
       signal: "flex items-end gap-px",

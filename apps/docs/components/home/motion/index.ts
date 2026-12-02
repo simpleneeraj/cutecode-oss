@@ -3,7 +3,6 @@ import type { Transition, Variants } from "motion/react";
 export const homeMotion = {
   springGentle: { type: "spring", stiffness: 260, damping: 30 },
   springSnappy: { type: "spring", stiffness: 420, damping: 32 },
-  fade: { duration: 0.15, ease: "easeOut" },
   stillFade: { duration: 0.15, ease: "easeOut", x: { duration: 0 }, y: { duration: 0 }, scale: { duration: 0 } },
   staggerStep: 0.06,
   entranceOffset: 16,

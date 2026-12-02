@@ -1,4 +1,3 @@
-import { calendarViewVariants } from "@cutecode/calendar/calendar/example-variants";
 import { compactMonthVariants } from "@cutecode/calendar/compact-month/example-variants";
 import { datePickerVariants } from "@cutecode/calendar/date-picker/example-variants";
 import { deskVariants } from "@cutecode/calendar/desk/example-variants";
@@ -24,7 +23,6 @@ export type ExampleVariant = {
 };
 
 const exampleVariants: Partial<Record<ExampleId, ExampleVariant[]>> = {
-  [ExampleId.CalendarViews]: calendarViewVariants,
   [ExampleId.States]: calendarStatesVariants,
   [ExampleId.CompactMonth]: compactMonthVariants,
   [ExampleId.WeekStrip]: weekStripVariants,

@@ -75,6 +75,7 @@ Sub-parts and helpers, such as Folder badge, Folder items, Folder sticker and `T
 - No live demo moves to another docs page. A demo whose point is routing, such as `render` with a Next.js `Link`, is shown code only with `<ComponentSource />`. External links open a new tab.
 - Variant and state switchers go in the demo header row, never inside the demo.
 - The Preview and Code tabs share one height, so switching never moves the page. A demo taller or wider than the stage scales down to fit. The Code tab scrolls inside its panel.
+- Never animate opacity, or leave `will-change: opacity`, on an element that contains glass. It turns that element into a backdrop root and the glass paints wrong. Swap content with React `<ViewTransition>` and `startTransition`, or motion `animateView`; a motion entrance moves transform only.
 
 ### Files
 - Demos: `components/docs-preview/demos/<slug>/<name>.tsx`, one named export each, such as `ButtonVariants`. Import from `@cutecode/ui`, Solar icons and React only, with no docs styles. Return a `Fragment` of parts. The stage lays them out in a centered, wrapping row. Add `"use client"` only when the demo holds state or handlers.

@@ -1,8 +1,6 @@
 "use client";
 
-import { motion as motionTokens } from "@cutecode/ui/tokens/motion";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { type ReactNode, ViewTransition } from "react";
 
 import { type ExampleId, FrameWidth } from "./example-id";
 import { PhoneFrame } from "./phone-frame";
@@ -21,8 +19,6 @@ type DeviceFitProps = {
   width: FrameWidth;
   children: ReactNode;
 };
-
-const instantTransition = { duration: 0 };
 
 const device = deviceStyles();
 
@@ -56,23 +52,13 @@ function DeviceFrame({ id, variant, width = FrameWidth.Desktop }: PreviewFramePr
 }
 
 export function PreviewFrame({ id, variant, width = FrameWidth.Desktop }: PreviewFrameProps) {
-  const isReducedMotion = useReducedMotion();
-  const transition = isReducedMotion ? instantTransition : motionTokens.fade;
-
   return (
-    <AnimatePresence initial={false} mode="wait">
-      <motion.div
-        animate={{ opacity: 1 }}
-        className={device.shell()}
-        exit={{ opacity: 0 }}
-        initial={{ opacity: 0 }}
-        key={width}
-        transition={transition}
-      >
+    <ViewTransition key={width}>
+      <div className={device.shell()}>
         <DeviceFit width={width}>
           <DeviceFrame id={id} variant={variant} width={width} />
         </DeviceFit>
-      </motion.div>
-    </AnimatePresence>
+      </div>
+    </ViewTransition>
   );
 }

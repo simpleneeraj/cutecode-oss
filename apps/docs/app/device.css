@@ -33,6 +33,15 @@
   zoom: var(--device-scale);
 }
 
+@utility stage-viewport {
+  container-type: size;
+  --stage-height: 100cqh;
+
+  &:has([data-slot="phone-view"], [data-slot="phone-overview"], [data-slot="phone-landscape"]) {
+    padding: 0;
+  }
+}
+
 @utility fit-scale {
   scale: var(--fit-scale);
 }
