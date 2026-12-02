@@ -1,17 +1,16 @@
 "use client";
 
-import { HamburgerMenuIcon } from "@solar-icons/react/linear/hamburger-menu";
+import { BookMinimalisticIcon } from "@solar-icons/react/linear/book-minimalistic";
 import { SidebarTrigger } from "fumadocs-ui/layouts/docs/slots/sidebar";
-import type { ComponentProps } from "react";
 
 import { chromeStyles } from "./style";
 
 const styles = chromeStyles();
 
-export function MenuTrigger({ children: _children, className: _className, ...props }: ComponentProps<"button">) {
+export function MenuTrigger() {
   return (
-    <SidebarTrigger {...props} className={styles.iconButton()}>
-      <HamburgerMenuIcon aria-hidden="true" className={styles.icon()} />
+    <SidebarTrigger aria-label="Docs pages" className={styles.menuTrigger()}>
+      <BookMinimalisticIcon aria-hidden="true" className={styles.icon()} />
     </SidebarTrigger>
   );
 }

@@ -1,0 +1,16 @@
+import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "@cutecode/ui/components/accordion";
+
+export function AccordionThumbnail() {
+  return (
+    <Accordion defaultValue={["share"]}>
+      <AccordionItem value="share">
+        <AccordionTrigger>How do I share a snippet?</AccordionTrigger>
+        <AccordionPanel>Copy the link from the Share menu.</AccordionPanel>
+      </AccordionItem>
+      <AccordionItem value="export">
+        <AccordionTrigger>Can I export an image?</AccordionTrigger>
+        <AccordionPanel>Yes. Pick Export and choose a size.</AccordionPanel>
+      </AccordionItem>
+    </Accordion>
+  );
+}

@@ -34,7 +34,7 @@ export const llmsText = (
     {"\n> React parts that feel like real objects.\n\n"}
     <span className={styles.comment()}>## Tactile</span>
     {
-      "\n- Folder: opens on hover or tap\n- Notification stack: glass cards that fan out\n- Card stack: pocket cards that spread"
+      "\n- Folder: opens on hover or select\n- Notification stack: glass cards that fan out\n- Card stack: pocket cards that spread"
     }
   </Fragment>
 );

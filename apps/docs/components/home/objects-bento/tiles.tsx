@@ -18,8 +18,8 @@ export const objectTiles = [
   {
     id: "folder",
     name: "Folder",
-    line: "Opens on hover or tap. Papers peek out from behind frosted glass.",
-    hint: "Hover or tap",
+    line: "Opens on hover or select. Papers peek out from behind frosted glass.",
+    hint: "Hover or select",
     span: TileSpan.Five,
     demo: (
       <div className={styles.folders()}>
@@ -32,7 +32,7 @@ export const objectTiles = [
     id: "notification-stack",
     name: "Notification stack",
     line: "Glass cards that stack like iOS and fan out into a list.",
-    hint: "Tap the stack",
+    hint: "Select the stack",
     span: TileSpan.Seven,
     demo: (
       <div className={styles.deck()}>
@@ -44,7 +44,7 @@ export const objectTiles = [
     id: "card-stack",
     name: "Card stack",
     line: "Pocket cards that spread to show what is inside.",
-    hint: "Swipe or tap",
+    hint: "Drag or select",
     span: TileSpan.Four,
     demo: (
       <div className={styles.stack()}>

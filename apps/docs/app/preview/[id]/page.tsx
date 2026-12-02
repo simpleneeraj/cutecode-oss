@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ExampleId } from "@/components/calendar-docs/example-id";
 import { findVariant } from "@/components/calendar-docs/example-variants";
 import { ExamplePreview } from "@/components/calendar-docs/previews";
+import { demoFrameMetadata } from "@/lib/demo-frame-metadata";
 
 import { previewPageStyles } from "./style";
 
@@ -10,6 +11,8 @@ type PreviewPageProps = {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ variant?: string | string[] }>;
 };
+
+export const metadata = demoFrameMetadata;
 
 const styles = previewPageStyles();
 

@@ -9,17 +9,33 @@ import { ObjectsBento } from "@/components/home/objects-bento";
 import { PricingTeaser } from "@/components/home/pricing-teaser";
 import { SiteFooter } from "@/components/home/site-footer";
 import { ThemeSection } from "@/components/home/theme-section";
+import { JsonLd } from "@/lib/json-ld";
+import { createPageMetadata, PageKind } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
 import { homePageStyles } from "./style";
 
 export const metadata: Metadata = {
-  title: "CuteUI",
-  description:
-    "React components that feel like real objects. Folders open, cards fan out, glass catches the light. Built on Base UI, with Solar icons, following Apple's guidelines.",
+  ...createPageMetadata({ title: site.title, description: site.description, path: "/", kind: PageKind.Website }),
+  title: { absolute: site.title },
 };
 
 export const viewport: Viewport = {
   viewportFit: "cover",
+};
+
+const homeStructuredData = {
+  "@graph": [
+    { "@type": "WebSite", name: site.name, url: site.url, description: site.description },
+    {
+      "@type": "SoftwareApplication",
+      name: site.name,
+      url: site.url,
+      description: site.description,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web",
+    },
+  ],
 };
 
 const styles = homePageStyles();
@@ -27,6 +43,7 @@ const styles = homePageStyles();
 export default function HomePage() {
   return (
     <div className={styles.root()}>
+      <JsonLd data={homeStructuredData} />
       <div className={styles.sections()}>
         <Hero />
         <InstallSection />

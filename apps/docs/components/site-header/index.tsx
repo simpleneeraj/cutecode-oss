@@ -1,22 +1,23 @@
-"use client";
-
 import { Button } from "@cutecode/ui/components/button";
-import { useHomeLayout } from "fumadocs-ui/layouts/home";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Fragment } from "react";
+import type { ReactNode } from "react";
 
 import { BrandMark } from "./brand-mark";
 import { siteLinks } from "./constants";
-import { readCustomItems, readNavigationLinks } from "./navigation";
+import { GithubLink } from "./github-link";
+import { HeaderLinks } from "./header-links";
 import { PhoneMenu } from "./phone-menu";
-import { siteHeaderStyles } from "./style";
+import { SearchTrigger } from "./search-trigger";
+import { HeaderLayout, siteHeaderStyles } from "./style";
+import { ThemeToggle } from "./theme-toggle";
 
-const styles = siteHeaderStyles();
+type SiteHeaderProps = {
+  actions?: ReactNode;
+  layout?: HeaderLayout;
+};
 
-export function SiteHeader() {
-  const { navItems } = useHomeLayout();
-  const links = readNavigationLinks(navItems, usePathname());
+export function SiteHeader({ actions, layout = HeaderLayout.Floating }: SiteHeaderProps) {
+  const styles = siteHeaderStyles({ layout });
 
   return (
     <header className={styles.root()}>
@@ -24,31 +25,20 @@ export function SiteHeader() {
         <Link aria-label="CuteUI home" className={styles.brandLink()} href={siteLinks.home}>
           <BrandMark />
         </Link>
-        <nav aria-label="Main" className={styles.links()}>
-          {links.map((link) => (
-            <Link
-              className={styles.link()}
-              data-current={link.isCurrent ? "" : undefined}
-              href={link.href}
-              key={link.href}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <HeaderLinks />
         <div className={styles.actions()}>
-          {readCustomItems(navItems).map((children, index) => (
-            <Fragment key={index}>{children}</Fragment>
-          ))}
+          <SearchTrigger />
+          {actions}
+          <ThemeToggle />
           <span className={styles.wide()}>
-            <Button render={<a href={siteLinks.github} />} size="sm" variant="ghost">
-              GitHub
-            </Button>
+            <GithubLink />
+          </span>
+          <span className={styles.extraWide()}>
             <Button render={<Link href={siteLinks.installation} />} size="sm">
               Get started
             </Button>
           </span>
-          <PhoneMenu links={links} />
+          <PhoneMenu />
         </div>
       </div>
     </header>

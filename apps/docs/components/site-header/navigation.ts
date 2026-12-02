@@ -1,29 +1,26 @@
-import type { LinkItemType, MainItemType } from "fumadocs-ui/layouts/shared";
-import { isLinkItemActive } from "fumadocs-ui/layouts/shared";
-import type { ReactNode } from "react";
-
 import { navigationLinks } from "./constants";
 
 export type NavigationLink = {
-  label: ReactNode;
+  label: string;
   href: string;
   isCurrent: boolean;
 };
 
-function isMainLink(item: LinkItemType): item is MainItemType {
-  return item.type === undefined || item.type === "main";
+function isSectionOf(href: string, pathname: string) {
+  const isAnchor = href.includes("#");
+  if (isAnchor) {
+    return false;
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function readNavigationLinks(items: LinkItemType[], pathname: string): NavigationLink[] {
-  return items.filter(isMainLink).map((item) => ({
-    label: item.text,
-    href: item.url,
-    isCurrent: isLinkItemActive(item, pathname),
-  }));
+function findCurrentHref(pathname: string) {
+  const sections = navigationLinks.filter((link) => isSectionOf(link.href, pathname));
+  const deepest = sections.toSorted((first, second) => second.href.length - first.href.length).at(0);
+  return deepest?.href;
 }
 
-export function readCustomItems(items: LinkItemType[]) {
-  return items.flatMap((item) => (item.type === "custom" ? [item.children] : []));
+export function readNavigationLinks(pathname: string): NavigationLink[] {
+  const currentHref = findCurrentHref(pathname);
+  return navigationLinks.map((link) => ({ ...link, isCurrent: link.href === currentHref }));
 }
-
-export const homeLinks: LinkItemType[] = navigationLinks.map((link) => ({ text: link.label, url: link.href }));

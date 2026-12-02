@@ -1,10 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import { highlight } from "fumadocs-core/highlight";
 import { Fragment } from "react";
 
-import { DocsCodeBlock } from "@/components/docs-mdx/code-block";
+import { CodeLanguage, highlightCode } from "@/components/docs-mdx/highlight-code";
 
 import { ExampleId, SourceExampleId, type FrameWidth } from "./example-id";
 import { PreviewCard } from "./preview-card";
@@ -167,13 +166,7 @@ const packagesRoot = path.join(process.cwd(), "../../packages");
 
 async function renderSource({ file, title }: SourceFile) {
   const code = await readFile(path.join(packagesRoot, file), "utf8");
-  const block = await highlight(code.trimEnd(), {
-    lang: "tsx",
-    themes: { light: "vitesse-light", dark: "vitesse-dark" },
-    defaultColor: false,
-    meta: { title },
-    components: { pre: DocsCodeBlock },
-  });
+  const block = await highlightCode({ code, language: CodeLanguage.Tsx, title });
   return <Fragment key={file}>{block}</Fragment>;
 }
 

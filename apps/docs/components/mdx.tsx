@@ -1,4 +1,5 @@
 import { Badge } from "@cutecode/ui/components/badge";
+import { Kbd, KbdGroup } from "@cutecode/ui/components/kbd";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import * as TabsComponents from "fumadocs-ui/components/tabs";
 import type { ComponentProps } from "react";
@@ -8,9 +9,18 @@ import { Callout } from "@/components/docs-mdx/callout";
 import { DocsCodeBlock } from "@/components/docs-mdx/code-block";
 import { DocsHeading } from "@/components/docs-mdx/heading";
 import { HeadingLevel } from "@/components/docs-mdx/heading-level";
+import { ComponentDemo, ComponentSource } from "@/components/docs-preview/component-demo";
+import { ComponentInstall } from "@/components/docs-preview/component-install";
+import { Gallery } from "@/components/docs-preview/gallery";
+import { source } from "@/lib/source";
 
 function ProBadge() {
   return <Badge variant="info">Pro</Badge>;
+}
+
+function ComponentsGallery() {
+  const readyHrefs = source.getPages().map((page) => page.url);
+  return <Gallery readyHrefs={readyHrefs} />;
 }
 
 function headingFor(level: HeadingLevel) {
@@ -33,8 +43,14 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ...defaultMdxComponents,
     ...TabsComponents,
     Callout,
+    Kbd,
+    KbdGroup,
     CalendarDemo,
     ExampleSource,
+    ComponentDemo,
+    ComponentSource,
+    ComponentInstall,
+    ComponentsGallery,
     ProBadge,
     pre: DocsCodeBlock,
     ...headings,

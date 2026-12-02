@@ -43,7 +43,7 @@ export function NavDrawer({ isOpen, links, triggerRef, onOpenChange }: NavDrawer
                 className={styles.drawerLink()}
                 data-current={link.isCurrent ? "" : undefined}
                 href={link.href}
-                key={link.href}
+                key={link.label}
                 onClick={close}
               >
                 {link.label}

@@ -4,8 +4,8 @@ import { SidebarCustomizer } from "@/components/customizer/sidebar-trigger";
 
 export function baseOptions(): BaseLayoutProps {
   return {
-    nav: { title: "CuteUI" },
     themeSwitch: { enabled: false },
+    searchToggle: { enabled: false },
   };
 }
 

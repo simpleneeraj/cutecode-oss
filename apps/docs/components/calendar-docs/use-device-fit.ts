@@ -1,9 +1,10 @@
 "use client";
 
-import { type CSSProperties, useCallback, useState, useSyncExternalStore } from "react";
+import { type CSSProperties, useCallback, useState } from "react";
 
 type DeviceBox = {
   availableWidth: number;
+  availableHeight: number;
   deviceWidth: number;
   deviceHeight: number;
 };
@@ -11,24 +12,10 @@ type DeviceBox = {
 type FitStyle = CSSProperties & Record<"--device-scale" | "--fit-height", number | string>;
 
 const fit = {
-  viewportShare: 0.7,
   fullScale: 1,
   scaleSteps: 1000,
   scaleProperty: "--device-scale",
 };
-
-function subscribeToResize(onChange: () => void) {
-  window.addEventListener("resize", onChange);
-  return () => window.removeEventListener("resize", onChange);
-}
-
-function readHeightBudget() {
-  return Math.round(window.innerHeight * fit.viewportShare);
-}
-
-function readServerHeightBudget() {
-  return null;
-}
 
 function readAppliedScale(stage: HTMLElement) {
   const applied = Number.parseFloat(stage.style.getPropertyValue(fit.scaleProperty));
@@ -38,8 +25,10 @@ function readAppliedScale(stage: HTMLElement) {
 function measureBox(stage: HTMLElement, device: Element): DeviceBox {
   const applied = readAppliedScale(stage);
   const deviceRect = device.getBoundingClientRect();
+  const stageRect = stage.getBoundingClientRect();
   return {
-    availableWidth: Math.floor(stage.getBoundingClientRect().width),
+    availableWidth: Math.floor(stageRect.width),
+    availableHeight: Math.floor(stageRect.height),
     deviceWidth: Math.round(deviceRect.width / applied),
     deviceHeight: Math.round(deviceRect.height / applied),
   };
@@ -51,22 +40,21 @@ function isSameBox(previous: DeviceBox | null, next: DeviceBox) {
   }
   return (
     previous.availableWidth === next.availableWidth &&
+    previous.availableHeight === next.availableHeight &&
     previous.deviceWidth === next.deviceWidth &&
     previous.deviceHeight === next.deviceHeight
   );
 }
 
-function fitScale(box: DeviceBox | null, heightBudget: number | null) {
+function fitScale(box: DeviceBox | null) {
   if (box === null || box.deviceWidth === 0 || box.deviceHeight === 0) {
     return fit.fullScale;
   }
-  const heightRatio = heightBudget === null ? fit.fullScale : heightBudget / box.deviceHeight;
-  const scale = Math.min(fit.fullScale, box.availableWidth / box.deviceWidth, heightRatio);
+  const scale = Math.min(fit.fullScale, box.availableWidth / box.deviceWidth, box.availableHeight / box.deviceHeight);
   return Math.floor(scale * fit.scaleSteps) / fit.scaleSteps;
 }
 
 export function useDeviceFit() {
-  const heightBudget = useSyncExternalStore(subscribeToResize, readHeightBudget, readServerHeightBudget);
   const [box, setBox] = useState<DeviceBox | null>(null);
 
   const measure = useCallback((stage: HTMLDivElement | null) => {
@@ -85,8 +73,8 @@ export function useDeviceFit() {
   }, []);
 
   const style: FitStyle = {
-    "--device-scale": fitScale(box, heightBudget),
-    "--fit-height": heightBudget === null ? "none" : `${heightBudget}px`,
+    "--device-scale": fitScale(box),
+    "--fit-height": box === null ? "none" : `${box.availableHeight}px`,
   };
 
   return { measure, style };

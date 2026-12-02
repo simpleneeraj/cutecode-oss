@@ -10,15 +10,15 @@ const movedCalendarPages = {
   "resources-day": "resources",
   year: "heat",
   "heat-month": "heat",
-  "time-zones": "time-zones-plugin",
+  "time-zones-plugin": "time-zones",
   recurring: "repeat-rules",
-  week: "calendar#views",
-  day: "calendar#day",
-  month: "calendar#views",
-  agenda: "calendar#views",
-  sidebar: "calendar#sidebar",
-  phone: "calendar#phone-and-tablet",
-  tablet: "calendar#phone-and-tablet",
+  week: "views-and-layout#views",
+  day: "views-and-layout#day",
+  month: "views-and-layout#views",
+  agenda: "views-and-layout#views",
+  sidebar: "views-and-layout#sidebar",
+  phone: "views-and-layout#phone-and-tablet",
+  tablet: "views-and-layout#phone-and-tablet",
 };
 
 const movedPreviews = {
@@ -59,6 +59,7 @@ const nextConfig = {
       "../../packages/calendar-pro/src/**/*.{ts,tsx}",
       "./components/plugin-examples/**/*.{ts,tsx}",
       "./components/data-examples/**/*.{ts,tsx}",
+      "./components/docs-preview/demos/**/*.tsx",
     ],
   },
   redirects() {

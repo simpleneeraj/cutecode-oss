@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 
 import { SiteFooter } from "@/components/home/site-footer";
 import { ThemeBuilder } from "@/components/theme-builder";
+import { createPageMetadata, PageKind } from "@/lib/metadata";
 
 import { themesPageStyles } from "./style";
 
@@ -11,10 +12,12 @@ type ThemesPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-export const metadata: Metadata = {
-  title: "Theme Builder | CuteUI",
-  description: "Pick a CuteUI style, palette and font, preview them on a live app, then copy the CSS or share a link.",
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "Theme Builder",
+  description: "Pick a CuteUI style, palette and font, preview them on a live app with real components, then copy the CSS or share a link.",
+  path: "/themes",
+  kind: PageKind.Website,
+});
 
 const styles = themesPageStyles();
 

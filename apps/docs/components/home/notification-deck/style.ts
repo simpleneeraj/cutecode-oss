@@ -18,7 +18,7 @@ export const notificationDeckStyles = tv(
       list: "w-full",
       item: "relative flex w-full justify-center",
       card: "flex w-full origin-bottom justify-center",
-      toggle: "absolute inset-0 z-40 cursor-pointer rounded-surface outline-none focus-visible:shadow-focus",
+      toggle: "absolute inset-0 z-40 rounded-surface outline-none focus-visible:shadow-focus",
     },
     variants: {
       isOpen: {

@@ -28,7 +28,7 @@ export function PreviewCard({ id, code, canResize = false, startWidth = FrameWid
   const variants = variantsOf(id);
 
   return (
-    <Tabs className={styles.root()} data-calendar-demo="" defaultValue={DemoTab.Preview}>
+    <Tabs className={styles.root()} data-docs-demo="" defaultValue={DemoTab.Preview}>
       <div className={styles.header()} data-demo-header="">
         <TabsList>
           <TabsTab value={DemoTab.Preview}>Preview</TabsTab>

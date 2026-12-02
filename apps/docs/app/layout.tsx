@@ -2,12 +2,24 @@ import "./globals.css";
 
 import { readStyleSettings, styleSettingsCookie } from "@cutecode/ui/provider";
 import { RootProvider } from "fumadocs-ui/provider/next";
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 import { codeFontClass, fontPairingCss } from "@/lib/fonts";
+import { PageKind, TwitterCard } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
 type RootLayoutProps = {
   children: ReactNode;
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
+  openGraph: { type: PageKind.Website, siteName: site.name, locale: site.locale, images: site.imagePath },
+  twitter: { card: TwitterCard.LargeImage, images: site.imagePath },
 };
 
 export default async function RootLayout({ children }: RootLayoutProps) {

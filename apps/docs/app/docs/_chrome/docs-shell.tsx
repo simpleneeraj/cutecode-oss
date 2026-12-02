@@ -2,32 +2,46 @@
 
 import type * as PageTree from "fumadocs-core/page-tree";
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
-import { Sidebar, SidebarProvider, useSidebar } from "fumadocs-ui/layouts/docs/slots/sidebar";
-import type { ReactNode } from "react";
+import { Container } from "fumadocs-ui/layouts/docs/slots/container";
+import { type ComponentProps, createContext, Fragment, type ReactNode, use } from "react";
 import { baseOptions, docsLinks } from "@/lib/layout.shared";
-
-import { MenuTrigger } from "./menu-trigger";
-import { SearchButton } from "./search-button";
-import { SearchField } from "./search-field";
 
 type DocsShellProps = {
   tree: PageTree.Root;
+  header: ReactNode;
   children: ReactNode;
 };
 
-export function DocsShell({ tree, children }: DocsShellProps) {
+const DocsHeaderContext = createContext<ReactNode>(null);
+
+function DocsContainer(props: ComponentProps<"div">) {
+  const header = use(DocsHeaderContext);
+
   return (
-    <DocsLayout
-      {...baseOptions()}
-      links={docsLinks}
-      sidebar={{ collapsible: false }}
-      slots={{
-        searchTrigger: { sm: SearchButton, full: SearchField },
-        sidebar: { provider: SidebarProvider, root: Sidebar, trigger: MenuTrigger, useSidebar },
-      }}
-      tree={tree}
-    >
-      {children}
-    </DocsLayout>
+    <Fragment>
+      {header}
+      <Container {...props} />
+    </Fragment>
+  );
+}
+
+function HiddenNavTitle() {
+  return null;
+}
+
+export function DocsShell({ tree, header, children }: DocsShellProps) {
+  return (
+    <DocsHeaderContext value={header}>
+      <DocsLayout
+        {...baseOptions()}
+        links={docsLinks}
+        nav={{ enabled: false }}
+        sidebar={{ collapsible: false }}
+        slots={{ container: DocsContainer, navTitle: HiddenNavTitle }}
+        tree={tree}
+      >
+        {children}
+      </DocsLayout>
+    </DocsHeaderContext>
   );
 }

@@ -17,7 +17,7 @@ const styles = chromeStyles();
 export function CopyPageButton({ markdown }: CopyPageButtonProps) {
   const [isCopied, onCopy] = useCopyButton(() => navigator.clipboard.writeText(markdown));
   const Icon = isCopied ? CheckCircleIcon : CopyIcon;
-  const label = isCopied ? "Copied" : "Copy page";
+  const label = isCopied ? "Copied" : "Copy Markdown";
 
   return (
     <button aria-live="polite" className={styles.link()} onClick={onCopy} type="button">

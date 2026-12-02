@@ -12,7 +12,7 @@ export const siteLinks = {
   docs: "/docs",
   installation: "/docs/installation",
   components: "/docs/components",
-  tactile: "/docs/components#tactile",
+  tactile: "/docs/components?group=collections",
   themes: "/themes",
   pricing: "/#pricing",
 };

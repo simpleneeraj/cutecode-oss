@@ -8,9 +8,10 @@ export const calendarDocsStyles = tv(
       toolbar: "ms-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1",
       strip: "-my-1 flex min-w-0 shrink overflow-x-auto overflow-y-hidden py-1",
       variantStrip: "-my-1 order-last flex min-w-0 basis-full overflow-x-auto overflow-y-hidden py-1 md:order-first md:basis-auto",
-      stage: "relative flex min-h-80 min-w-0 flex-col justify-center rounded-surface squircle edge p-4 md:p-10",
+      stage: "wallpaper relative flex h-demo min-w-0 flex-col overflow-clip rounded-surface squircle p-4 md:p-10",
       skeleton: "aspect-preview w-full rounded-field bg-muted/40",
-      codeStack: "flex flex-col divide-y divide-border overflow-clip rounded-surface squircle edge",
+      codeStack:
+        "flex h-demo flex-col divide-y divide-border overflow-auto *:shrink-0 overscroll-contain rounded-surface squircle edge bg-card shadow-rest",
       dialogPopup: "row-span-3 row-start-1 h-full max-w-none",
       drawerPopup: "row-span-2 row-start-1 h-full",
       overlayPanel: "flex h-full min-h-0 flex-col",
@@ -23,8 +24,8 @@ export const calendarDocsStyles = tv(
 export const deviceStyles = tv(
   {
     slots: {
-      shell: "flex w-full min-w-0 flex-col",
-      fit: "flex w-full min-w-0 flex-col items-center",
+      shell: "flex min-h-0 w-full min-w-0 flex-1 flex-col",
+      fit: "flex min-h-0 w-full min-w-0 flex-1 flex-col items-center justify-center",
       phone: "device-rim relative shrink-0 rounded-device p-0.5 shadow-raised",
       phoneBezel: "rounded-device bg-island p-2",
       phoneScreen: "relative flex aspect-phone w-phone flex-col overflow-hidden rounded-screen bg-background text-foreground",
@@ -46,11 +47,11 @@ export const deviceStyles = tv(
 
 export const fitStyles = tv(
   {
-    base: "device-zoom flex flex-col",
+    base: "flex flex-col",
     variants: {
       device: {
-        phone: "w-fit items-center",
-        tablet: "w-fit items-center",
+        phone: "device-zoom w-fit items-center",
+        tablet: "device-zoom w-fit items-center",
         desktop: "max-h-(--fit-height) w-full min-w-0 items-stretch overflow-y-auto overscroll-contain",
       },
     },

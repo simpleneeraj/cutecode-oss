@@ -8,6 +8,7 @@
   --aspect-preview: 16 / 10;
   --width-phone: 23.4375rem;
   --width-tablet: 48rem;
+  --spacing-demo: min(70dvh, 35rem);
 }
 
 @utility device-rim {
@@ -30,4 +31,19 @@
 
 @utility device-zoom {
   zoom: var(--device-scale);
+}
+
+@utility fit-scale {
+  scale: var(--fit-scale);
+}
+
+@utility thumbnail-zoom-* {
+  zoom: calc(--value(integer) * 1%);
+}
+
+@utility field-width-cap {
+  & > :is([data-slot="input-control"], [data-slot="field"], [data-slot="form"], [data-slot="textarea-control"], [data-slot="combobox-chips"], [data-slot="select-trigger"]) {
+    width: 100%;
+    max-width: var(--container-sm);
+  }
 }

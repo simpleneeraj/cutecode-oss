@@ -3,20 +3,18 @@
 import { Button } from "@cutecode/ui/components/button";
 import { HamburgerMenuIcon } from "@solar-icons/react/linear/hamburger-menu";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { Fragment, useRef, useState } from "react";
 
-import type { NavigationLink } from "./navigation";
+import { readNavigationLinks } from "./navigation";
 import { siteHeaderStyles } from "./style";
-
-type PhoneMenuProps = {
-  links: NavigationLink[];
-};
 
 const NavDrawer = dynamic(() => import("./nav-drawer").then((module) => module.NavDrawer), { ssr: false });
 
 const styles = siteHeaderStyles();
 
-export function PhoneMenu({ links }: PhoneMenuProps) {
+export function PhoneMenu() {
+  const links = readNavigationLinks(usePathname());
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 

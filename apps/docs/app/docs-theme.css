@@ -1,6 +1,9 @@
 @layer docs-theme {
   #nd-docs-layout {
+    --fd-banner-height: calc(var(--spacing) * 15);
+
     @media (min-width: 48rem) {
+      --fd-banner-height: calc(var(--spacing) * 16);
       --fd-sidebar-width: 16rem;
     }
 
@@ -8,15 +11,6 @@
       &:has(#nd-toc, #nd-toc-placeholder) {
         --fd-toc-width: 13rem;
       }
-    }
-  }
-
-  #nd-subnav {
-    @apply glass gap-1 border-b-0 ps-4 pe-2 text-foreground;
-    box-shadow: inset 0 -0.5px 0 color-mix(in oklab, var(--foreground) 8%, transparent);
-
-    & > a:first-child {
-      @apply text-body font-semibold;
     }
   }
 
@@ -59,7 +53,7 @@
     @apply px-3 pt-1 pb-6;
 
     & :is(a, button) {
-      @apply press relative min-h-8 gap-2 rounded-density-field px-row-inset py-0 text-density-footnote font-normal text-muted-foreground;
+      @apply press relative min-h-8 gap-2 rounded-density-field px-row-inset py-0 text-density-subheadline font-normal text-muted-foreground;
 
       &:hover {
         @apply bg-accent text-foreground;
@@ -78,8 +72,7 @@
       @apply bg-muted font-medium text-foreground;
 
       &::before {
-        @apply absolute inset-s-0 inset-y-2 w-0.5 rounded-full bg-brand;
-        content: "";
+        content: none;
       }
 
       & svg {
@@ -107,11 +100,6 @@
       &::before {
         @apply inset-y-1.5;
       }
-
-      & a[data-active="true"]::before {
-        @apply inset-y-1.5 w-px rounded-none;
-        inset-inline-start: calc(var(--spacing) * 2.5);
-      }
     }
 
     & p {
@@ -128,7 +116,7 @@
   }
 
   #nd-sidebar-mobile [data-radix-scroll-area-viewport] :is(a, button) {
-    @apply min-h-11 text-density-subheadline;
+    @apply min-h-11;
   }
 
   #nd-toc,
@@ -136,7 +124,7 @@
     --color-fd-primary: var(--brand);
 
     & a {
-      @apply text-footnote text-muted-foreground;
+      @apply text-subheadline text-muted-foreground;
 
       &:hover {
         @apply text-foreground;
@@ -162,6 +150,10 @@
     & > svg {
       display: none;
     }
+  }
+
+  #nd-docs-layout > [data-layout-main] {
+    @apply edge squircle rounded-t-overlay bg-card md:me-2 md:mt-2 xl:me-0;
   }
 
   #nd-page {
@@ -202,7 +194,7 @@
   #nd-page > .prose {
     @apply text-body;
     line-height: 1.625rem;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     --tw-prose-body: var(--foreground);
     --tw-prose-headings: var(--foreground);
     --tw-prose-links: var(--brand-ink);
@@ -217,8 +209,8 @@
 
     & h2:not(.not-prose, .not-prose *) {
       @apply mt-12 mb-4;
-      font-size: 1.375rem;
-      line-height: 1.75rem;
+      font-size: 1.5rem;
+      line-height: 1.875rem;
       letter-spacing: -0.02em;
     }
 
@@ -263,6 +255,13 @@
       font-size: 0.875em;
       padding: 0.125em 0.375em;
       border-radius: calc(var(--radius-field) - 4px);
+    }
+
+    & kbd:not(.not-prose *) {
+      @apply bg-muted font-sans text-muted-foreground shadow-none;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding-inline: 0.25rem;
     }
 
     & table:not(.not-prose *) {
@@ -380,23 +379,39 @@
     & [role="tabpanel"]:not(.not-prose *) {
       @apply edge rounded-surface squircle overflow-hidden bg-transparent;
     }
+
+    & [role="tabpanel"]:has(> figure.shiki:only-child) {
+      @apply p-0;
+    }
   }
 
-  #nd-page [data-calendar-demo] {
+  #nd-page [data-docs-demo] {
     & figure.shiki {
       @apply my-0;
+
+      & > div[tabindex="0"] {
+        max-height: none;
+      }
+    }
+
+    & figure.shiki:only-child {
+      @apply flex h-full flex-col;
+
+      & > div[tabindex="0"] {
+        @apply min-h-0 flex-1;
+      }
     }
 
     & [data-demo-header] :is([data-slot="tabs-list"], [data-slot="toggle-group"]) {
-      @apply gap-1 rounded-none bg-transparent p-0;
+      @apply gap-1 rounded-none border-0 bg-transparent p-0;
     }
 
     & [data-demo-header] :is([data-slot="tabs-tab"], [data-slot="toggle"]) {
-      @apply rounded-control;
+      @apply rounded-full px-3;
     }
 
     & [data-demo-header] :is([data-slot="tab-indicator"], [data-slot="toggle"] > span[aria-hidden="true"]) {
-      @apply rounded-control bg-muted shadow-none;
+      @apply rounded-full bg-foreground/7 shadow-none;
     }
   }
 
@@ -404,15 +419,15 @@
     @apply my-6 font-mono;
 
     &:not([role="tabpanel"] *) {
-      @apply edge rounded-surface squircle bg-card shadow-rest;
+      @apply edge rounded-density-surface squircle bg-card;
     }
 
     &:is([role="tabpanel"] *) {
-      @apply rounded-none border-0 bg-card;
+      @apply m-0 rounded-none border-0 bg-card;
     }
 
     & > div:first-child:has(figcaption) {
-      @apply h-11 gap-1.5 ps-3.5 pe-1.5 text-footnote text-muted-foreground;
+      @apply h-12 gap-1.5 ps-4 pe-3 text-footnote text-muted-foreground;
       border-bottom-width: 0.5px;
       border-bottom-color: var(--border);
     }
@@ -420,8 +435,28 @@
     & pre,
     & code {
       @apply font-mono;
-      font-size: 0.8125rem;
-      line-height: 1.3125rem;
+      font-size: 0.875rem;
+      line-height: 1.4375rem;
+    }
+
+    &:has(.line ~ .line):not([data-line-numbers]) {
+      & code {
+        --padding-left: calc(var(--spacing) * 12);
+        counter-reset: line;
+      }
+
+      & .line {
+        counter-increment: line;
+      }
+
+      & .line::after {
+        @apply absolute inset-y-0 start-0 w-8 text-end text-muted-foreground;
+        content: counter(line);
+      }
+    }
+
+    &:not(:has(figcaption)) .line:first-child {
+      --padding-right: calc(var(--spacing) * 12);
     }
 
     & .highlighted {
