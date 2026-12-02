@@ -20,25 +20,31 @@ export function ConvexCalendar() {
   const events = useQuery(api.events.list, args);
   const updateEvent = useMutation(api.events.update);
   const createEvent = useMutation(api.events.create);
-  const removeEvent = useMutation(api.events.remove).withOptimisticUpdate((localStore, { id }) => {
-    const current = localStore.getQuery(api.events.list, args);
-    if (current !== undefined) {
-      localStore.setQuery(
-        api.events.list,
-        args,
-        current.filter((event) => event.id !== id),
-      );
-    }
-  });
+  const removeEvent = useMutation(api.events.remove).withOptimisticUpdate(
+    (localStore, { id }) => {
+      const current = localStore.getQuery(api.events.list, args);
+      if (current !== undefined) {
+        localStore.setQuery(
+          api.events.list,
+          args,
+          current.filter((event) => event.id !== id),
+        );
+      }
+    },
+  );
 
   return (
     <Calendar
       defaultView={ViewKind.Week}
       events={events ?? noEvents}
       loading={events === undefined}
-      onEventChange={({ event }: CalendarEventChange) => updateEvent({ id: event.id, ...fieldsOf(event) })}
+      onEventChange={({ event }: CalendarEventChange) =>
+        updateEvent({ id: event.id, ...fieldsOf(event) })
+      }
       onEventCreate={(event: NewCalendarEvent) => createEvent(fieldsOf(event))}
-      onEventDelete={({ event }: CalendarEventDelete) => removeEvent({ id: event.id })}
+      onEventDelete={({ event }: CalendarEventDelete) =>
+        removeEvent({ id: event.id })
+      }
       onRangeChange={setRange}
     />
   );

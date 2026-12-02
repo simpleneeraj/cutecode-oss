@@ -12,6 +12,8 @@ export type FunctionReference<Type extends FunctionType, Args, Return> = {
   returns: Return;
 };
 
-export declare function makeFunctionReference<Type extends FunctionType, Args, Return>(
-  name: string,
-): FunctionReference<Type, Args, Return>;
+export declare function makeFunctionReference<
+  Type extends FunctionType,
+  Args,
+  Return,
+>(name: string): FunctionReference<Type, Args, Return>;

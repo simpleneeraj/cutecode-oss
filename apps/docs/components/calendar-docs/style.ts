@@ -5,13 +5,15 @@ export const calendarDocsStyles = tv(
     slots: {
       root: "not-prose my-6 flex min-w-0 flex-col gap-3 text-foreground",
       header: "flex flex-wrap items-center gap-2",
-      toolbar: "ms-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1",
-      strip: "-my-1 flex min-w-0 shrink overflow-x-auto overflow-y-hidden py-1",
-      variantStrip: "-my-1 order-last flex min-w-0 basis-full overflow-x-auto overflow-y-hidden py-1 md:order-first md:basis-auto",
-      stage: "wallpaper relative flex h-demo min-w-0 flex-col overflow-clip rounded-surface squircle p-4 md:p-10",
+      toolbar: "ms-auto flex min-w-0 items-center justify-end gap-1",
+      strip: "flex min-w-0 shrink overflow-x-auto rounded-full bg-foreground/4 p-0.5",
+      divider: "mx-1 h-5 w-px shrink-0 bg-border",
+      widthIcon: "size-4.5",
+      variantSelect: "w-fit min-w-32 shrink-0 rounded-full bg-foreground/5 inset-ring-0 not-disabled:inset-shadow-none",
+      stage: "wallpaper relative flex h-demo min-w-0 flex-col overflow-clip rounded-surface squircle p-3 md:p-5",
       skeleton: "aspect-preview w-full rounded-field bg-muted/40",
       codeStack:
-        "flex h-demo flex-col divide-y divide-border overflow-auto *:shrink-0 overscroll-contain rounded-surface squircle edge bg-card shadow-rest",
+        "flex h-demo flex-col overflow-hidden rounded-surface squircle wallpaper",
       dialogPopup: "row-span-3 row-start-1 h-full max-w-none",
       drawerPopup: "row-span-2 row-start-1 h-full",
       overlayPanel: "flex h-full min-h-0 flex-col",
@@ -50,9 +52,9 @@ export const fitStyles = tv(
     base: "flex flex-col",
     variants: {
       device: {
-        phone: "device-zoom w-fit items-center",
-        tablet: "device-zoom w-fit items-center",
-        desktop: "max-h-(--fit-height) w-full min-w-0 items-stretch overflow-y-auto overscroll-contain",
+        phone: "device-scale w-fit items-center",
+        tablet: "device-scale w-fit items-center",
+        desktop: "fit-bleed min-w-0 items-stretch self-stretch overflow-y-auto overscroll-contain",
       },
     },
   },

@@ -3,7 +3,6 @@
 import { useFetchSearch, useHighlightQuery } from "fumadocs-core/search/client";
 import {
   SearchDialog,
-  SearchDialogClose,
   SearchDialogContent,
   SearchDialogFooter,
   SearchDialogHeader,
@@ -14,15 +13,16 @@ import {
   SearchDialogOverlay,
   type SearchItemType,
   type SharedProps,
-  TagsList,
-  TagsListItem,
   useSearch,
 } from "fumadocs-ui/components/dialog/search";
-import { useState } from "react";
+import { BookMinimalisticIcon } from "@solar-icons/react/linear/book-minimalistic";
+import { HashtagIcon } from "@solar-icons/react/linear/hashtag";
+import { UndoLeftIcon } from "@solar-icons/react/linear/undo-left";
+import { Fragment } from "react";
 import useSWR from "swr";
 
-import { descriptionOf, groupResults } from "./group-results";
-import { type SearchPage, searchPagesApi, SearchTag, searchTagLabels } from "./search-tag";
+import { allPages, groupLabelsOf, groupResults } from "./group-results";
+import { type SearchPage, searchPagesApi } from "./search-tag";
 import { siteSearchStyles } from "./style";
 
 type ResultProps = {
@@ -30,8 +30,8 @@ type ResultProps = {
   onClick: () => void;
 };
 
-type PageResultProps = ResultProps & {
-  pages: SearchPage[];
+type GroupedResultProps = ResultProps & {
+  groupLabels: Map<string, string>;
 };
 
 type EmptyResultsProps = {
@@ -44,7 +44,7 @@ const noPages: SearchPage[] = [];
 
 function isSearchPage(value: unknown): value is SearchPage {
   const isObject = typeof value === "object" && value !== null;
-  return isObject && "url" in value && "title" in value && "description" in value;
+  return isObject && "url" in value && "title" in value && "tag" in value;
 }
 
 async function fetchSearchPages(url: string) {
@@ -53,22 +53,24 @@ async function fetchSearchPages(url: string) {
   return Array.isArray(body) ? body.filter(isSearchPage) : noPages;
 }
 
-function PageResult({ item, onClick, pages }: PageResultProps) {
+function GroupedResult({ item, onClick, groupLabels }: GroupedResultProps) {
   const { query } = useSearch();
   const highlightRef = useHighlightQuery(query);
   const isPage = item.type === "page";
-  if (!isPage) {
-    return <SearchDialogListItem className={styles.section()} item={item} onClick={onClick} />;
-  }
+  const ResultIcon = isPage ? BookMinimalisticIcon : HashtagIcon;
+  const label = groupLabels.get(item.id);
+  const text = item.type === "action" ? null : item.content;
 
   return (
-    <SearchDialogListItem className={styles.page()} item={item} onClick={onClick}>
-      <span className={styles.crumbs()}>{item.breadcrumbs?.join(" › ")}</span>
-      <span className={styles.pageText()} ref={highlightRef}>
-        <span className={styles.title()}>{item.content}</span>
-        <span className={styles.description()}>{descriptionOf(pages, item.url)}</span>
-      </span>
-    </SearchDialogListItem>
+    <Fragment>
+      {label === undefined ? null : <p className={styles.groupLabel()}>{label}</p>}
+      <SearchDialogListItem className={styles.row({ isPage })} item={item} onClick={onClick}>
+        <ResultIcon aria-hidden="true" className={styles.rowIcon()} />
+        <span className={styles.rowText()} ref={highlightRef}>
+          {text}
+        </span>
+      </SearchDialogListItem>
+    </Fragment>
   );
 }
 
@@ -76,16 +78,17 @@ function EmptyResults({ query }: EmptyResultsProps) {
   return (
     <div className={styles.empty()} role="status">
       <p className={styles.emptyTitle()}>{`No results for “${query}”`}</p>
-      <p>Try a component name, such as Button or Dialog, or clear the filter.</p>
+      <p>Try a component name, such as Button or Dialog.</p>
     </div>
   );
 }
 
 export function SiteSearchDialog({ open, onOpenChange }: SharedProps) {
-  const [tag, setTag] = useState<string | undefined>(undefined);
-  const search = useFetchSearch({ tag });
+  const search = useFetchSearch({});
   const { data: pages = noPages } = useSWR(open ? searchPagesApi : null, fetchSearchPages);
-  const items = search.data ? groupResults(search.data.items, pages) : null;
+  const results = search.data ? groupResults(search.data.items, pages) : null;
+  const shown = results ?? allPages(pages);
+  const groupLabels = groupLabelsOf(shown, pages);
 
   return (
     <SearchDialog {...search} onOpenChange={onOpenChange} open={open}>
@@ -93,24 +96,22 @@ export function SiteSearchDialog({ open, onOpenChange }: SharedProps) {
       <SearchDialogContent>
         <SearchDialogHeader>
           <SearchDialogIcon />
-          <SearchDialogInput placeholder="Search components and guides…" />
-          <SearchDialogClose />
+          <SearchDialogInput placeholder="Search documentation…" />
         </SearchDialogHeader>
         <SearchDialogList
+          className={styles.list()}
+          defaultItems={shown}
           Empty={() => <EmptyResults query={search.search} />}
-          Item={(props) => <PageResult {...props} pages={pages} />}
-          items={items}
+          Item={(props) => <GroupedResult {...props} groupLabels={groupLabels} />}
+          items={results ?? undefined}
         />
+        <SearchDialogFooter className={styles.footer()}>
+          Go to page
+          <kbd className={styles.key()}>
+            <UndoLeftIcon aria-label="Enter" className={styles.keyIcon()} />
+          </kbd>
+        </SearchDialogFooter>
       </SearchDialogContent>
-      <SearchDialogFooter>
-        <TagsList allowClear onTagChange={setTag} tag={tag}>
-          {Object.values(SearchTag).map((value) => (
-            <TagsListItem key={value} value={value}>
-              {searchTagLabels[value]}
-            </TagsListItem>
-          ))}
-        </TagsList>
-      </SearchDialogFooter>
     </SearchDialog>
   );
 }

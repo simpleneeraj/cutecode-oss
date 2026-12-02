@@ -24,7 +24,11 @@ const plugins = [
   ics({ id: "holidays", url: "https://example.com/holidays.ics" }),
 ];
 
-<Calendar calendars={[{ id: "team", name: "Team feed", readOnly: true }]} events={events} plugins={plugins} />;
+<Calendar
+  calendars={[{ id: "team", name: "Team feed", readOnly: true }]}
+  events={events}
+  plugins={plugins}
+/>;
 ```
 
 How the feed loads:

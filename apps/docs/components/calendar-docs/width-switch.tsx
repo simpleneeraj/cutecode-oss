@@ -1,6 +1,9 @@
 "use client";
 
 import { ToggleGroup, ToggleGroupItem } from "@cutecode/ui/components/toggle-group";
+import { MonitorIcon } from "@solar-icons/react/linear/monitor";
+import { SmartphoneIcon } from "@solar-icons/react/linear/smartphone";
+import { TabletIcon } from "@solar-icons/react/linear/tablet";
 
 import { FrameWidth } from "./example-id";
 import { calendarDocsStyles } from "./style";
@@ -11,9 +14,9 @@ type WidthSwitchProps = {
 };
 
 const widthChoices = [
-  { width: FrameWidth.Phone, label: "Phone" },
-  { width: FrameWidth.Tablet, label: "Tablet" },
-  { width: FrameWidth.Desktop, label: "Desktop" },
+  { width: FrameWidth.Phone, label: "Phone", icon: SmartphoneIcon },
+  { width: FrameWidth.Tablet, label: "Tablet", icon: TabletIcon },
+  { width: FrameWidth.Desktop, label: "Desktop", icon: MonitorIcon },
 ];
 
 const styles = calendarDocsStyles();
@@ -32,8 +35,8 @@ export function WidthSwitch({ value, onValueChange }: WidthSwitchProps) {
     <div className={styles.strip()}>
       <ToggleGroup aria-label="Preview width" onValueChange={choose} value={[value]}>
         {widthChoices.map((choice) => (
-          <ToggleGroupItem key={choice.width} value={choice.width}>
-            {choice.label}
+          <ToggleGroupItem key={choice.width} aria-label={choice.label} title={choice.label} value={choice.width}>
+            <choice.icon aria-hidden="true" className={styles.widthIcon()} />
           </ToggleGroupItem>
         ))}
       </ToggleGroup>

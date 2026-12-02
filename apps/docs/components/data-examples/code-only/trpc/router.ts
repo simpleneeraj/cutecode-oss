@@ -1,7 +1,11 @@
 import type { CalendarEventData } from "@cutecode/calendar/calendar";
 import { initTRPC } from "@trpc/server";
 
-import { InputCheck, parseEventInput, type EventFields } from "@/lib/mock-calendar-input";
+import {
+  InputCheck,
+  parseEventInput,
+  type EventFields,
+} from "@/lib/mock-calendar-input";
 
 export type EventStore = {
   list: (range: RangeInput) => Promise<CalendarEventData[]>;
@@ -35,7 +39,10 @@ function parseRange(value: unknown): RangeInput {
   if (!isRecord(value)) {
     throw new Error("Send start and end.");
   }
-  return { start: parseText(value.start, "Send start as text."), end: parseText(value.end, "Send end as text.") };
+  return {
+    start: parseText(value.start, "Send start as text."),
+    end: parseText(value.end, "Send end as text."),
+  };
 }
 
 function parseFields(value: unknown): EventFields {
@@ -61,10 +68,18 @@ const t = initTRPC.context<{ store: EventStore }>().create();
 
 export const appRouter = t.router({
   events: t.router({
-    list: t.procedure.input(parseRange).query(({ input, ctx }) => ctx.store.list(input)),
-    create: t.procedure.input(parseFields).mutation(({ input, ctx }) => ctx.store.create(input)),
-    update: t.procedure.input(parseUpdate).mutation(({ input, ctx }) => ctx.store.update(input.id, input.fields)),
-    remove: t.procedure.input(parseId).mutation(({ input, ctx }) => ctx.store.remove(input)),
+    list: t.procedure
+      .input(parseRange)
+      .query(({ input, ctx }) => ctx.store.list(input)),
+    create: t.procedure
+      .input(parseFields)
+      .mutation(({ input, ctx }) => ctx.store.create(input)),
+    update: t.procedure
+      .input(parseUpdate)
+      .mutation(({ input, ctx }) => ctx.store.update(input.id, input.fields)),
+    remove: t.procedure
+      .input(parseId)
+      .mutation(({ input, ctx }) => ctx.store.remove(input)),
   }),
 });
 

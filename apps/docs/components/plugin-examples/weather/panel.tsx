@@ -4,7 +4,13 @@ import type { PluginSlotProps } from "@cutecode/calendar/plugins";
 
 import { forecastDaysOf } from "./days";
 import { skyIcons } from "./icon";
-import { ForecastStatus, shownTemperature, useWeather, type WeatherSettings, type WeatherState } from "./store";
+import {
+  ForecastStatus,
+  shownTemperature,
+  useWeather,
+  type WeatherSettings,
+  type WeatherState,
+} from "./store";
 import { weatherStyles } from "./style";
 
 const styles = weatherStyles();
@@ -24,14 +30,18 @@ function panelNote(weather: WeatherState, hasDays: boolean): string | null {
 
 function ForecastPanel({ context }: PluginSlotProps<WeatherSettings>) {
   const weather = useWeather(context);
-  const rows = forecastDaysOf(context.range, context.locale).flatMap((day) => {
+  const rows = forecastDaysOf(weather.range, context.locale).flatMap((day) => {
     const forecast = weather.days[day.key];
     return forecast === undefined ? [] : [{ ...day, forecast }];
   });
   const note = panelNote(weather, rows.length > 0);
 
   return (
-    <section aria-label={context.t("panelTitle")} className={styles.panel()} data-slot="weather-panel">
+    <section
+      aria-label={context.t("panelTitle")}
+      className={styles.panel()}
+      data-slot="weather-panel"
+    >
       <h3 className={styles.panelTitle()}>{context.t("panelTitle")}</h3>
       {note === null ? (
         <ul className={styles.list()}>
@@ -40,10 +50,19 @@ function ForecastPanel({ context }: PluginSlotProps<WeatherSettings>) {
             const high = shownTemperature(forecast.high, weather.unit);
             const low = shownTemperature(forecast.low, weather.unit);
             return (
-              <li key={key} className={styles.row()}>
+              <li
+                key={key}
+                aria-label={`${label}, ${context.t("high", { high, low })}`}
+                className={styles.row()}
+              >
+                <span aria-hidden="true" className={styles.rowDay()}>
+                  {label}
+                </span>
                 <SkyIcon aria-hidden="true" className={styles.rowIcon()} />
-                <span className={styles.rowDay()}>{label}</span>
-                <span className={styles.rowTemps()}>{context.t("high", { high, low })}</span>
+                <span aria-hidden="true" className={styles.rowTemps()}>
+                  <span className={styles.rowHigh()}>{`${high}°`}</span>
+                  {`${low}°`}
+                </span>
               </li>
             );
           })}

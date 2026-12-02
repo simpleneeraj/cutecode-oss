@@ -1,6 +1,6 @@
 import type { SearchResultItem, SearchResultRecord } from "fumadocs-core/search/client";
 
-import type { SearchPage } from "./search-tag";
+import { type SearchPage, SearchTag, searchTagLabels, searchTagOrder } from "./search-tag";
 
 type PageGroup = {
   url: string;
@@ -8,7 +8,7 @@ type PageGroup = {
   sections: SearchResultRecord[];
 };
 
-const sectionsPerPage = 3;
+const sectionsPerPage = 2;
 
 function pageUrlOf(url: string) {
   return url.split("#").at(0) ?? url;
@@ -18,19 +18,26 @@ function findPage(pages: SearchPage[], url: string) {
   return pages.find((page) => page.url === url);
 }
 
-function isPageDescription(record: SearchResultRecord, pages: SearchPage[]) {
-  return record.content === findPage(pages, pageUrlOf(record.url))?.description;
+function tagOf(pages: SearchPage[], url: string) {
+  return findPage(pages, pageUrlOf(url))?.tag ?? SearchTag.Guides;
+}
+
+function rankOf(pages: SearchPage[], url: string) {
+  return searchTagOrder.indexOf(tagOf(pages, url));
+}
+
+function pageRecord(url: string, title: string): SearchResultRecord {
+  return { id: `${url}#page`, url, type: "page", content: title, hastContent: { type: "root", children: [] } };
 }
 
 function pageRecordOf(group: PageGroup, pages: SearchPage[]): SearchResultRecord {
   if (group.page) {
     return group.page;
   }
-  const title = findPage(pages, group.url)?.title ?? group.url;
-  return { id: `${group.url}#page`, url: group.url, type: "page", content: title, hastContent: { type: "root", children: [] } };
+  return pageRecord(group.url, findPage(pages, group.url)?.title ?? group.url);
 }
 
-function groupByPage(items: SearchResultItem[], pages: SearchPage[]) {
+function groupByPage(items: SearchResultItem[]) {
   const groups = new Map<string, PageGroup>();
   for (const item of items) {
     const isTable = item.type === "table";
@@ -45,8 +52,9 @@ function groupByPage(items: SearchResultItem[], pages: SearchPage[]) {
       group.page = item;
       continue;
     }
+    const isHeading = item.type === "heading";
     const hasRoom = group.sections.length < sectionsPerPage;
-    if (hasRoom && !isPageDescription(item, pages)) {
+    if (isHeading && hasRoom) {
       group.sections.push(item);
     }
   }
@@ -54,9 +62,27 @@ function groupByPage(items: SearchResultItem[], pages: SearchPage[]) {
 }
 
 export function groupResults(items: SearchResultItem[], pages: SearchPage[]): SearchResultRecord[] {
-  return groupByPage(items, pages).flatMap((group) => [pageRecordOf(group, pages), ...group.sections]);
+  return groupByPage(items)
+    .toSorted((first, second) => rankOf(pages, first.url) - rankOf(pages, second.url))
+    .flatMap((group) => [pageRecordOf(group, pages), ...group.sections]);
 }
 
-export function descriptionOf(pages: SearchPage[], url: string) {
-  return findPage(pages, pageUrlOf(url))?.description ?? "";
+export function allPages(pages: SearchPage[]): SearchResultRecord[] {
+  return pages
+    .toSorted((first, second) => first.title.localeCompare(second.title))
+    .toSorted((first, second) => rankOf(pages, first.url) - rankOf(pages, second.url))
+    .map((page) => pageRecord(page.url, page.title));
+}
+
+export function groupLabelsOf(records: SearchResultRecord[], pages: SearchPage[]) {
+  const labels = new Map<string, string>();
+  let previous: SearchTag | null = null;
+  for (const record of records) {
+    const tag = tagOf(pages, record.url);
+    if (tag !== previous) {
+      labels.set(record.id, searchTagLabels[tag]);
+    }
+    previous = tag;
+  }
+  return labels;
 }

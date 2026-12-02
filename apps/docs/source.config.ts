@@ -27,6 +27,7 @@ export const docs = defineDocs({
 export default defineConfig({
   mdxOptions: {
     remarkStructureOptions: { types: isSearchContent },
+    remarkNpmOptions: { persist: { id: "package-manager" } },
     rehypeCodeOptions: {
       themes: { light: "github-light-default", dark: "github-dark-default" },
       defaultColor: false,

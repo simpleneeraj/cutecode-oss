@@ -3,8 +3,19 @@
 import type { CalendarEventData } from "@cutecode/calendar/calendar";
 
 import { ensureVisitorId } from "@/lib/demo-visitor";
-import { createEvent, deleteEvent, failureOf, updateEvent, waitForLatency } from "@/lib/mock-calendar-api";
-import { InputCheck, MockFailure, parseEventInput, type EventFields } from "@/lib/mock-calendar-input";
+import {
+  createEvent,
+  deleteEvent,
+  failureOf,
+  updateEvent,
+  waitForLatency,
+} from "@/lib/mock-calendar-api";
+import {
+  InputCheck,
+  MockFailure,
+  parseEventInput,
+  type EventFields,
+} from "@/lib/mock-calendar-input";
 
 async function openAction(failure: unknown): Promise<string> {
   await waitForLatency();
@@ -31,7 +42,11 @@ function idOrThrow(id: unknown): string {
   return id;
 }
 
-export async function updateEventAction(id: unknown, input: unknown, failure: unknown): Promise<CalendarEventData> {
+export async function updateEventAction(
+  id: unknown,
+  input: unknown,
+  failure: unknown,
+): Promise<CalendarEventData> {
   const visitorId = await openAction(failure);
   const updated = updateEvent(visitorId, idOrThrow(id), fieldsOrThrow(input));
   if (updated === undefined) {
@@ -40,7 +55,10 @@ export async function updateEventAction(id: unknown, input: unknown, failure: un
   return updated;
 }
 
-export async function createEventAction(input: unknown, failure: unknown): Promise<CalendarEventData> {
+export async function createEventAction(
+  input: unknown,
+  failure: unknown,
+): Promise<CalendarEventData> {
   const visitorId = await openAction(failure);
   const created = createEvent(visitorId, fieldsOrThrow(input));
   if (created === undefined) {
@@ -49,7 +67,10 @@ export async function createEventAction(input: unknown, failure: unknown): Promi
   return created;
 }
 
-export async function deleteEventAction(id: unknown, failure: unknown): Promise<void> {
+export async function deleteEventAction(
+  id: unknown,
+  failure: unknown,
+): Promise<void> {
   const visitorId = await openAction(failure);
   const isDeleted = deleteEvent(visitorId, idOrThrow(id));
   if (!isDeleted) {

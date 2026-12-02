@@ -7,7 +7,11 @@ description: Write a calendar plugin for React with definePlugin and typed setti
 A plugin is one object that `definePlugin` builds from a factory. Use this guide to write a calendar plugin: its manifest, typed settings, components and ids. For a folder to copy, see the [starter](/docs/calendar/starter).
 
 ```ts
-import { PluginCapability, ToolbarPlacement, definePlugin } from "@cutecode/calendar/plugins";
+import {
+  PluginCapability,
+  ToolbarPlacement,
+  definePlugin,
+} from "@cutecode/calendar/plugins";
 import * as z from "zod/mini";
 
 const schema = z.object({ greeting: z.string() });
@@ -24,7 +28,13 @@ export const hello = definePlugin((options: Partial<Settings> = {}) => ({
   },
   settings: { schema, defaults },
   contributes: {
-    toolbar: [{ id: "hello", placement: ToolbarPlacement.Inline, load: () => import("./hello-button") }],
+    toolbar: [
+      {
+        id: "hello",
+        placement: ToolbarPlacement.Inline,
+        load: () => import("./hello-button"),
+      },
+    ],
   },
 }));
 ```
@@ -52,7 +62,10 @@ const schema: StandardSchemaV1<unknown, { unit: TemperatureUnit }> = {
   "~standard": {
     version: 1,
     vendor: "acme",
-    validate: (value) => (isSettings(value) ? { value } : { issues: [{ message: "unit is required" }] }),
+    validate: (value) =>
+      isSettings(value)
+        ? { value }
+        : { issues: [{ message: "unit is required" }] },
   },
 };
 ```
@@ -65,7 +78,11 @@ Each `load` returns a module whose default export is a component. It gets `conte
 import type { PluginSlotProps } from "@cutecode/calendar/plugins";
 
 export default function HelloButton({ context }: PluginSlotProps<Settings>) {
-  return <Button onClick={() => context.toast({ title: context.settings.greeting })}>{context.t("hello")}</Button>;
+  return (
+    <Button onClick={() => context.toast({ title: context.settings.greeting })}>
+      {context.t("hello")}
+    </Button>
+  );
 }
 ```
 

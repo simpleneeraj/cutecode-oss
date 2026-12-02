@@ -25,8 +25,13 @@ Each write helper is there only while the Calendar has the matching handler. No 
 
 ```ts
 hooks: {
-  beforeChange: async (change) =>
-    change.event.calendarId === "locked" ? { allow: false, reason: "That calendar is locked." } : { allow: true },
+  beforeChange: async (change) => {
+    const isLocked = change.event.calendarId === "locked";
+    if (isLocked) {
+      return { allow: false, reason: "That calendar is locked." };
+    }
+    return { allow: true };
+  },
 },
 ```
 

@@ -50,20 +50,41 @@ const weather = definePlugin((options: WeatherOptions = {}) => ({
     apiVersion: 1,
     requires: { calendar: ">=1.0 <2" },
     conflicts: ["other.weather"],
-    capabilities: [PluginCapability.EventsRead, PluginCapability.Network, PluginCapability.UiToolbar],
+    capabilities: [
+      PluginCapability.EventsRead,
+      PluginCapability.Network,
+      PluginCapability.UiToolbar,
+    ],
   },
-  settings: { schema: weatherSettingsSchema, defaults: { unit: TemperatureUnit.Celsius } },
+  settings: {
+    schema: weatherSettingsSchema,
+    defaults: { unit: TemperatureUnit.Celsius },
+  },
   setup(context) {
     return context.on("rangeChange", loadForecast);
   },
   contributes: {
-    views: [{ id: "forecast", label: "view", icon: SunIcon, range, load: () => import("./view") }],
+    views: [
+      {
+        id: "forecast",
+        label: "view",
+        icon: SunIcon,
+        range,
+        load: () => import("./view"),
+      },
+    ],
     toolbar: [{ id: "unit", order: 40, load: () => import("./toolbar") }],
     panel: [{ id: "week", order: 10, load: () => import("./panel") }],
-    eventDecorations: [{ id: "forecast", when: isOutdoor, load: () => import("./badge") }],
+    eventDecorations: [
+      { id: "forecast", when: isOutdoor, load: () => import("./badge") },
+    ],
     actions: { event: [], slot: [] },
-    commands: [{ id: "toggle", label: "toggle", keys: ["mod", "shift", "w"], run }],
-    editorFields: [{ name: "outdoor", label: "Outdoor", kind: EventFieldKind.Switch }],
+    commands: [
+      { id: "toggle", label: "toggle", keys: ["mod", "shift", "w"], run },
+    ],
+    editorFields: [
+      { name: "outdoor", label: "Outdoor", kind: EventFieldKind.Switch },
+    ],
     sources: [{ id: "holidays", readOnly: true, fetch: (range) => [] }],
     messages: { en: { toggle: "Toggle forecast" } },
   },

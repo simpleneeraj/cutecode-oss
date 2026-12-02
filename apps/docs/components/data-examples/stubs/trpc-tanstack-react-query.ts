@@ -1,14 +1,32 @@
 import type { ReactNode } from "react";
 
-import type { QueryClient, QueryKey, UseMutationOptions, UseQueryOptions } from "./tanstack-react-query";
-import type { MutationProcedure, QueryProcedure, RouterRecord } from "./trpc-server";
+import type {
+  QueryClient,
+  QueryKey,
+  UseMutationOptions,
+  UseQueryOptions,
+} from "./tanstack-react-query";
+import type {
+  MutationProcedure,
+  QueryProcedure,
+  RouterRecord,
+} from "./trpc-server";
 
-type QueryOptionsExtra<Output> = Omit<UseQueryOptions<Output>, "queryKey" | "queryFn">;
+type QueryOptionsExtra<Output> = Omit<
+  UseQueryOptions<Output>,
+  "queryKey" | "queryFn"
+>;
 
-type MutationOptionsExtra<Output, Input, Snapshot> = Omit<UseMutationOptions<Output, Input, Snapshot>, "mutationFn">;
+type MutationOptionsExtra<Output, Input, Snapshot> = Omit<
+  UseMutationOptions<Output, Input, Snapshot>,
+  "mutationFn"
+>;
 
 type DecoratedQuery<Input, Output> = {
-  queryOptions(input: Input, options?: QueryOptionsExtra<Output>): UseQueryOptions<Output>;
+  queryOptions(
+    input: Input,
+    options?: QueryOptionsExtra<Output>,
+  ): UseQueryOptions<Output>;
   queryKey(input?: Input): QueryKey;
   queryFilter(input?: Input): { queryKey: QueryKey };
 };

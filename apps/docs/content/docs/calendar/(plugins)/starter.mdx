@@ -6,15 +6,16 @@ description: A calendar plugin folder to copy. Start a new React calendar plugin
 
 The starter is a small plugin folder with a manifest, settings, messages, one toolbar component and a test. Copy it when you start a new plugin, then rename the id and add your own code.
 
-```txt
-acme-hello/
-  index.ts       definePlugin, manifest, settings, contributions
-  messages.ts    en and other locales
-  toolbar.tsx    default export, lazy loaded
-  index.test.ts  createTestContext tests
-```
+The folder is `acme-hello/` and holds four files:
 
-```ts title="index.ts"
+| File | What it holds |
+| --- | --- |
+| `index.ts` | `definePlugin` with the manifest, settings and contributions |
+| `messages.ts` | English text and other locales |
+| `toolbar.tsx` | The toolbar component, a default export that loads lazily |
+| `index.test.ts` | Tests written with `createTestContext` |
+
+```ts tab="index.ts"
 import { PluginCapability, definePlugin } from "@cutecode/calendar/plugins";
 import * as z from "zod/mini";
 
@@ -24,7 +25,13 @@ const schema = z.object({ name: z.string() });
 type Settings = z.infer<typeof schema>;
 
 export const hello = definePlugin((options: Partial<Settings> = {}) => ({
-  manifest: { id: "acme.hello", name: "Hello", version: "0.1.0", apiVersion: 1, capabilities: [PluginCapability.UiToolbar] },
+  manifest: {
+    id: "acme.hello",
+    name: "Hello",
+    version: "0.1.0",
+    apiVersion: 1,
+    capabilities: [PluginCapability.UiToolbar],
+  },
   settings: { schema, defaults: { name: "there" } satisfies Settings },
   contributes: {
     toolbar: [{ id: "hello", load: () => import("./toolbar") }],
@@ -33,19 +40,30 @@ export const hello = definePlugin((options: Partial<Settings> = {}) => ({
 }));
 ```
 
-```ts title="messages.ts"
+```ts tab="messages.ts"
 import type { PluginMessages } from "@cutecode/calendar/plugins";
 
-export const helloMessages: PluginMessages = { en: { hello: "Hello {name}" }, de: { hello: "Hallo {name}" } };
+export const helloMessages: PluginMessages = {
+  en: { hello: "Hello {name}" },
+  de: { hello: "Hallo {name}" },
+};
 ```
 
-```tsx title="toolbar.tsx"
+```tsx tab="toolbar.tsx"
 import type { PluginSlotProps } from "@cutecode/calendar/plugins";
 import { Button } from "@cutecode/ui/components/button";
 
-export default function HelloToolbar({ context }: PluginSlotProps<{ name: string }>) {
+export default function HelloToolbar({
+  context,
+}: PluginSlotProps<{ name: string }>) {
   return (
-    <Button onClick={() => context.announce(context.t("hello", { name: context.settings.name }))} size="sm" variant="outline">
+    <Button
+      onClick={() =>
+        context.announce(context.t("hello", { name: context.settings.name }))
+      }
+      size="sm"
+      variant="outline"
+    >
       {context.t("hello", { name: context.settings.name })}
     </Button>
   );

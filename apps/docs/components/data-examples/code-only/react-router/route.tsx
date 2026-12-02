@@ -7,14 +7,30 @@ import {
   type NewCalendarEvent,
   type VisibleRange,
 } from "@cutecode/calendar/calendar";
-import { useLoaderData, useNavigation, useRevalidator, useSearchParams, type ClientLoaderFunctionArgs } from "react-router";
+import {
+  useLoaderData,
+  useNavigation,
+  useRevalidator,
+  useSearchParams,
+  type ClientLoaderFunctionArgs,
+} from "react-router";
 
-import { fetchEvents, noEvents, patchEvent, postEvent, removeEvent, type RangeQuery } from "../../live/events-client";
+import {
+  fetchEvents,
+  noEvents,
+  patchEvent,
+  postEvent,
+  removeEvent,
+  type RangeQuery,
+} from "../../live/events-client";
 
 function rangeOf(url: string): RangeQuery {
   const params = new URL(url).searchParams;
   const fallback = getVisibleRange();
-  return { startStr: params.get("start") ?? fallback.startStr, endStr: params.get("end") ?? fallback.endStr };
+  return {
+    startStr: params.get("start") ?? fallback.startStr,
+    endStr: params.get("end") ?? fallback.endStr,
+  };
 }
 
 function shownDateOf(searchParams: URLSearchParams): string | undefined {
@@ -27,7 +43,14 @@ export async function clientLoader({ request }: ClientLoaderFunctionArgs) {
 
 export function HydrateFallback() {
   const [searchParams] = useSearchParams();
-  return <Calendar defaultDate={shownDateOf(searchParams)} defaultView={ViewKind.Week} events={noEvents} loading />;
+  return (
+    <Calendar
+      defaultDate={shownDateOf(searchParams)}
+      defaultView={ViewKind.Week}
+      events={noEvents}
+      loading
+    />
+  );
 }
 
 export default function CalendarRoute() {
@@ -37,7 +60,10 @@ export default function CalendarRoute() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const showRange = (range: VisibleRange) => {
-    setSearchParams({ start: range.startStr, end: range.endStr }, { replace: true, preventScrollReset: true });
+    setSearchParams(
+      { start: range.startStr, end: range.endStr },
+      { replace: true, preventScrollReset: true },
+    );
   };
 
   const saveChange = async (change: CalendarEventChange) => {

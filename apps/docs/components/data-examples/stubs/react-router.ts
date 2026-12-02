@@ -17,12 +17,20 @@ export type NavigateOptions = {
   preventScrollReset?: boolean;
 };
 
-export type SetURLSearchParams = (nextInit: Record<string, string>, navigateOptions?: NavigateOptions) => void;
+export type SetURLSearchParams = (
+  nextInit: Record<string, string>,
+  navigateOptions?: NavigateOptions,
+) => void;
 
-export declare function useLoaderData<Loader extends (...args: never[]) => unknown>(): Awaited<ReturnType<Loader>>;
+export declare function useLoaderData<
+  Loader extends (...args: never[]) => unknown,
+>(): Awaited<ReturnType<Loader>>;
 
 export declare function useNavigation(): Navigation;
 
 export declare function useRevalidator(): Revalidator;
 
-export declare function useSearchParams(): [URLSearchParams, SetURLSearchParams];
+export declare function useSearchParams(): [
+  URLSearchParams,
+  SetURLSearchParams,
+];

@@ -13,7 +13,9 @@ export async function NextjsPageExample() {
   const events = listEvents(await readVisitorId(), range);
 
   return (
-    <SWRConfig value={{ fallback: { [unstable_serialize(eventsKeyOf(range))]: events } }}>
+    <SWRConfig
+      value={{ fallback: { [unstable_serialize(eventsKeyOf(range))]: events } }}
+    >
       <NextjsCalendarExample />
     </SWRConfig>
   );

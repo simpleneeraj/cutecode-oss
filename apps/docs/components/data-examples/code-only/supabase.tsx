@@ -14,7 +14,12 @@ import { useState } from "react";
 import useSWR from "swr";
 import useSWRSubscription from "swr/subscription";
 
-import { eventsKeyOf, noEvents, type EventsKey, type RangeQuery } from "../live/events-client";
+import {
+  eventsKeyOf,
+  noEvents,
+  type EventsKey,
+  type RangeQuery,
+} from "../live/events-client";
 
 type EventRow = {
   id: string;
@@ -49,15 +54,32 @@ const supabase = createClient<Database>(
 const changesChannel = "calendar-events";
 
 function eventOf(row: EventRow): CalendarEventData {
-  return { id: row.id, title: row.title, start: row.starts_at, end: row.ends_at, allDay: row.all_day };
+  return {
+    id: row.id,
+    title: row.title,
+    start: row.starts_at,
+    end: row.ends_at,
+    allDay: row.all_day,
+  };
 }
 
-function rowOf({ title, start, end, allDay }: NewCalendarEvent): EventRowFields {
+function rowOf({
+  title,
+  start,
+  end,
+  allDay,
+}: NewCalendarEvent): EventRowFields {
   return { title, starts_at: start, ends_at: end, all_day: allDay };
 }
 
-async function fetchRange([, start, end]: EventsKey): Promise<CalendarEventData[]> {
-  const { data, error } = await supabase.from("events").select("*").lt("starts_at", end).gt("ends_at", start);
+async function fetchRange([, start, end]: EventsKey): Promise<
+  CalendarEventData[]
+> {
+  const { data, error } = await supabase
+    .from("events")
+    .select("*")
+    .lt("starts_at", end)
+    .gt("ends_at", start);
   if (error !== null) {
     throw error;
   }
@@ -65,7 +87,10 @@ async function fetchRange([, start, end]: EventsKey): Promise<CalendarEventData[
 }
 
 async function updateRow({ event }: CalendarEventChange) {
-  const { error } = await supabase.from("events").update(rowOf(event)).eq("id", event.id);
+  const { error } = await supabase
+    .from("events")
+    .update(rowOf(event))
+    .eq("id", event.id);
   if (error !== null) {
     throw error;
   }
@@ -87,12 +112,20 @@ async function deleteRow({ event }: CalendarEventDelete) {
 
 export function SupabaseCalendar() {
   const [range, setRange] = useState<RangeQuery>(() => getVisibleRange());
-  const { data = noEvents, isLoading, mutate } = useSWR(eventsKeyOf(range), fetchRange, { keepPreviousData: true });
+  const {
+    data = noEvents,
+    isLoading,
+    mutate,
+  } = useSWR(eventsKeyOf(range), fetchRange, { keepPreviousData: true });
 
   useSWRSubscription(changesChannel, (name: string) => {
     const channel = supabase
       .channel(name)
-      .on("postgres_changes", { event: "*", schema: "public", table: "events" }, () => mutate())
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "events" },
+        () => mutate(),
+      )
       .subscribe();
     return () => {
       supabase.removeChannel(channel);
@@ -110,7 +143,10 @@ export function SupabaseCalendar() {
   };
 
   const deleteEvent = (deletion: CalendarEventDelete) => {
-    deleteRow(deletion).then(() => mutate(), () => undefined);
+    deleteRow(deletion).then(
+      () => mutate(),
+      () => undefined,
+    );
   };
 
   return (

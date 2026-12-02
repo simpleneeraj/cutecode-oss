@@ -20,7 +20,14 @@ Busy days are filled tiles holding up to three event lines. Switch between **Gri
 import { CompactMonth } from "@cutecode/calendar/compact-month";
 
 <CompactMonth
-  events={[{ id: "1", title: "Standup", start: "2026-11-18T09:00", end: "2026-11-18T09:15" }]}
+  events={[
+    {
+      id: "1",
+      title: "Standup",
+      start: "2026-11-18T09:00",
+      end: "2026-11-18T09:15",
+    },
+  ]}
   defaultValue={new Date()}
 />;
 ```

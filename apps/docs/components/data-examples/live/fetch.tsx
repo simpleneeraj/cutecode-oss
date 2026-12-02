@@ -13,7 +13,13 @@ import {
 } from "@cutecode/calendar/calendar";
 import { useRef, useState } from "react";
 
-import { fetchEvents, noEvents, patchEvent, postEvent, removeEvent } from "./events-client";
+import {
+  fetchEvents,
+  noEvents,
+  patchEvent,
+  postEvent,
+  removeEvent,
+} from "./events-client";
 import { DataVariant, failureOfVariant } from "./example-variants";
 
 type FetchCalendarExampleProps = {
@@ -32,14 +38,23 @@ type Load = {
 };
 
 function useRangeEvents() {
-  const [load, setLoad] = useState<Load>({ kind: LoadKind.Loading, events: noEvents });
+  const [load, setLoad] = useState<Load>({
+    kind: LoadKind.Loading,
+    events: noEvents,
+  });
   const rangeRef = useRef<VisibleRange | null>(null);
   const controllerRef = useRef<AbortController | null>(null);
   const latestRequestRef = useRef<Promise<void>>(Promise.resolve());
 
-  const loadRange = async (range: VisibleRange, signal: AbortSignal): Promise<void> => {
+  const loadRange = async (
+    range: VisibleRange,
+    signal: AbortSignal,
+  ): Promise<void> => {
     try {
-      setLoad({ kind: LoadKind.Ready, events: await fetchEvents(range, signal) });
+      setLoad({
+        kind: LoadKind.Ready,
+        events: await fetchEvents(range, signal),
+      });
     } catch {
       const isSuperseded = signal.aborted;
       if (isSuperseded) {
@@ -74,7 +89,9 @@ function useRangeEvents() {
   return { load, changeRange, refetch };
 }
 
-function FetchCalendarExample({ variant = DataVariant.Works }: FetchCalendarExampleProps) {
+function FetchCalendarExample({
+  variant = DataVariant.Works,
+}: FetchCalendarExampleProps) {
   const failure = failureOfVariant[variant];
   const { load, changeRange, refetch } = useRangeEvents();
 
@@ -92,7 +109,10 @@ function FetchCalendarExample({ variant = DataVariant.Works }: FetchCalendarExam
     removeEvent(deletion, failure).then(refetch, () => undefined);
   };
 
-  const retry: CalendarStatus = { kind: CalendarStatusKind.Failed, onRetry: refetch };
+  const retry: CalendarStatus = {
+    kind: CalendarStatusKind.Failed,
+    onRetry: refetch,
+  };
 
   return (
     <Calendar

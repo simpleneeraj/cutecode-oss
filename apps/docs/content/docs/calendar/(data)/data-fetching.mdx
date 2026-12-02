@@ -33,6 +33,6 @@ Edits to a repeating event from the editor are not shown early: they wait for yo
 
 The live pages talk to a small mock API at `/api/data-demo/events`. It needs no account. Each user gets their own events through a cookie.
 
-The server waits 400 ms on every call so you can see the loading and saving states. Use the **Server fails** switch on a card to watch a save undo itself.
+The server waits 400 ms on every call so you can see the loading and saving states. Pick **Saves fail** on a card, then drag an event: the save fails and the event moves back.
 
 Demo data lives in server memory and resets on deploy or cold start.

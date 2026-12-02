@@ -8,7 +8,7 @@ The weather example is a calendar plugin built only on the public plugin API. Re
 
 <CalendarDemo id="plugin-weather" canResize />
 
-`acme.weather` lives in the docs app and imports only `@cutecode/calendar/plugins` and `@cutecode/ui/*`. It reads a static `/forecast.json`, so the demo makes no external call. It is not part of the packages, so there is nothing to install.
+`acme.weather` lives in the docs app and imports only `@cutecode/calendar/plugins` and `@cutecode/ui/*`. It loads a daily forecast for London from the free [Open-Meteo API](https://open-meteo.com/), which needs no key, one visible week at a time. It is not part of the packages, so there is nothing to install.
 
 ## What it contributes
 

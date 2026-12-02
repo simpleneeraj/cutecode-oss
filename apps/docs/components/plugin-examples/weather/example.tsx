@@ -15,7 +15,9 @@ const unitPlugins = {
   [TemperatureUnit.Fahrenheit]: [weather({ unit: TemperatureUnit.Fahrenheit })],
 };
 
-function WeatherExample({ variant = TemperatureUnit.Celsius }: WeatherExampleProps) {
+function WeatherExample({
+  variant = TemperatureUnit.Celsius,
+}: WeatherExampleProps) {
   const handlers = useExampleEvents(pluginExampleEvents);
 
   return (

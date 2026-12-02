@@ -40,8 +40,10 @@ Plugin commands cannot take a built-in key (`D W M Y A N T / ?`, `mod+D`, `mod+Z
 <Calendar
   events={events}
   plugins={plugins}
-  pluginCapabilities={{ "acme.weather": [PluginCapability.UiToolbar, PluginCapability.Network] }}
-/>
+  pluginCapabilities={{
+    "acme.weather": [PluginCapability.UiToolbar, PluginCapability.Network],
+  }}
+/>;
 ```
 
 The effective set is the manifest intersected with the allowlist.

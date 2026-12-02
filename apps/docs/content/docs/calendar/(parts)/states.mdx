@@ -14,7 +14,10 @@ Calendar states are the loading, failed, offline and conflict screens that `<Cal
 import { Calendar, CalendarStatusKind } from "@cutecode/calendar/calendar";
 
 <Calendar events={events} loading={isLoading} />;
-<Calendar events={events} status={{ kind: CalendarStatusKind.Offline, pendingEventIds: ["crit"] }} />;
+<Calendar
+  events={events}
+  status={{ kind: CalendarStatusKind.Offline, pendingEventIds: ["crit"] }}
+/>;
 ```
 
 ## Props

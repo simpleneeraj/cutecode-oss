@@ -69,7 +69,7 @@
     }
 
     & a[data-active="true"] {
-      @apply bg-foreground/7 font-medium text-foreground;
+      @apply bg-foreground/5 font-medium text-foreground;
 
       &::before {
         content: none;
@@ -102,8 +102,12 @@
       }
     }
 
+    & a:not(:has(svg)) {
+      @apply ps-6;
+    }
+
     & p {
-      @apply mt-8 mb-2 px-row-inset text-caption2 font-semibold uppercase tracking-wider text-muted-foreground;
+      @apply mt-7 mb-1 px-row-inset text-footnote font-medium text-foreground;
     }
 
     & p:first-child {
@@ -269,15 +273,18 @@
     }
 
     & table:not(.not-prose *) {
-      @apply my-0 w-full edge rounded-surface squircle bg-card text-subheadline shadow-rest;
+      @apply my-0 edge rounded-surface squircle bg-card text-subheadline shadow-rest;
       border-collapse: separate;
       border-spacing: 0;
       overflow: hidden;
-      table-layout: fixed;
     }
 
-    & :is(th, td):first-child:not(.not-prose *) {
-      width: 32%;
+    & table:has(th:nth-child(3)):not(.not-prose *) {
+      table-layout: fixed;
+
+      & :is(th, td):first-child {
+        width: 32%;
+      }
     }
 
     & th:not(.not-prose *) {
@@ -301,12 +308,12 @@
 
     & td:first-child > code:not(.not-prose *) {
       @apply bg-transparent p-0 font-semibold text-brand-ink;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     & td:nth-child(2) > code:not(.not-prose *) {
       @apply bg-transparent p-0 text-syntax-type;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     & div:not(.not-prose *):has(> table) {
@@ -399,8 +406,24 @@
     & figure.shiki {
       @apply my-0;
 
+      &:is([role="tabpanel"] *) {
+        @apply rounded-none bg-transparent inset-ring-0;
+      }
+
       & > div[tabindex="0"] {
         max-height: none;
+      }
+    }
+
+    & div[data-orientation]:has(> [role="tablist"]):has(> [role="tabpanel"] figure.shiki) {
+      @apply h-full min-h-0;
+
+      & > [role="tabpanel"] {
+        @apply flex min-h-0 flex-1 flex-col;
+      }
+
+      & figure.shiki {
+        @apply min-h-0 flex-1;
       }
     }
 
@@ -425,11 +448,43 @@
     }
   }
 
+  #nd-page div[data-orientation]:has(> [role="tablist"]):has(> [role="tabpanel"] figure.shiki) {
+    @apply my-6 flex flex-col gap-0 overflow-hidden rounded-density-surface squircle bg-muted/40 inset-ring inset-ring-border;
+
+    & > [role="tablist"] {
+      @apply flex w-full max-w-none gap-1 overflow-x-auto border-border border-b px-2 py-1.5;
+    }
+
+    & > [role="tablist"] > [role="tab"] {
+      @apply min-h-7 rounded-control border-0 bg-transparent px-2.5 py-0 font-medium text-footnote text-muted-foreground transition-colors duration-fade hover:text-foreground;
+
+      & > div {
+        display: none;
+      }
+
+      &[data-state="active"] {
+        @apply bg-foreground/7 text-foreground;
+      }
+    }
+
+    & > [role="tabpanel"] {
+      @apply m-0 rounded-none border-0 bg-transparent p-0;
+    }
+
+    & figure.shiki {
+      @apply bg-transparent;
+    }
+  }
+
+  #nd-page [data-docs-demo] div[data-orientation]:has(> [role="tablist"]):has(> [role="tabpanel"] figure.shiki) {
+    @apply my-0 rounded-none bg-transparent inset-ring-0;
+  }
+
   #nd-page figure.shiki {
     @apply my-6 font-mono;
 
     &:not([role="tabpanel"] *) {
-      @apply edge rounded-density-surface squircle bg-card;
+      @apply rounded-density-surface squircle bg-muted/40 inset-ring inset-ring-border;
     }
 
     &:is([role="tabpanel"] *) {
@@ -449,6 +504,15 @@
       line-height: 1.4375rem;
     }
 
+    & pre {
+      width: 100%;
+    }
+
+    & .line {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
     &:has(.line ~ .line):not([data-line-numbers]) {
       & code {
         --padding-left: calc(var(--spacing) * 12);
@@ -460,7 +524,7 @@
       }
 
       & .line::after {
-        @apply absolute inset-y-0 start-0 w-8 text-end text-muted-foreground;
+        @apply absolute inset-y-0 start-0 w-8 text-end text-muted-foreground/50 tabular-nums select-none;
         content: counter(line);
       }
     }
@@ -487,6 +551,10 @@
   .bg-fd-popover[role="dialog"] {
     @apply glass shadow-raised edge rounded-overlay squircle;
 
+    & > * {
+      border-bottom-width: 0;
+    }
+
     & [role="option"] {
       @apply rounded-density-field;
 
@@ -496,9 +564,25 @@
     }
 
     & ::highlight(fd-search) {
-      background-color: var(--brand-soft);
-      color: var(--brand-ink);
+      background-color: color-mix(in oklab, var(--brand) 20%, transparent);
+      color: var(--foreground);
       text-decoration: none;
+    }
+
+    & #fd-search-list {
+      @apply gap-0.5;
+
+      & [role="option"]:not([data-search-page]) :is(.prose, .prose *) {
+        @apply text-footnote text-muted-foreground;
+      }
+
+      & [role="option"]:not([data-search-page]) code {
+        @apply border-0 bg-transparent p-0 font-mono text-foreground;
+      }
+
+      & [data-search-page]:not(:first-child) {
+        @apply mt-3;
+      }
     }
   }
 

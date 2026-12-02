@@ -23,7 +23,12 @@ See the [calendar overview](/docs/calendar) for install status. Then import the 
 ```tsx
 import { timeZones } from "@cutecode/calendar-pro/plugins/time-zones";
 
-const [plugins] = useState(() => [timeZones({ secondaryTimeZone: "America/Los_Angeles", onTimeZoneChange: setTimeZone })]);
+const [plugins] = useState(() => [
+  timeZones({
+    secondaryTimeZone: "America/Los_Angeles",
+    onTimeZoneChange: setTimeZone,
+  }),
+]);
 
 <Calendar events={events} plugins={plugins} timeZone={timeZone} />;
 ```

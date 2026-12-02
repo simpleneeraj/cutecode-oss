@@ -12,9 +12,20 @@ import {
 import { startTransition, useOptimistic, useState } from "react";
 import useSWR from "swr";
 
-import { eventsKeyOf, fetchEvents, fieldsOf, noEvents, type EventsKey, type RangeQuery } from "../events-client";
+import {
+  eventsKeyOf,
+  fetchEvents,
+  fieldsOf,
+  noEvents,
+  type EventsKey,
+  type RangeQuery,
+} from "../events-client";
 import { DataVariant, failureOfVariant } from "../example-variants";
-import { createEventAction, deleteEventAction, updateEventAction } from "./actions";
+import {
+  createEventAction,
+  deleteEventAction,
+  updateEventAction,
+} from "./actions";
 import { nextjsCalendarSettings } from "./settings";
 
 type NextjsCalendarExampleProps = {
@@ -25,14 +36,26 @@ function fetchRange([, startStr, endStr]: EventsKey) {
   return fetchEvents({ startStr, endStr });
 }
 
-function withoutEvent(events: CalendarEventData[], id: string): CalendarEventData[] {
+function withoutEvent(
+  events: CalendarEventData[],
+  id: string,
+): CalendarEventData[] {
   return events.filter((event) => event.id !== id);
 }
 
-function NextjsCalendarExample({ variant = DataVariant.Works }: NextjsCalendarExampleProps) {
+function NextjsCalendarExample({
+  variant = DataVariant.Works,
+}: NextjsCalendarExampleProps) {
   const failure = failureOfVariant[variant];
-  const [range, setRange] = useState<RangeQuery>(() => getVisibleRange(nextjsCalendarSettings));
-  const { data = noEvents, error, isLoading, mutate } = useSWR(eventsKeyOf(range), fetchRange, { keepPreviousData: true });
+  const [range, setRange] = useState<RangeQuery>(() =>
+    getVisibleRange(nextjsCalendarSettings),
+  );
+  const {
+    data = noEvents,
+    error,
+    isLoading,
+    mutate,
+  } = useSWR(eventsKeyOf(range), fetchRange, { keepPreviousData: true });
   const [events, removeOptimistic] = useOptimistic(data, withoutEvent);
 
   const saveChange = async ({ event }: CalendarEventChange) => {
@@ -48,7 +71,10 @@ function NextjsCalendarExample({ variant = DataVariant.Works }: NextjsCalendarEx
   const deleteEvent = ({ event }: CalendarEventDelete) => {
     startTransition(async () => {
       removeOptimistic(event.id);
-      await deleteEventAction(event.id, failure).then(() => mutate(), () => undefined);
+      await deleteEventAction(event.id, failure).then(
+        () => mutate(),
+        () => undefined,
+      );
     });
   };
 
@@ -58,7 +84,11 @@ function NextjsCalendarExample({ variant = DataVariant.Works }: NextjsCalendarEx
       events={events}
       loading={isLoading}
       locale={nextjsCalendarSettings.locale}
-      status={error === undefined ? undefined : { kind: CalendarStatusKind.Failed, onRetry: () => mutate() }}
+      status={
+        error === undefined
+          ? undefined
+          : { kind: CalendarStatusKind.Failed, onRetry: () => mutate() }
+      }
       timeZone={nextjsCalendarSettings.timeZone}
       weekStartsOn={nextjsCalendarSettings.weekStartsOn}
       onEventChange={saveChange}

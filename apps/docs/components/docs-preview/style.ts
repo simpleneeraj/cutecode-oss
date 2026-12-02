@@ -8,12 +8,12 @@ export enum ThumbnailScale {
 export const previewStyles = tv(
   {
     slots: {
-      tray: "not-prose relative my-6 flex min-w-0 flex-col gap-1.5 rounded-density-overlay squircle bg-muted/72 p-1.5 text-foreground",
+      tray: "not-prose relative my-6 flex min-w-0 flex-col gap-3 text-foreground",
       header: "flex flex-wrap items-center gap-2",
       panel:
-        "relative flex h-100 max-h-demo min-w-0 flex-col overflow-clip rounded-density-overlay-inner squircle bg-card inset-ring inset-ring-border p-6 md:p-10",
+        "relative flex h-100 max-h-demo min-w-0 flex-col overflow-clip rounded-density-surface squircle inset-ring inset-ring-border p-6 md:p-10",
       codePanel:
-        "flex h-100 max-h-demo min-w-0 flex-col overflow-auto overscroll-contain rounded-density-overlay-inner squircle bg-card inset-ring inset-ring-border",
+        "flex h-100 max-h-demo min-w-0 flex-col overflow-auto overscroll-contain rounded-density-surface squircle inset-ring inset-ring-border",
     },
   },
   { twMerge: false },

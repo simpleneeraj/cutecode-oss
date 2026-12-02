@@ -27,6 +27,11 @@ export type WeatherSettings = {
   unit: TemperatureUnit;
 };
 
-export function shownTemperature(celsius: number, unit: TemperatureUnit): number {
-  return unit === TemperatureUnit.Fahrenheit ? Math.round((celsius * 9) / 5 + 32) : celsius;
+export function shownTemperature(
+  celsius: number,
+  unit: TemperatureUnit,
+): number {
+  return unit === TemperatureUnit.Fahrenheit
+    ? Math.round((celsius * 9) / 5 + 32)
+    : celsius;
 }

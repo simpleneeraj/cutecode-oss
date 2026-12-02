@@ -38,11 +38,12 @@ export function PreviewCard({ id, code, canResize = false, startWidth = FrameWid
           <TabsTab value={DemoTab.Preview}>Preview</TabsTab>
           <TabsTab value={DemoTab.Code}>Code</TabsTab>
         </TabsList>
+        {variant === undefined ? null : (
+          <VariantSwitch onValueChange={setVariant} value={variant} variants={variants} />
+        )}
         <div className={styles.toolbar()}>
-          {variant === undefined ? null : (
-            <VariantSwitch onValueChange={setVariant} value={variant} variants={variants} />
-          )}
           {canResize ? <WidthSwitch onValueChange={switchWidth} value={width} /> : null}
+          {canResize ? <span aria-hidden="true" className={styles.divider()} /> : null}
           <FullScreenButton id={id} variant={variant} />
           <Button
             aria-label="Open in new tab"

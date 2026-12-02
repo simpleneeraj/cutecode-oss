@@ -8,7 +8,7 @@
   --aspect-preview: 16 / 10;
   --width-phone: 23.4375rem;
   --width-tablet: 48rem;
-  --spacing-demo: min(70dvh, 35rem);
+  --spacing-demo: min(80dvh, 42.5rem);
 }
 
 @utility device-rim {
@@ -29,8 +29,8 @@
   background-image: linear-gradient(150deg, color-mix(in oklab, var(--on-fill) 18%, transparent), transparent 35%);
 }
 
-@utility device-zoom {
-  zoom: var(--device-scale);
+@utility device-scale {
+  scale: var(--device-scale);
 }
 
 @utility stage-viewport {
@@ -39,6 +39,17 @@
 
   &:has([data-slot="phone-view"], [data-slot="phone-overview"], [data-slot="phone-landscape"]) {
     padding: 0;
+  }
+}
+
+@utility fit-bleed {
+  --fit-bleed: calc(var(--spacing) * 3);
+  margin: calc(var(--fit-bleed) * -1);
+  padding: var(--fit-bleed);
+  max-height: calc(var(--fit-height) + var(--fit-bleed) * 2);
+
+  @media (width >= 48rem) {
+    --fit-bleed: calc(var(--spacing) * 5);
   }
 }
 
@@ -54,5 +65,9 @@
   & > :is([data-slot="input-control"], [data-slot="field"], [data-slot="form"], [data-slot="textarea-control"], [data-slot="combobox-chips"], [data-slot="select-trigger"]) {
     width: 100%;
     max-width: var(--container-sm);
+  }
+  & > [data-slot="accordion"] {
+    width: 100%;
+    max-width: var(--container-md);
   }
 }

@@ -18,7 +18,7 @@ export const chromeStyles = tv(
       pagerIcon: "size-3.5 shrink-0",
       pagerTitle: "text-body font-semibold text-foreground",
       links: "not-prose -mt-1 mb-6 flex flex-wrap gap-2",
-      link: "press relative hit-area inline-flex h-8 items-center gap-1.5 rounded-control edge bg-card px-3 text-footnote font-medium text-foreground shadow-rest outline-none hover:bg-accent focus-visible:shadow-focus",
+      link: "press relative hit-area inline-flex h-8 items-center gap-1.5 rounded-control bg-foreground/4 px-3 text-footnote font-medium text-foreground outline-none transition-colors duration-fade hover:bg-foreground/7 focus-visible:shadow-focus",
       linkIcon: "size-4 text-muted-foreground",
     },
   },

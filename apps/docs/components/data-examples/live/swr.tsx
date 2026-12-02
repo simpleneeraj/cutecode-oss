@@ -12,7 +12,15 @@ import {
 import { useState } from "react";
 import useSWR from "swr";
 
-import { eventsKeyOf, fetchEvents, noEvents, patchEvent, postEvent, removeEvent, type EventsKey } from "./events-client";
+import {
+  eventsKeyOf,
+  fetchEvents,
+  noEvents,
+  patchEvent,
+  postEvent,
+  removeEvent,
+  type EventsKey,
+} from "./events-client";
 import { DataVariant, failureOfVariant } from "./example-variants";
 
 type SwrCalendarExampleProps = {
@@ -23,11 +31,18 @@ function fetchRange([, startStr, endStr]: EventsKey) {
   return fetchEvents({ startStr, endStr });
 }
 
-function SwrCalendarExample({ variant = DataVariant.Works }: SwrCalendarExampleProps) {
+function SwrCalendarExample({
+  variant = DataVariant.Works,
+}: SwrCalendarExampleProps) {
   const failure = failureOfVariant[variant];
   const [range, setRange] = useState<VisibleRange | null>(null);
   const key = range === null ? null : eventsKeyOf(range);
-  const { data = noEvents, error, isLoading, mutate } = useSWR(key, fetchRange, { keepPreviousData: true });
+  const {
+    data = noEvents,
+    error,
+    isLoading,
+    mutate,
+  } = useSWR(key, fetchRange, { keepPreviousData: true });
   const isFailed = error !== undefined;
 
   const saveChange = async (change: CalendarEventChange) => {
@@ -42,7 +57,8 @@ function SwrCalendarExample({ variant = DataVariant.Works }: SwrCalendarExampleP
 
   const deleteEvent = (deletion: CalendarEventDelete) => {
     mutate(() => removeEvent(deletion, failure).then(() => undefined), {
-      optimisticData: (current = []) => current.filter((event) => event.id !== deletion.event.id),
+      optimisticData: (current = []) =>
+        current.filter((event) => event.id !== deletion.event.id),
       rollbackOnError: true,
       populateCache: false,
       revalidate: true,
@@ -55,7 +71,11 @@ function SwrCalendarExample({ variant = DataVariant.Works }: SwrCalendarExampleP
       defaultView={ViewKind.Week}
       events={data}
       loading={isLoading}
-      status={isFailed ? { kind: CalendarStatusKind.Failed, onRetry: () => mutate() } : undefined}
+      status={
+        isFailed
+          ? { kind: CalendarStatusKind.Failed, onRetry: () => mutate() }
+          : undefined
+      }
       onEventChange={saveChange}
       onEventCreate={addEvent}
       onEventDelete={deleteEvent}

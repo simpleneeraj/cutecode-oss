@@ -1,6 +1,6 @@
 "use client";
 
-import { ToggleGroup, ToggleGroupItem } from "@cutecode/ui/components/toggle-group";
+import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "@cutecode/ui/components/select";
 
 import type { ExampleVariant } from "./example-variants";
 import { calendarDocsStyles } from "./style";
@@ -14,8 +14,7 @@ type VariantSwitchProps = {
 const styles = calendarDocsStyles();
 
 export function VariantSwitch({ variants, value, onValueChange }: VariantSwitchProps) {
-  function choose(values: unknown[]) {
-    const [next] = values;
+  function choose(next: string | null) {
     const choice = variants.find((candidate) => candidate.value === next);
     if (choice === undefined) {
       return;
@@ -24,14 +23,17 @@ export function VariantSwitch({ variants, value, onValueChange }: VariantSwitchP
   }
 
   return (
-    <div className={styles.variantStrip()}>
-      <ToggleGroup aria-label="Example variant" onValueChange={choose} value={[value]}>
+    <Select<string> items={variants} onValueChange={choose} value={value}>
+      <SelectTrigger aria-label="Example" className={styles.variantSelect()} size="sm">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectPopup>
         {variants.map((variant) => (
-          <ToggleGroupItem key={variant.value} value={variant.value}>
+          <SelectItem key={variant.value} value={variant.value}>
             {variant.label}
-          </ToggleGroupItem>
+          </SelectItem>
         ))}
-      </ToggleGroup>
-    </div>
+      </SelectPopup>
+    </Select>
   );
 }

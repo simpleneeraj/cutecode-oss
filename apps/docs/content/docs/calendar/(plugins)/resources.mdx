@@ -24,7 +24,12 @@ import { resources } from "@cutecode/calendar-pro/plugins/resources";
 
 const plugins = [resources()];
 
-<Calendar events={events} plugins={plugins} resources={rooms} defaultView={ViewKind.Day} />;
+<Calendar
+  events={events}
+  plugins={plugins}
+  resources={rooms}
+  defaultView={ViewKind.Day}
+/>;
 ```
 
 Resources come from the `resources` prop on `<Calendar>`. An event books a resource through `resourceId`, and a new event made in a column gets that column's `resourceId`. The plugin swaps the built-in day view for the resources day view. Create, drag and the editor work as they do in the plain day view.

@@ -17,7 +17,16 @@ The Calendar is a React calendar component with day, week, month and agenda view
 ```tsx
 import { Calendar } from "@cutecode/calendar/calendar";
 
-<Calendar events={[{ id: "1", title: "Standup", start: "2026-11-23T09:00", end: "2026-11-23T09:15" }]} />;
+<Calendar
+  events={[
+    {
+      id: "1",
+      title: "Standup",
+      start: "2026-11-23T09:00",
+      end: "2026-11-23T09:15",
+    },
+  ]}
+/>;
 ```
 
 That is the whole minimum. It opens on this week, in the user's locale and time zone, and stays read only.
@@ -38,10 +47,17 @@ Return a Promise from `onEventChange` and the move shows at once. It goes back i
 
 ```tsx
 async function saveChange({ event }: CalendarEventChange) {
-  await fetch(`/api/events/${event.id}`, { method: "PATCH", body: JSON.stringify(event) });
+  await fetch(`/api/events/${event.id}`, {
+    method: "PATCH",
+    body: JSON.stringify(event),
+  });
 }
 
-<Calendar events={events} onEventChange={saveChange} onRangeChange={(range) => load(range.startStr, range.endStr)} />;
+<Calendar
+  events={events}
+  onEventChange={saveChange}
+  onRangeChange={(range) => load(range.startStr, range.endStr)}
+/>;
 ```
 
 ### Repeating events
@@ -64,7 +80,11 @@ So a handler must branch on `change.scope`. Writing `change.event` over the seri
 ```ts
 import { getVisibleRange } from "@cutecode/calendar/calendar/visible-range";
 
-const range = getVisibleRange({ date: "2026-11-23", view: ViewKind.Week, timeZone: "America/Los_Angeles" });
+const range = getVisibleRange({
+  date: "2026-11-23",
+  view: ViewKind.Week,
+  timeZone: "America/Los_Angeles",
+});
 ```
 
 See [Fetch events](/docs/calendar/data-fetching) for a guide per data library.

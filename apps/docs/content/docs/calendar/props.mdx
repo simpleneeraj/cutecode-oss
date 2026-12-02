@@ -54,7 +54,12 @@ Each handler turns its interaction on. Without them the calendar is read only.
 ```tsx
 const plugins = [timeZones()];
 
-<Calendar events={events} plugins={plugins} secondaryTimeZone="Asia/Kolkata" step={30} />;
+<Calendar
+  events={events}
+  plugins={plugins}
+  secondaryTimeZone="Asia/Kolkata"
+  step={30}
+/>;
 ```
 
 ## Status

@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import { Fragment } from "react";
+import { CodeBlockTab, CodeBlockTabs, CodeBlockTabsList, CodeBlockTabsTrigger } from "fumadocs-ui/components/codeblock";
 
 import { CodeLanguage, highlightCode } from "@/components/docs-mdx/highlight-code";
 
@@ -164,18 +164,41 @@ const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
 
 const packagesRoot = path.join(process.cwd(), "../../packages");
 
-async function renderSource({ file, title }: SourceFile) {
-  const code = await readFile(path.join(packagesRoot, file), "utf8");
-  const block = await highlightCode({ code, language: CodeLanguage.Tsx, title });
-  return <Fragment key={file}>{block}</Fragment>;
+function highlightFile(file: string, title?: string) {
+  return readFile(path.join(packagesRoot, file), "utf8").then((code) => highlightCode({ code, language: CodeLanguage.Tsx, title }));
+}
+
+async function renderSources(files: SourceFile[]) {
+  const [only] = files;
+  if (files.length === 1 && only !== undefined) {
+    return highlightFile(only.file, only.title);
+  }
+  const blocks = await Promise.all(files.map((source) => highlightFile(source.file)));
+  const names = files.map((source) => path.basename(source.title));
+  return (
+    <CodeBlockTabs defaultValue={names[0]}>
+      <CodeBlockTabsList>
+        {names.map((name) => (
+          <CodeBlockTabsTrigger key={name} value={name}>
+            {name}
+          </CodeBlockTabsTrigger>
+        ))}
+      </CodeBlockTabsList>
+      {blocks.map((block, index) => (
+        <CodeBlockTab key={names[index]} value={names[index] ?? ""}>
+          {block}
+        </CodeBlockTab>
+      ))}
+    </CodeBlockTabs>
+  );
 }
 
 export async function CalendarDemo({ id, canResize, startWidth }: CalendarDemoProps) {
-  const blocks = await Promise.all(exampleSources[id].map(renderSource));
+  const code = await renderSources(exampleSources[id]);
 
-  return <PreviewCard canResize={canResize} code={blocks} id={id} startWidth={startWidth} />;
+  return <PreviewCard canResize={canResize} code={code} id={id} startWidth={startWidth} />;
 }
 
-export async function ExampleSource({ id }: ExampleSourceProps) {
-  return Promise.all(exampleSources[id].map(renderSource));
+export function ExampleSource({ id }: ExampleSourceProps) {
+  return renderSources(exampleSources[id]);
 }

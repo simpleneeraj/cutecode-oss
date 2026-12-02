@@ -6,8 +6,8 @@ export enum DataVariant {
 }
 
 export const dataVariants = [
-  { value: DataVariant.Works, label: "Server works" },
-  { value: DataVariant.Fails, label: "Server fails" },
+  { value: DataVariant.Works, label: "Saves work" },
+  { value: DataVariant.Fails, label: "Saves fail" },
 ];
 
 export const failureOfVariant = {

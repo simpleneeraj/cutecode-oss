@@ -13,7 +13,11 @@ Pick the first view with `defaultView`, or control it with `view` and `onViewCha
 <CalendarDemo id="calendar-views" canResize />
 
 ```tsx
-<Calendar defaultView={ViewKind.Month} events={events} views={[ViewKind.Week, ViewKind.Month]} />
+<Calendar
+  defaultView={ViewKind.Month}
+  events={events}
+  views={[ViewKind.Week, ViewKind.Month]}
+/>;
 ```
 
 - The week and day views show day headers, an all-day row and an hour grid. Overlapping events sit side by side, with a +N chip after three.
@@ -84,7 +88,12 @@ Toggles start from `calendars[].visible`. Without `onCalendarsChange` the calend
 ```tsx
 const [calendars, setCalendars] = useState(initialCalendars);
 
-<Calendar calendars={calendars} events={events} onCalendarsChange={setCalendars} sidebar />;
+<Calendar
+  calendars={calendars}
+  events={events}
+  onCalendarsChange={setCalendars}
+  sidebar
+/>;
 ```
 
 Calendars that are not in your list keep their toggles inside the calendar. One example is the calendar for events without a `calendarId`.

@@ -7,7 +7,10 @@ export type MutationProcedure<Input, Output> = {
 };
 
 export type RouterRecord = {
-  [key: string]: QueryProcedure<never, unknown> | MutationProcedure<never, unknown> | RouterRecord;
+  [key: string]:
+    | QueryProcedure<never, unknown>
+    | MutationProcedure<never, unknown>
+    | RouterRecord;
 };
 
 type ResolverOptions<Context, Input> = {
@@ -15,11 +18,17 @@ type ResolverOptions<Context, Input> = {
   ctx: Context;
 };
 
-type Resolver<Context, Input, Output> = (options: ResolverOptions<Context, Input>) => Output | Promise<Output>;
+type Resolver<Context, Input, Output> = (
+  options: ResolverOptions<Context, Input>,
+) => Output | Promise<Output>;
 
 type InputBuilder<Context, Input> = {
-  query<Output>(resolver: Resolver<Context, Input, Output>): QueryProcedure<Input, Output>;
-  mutation<Output>(resolver: Resolver<Context, Input, Output>): MutationProcedure<Input, Output>;
+  query<Output>(
+    resolver: Resolver<Context, Input, Output>,
+  ): QueryProcedure<Input, Output>;
+  mutation<Output>(
+    resolver: Resolver<Context, Input, Output>,
+  ): MutationProcedure<Input, Output>;
 };
 
 type ProcedureBuilder<Context> = {

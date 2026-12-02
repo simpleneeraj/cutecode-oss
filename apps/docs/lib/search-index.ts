@@ -8,7 +8,7 @@ import type { source } from "./source";
 
 type DocsPage = InferPageType<typeof source>;
 
-function searchTagOf(page: DocsPage) {
+export function searchTagOf(page: DocsPage) {
   const section = page.slugs.at(0);
   const tag = Object.values(SearchTag).find((value) => value === section);
   return tag ?? SearchTag.Guides;

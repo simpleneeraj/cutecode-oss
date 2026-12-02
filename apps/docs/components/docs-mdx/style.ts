@@ -17,7 +17,7 @@ export const headingStyles = tv(
 export const codeBlockStyles = tv(
   {
     slots: {
-      cornerActions: "absolute end-3 top-3 z-2 rounded-control bg-card",
+      cornerActions: "absolute end-3 top-3 z-2 rounded-control",
       iconCopy:
         "press relative hit-area inline-flex size-7 items-center justify-center rounded-control text-muted-foreground hover:bg-muted hover:text-foreground",
       icon: "size-4 shrink-0 text-muted-foreground",

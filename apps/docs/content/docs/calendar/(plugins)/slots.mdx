@@ -9,7 +9,15 @@ A slot is a place where a plugin can add to the calendar, and a contribution is 
 ## Views
 
 ```ts
-views: [{ id: "forecast", label: "view", icon: SunIcon, range: { kind: RangeRuleKind.Days, days: 7 }, load: () => import("./view") }]
+views: [
+  {
+    id: "forecast",
+    label: "view",
+    icon: SunIcon,
+    range: { kind: RangeRuleKind.Days, days: 7 },
+    load: () => import("./view"),
+  },
+];
 ```
 
 The view shows in the switcher with its Solar icon, under the key `plugin:<plugin id>/<view id>`. `range` is `{ kind: RangeRuleKind.View, view: ViewKind.Month }` or `{ kind: RangeRuleKind.Days, days: 7 }`. It also sets what previous and next step by.
@@ -29,7 +37,14 @@ The toolbar's **Today** goes to the day of `now` when it is pinned. Show a skele
 `toolbar` items render in the toolbar row, before the view switcher. `placement: ToolbarPlacement.Below` puts them under the toolbar, where status banners sit.
 
 ```ts
-toolbar: [{ id: "unit", order: 40, placement: ToolbarPlacement.Inline, load: () => import("./toolbar") }]
+toolbar: [
+  {
+    id: "unit",
+    order: 40,
+    placement: ToolbarPlacement.Inline,
+    load: () => import("./toolbar"),
+  },
+];
 ```
 
 ## Panel
