@@ -1,0 +1,63 @@
+---
+title: Window
+seoTitle: React Window Frame Component with Title Bar
+description: A React desktop window frame with traffic lights and a centered title, for screenshots, previews and code. See usage, props and examples.
+---
+
+Window is a desktop style frame with three traffic lights and a centered title. Use it when a screenshot, a terminal or a preview should look like it lives in an app window.
+
+For a frame that holds code lines, use [Code block](/docs/components/code-block).
+
+<ComponentDemo name="window/preview" />
+
+## Installation
+
+<ComponentInstall item="window" from="@cutecode/ui/tactile/window" names={["Window"]} />
+
+## Usage
+
+<ComponentSource name="window/usage" />
+
+The window fills the width of its parent. The three lights are decoration and do not close or resize anything.
+
+## Examples
+
+### Content
+
+`children` fills the body under the title bar. Put text, an image or other components inside.
+
+<ComponentDemo name="window/content" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | `string` | | Required. Centered in the title bar and cut with an ellipsis when long. |
+| `children` | `ReactNode` | | Required. The body of the window. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | The frame is not a tab stop. Focus moves to the controls inside the body in order. |
+
+### Screen reader
+
+The traffic lights are hidden from assistive tech. The title is plain text and does not name a landmark. Add a heading or `aria-label` inside the body when the section needs a name.
+
+### Reduce Motion and Reduce Transparency
+
+Window has no motion and no transparency, so both settings leave it unchanged.
+
+### Base UI
+
+Window does not use Base UI. It is a static element styled with `tv()`.
+
+## Related
+
+- [Code block](/docs/components/code-block) for numbered code lines.
+- [Folder](/docs/components/folder) for a collection tile.
+- [Button](/docs/components/button) for actions inside a window.
+- [Dialog](/docs/components/dialog) for a modal window.

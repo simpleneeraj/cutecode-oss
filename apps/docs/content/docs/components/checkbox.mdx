@@ -1,0 +1,93 @@
+---
+title: Checkbox
+seoTitle: React Checkbox Component on Base UI
+description: A React checkbox on Base UI with checked, unchecked and mixed states, disabled and invalid styles. See usage, props and accessibility notes.
+---
+
+Checkbox is a small box that turns one option on or off, with a mixed state for partial choices. Use it when a person can pick any number of options from a list.
+
+For one choice from a set, use [Radio group](/docs/components/radio-group). For an on or off setting that applies right away, use [Switch](/docs/components/switch).
+
+<ComponentDemo name="checkbox/preview" />
+
+## Installation
+
+<ComponentInstall item="checkbox" from="@cutecode/ui/components/checkbox" names={["Checkbox"]} />
+
+## Usage
+
+<ComponentSource name="checkbox/usage" />
+
+Wrap the checkbox in a `Label` so the text names it and a press on the text toggles it. The box is 18 points on phones and 16 on larger screens, and its touch target grows to 44 points.
+
+## Examples
+
+### States
+
+`defaultChecked` starts it checked and `indeterminate` shows a dash for a partial selection.
+
+<ComponentDemo name="checkbox/states" />
+
+### Disabled
+
+`disabled` dims the box and ignores presses.
+
+<ComponentDemo name="checkbox/disabled" />
+
+### Error
+
+Set `aria-invalid` to show the destructive ring.
+
+<ComponentDemo name="checkbox/error" />
+
+### Controlled
+
+Pass `checked` and `onCheckedChange` to keep the value in your own state.
+
+<ComponentDemo name="checkbox/controlled" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `checked` | `boolean` | | Controlled value. |
+| `defaultChecked` | `boolean` | `false` | Starting value when uncontrolled. |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void` | | Called when the value changes. |
+| `indeterminate` | `boolean` | `false` | Shows a dash and takes over the check mark. |
+| `disabled` | `boolean` | `false` | Dims the box and ignores presses. |
+| `readOnly` | `boolean` | `false` | Keeps the value from changing. |
+| `required` | `boolean` | `false` | Marks the field as required in a form. |
+| `name` | `string` | | Form field name. |
+| `value` | `string` | | Form value sent when checked. |
+| `className` | `string` | | Merged after the base classes. |
+
+`Checkbox` also takes the other Base UI `Checkbox.Root` props and native attributes such as `aria-invalid`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the checkbox. A focus ring shows. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Space</Kbd> | Toggles the checkbox. |
+
+### Screen reader
+
+The box has the checkbox role and announces checked, unchecked or mixed. Wrap it in a `Label`, or give it `aria-label`, so it has a name. The check and dash icons get `aria-hidden="true"`.
+
+### Reduce Motion and Reduce Transparency
+
+The fill changes color with a short transition and has no scale or shift. The checkbox uses no glass, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Checkbox is built on the Base UI `Checkbox` primitive, using `Root` and `Indicator`.
+
+## Related
+
+- [Radio group](/docs/components/radio-group) for one choice from a set.
+- [Switch](/docs/components/switch) for an on or off setting.
+- [Label](/docs/components/label) to name the checkbox.
+- [Field](/docs/components/field) to add a description and an error.

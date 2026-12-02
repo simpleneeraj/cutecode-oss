@@ -1,16 +1,25 @@
 ---
 title: Range picker
-description: Pick a start and an end; the days between fill softly.
+seoTitle: React Date Range Picker
+description: A React date range picker. Pick a start and an end date and the days between fill softly. See usage, props and examples.
 ---
 
-Same frame as the date picker. The range fills `brandSoft` between the ends.
+The range picker is a React date range picker in the same frame as the date picker. Use it when the user picks a start and an end date, and the days between fill with a soft tint.
 
 <CalendarDemo id="range-picker" canResize />
 
-## Import
+## Usage
+
+<Callout title="Not on npm yet">
+`@cutecode/calendar` is not published yet. See the [overview](/docs/calendar#install) for install status.
+</Callout>
 
 ```tsx
-import { RangePicker } from "@cutecode/calendar/range-picker";
+import { RangePicker, type DateRangeValue } from "@cutecode/calendar/range-picker";
+
+const [range, setRange] = useState<DateRangeValue | null>(null);
+
+<RangePicker value={range} onValueChange={setRange} min={new Date()} />;
 ```
 
 ## Props
@@ -26,22 +35,16 @@ import { RangePicker } from "@cutecode/calendar/range-picker";
 | `isDateDisabled` | `(date: string) => boolean` | Optional. Return true to block a date. A range over a blocked date is refused. |
 | `label` | `string` | Optional. Frame title. |
 | `tone` | `FrameTone` | Optional. `Neutral` (default) or `Accent`. |
-| `locale` | `string` | Optional. Defaults to the browser locale. |
-| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
-| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
-| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
 
-```tsx
-import { RangePicker, type DateRangeValue } from "@cutecode/calendar/range-picker";
+It also takes the [shared props](/docs/calendar/props#shared-props) `locale`, `timeZone`, `weekStartsOn` and `now`, which work the same on every calendar part.
 
-const [range, setRange] = useState<DateRangeValue | null>(null);
+## Examples
 
-<RangePicker value={range} onValueChange={setRange} min={new Date()} />;
-```
+- Start only: the first pick marks the start and waits for an end.
+- Full range: both ends are set and the days between are tinted.
+- Disabled dates: days outside `min` and `max`, or blocked by `isDateDisabled`, cannot be picked.
+- Invalid range: a range over a blocked date is refused with a hint.
 
-## States
+## Next steps
 
-- Start only.
-- Full range.
-- Disabled dates.
-- Invalid range is refused with a hint.
+- Pick a single day with the [date picker](/docs/calendar/date-picker).

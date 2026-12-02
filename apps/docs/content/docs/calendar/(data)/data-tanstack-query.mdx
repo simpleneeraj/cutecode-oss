@@ -1,13 +1,18 @@
 ---
 title: TanStack Query
-description: Query the visible range and remove deleted events at once with TanStack Query.
+seoTitle: React Calendar with TanStack Query
+description: Query the visible range of a React calendar with TanStack Query and remove a deleted event at once. Includes a full code example.
 ---
 
-<Callout title="Not run in these docs">
-It needs your own TanStack Query app with a `QueryClientProvider`. The code typechecks against minimal type stubs of `@tanstack/react-query@5.108.4`, and was checked once against that version's own types, but it was not executed here.
+TanStack Query is a data library that caches server data under keys. Use it when your app already runs on it.
+
+<Callout title="Code only">
+This guide is code only. It needs your own setup, so it is not run on this site.
 </Callout>
 
-Same contract as the [live SWR example](/docs/calendar/data-swr), with the same `events-client.ts` helpers.
+This uses the same contract as the [SWR guide](/docs/calendar/data-swr), with the same `events-client.ts` helpers. It needs a `QueryClientProvider` in your app.
+
+<ExampleSource id="data-tanstack-query" />
 
 ## Install
 
@@ -15,12 +20,15 @@ Same contract as the [live SWR example](/docs/calendar/data-swr), with the same 
 npm install @tanstack/react-query
 ```
 
-<ExampleSource id="data-tanstack-query" />
-
 ## How it works
 
-- The query key is `["events", startStr, endStr]`, and `placeholderData: keepPreviousData` keeps the last list while the next range loads. `loading` is `isPending || isPlaceholderData`, so a new range shows the loading state. `queryFn` passes the `signal` on, so a stale request is cancelled.
-- `onEventChange` and `onEventCreate` get `mutateAsync`, which rejects when the save fails, so the calendar undoes the change. Each mutation invalidates every `["events"]` query when it settles.
+- The query key is `["events", startStr, endStr]`, and `placeholderData: keepPreviousData` keeps the last list while the next range loads.
+- `loading` is `isPending || isPlaceholderData`, so a new range shows the loading state.
+- `queryFn` passes the `signal` on, so a stale request is cancelled.
+- `onEventChange` and `onEventCreate` get `mutateAsync`, which rejects when the save fails, so the calendar undoes the change.
+- Each mutation invalidates every `["events"]` query when it settles.
 - Deletes use the cache pattern from the optimistic updates guide: cancel the query, keep a snapshot, remove the event, and put the snapshot back in `onError`.
 
-Written from the TanStack Query docs: [Optimistic updates](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates), [Query keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys) and [useQuery](https://tanstack.com/query/latest/docs/framework/react/reference/useQuery).
+## Sources
+
+Written from the TanStack Query docs: [Optimistic updates](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates), [Query keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys) and [useQuery](https://tanstack.com/query/latest/docs/framework/react/reference/useQuery). The code typechecks against minimal type stubs of `@tanstack/react-query@5.108.4`.

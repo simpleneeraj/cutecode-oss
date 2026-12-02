@@ -1,0 +1,120 @@
+---
+title: Dialog
+seoTitle: React Dialog Component on Base UI
+description: A React dialog on Base UI that opens a focused window over the page, with a header, footer, scrolling panel and a sheet on phones. See props and usage.
+---
+
+Dialog is a modal window that sits over the page and traps focus. Use it when a person must finish or dismiss a focused task, such as sharing, renaming or accepting terms.
+
+To confirm a risky action, use [Alert dialog](/docs/components/alert-dialog). For a small panel next to its trigger, use [Popover](/docs/components/popover).
+
+<ComponentDemo name="dialog/preview" />
+
+## Installation
+
+<ComponentInstall item="dialog" from="@cutecode/ui/components/dialog" names={["Dialog", "DialogTrigger", "DialogPopup", "DialogHeader", "DialogTitle", "DialogDescription", "DialogFooter", "DialogClose"]} />
+
+## Usage
+
+<ComponentSource name="dialog/usage" />
+
+`DialogPopup` renders the backdrop, the viewport and the window in a portal, and adds a close button. On a phone the window sticks to the bottom as a sheet with a grabber.
+
+## Examples
+
+### Footer without a bar
+
+`variant="bare"` on `DialogFooter` drops the tinted bar and the top border.
+
+<ComponentDemo name="dialog/bare-footer" />
+
+### Scrolling content
+
+`DialogPanel` scrolls long content between the header and the footer, with a fade at the edges.
+
+<ComponentDemo name="dialog/scrolling" />
+
+### Without the close button
+
+`showCloseButton={false}` hides the corner button. Give people a `DialogClose` in the footer instead.
+
+<ComponentDemo name="dialog/no-close-button" />
+
+### Controlled
+
+Pass `open` and `onOpenChange` to drive the dialog from your own state. A dialog without `DialogTrigger` is opened this way.
+
+<ComponentDemo name="dialog/controlled" />
+
+## Props
+
+### Dialog
+
+`Dialog` is the Base UI Dialog root.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `open` | `boolean` | | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Initial open state when uncontrolled. |
+| `onOpenChange` | `(open, eventDetails) => void` | | Runs when the dialog opens or closes. |
+| `onOpenChangeComplete` | `(open) => void` | | Runs after the animation ends. |
+| `modal` | `boolean \| "trap-focus"` | `true` | Whether the dialog blocks the page behind it. |
+| `disablePointerDismissal` | `boolean` | `false` | Stops an outside press from closing the dialog. |
+
+### DialogPopup
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `showCloseButton` | `boolean` | `true` | Shows the corner close button. |
+| `bottomStickOnMobile` | `boolean` | `true` | Makes the window a bottom sheet under the `sm` breakpoint. |
+| `closeProps` | `DialogPrimitive.Close.Props` | | Props for the corner close button. |
+| `backdropClassName` | `string` | | Merged onto the backdrop. |
+| `className` | `string` | | Merged onto the window. |
+
+### DialogFooter
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "bare"` | `"default"` | `bare` removes the tinted bar and border. |
+
+### DialogPanel
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `scrollFade` | `boolean` | `true` | Fades the edges while there is more to scroll. |
+
+### Other parts
+
+`DialogTrigger`, `DialogClose`, `DialogTitle` and `DialogDescription` take the props of the matching Base UI parts, including `render`. `DialogHeader` takes native `div` attributes. The module also exports `DialogBackdrop`, `DialogViewport`, `DialogPortal`, `DialogCreateHandle`, the aliases `DialogContent` and `DialogOverlay`, and `DialogPrimitive`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Enter</Kbd> | Opens the dialog from the trigger. Presses the focused button inside. |
+| <Kbd>Space</Kbd> | Opens the dialog from the trigger. Presses the focused button inside. |
+| <Kbd>Tab</Kbd> | Moves focus to the next control. Focus stays inside the dialog. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Esc</Kbd> | Closes the dialog and returns focus to the trigger. |
+
+### Screen reader
+
+The dialog has `role="dialog"` and takes its name from `DialogTitle` and its summary from `DialogDescription`. Always include a title. The corner close button has `aria-label="Close"` and the grabber is hidden from assistive tech.
+
+### Reduce Motion and Reduce Transparency
+
+The fade and the scale or slide of the window turn off with Reduce Motion, so it appears at once. The backdrop uses a solid scrim and the window a solid popover fill, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Dialog is built with the Base UI Dialog primitive. It handles focus trapping, scroll lock, the open and close state and the `handle` that links detached triggers.
+
+## Related
+
+- [Alert dialog](/docs/components/alert-dialog) to confirm a risky action.
+- [Drawer](/docs/components/drawer) for a bottom sheet that slides away.
+- [Sheet](/docs/components/sheet) for a panel from any screen edge.
+- [Popover](/docs/components/popover) for a small panel at its trigger.
+- [Button](/docs/components/button) for the trigger and footer actions.

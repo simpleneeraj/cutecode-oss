@@ -1,6 +1,6 @@
 {
   "title": "Data fetching",
-  "defaultOpen": true,
+  "defaultOpen": false,
   "pages": [
     "data-fetching",
     "data-swr",

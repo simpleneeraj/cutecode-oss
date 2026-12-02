@@ -1,0 +1,66 @@
+---
+title: Install command
+seoTitle: React Install Command Component
+description: A React install command box with an npm, pnpm and bun switch and a copy button that shows copied or failed. See usage, props and accessibility notes.
+---
+
+Install command is one terminal line with a package manager switch and a copy button. Use it when a docs page tells the reader to add a component from the registry.
+
+<ComponentDemo name="install-command/preview" />
+
+## Installation
+
+<ComponentInstall item="install-command" from="@cutecode/ui/tactile/install-command" names={["InstallCommand"]} />
+
+## Usage
+
+<ComponentSource name="install-command/usage" />
+
+Pass the name of the item to add. The component builds the line from the chosen runner and the item, for example `npx shadcn@latest add @cutecode/button`.
+
+## Examples
+
+### Several items
+
+Each `InstallCommand` keeps its own package manager choice and its own copy state.
+
+<ComponentDemo name="install-command/items" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `item` | `string` | | Required. What follows the runner in the command. |
+
+The switch offers `npm`, `pnpm` and `bun`, and starts on `npm`. The runners are `npx shadcn@latest add`, `pnpm dlx shadcn@latest add` and `bunx --bun shadcn@latest add`. The registry is not published yet, so the command shows the planned shape.
+
+The copy button reads **Copy**, then **Copied** for two seconds. If the browser blocks the clipboard it reads **Copy Failed**.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the package manager switch, then to the copy button. |
+| <Kbd>Left</Kbd> and <Kbd>Right</Kbd> | Move between package managers once the switch has focus. |
+| <Kbd>Enter</Kbd> | Presses the copy button or picks the focused manager. |
+| <Kbd>Space</Kbd> | Presses the copy button or picks the focused manager. |
+
+### Screen reader
+
+The switch is named "Package manager". The copy button is a live region, so a screen reader reads **Copied** or **Copy Failed** after the press. The `$` prompt is hidden from screen readers.
+
+### Reduce Motion and Reduce Transparency
+
+The copy label fades between states in 0.12 seconds. The button follows the Button press behavior, and the switch follows the Toggle group behavior.
+
+### Base UI
+
+Install command has no Base UI part of its own. It builds on [Button](/docs/components/button) and [Toggle group](/docs/components/toggle-group), which use Base UI.
+
+## Related
+
+- [Code block](/docs/components/code-block) for a longer snippet.
+- [Toggle group](/docs/components/toggle-group) for the switch.
+- [Button](/docs/components/button) for the copy button.

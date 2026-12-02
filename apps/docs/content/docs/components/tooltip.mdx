@@ -1,0 +1,96 @@
+---
+title: Tooltip
+seoTitle: React Tooltip Component on Base UI
+description: A React tooltip on Base UI that shows a short glass hint on hover or focus, with four sides, alignment and offset. See usage, props and accessibility.
+---
+
+Tooltip is a short hint that shows on hover or focus. Use it when a control needs a name or a tip, such as an icon button.
+
+For content with links or buttons inside, use [Popover](/docs/components/popover).
+
+<ComponentDemo name="tooltip/preview" />
+
+## Installation
+
+<ComponentInstall item="tooltip" from="@cutecode/ui/components/tooltip" names={["Tooltip", "TooltipTrigger", "TooltipPopup", "TooltipProvider"]} />
+
+## Usage
+
+<ComponentSource name="tooltip/usage" />
+
+`TooltipTrigger` renders a button. Use `render` to put the tooltip on your own element. Wrap several tooltips in `TooltipProvider` so moving between them skips the delay.
+
+## Examples
+
+### Sides
+
+`side` picks which edge of the trigger the hint sits on. It flips if there is no room.
+
+<ComponentDemo name="tooltip/sides" />
+
+## Props
+
+### Tooltip
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `open` | `boolean` | | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Starting state when uncontrolled. |
+| `onOpenChange` | `(open: boolean, eventDetails) => void` | | Runs when the tooltip opens or closes. |
+| `disabled` | `boolean` | `false` | Stops the tooltip from opening. |
+| `trackCursorAxis` | `"none" \| "x" \| "y" \| "both"` | `"none"` | Follows the cursor on an axis. |
+
+### TooltipTrigger
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders your element with the trigger props merged in. |
+| `delay` | `number` | `600` | Milliseconds before it opens. |
+| `closeDelay` | `number` | `0` | Milliseconds before it closes. |
+
+### TooltipPopup
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"top"` | Edge of the trigger. |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | Alignment along that edge. |
+| `sideOffset` | `number` | `4` | Gap to the trigger in pixels. |
+| `anchor` | `Element \| null` | | Anchors to another element than the trigger. |
+| `className` | `string` | | Merged after the popup classes. |
+
+### TooltipProvider
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `delay` | `number` | | Open delay for tooltips inside. |
+| `closeDelay` | `number` | | Close delay for tooltips inside. |
+| `timeout` | `number` | `400` | Milliseconds a user can move between tooltips without the delay. |
+
+The module also exports `TooltipContent` as an alias of `TooltipPopup`, `TooltipCreateHandle` and `TooltipPrimitive`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Focuses the trigger and shows the tooltip. |
+| <Kbd>Esc</Kbd> | Closes the tooltip. |
+
+### Screen reader
+
+The tooltip text is linked to the trigger as its description. It is not the accessible name, so an icon button still needs an `aria-label`. Keep tooltip text short and never put interactive content in it.
+
+### Reduce Motion and Reduce Transparency
+
+The popup fades and scales in. With Reduce Motion on, the transition is dropped. With Reduce Transparency on, the glass popup shows a solid fill.
+
+### Base UI
+
+Tooltip is built from the Base UI `Tooltip` parts from `@base-ui/react/tooltip`: `Root`, `Provider`, `Trigger`, `Portal`, `Positioner`, `Popup` and `Viewport`.
+
+## Related
+
+- [Popover](/docs/components/popover) for richer content that opens on press.
+- [Button](/docs/components/button) as a common trigger.
+- [Menu](/docs/components/menu) for a list of actions.

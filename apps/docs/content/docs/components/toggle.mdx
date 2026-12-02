@@ -1,0 +1,97 @@
+---
+title: Toggle
+seoTitle: React Toggle Button Component on Base UI
+description: A React toggle button on Base UI that stays pressed until you press it again, with default and outline looks and three sizes. See props and examples.
+---
+
+Toggle is a button that stays pressed until you press it again. Use it when one control turns a single option on or off, such as pin, mute or favorite.
+
+For a row of linked choices, use [Toggle group](/docs/components/toggle-group). For an action that does not hold a state, use [Button](/docs/components/button).
+
+<ComponentDemo name="toggle/preview" />
+
+## Installation
+
+<ComponentInstall item="toggle" from="@cutecode/ui/components/toggle" names={["Toggle"]} />
+
+## Usage
+
+<ComponentSource name="toggle/usage" />
+
+A toggle keeps its own pressed state. Use `defaultPressed` to set the start, or `pressed` with `onPressedChange` to control it.
+
+## Examples
+
+### Variants
+
+`variant` sets the look. `default` is flat and `outline` adds a soft fill.
+
+<ComponentDemo name="toggle/variants" />
+
+### Sizes
+
+`size` sets the height and padding.
+
+<ComponentDemo name="toggle/sizes" />
+
+### Pressed
+
+A pressed toggle shows a tinted fill and `data-pressed` on the element.
+
+<ComponentDemo name="toggle/pressed" />
+
+### Icons
+
+Put a Solar icon in a toggle. An icon alone needs an `aria-label`.
+
+<ComponentDemo name="toggle/icons" />
+
+### Disabled
+
+`disabled` dims the toggle and ignores presses.
+
+<ComponentDemo name="toggle/disabled" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "outline"` | `"default"` | `outline` adds a secondary fill. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Sets height and padding. |
+| `pressed` | `boolean` | | Controlled pressed state. |
+| `defaultPressed` | `boolean` | `false` | Starting state when uncontrolled. |
+| `onPressedChange` | `(pressed: boolean, eventDetails) => void` | | Runs when the state changes. |
+| `value` | `string` | | Name of the toggle inside a toggle group. |
+| `disabled` | `boolean` | `false` | Ignores presses. |
+| `className` | `string` | | Merged after the variant classes. |
+
+Toggle also takes the other Base UI toggle props and every native `button` attribute. The module also exports `toggleVariants` and `TogglePrimitive`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the toggle. A focus ring shows. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Enter</Kbd> | Flips the pressed state. |
+| <Kbd>Space</Kbd> | Flips the pressed state. |
+
+### Screen reader
+
+Toggle renders a `button` with `aria-pressed`, so a screen reader says whether it is on or off. The label text is the accessible name. An icon alone needs `aria-label`, and the icon gets `aria-hidden="true"`.
+
+### Reduce Motion and Reduce Transparency
+
+A press scales the toggle down a little, and Reduce Motion removes that scale. Toggle has no glass, so Reduce Transparency changes nothing. The touch target grows to at least 44 by 44 points.
+
+### Base UI
+
+Toggle wraps the Base UI `Toggle` primitive from `@base-ui/react/toggle`.
+
+## Related
+
+- [Toggle group](/docs/components/toggle-group) for a segmented control of toggles.
+- [Switch](/docs/components/switch) for an on and off setting in a form.
+- [Button](/docs/components/button) for an action that does not hold a state.

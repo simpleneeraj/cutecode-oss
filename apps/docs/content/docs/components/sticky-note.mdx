@@ -1,0 +1,61 @@
+---
+title: Sticky note
+seoTitle: React Sticky Note Component With Tape
+description: A React sticky note, a tilted paper square with a strip of glass tape on top, for a short message or a reminder. See usage and props.
+---
+
+Sticky note is a tilted paper square with a strip of tape on top. Use it when a short reminder or message should feel hand placed.
+
+For a longer block of content, use [Card](/docs/components/card).
+
+<ComponentDemo name="sticky-note/preview" />
+
+## Installation
+
+<ComponentInstall item="sticky-note" from="@cutecode/ui/tactile/sticky-note" names={["StickyNote"]} />
+
+## Usage
+
+<ComponentSource name="sticky-note/usage" />
+
+The note is 196 pixels wide at most and tilts a few degrees. The tape is decorative.
+
+## Examples
+
+### Long text
+
+The note grows taller with its text and wraps long words. Keep the text short so it still reads as a note.
+
+<ComponentDemo name="sticky-note/long-text" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `ReactNode` | | The note text. Required. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Sticky note is not interactive and takes no focus. |
+
+### Screen reader
+
+The note is plain text in a `div`, so its content is read as is. The tape is hidden with `aria-hidden="true"`.
+
+### Reduce Motion and Reduce Transparency
+
+Sticky note has no motion. With Reduce Transparency on, the glass tape shows a solid fill.
+
+### Base UI
+
+Sticky note does not import a Base UI primitive.
+
+## Related
+
+- [Card](/docs/components/card) for longer content.
+- [Notification](/docs/components/notification) for an alert banner.
+- [Pocket card](/docs/components/pocket-card) for a card in a pocket.

@@ -1,13 +1,16 @@
 ---
 title: tRPC
-description: Typed procedures for the range and the writes, through tRPC's TanStack Query client.
+seoTitle: React Calendar with tRPC
+description: Use typed tRPC procedures to load and save React calendar events, through the TanStack Query client. Includes a code example.
 ---
 
-<Callout title="Not run in these docs">
-It needs your own tRPC server and client. The code typechecks against minimal type stubs of `@trpc/server@11.32.2` and `@trpc/tanstack-react-query@11.32.2`, and was checked once against those versions' own types, but it was not executed here.
+tRPC lets the client call server functions with shared types. Use it when your app already has a tRPC server. This uses tRPC version 11 and its TanStack Query client.
+
+<Callout title="Code only">
+This guide is code only. It needs your own setup, so it is not run on this site.
 </Callout>
 
-This uses tRPC version 11 and its TanStack Query client.
+<ExampleSource id="data-trpc" />
 
 ## Install
 
@@ -15,13 +18,15 @@ This uses tRPC version 11 and its TanStack Query client.
 npm install @trpc/server @trpc/client @trpc/tanstack-react-query @tanstack/react-query
 ```
 
-<ExampleSource id="data-trpc" />
-
 ## How it works
 
-- `router.ts` takes your data layer through the context (`store`), so the procedures stay small. Each input goes through a parser function, which tRPC runs on the server before the procedure.
+- `router.ts` takes your data layer through the context (`store`), so the procedures stay small.
+- Each input goes through a parser function, which tRPC runs on the server before the procedure.
 - `useQuery(trpc.events.list.queryOptions(...))` reads the visible range. Each mutation invalidates `trpc.events.list.queryFilter()` when it settles.
-- `onEventChange` gets `mutateAsync`, so a failed save rejects and the calendar undoes it. For deletes that leave at once, use the cache pattern from the [TanStack Query page](/docs/calendar/data-tanstack-query).
+- `onEventChange` gets `mutateAsync`, so a failed save rejects and the calendar undoes it.
+- For deletes that leave at once, use the cache pattern from the [TanStack Query guide](/docs/calendar/data-tanstack-query).
 - Wrap the app in `TRPCProvider` with a `createTRPCClient<AppRouter>` client that uses `httpBatchLink`, as the setup guide shows.
 
-Written from the tRPC docs: [TanStack React Query setup](https://trpc.io/docs/client/tanstack-react-query/setup), [usage](https://trpc.io/docs/client/tanstack-react-query/usage) and [input validators](https://trpc.io/docs/server/validators).
+## Sources
+
+Written from the tRPC docs: [TanStack React Query setup](https://trpc.io/docs/client/tanstack-react-query/setup), [usage](https://trpc.io/docs/client/tanstack-react-query/usage) and [input validators](https://trpc.io/docs/server/validators). The code typechecks against minimal type stubs of `@trpc/server@11.32.2` and `@trpc/tanstack-react-query@11.32.2`.

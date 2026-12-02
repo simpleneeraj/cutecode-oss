@@ -1,0 +1,99 @@
+---
+title: Group
+seoTitle: React Group Component for Buttons and Inputs
+description: A React group that joins buttons and inputs into one row or column with shared edges. See orientation, add-ons, separators, props and usage.
+---
+
+Group is a container that joins its children into one row or column with shared edges. Use it when several controls act as one unit, such as a segmented set of buttons or an input with an action.
+
+For a segmented control that tracks a selected value, use [Toggle group](/docs/components/toggle-group). For two joined choices with a primary action, use [Button pair](/docs/components/button-pair).
+
+<ComponentDemo name="group/preview" />
+
+## Installation
+
+<ComponentInstall item="group" from="@cutecode/ui/components/group" names={["Group", "GroupText", "GroupSeparator"]} />
+
+## Usage
+
+<ComponentSource name="group/usage" />
+
+Group renders a `div` with `role="group"` and rounds only the outer corners of its children. Each child needs a `data-slot` attribute, which every CuteCode control sets for you.
+
+## Examples
+
+### Vertical
+
+`orientation="vertical"` stacks the children and joins them top to bottom.
+
+<ComponentDemo name="group/vertical" />
+
+### Add-ons
+
+`GroupText` shows static text beside a control, such as a prefix or a unit.
+
+<ComponentDemo name="group/addons" />
+
+### Separator
+
+`GroupSeparator` draws a thin line between two children. It is vertical by default.
+
+<ComponentDemo name="group/separator" />
+
+## Props
+
+### Group
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Sets the flow and which edges are squared. |
+| `children` | `ReactNode` | | The controls to join. |
+| `className` | `string` | | Merged after the group classes. |
+
+Group also takes every native `div` attribute, such as `aria-label`.
+
+### GroupText
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the text props merged in. |
+| `className` | `string` | | Merged after the text classes. |
+
+### GroupSeparator
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | Passed to [Separator](/docs/components/separator). |
+| `className` | `string` | | Merged after the separator classes. |
+
+The module also exports the aliases `ButtonGroup`, `ButtonGroupText` and `ButtonGroupSeparator`, and `groupVariants`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next control in the group. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+
+Group adds no keys of its own. Each child keeps its own keyboard behavior. The focused child is raised above its neighbors so the focus ring is not clipped.
+
+### Screen reader
+
+Group has `role="group"`. Give it an `aria-label` when the controls need a shared name, such as "Text alignment".
+
+### Reduce Motion and Reduce Transparency
+
+Group has no motion and no transparency of its own. Its children follow these settings by their own rules.
+
+### Base UI
+
+Group builds `GroupText` with the Base UI `useRender` and `mergeProps` helpers, so `render` can swap the element. `GroupSeparator` wraps the Base UI `Separator`.
+
+## Related
+
+- [Button](/docs/components/button) for the controls you join.
+- [Input](/docs/components/input) for a text field with an add-on.
+- [Toggle group](/docs/components/toggle-group) for a segmented control with a selected value.
+- [Separator](/docs/components/separator) for a standalone line.

@@ -1,0 +1,130 @@
+---
+title: Combobox
+seoTitle: React Combobox Component on Base UI
+description: A React combobox on Base UI with a filtering input, a glass list, groups, chips for many values and a clear button. See usage and props.
+---
+
+Combobox is an input with a list that filters as you type. Use it when there are many options and the person knows part of the name.
+
+For a short fixed list, use [Select](/docs/components/select).
+
+<ComponentDemo name="combobox/preview" />
+
+## Installation
+
+<ComponentInstall item="combobox" from="@cutecode/ui/components/combobox" names={["Combobox", "ComboboxInput", "ComboboxPopup", "ComboboxList", "ComboboxItem", "ComboboxEmpty"]} />
+
+## Usage
+
+<ComponentSource name="combobox/usage" />
+
+Pass the options as `items`. `ComboboxList` takes a function child that renders one `ComboboxItem` per item, and the list filters itself as the person types.
+
+## Examples
+
+### Clear button and start icon
+
+`showClear` adds a button that empties the input, and `showTrigger={false}` hides the arrow. `startAddon` puts a decorative icon before the text.
+
+<ComponentDemo name="combobox/clear" />
+
+### Multiple
+
+`multiple` allows many values. Use `ComboboxChips` with `ComboboxChipsInput` instead of `ComboboxInput`, and render each pick as a `ComboboxChip`.
+
+<ComponentDemo name="combobox/multiple" />
+
+### Groups
+
+Pass items that hold their own `items` array, then wrap them in `ComboboxGroup` with a `ComboboxGroupLabel` and a `ComboboxCollection`.
+
+<ComponentDemo name="combobox/groups" />
+
+### Disabled
+
+`disabled` on `Combobox` dims the input and ignores typing.
+
+<ComponentDemo name="combobox/disabled" />
+
+## Props
+
+### Combobox
+
+`Combobox` is the Base UI `Combobox.Root` and shares `multiple` with its children.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `items` | `Item[]` | | The options to filter. Groups hold their own `items`. |
+| `value` | `Value \| Value[]` | | Controlled value. An array when `multiple`. |
+| `defaultValue` | `Value \| Value[]` | | Initial value when uncontrolled. |
+| `onValueChange` | `(value, details) => void` | | Called when the value changes. |
+| `multiple` | `boolean` | `false` | Allows more than one value. |
+| `inputValue` | `string` | | Controlled text in the input. |
+| `onInputValueChange` | `(value: string, details) => void` | | Called as the person types. |
+| `autoHighlight` | `boolean` | | Highlights the first match while typing. |
+| `disabled` | `boolean` | `false` | Disables the whole combobox. |
+
+### ComboboxInput
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"sm" \| "default" \| "lg" \| number` | `"default"` | A number sets the native `size` attribute. |
+| `showTrigger` | `boolean` | `true` | Shows the arrow button. |
+| `showClear` | `boolean` | `false` | Shows the clear button when there is a value. |
+| `startAddon` | `ReactNode` | | A decorative element before the text. |
+| `triggerProps` | `ComboboxPrimitive.Trigger.Props` | | Props for the arrow button. |
+| `clearProps` | `ComboboxPrimitive.Clear.Props` | | Props for the clear button. |
+
+### ComboboxPopup
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` | Edge of the input to open on. |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | Alignment along that edge. |
+| `sideOffset` | `number` | `4` | Gap from the input in pixels. |
+| `alignOffset` | `number` | | Shift along the alignment edge. |
+| `anchor` | `Element \| RefObject \| null` | chips row | Anchors to another element. |
+
+### ComboboxChips and ComboboxChipsInput
+
+`ComboboxChips` takes `startAddon` and wraps the chips and the input in one field. `ComboboxChipsInput` takes the same `size` as `ComboboxInput`. `ComboboxChip` takes `removeProps` for its remove button, which has the label `Remove`.
+
+### Other parts
+
+`ComboboxItem` takes a `value`. `ComboboxEmpty` shows its children only when no item matches. `ComboboxStatus` is a live region for messages such as a result count.
+
+`ComboboxList`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxSeparator`, `ComboboxRow`, `ComboboxCollection`, `ComboboxValue`, `ComboboxTrigger` and `ComboboxClear` pass through to the Base UI parts.
+
+`useComboboxFilter` is the Base UI `useFilter` hook. Use it to build a custom filter for `Combobox`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the input. A focus ring shows. |
+| <Kbd>Down</Kbd> | Opens the list, or moves to the next item. |
+| <Kbd>Up</Kbd> | Moves to the previous item. |
+| <Kbd>Enter</Kbd> | Picks the highlighted item. |
+| <Kbd>Esc</Kbd> | Closes the list. |
+| <Kbd>Backspace</Kbd> | In multiple mode with an empty input, removes the last chip. |
+
+### Screen reader
+
+The input has the combobox role with `aria-expanded` and `aria-controls`. The clear button is named `Clear` and the chip remove button is named `Remove`. Add a [Label](/docs/components/label) or `aria-label` to the input.
+
+### Reduce Motion and Reduce Transparency
+
+Combobox adds no motion of its own. With Reduce Transparency on, the glass list shows a solid fill.
+
+### Base UI
+
+Combobox is built on the Base UI `Combobox` primitive. It uses `Root`, `Input`, `Trigger`, `Clear`, `Portal`, `Positioner`, `Popup`, `List`, `Item`, `Chips` and `Chip`, and re-exports the primitive as `ComboboxPrimitive`.
+
+## Related
+
+- [Select](/docs/components/select) for a short fixed list.
+- [Autocomplete](/docs/components/autocomplete) for free text with suggestions.
+- [Input](/docs/components/input) for plain text.
+- [Field](/docs/components/field) to add a label and an error.

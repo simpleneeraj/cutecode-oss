@@ -1,0 +1,95 @@
+---
+title: Views and layout
+seoTitle: React Calendar Views and Layout
+description: Day, week, month and agenda views of the React calendar, plus the phone and tablet layouts and the sidebar. See how each one works.
+---
+
+Views are the day, week, month and agenda faces of one React `<Calendar>`. Use this page to pick a view, see how the layout changes with width, and add the sidebar.
+
+## Views
+
+Pick the first view with `defaultView`, or control it with `view` and `onViewChange`. Limit the switcher with `views`.
+
+<CalendarDemo id="calendar-views" canResize />
+
+```tsx
+<Calendar defaultView={ViewKind.Month} events={events} views={[ViewKind.Week, ViewKind.Month]} />
+```
+
+- The week and day views show day headers, an all-day row and an hour grid. Overlapping events sit side by side, with a +N chip after three.
+- With `onEventChange`, drag an event to move it and drag the bottom grip to resize. With `onSelectSlot` or `onEventCreate`, select or drag on empty time to add.
+- The month view has seven columns and five or six rows that share the height. Multi-day events are bars under the date, and a day holds as many chips as fit, then a +N more that opens the day.
+- The agenda view is a list grouped by day with sticky headers. All-day events come first, then the rest in time order, and past rows are dimmed. The list is virtualized, so only the rows on screen render.
+
+Loading sets `aria-busy` and shows skeletons. A refused drop puts the event back and a polite message says why.
+
+Read only calendars show a lock and cannot be moved. See [Calendar states](/docs/calendar/states) for each state.
+
+### Day
+
+The Day view puts one day in focus. Try it with the **Day** variant above.
+
+- The day strip shows seven day pills above the grid, with the weekday and date. Today is filled, the selected day has a sliding thumb, and dots show how busy each day is. Select a pill to jump to that day, or use the arrow keys and <Kbd>Enter</Kbd>.
+- The side panel shows when the calendar itself is at least 56rem wide. It holds a mini month, the event in focus with a join link, and the day's schedule. Narrower, the grid takes the full width.
+- An empty day shows a calm **Nothing planned** card. With `onSelectSlot` or `onEventCreate` it adds a hint to select a time.
+
+A plugin that brings its own Day view, such as [resources](/docs/calendar/resources), replaces this one.
+
+## Phone and tablet
+
+The layout follows the calendar's own width, not the window. Below 40rem it shows the phone layout:
+
+- A large title, a day strip and dragging between days.
+- Pinch, or the **S**, **M** and **L** control, to change the hour height.
+- Touch and hold an event to pick it up. Near the top or bottom edge the timeline scrolls.
+- A tab bar for Day, Month, Agenda and plugin views. Week and Year show as Day.
+- With `onSelectSlot` or `onEventCreate`, an add button that opens the editor.
+- The editor and the +N list open as drawers.
+- On a short landscape screen it shows 5 days.
+
+<CalendarDemo id="calendar-views" canResize startWidth="phone" />
+
+The phone frame drives the layout, so the preview shows what a phone shows.
+
+From 40rem to 64rem it shows the tablet layout: the desktop views at a narrower width. With `sidebar` on, a button above the view opens the sidebar as an overlay. It slides in from the leading edge, which is the right edge in right-to-left.
+
+## Sidebar
+
+Pass `sidebar` to add search, a mini month, calendar toggles and an **Up next** card next to the views.
+
+<CalendarDemo id="calendar-sidebar" canResize />
+
+```tsx
+<Calendar calendars={calendars} events={events} sidebar />
+```
+
+- Search: type to search titles, places and notes a year either side of today. Results replace the mini month until you clear the field. Pick a result to open it.
+- Mini month: this week is banded and busy days have a dot. Pick a day to go to it.
+- Calendars: toggles grouped under **My calendars** and **Other**. A `readOnly` calendar sits under **Other** with a lock. A toggle hides the calendar in every view and in search, and a polite message says so.
+- **Up next**: the next event in the coming 30 days, with its time and place.
+
+Where the sidebar shows depends on the calendar's own width:
+
+- From 64rem it is a pane on the leading side that stays in view as the page scrolls.
+- Narrower, a button above the view opens it as an overlay.
+- On the phone layout a button in the header opens it as a drawer.
+- With the sidebar on, the Day view's side panel leaves out its own mini month.
+
+The sidebar code loads only when `sidebar` is on.
+
+### Calendar toggles in your state
+
+Toggles start from `calendars[].visible`. Without `onCalendarsChange` the calendar keeps the toggles itself. With it, you get the new `calendars` list and yours wins.
+
+```tsx
+const [calendars, setCalendars] = useState(initialCalendars);
+
+<Calendar calendars={calendars} events={events} onCalendarsChange={setCalendars} sidebar />;
+```
+
+Calendars that are not in your list keep their toggles inside the calendar. One example is the calendar for events without a `calendarId`.
+
+## Next steps
+
+- Look up `view`, `views`, `sidebar` and the rest in [Props](/docs/calendar/props).
+- Move around each view with the [keyboard](/docs/calendar/keyboard).

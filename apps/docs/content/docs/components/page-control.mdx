@@ -1,0 +1,64 @@
+---
+title: Page control
+seoTitle: React Page Control Dots Component
+description: A React page control of glass dots that shows which page of a set is current, with a spring that stretches the active dot. See usage and props.
+---
+
+Page control is a row of dots that shows which page of a set is current. Use it when a carousel, a card stack or an onboarding flow needs to show the current position.
+
+It only shows the position. Change `current` from your own buttons or gesture handler.
+
+<ComponentDemo name="page-control/preview" />
+
+## Installation
+
+<ComponentInstall item="page-control" from="@cutecode/ui/tactile/page-control" names={["PageControl"]} />
+
+## Usage
+
+<ComponentSource name="page-control/usage" />
+
+`current` counts from 0, so the first page is 0. The active dot stretches into a pill.
+
+## Examples
+
+### Driven by buttons
+
+Hold `current` in state and change it from your own controls. The dots animate to the new page.
+
+<ComponentDemo name="page-control/interactive" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `count` | `number` | | How many dots to show. Required. |
+| `current` | `number` | | The active page, counting from 0. Required. |
+
+## Accessibility
+
+### Keyboard
+
+The dots are not buttons, so they take no focus and have no keys. Put your own controls beside them.
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Skips the dots and moves to the next control. |
+
+### Screen reader
+
+The control is one image with the label "Page 2 of 5", built from `current` and `count`. The label updates as `current` changes. It is not a live region, so announce a page change yourself if it matters.
+
+### Reduce Motion and Reduce Transparency
+
+The active dot stretches with a spring. With Reduce Motion on, it changes width at once. With Reduce Transparency on, the glass pill shows a solid fill and no blur.
+
+### Base UI
+
+Page control uses the `motion` library for the dot width and does not use a Base UI primitive.
+
+## Related
+
+- [Card stack](/docs/components/card-stack) for cards you move through.
+- [Tab bar](/docs/components/tab-bar) for top level sections.
+- [Tabs](/docs/components/tabs) to switch panels of content.

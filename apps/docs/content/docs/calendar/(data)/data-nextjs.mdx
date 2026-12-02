@@ -1,26 +1,45 @@
 ---
 title: Next.js App Router
-description: A server component does the first fetch, SWR takes over, and server actions save.
+seoTitle: Next.js Calendar with App Router and SWR
+description: Build a Next.js calendar with the App Router. A server component does the first fetch, SWR takes over, and server actions save changes.
 ---
+
+A Next.js calendar with the App Router fetches its first week on the server, then hands over to SWR. Use it when the first paint should already have events in it.
 
 <CalendarDemo id="data-nextjs" canResize />
 
-The card renders client components only, so it cannot hold a server component. The card above runs `calendar.tsx` and fetches in the browser. To see the server first fetch, [open the running example](/examples/calendar-nextjs): its first HTML already has the events in it.
+The card renders client components only, so it cannot hold a server component. It runs `calendar.tsx` and fetches in the browser.
 
-## First fetch on the server
+To see the server first fetch, [open the running example](/examples/calendar-nextjs), whose first HTML already has the events in it.
 
-`page-example.tsx` is a server component. It works out the visible week, reads the events, and passes them to `SWRConfig` as `fallback` under the same key the client uses, so the first paint has data and there is no client fetch waterfall. SWR then revalidates and handles navigation in the browser.
+## Install
+
+```bash
+npm install swr
+```
+
+## How it works
+
+### First fetch on the server
+
+`page-example.tsx` is a server component, a component that renders on the server only (see the [glossary](/docs/calendar/glossary#server-component)). It works out the visible week, reads the events, and passes them to `SWRConfig` as `fallback` under the same key the client uses. The fallback is the data SWR starts with.
+
+That way the first paint has data, and the browser does not fetch after the page loads. SWR then revalidates and handles navigation in the browser.
 
 The server and the browser must agree on the range, so the example pins `timeZone`, `locale` and `weekStartsOn`. In your app, read the user's zone from their profile.
 
 In a server component, import `getVisibleRange` from `@cutecode/calendar/calendar/visible-range`. That entry has no client code, so the server can call it. Client components can keep importing it from `@cutecode/calendar/calendar`.
 
-## Saving with server actions
+### Saving with server actions
 
 `actions.ts` starts with `"use server"`. Each action is a public endpoint, so it checks its input again on the server, reads the visitor cookie, and throws on failure. A thrown action rejects the Promise on the client, so `onEventChange` rejects and the calendar undoes the move.
 
-## useOptimistic for deletes only
+### useOptimistic for deletes only
 
-Drags, edits and adds are already shown early by `<Calendar>`. Wrapping them in `useOptimistic` again would apply them twice. `onEventDelete` returns nothing, so the example uses `useOptimistic` there: it removes the event inside `startTransition`, awaits the action, then refetches. If the action fails, the transition ends and the event comes back on its own.
+Drags, edits and adds are already shown early by `<Calendar>`. Wrapping them in `useOptimistic` again would apply them twice.
+
+`onEventDelete` returns nothing, so the example uses `useOptimistic` there. It removes the event inside `startTransition`, awaits the action, then refetches. If the action fails, the transition ends and the event comes back on its own.
+
+## Sources
 
 Demo data lives in server memory and resets on deploy or cold start.

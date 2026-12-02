@@ -1,0 +1,116 @@
+---
+title: OTP field
+seoTitle: React OTP Input Component on Base UI
+description: A React one time code field on Base UI with one box per character, two sizes, masking, numeric or letter input and paste support. See usage and props.
+---
+
+OTP field is a row of boxes, one per character of a one time code. Use it when a person types a code from an email, a text or an authenticator app.
+
+For free text, use [Input](/docs/components/input).
+
+<ComponentDemo name="otp-field/preview" />
+
+## Installation
+
+<ComponentInstall item="otp-field" from="@cutecode/ui/components/otp-field" names={["OTPField", "OTPFieldInput", "OTPFieldSeparator"]} />
+
+## Usage
+
+<ComponentSource name="otp-field/usage" />
+
+`length` is required and must match the number of `OTPFieldInput` boxes. The field takes digits only by default, and typing moves to the next box.
+
+## Examples
+
+### Sizes
+
+`size` is `default` or `lg`. It sets the box size.
+
+<ComponentDemo name="otp-field/sizes" />
+
+### Masked
+
+`mask` hides the characters, which suits a PIN.
+
+<ComponentDemo name="otp-field/masked" />
+
+### Letters and digits
+
+`validationType` sets which characters are accepted. The values are `numeric`, `alpha`, `alphanumeric` and `none`.
+
+<ComponentDemo name="otp-field/letters" />
+
+### Error
+
+Set `aria-invalid` on each `OTPFieldInput` to show the error ring. Show the reason in text next to the field.
+
+<ComponentDemo name="otp-field/error" />
+
+### Disabled
+
+`disabled` on `OTPField` dims every box and ignores typing.
+
+<ComponentDemo name="otp-field/disabled" />
+
+## Props
+
+### OTPField
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `length` | `number` | | Required. The number of boxes. |
+| `size` | `"default" \| "lg"` | `"default"` | Sets the box size. |
+| `value` | `string` | | The controlled code. |
+| `defaultValue` | `string` | | The initial code. |
+| `onValueChange` | `(value: string, details) => void` | | Runs as the code changes. |
+| `onValueComplete` | `(value: string, details) => void` | | Runs when every box is filled. |
+| `onValueInvalid` | `(value: string, details) => void` | | Runs when a typed or pasted character is rejected. |
+| `validationType` | `"numeric" \| "alpha" \| "alphanumeric" \| "none"` | `"numeric"` | Which characters are accepted. |
+| `normalizeValue` | `(value: string) => string` | | Reshapes the value, such as upper casing. Keep it idempotent. |
+| `mask` | `boolean` | `false` | Hides the characters. |
+| `inputMode` | `string` | | The virtual keyboard hint. |
+| `autoComplete` | `string` | `"one-time-code"` | Lets the browser offer a code it received. |
+| `autoSubmit` | `boolean` | `false` | Submits the owning form once the code is complete. |
+| `disabled` | `boolean` | `false` | Disables every box. |
+| `readOnly` | `boolean` | `false` | Shows the code and blocks edits. |
+| `required` | `boolean` | `false` | Marks the field required. |
+| `name` | `string` | | The name for form submission. |
+| `form` | `string` | | The id of the form to associate with. |
+| `id` | `string` | | The id of the first box. The others get `-2`, `-3` and so on. |
+
+### OTPFieldInput
+
+Takes every native `input` attribute plus `className`. It sets `spellCheck` to `false`.
+
+### OTPFieldSeparator
+
+A short bar between groups of boxes. It takes the props of `Separator` and is always horizontal.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus into the field. |
+| <Kbd>Left</Kbd> and <Kbd>Right</Kbd> | Move between boxes. |
+| <Kbd>Home</Kbd> and <Kbd>End</Kbd> | Jump to the first or last box. |
+| <Kbd>Backspace</Kbd> and <Kbd>Delete</Kbd> | Clear a character. |
+
+### Screen reader
+
+Name the group with `aria-label` on `OTPField`, and give each box an `aria-label` such as "Digit 1". With `autoComplete` on, the first box and a hidden input let the browser fill a received code.
+
+### Reduce Motion and Reduce Transparency
+
+The field has no motion beyond a short shadow change on focus, and it has no blur. Both settings leave it unchanged.
+
+### Base UI
+
+OTP field is built on the Base UI `OTPField` part, with its `Root`, `Input` and `Separator`. The separator renders the CuteCode `Separator`.
+
+## Related
+
+- [Input](/docs/components/input) for a single text field.
+- [Field](/docs/components/field) to add a label and an error.
+- [Form](/docs/components/form) to show server errors.

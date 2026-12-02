@@ -1,0 +1,98 @@
+---
+title: Radio group
+seoTitle: React Radio Group Component on Base UI
+description: A React radio group on Base UI where only one option can be chosen, with disabled and invalid styles. See usage, props and accessibility notes.
+---
+
+Radio group is a set of options where only one can be chosen. Use it when a person must pick exactly one item from a short list that should stay visible.
+
+For many choices, use [Checkbox](/docs/components/checkbox). For a long list, use [Select](/docs/components/select).
+
+<ComponentDemo name="radio-group/preview" />
+
+## Installation
+
+<ComponentInstall item="radio-group" from="@cutecode/ui/components/radio-group" names={["RadioGroup", "Radio"]} />
+
+## Usage
+
+<ComponentSource name="radio-group/usage" />
+
+`RadioGroup` stacks its options in a column with a 12 point gap. Put each `Radio` inside a `Label` so the text names it.
+
+## Examples
+
+### Disabled
+
+`disabled` on a `Radio` dims that option and skips it. Set it on `RadioGroup` to disable them all.
+
+<ComponentDemo name="radio-group/disabled" />
+
+### Error
+
+Set `aria-invalid` on each `Radio` to show the destructive ring.
+
+<ComponentDemo name="radio-group/error" />
+
+### Controlled
+
+Pass `value` and `onValueChange` to keep the choice in your own state.
+
+<ComponentDemo name="radio-group/controlled" />
+
+## Props
+
+### RadioGroup
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `unknown` | | Controlled value. |
+| `defaultValue` | `unknown` | | Starting value when uncontrolled. |
+| `onValueChange` | `(value: unknown, eventDetails) => void` | | Called when the choice changes. |
+| `disabled` | `boolean` | `false` | Disables every option. |
+| `readOnly` | `boolean` | `false` | Keeps the choice from changing. |
+| `required` | `boolean` | `false` | Marks the field as required in a form. |
+| `name` | `string` | | Form field name. |
+| `className` | `string` | | Merged after `flex flex-col gap-3`. |
+
+### Radio
+
+`Radio` is also exported as `RadioGroupItem`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `unknown` | | The value this option stands for. |
+| `disabled` | `boolean` | `false` | Dims the option and skips it. |
+| `className` | `string` | | Merged after the base classes. |
+
+`Radio` also takes the other Base UI `Radio.Root` props and native attributes such as `aria-invalid`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus into the group, onto the chosen option. |
+| <Kbd>Down</Kbd> | Moves to the next option and chooses it. |
+| <Kbd>Up</Kbd> | Moves to the previous option and chooses it. |
+| <Kbd>Space</Kbd> | Chooses the focused option. |
+
+### Screen reader
+
+The group has the radio group role and each option has the radio role. Wrap each `Radio` in a `Label`, and give the group `aria-label` or `aria-labelledby` when it needs a name. The dot is drawn with a pseudo element, so it adds nothing to read.
+
+### Reduce Motion and Reduce Transparency
+
+The fill changes color with a short transition and has no scale or shift. The radio uses no glass, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Radio group is built on the Base UI `RadioGroup` and `Radio` primitives, using `Radio.Root` and `Radio.Indicator`.
+
+## Related
+
+- [Checkbox](/docs/components/checkbox) for many choices.
+- [Select](/docs/components/select) for a long list.
+- [Toggle group](/docs/components/toggle-group) for a segmented choice.
+- [Label](/docs/components/label) to name each option.

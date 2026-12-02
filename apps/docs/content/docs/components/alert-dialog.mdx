@@ -1,0 +1,97 @@
+---
+title: Alert dialog
+seoTitle: React Alert Dialog Component on Base UI
+description: A React alert dialog on Base UI that asks to confirm an action before it runs, with a bottom sheet on phones. See usage, props and examples.
+---
+
+Alert dialog is a modal that interrupts to confirm an action. Use it when a press cannot be undone or costs the person something, such as deleting a snippet.
+
+For a form or a task that is not a confirmation, use [Dialog](/docs/components/dialog). An alert dialog cannot be closed from the backdrop, so the person must choose a button or press <Kbd>Esc</Kbd>.
+
+<ComponentDemo name="alert-dialog/preview" />
+
+## Installation
+
+<ComponentInstall item="alert-dialog" from="@cutecode/ui/components/alert-dialog" names={["AlertDialog", "AlertDialogTrigger", "AlertDialogPopup", "AlertDialogHeader", "AlertDialogTitle", "AlertDialogDescription", "AlertDialogFooter", "AlertDialogClose"]} />
+
+## Usage
+
+<ComponentSource name="alert-dialog/usage" />
+
+`AlertDialogPopup` renders the portal, the backdrop and the viewport for you. Use `render` on the trigger and the close parts to give them a `Button`. On a phone the popup sticks to the bottom as a sheet.
+
+## Examples
+
+### Controlled
+
+Pass `open` and `onOpenChange` to open the dialog from your own state, for example from a menu item.
+
+<ComponentDemo name="alert-dialog/controlled" />
+
+### Bare footer
+
+`variant="bare"` on the footer drops the muted bar and the top border.
+
+<ComponentDemo name="alert-dialog/bare" />
+
+## Props
+
+### AlertDialog
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `open` | `boolean` | | Opens the dialog, for a controlled dialog. |
+| `defaultOpen` | `boolean` | `false` | Whether the dialog is open at first render. |
+| `onOpenChange` | `(open: boolean, eventDetails) => void` | | Called when the dialog opens or closes. |
+| `handle` | `AlertDialogHandle` | | Links a trigger that sits outside the root. Create one with `AlertDialogCreateHandle`. |
+
+### AlertDialogPopup
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `bottomStickOnMobile` | `boolean` | `true` | Sticks the popup to the bottom of a phone screen as a sheet. |
+| `className` | `string` | | Merged after the base classes. |
+
+### AlertDialogFooter
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "bare"` | `"default"` | `default` adds a muted bar and a top border. |
+| `className` | `string` | | Merged after the base classes. |
+
+### Other parts
+
+`AlertDialogTrigger` and `AlertDialogClose` take `render` and the native `button` attributes. `AlertDialogTitle` and `AlertDialogDescription` take `className` and `render`. `AlertDialogHeader` is a `div`.
+
+`AlertDialogBackdrop`, `AlertDialogViewport` and `AlertDialogPortal` are the parts the popup uses. `AlertDialogContent` and `AlertDialogOverlay` are other names for the popup and the backdrop.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Enter</Kbd> | Presses the focused button, which opens the dialog from the trigger. |
+| <Kbd>Space</Kbd> | Presses the focused button. |
+| <Kbd>Tab</Kbd> | Moves focus to the next control inside the dialog. Focus stays inside. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Esc</Kbd> | Closes the dialog and returns focus to the trigger. |
+
+### Screen reader
+
+The popup has the `alertdialog` role. `AlertDialogTitle` names it and `AlertDialogDescription` describes it, so always include both. The page behind is hidden from assistive tech while the dialog is open.
+
+### Reduce Motion and Reduce Transparency
+
+The popup and the backdrop fade, and the popup scales slightly on desktop or slides up on a phone. With Reduce Motion on, the transitions are dropped. The backdrop is a solid scrim with no blur, so Reduce Transparency changes nothing.
+
+### Base UI
+
+The dialog is built on the Base UI `AlertDialog`. Base UI traps focus, locks page scroll and blocks the backdrop from closing it.
+
+## Related
+
+- [Dialog](/docs/components/dialog) for a form or a task.
+- [Drawer](/docs/components/drawer) for a bottom sheet that slides away.
+- [Button](/docs/components/button) for the buttons in the footer.
+- [Menu](/docs/components/menu) for the list that often opens a confirmation.

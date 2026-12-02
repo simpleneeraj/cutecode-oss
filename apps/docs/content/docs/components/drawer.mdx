@@ -1,0 +1,95 @@
+---
+title: Drawer
+seoTitle: React Drawer Component on Base UI
+description: A React bottom sheet on Base UI that closes with a downward drag, with a header, a scrolling panel, a footer and a grabber. See usage, props and examples.
+---
+
+Drawer is a bottom sheet that slides up over the page and closes with a downward drag. Use it when a short task fits a phone better than a centered window.
+
+On a desktop, prefer [Dialog](/docs/components/dialog). For a panel from any edge, use [Sheet](/docs/components/sheet).
+
+<ComponentDemo name="drawer/preview" />
+
+## Installation
+
+<ComponentInstall item="drawer" from="@cutecode/ui/components/drawer" names={["Drawer", "DrawerPopup", "DrawerHeader", "DrawerTitle", "DrawerDescription", "DrawerPanel", "DrawerFooter", "DrawerPrimitive"]} />
+
+## Usage
+
+<ComponentSource name="drawer/usage" />
+
+Open it with `DrawerPrimitive.Trigger`, or control it with `open` and `onOpenChange`. `DrawerPopup` adds the backdrop, the grabber and a close button, so you only write the content. `DrawerPrimitive.Close` closes it from a footer button.
+
+## Examples
+
+### Scrolling panel
+
+Put long content in `DrawerPanel`. It scrolls inside the drawer and fades at the edges.
+
+<ComponentDemo name="drawer/panel" />
+
+### Block backdrop dismissal
+
+`disablePointerDismissal` keeps the drawer open when the person selects the backdrop. The close button, <Kbd>Esc</Kbd> and the footer buttons still close it.
+
+<ComponentDemo name="drawer/pinned" />
+
+## Props
+
+### Drawer
+
+`Drawer` is the Base UI root with `swipeDirection` set to `down`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `open` | `boolean` | | The controlled open state. |
+| `defaultOpen` | `boolean` | `false` | The initial open state. |
+| `onOpenChange` | `(open: boolean, details) => void` | | Runs when it opens or closes. |
+| `onOpenChangeComplete` | `(open: boolean) => void` | | Runs after the animation ends. |
+| `modal` | `boolean \| "trap-focus"` | `true` | Locks the page behind it. |
+| `disablePointerDismissal` | `boolean` | `false` | Ignores selection of the backdrop. |
+| `swipeDirection` | `DrawerSwipeDirection` | `"down"` | Which drag direction closes it. |
+| `snapPoints` | `DrawerSnapPoint[]` | | Heights the drawer can rest at. |
+| `snapPoint` | `DrawerSnapPoint \| null` | | The controlled snap point. |
+| `defaultSnapPoint` | `DrawerSnapPoint \| null` | | The initial snap point. |
+| `onSnapPointChange` | `(snapPoint, details) => void` | | Runs when the snap point changes. |
+
+### DrawerPopup
+
+Takes the props of the Base UI `Drawer.Popup` plus `className`. It renders the backdrop, a grabber, the content and a **Close** icon button.
+
+### Other parts
+
+- `DrawerHeader`, `DrawerFooter` and `DrawerPanel` are layout blocks and take native `div` attributes. The footer stacks on a phone and sits in a row from the `sm` breakpoint.
+- `DrawerTitle` and `DrawerDescription` wrap the Base UI parts and name the dialog for screen readers.
+- `DrawerPrimitive` exposes the raw Base UI namespace, such as `Trigger` and `Close`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next control inside the drawer. Focus stays in the drawer. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Enter</Kbd> | Presses the focused button. |
+| <Kbd>Esc</Kbd> | Closes the drawer. |
+
+### Screen reader
+
+Always render a `DrawerTitle`, since it names the drawer. Add a `DrawerDescription` when the drawer needs more context. The close button is named "Close" and the grabber is hidden from screen readers.
+
+### Reduce Motion and Reduce Transparency
+
+With Reduce Motion on, the slide and the backdrop fade switch off. The drawer uses a solid popover fill and no blur, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Drawer is built on the Base UI `Drawer` part, with `Root`, `Portal`, `Backdrop`, `Viewport`, `Popup`, `Content`, `Close` and `VirtualKeyboardProvider`. The provider keeps the drawer clear of the on-screen keyboard.
+
+## Related
+
+- [Dialog](/docs/components/dialog) for a centered window.
+- [Sheet](/docs/components/sheet) for a panel from any edge.
+- [Alert dialog](/docs/components/alert-dialog) to confirm an action.
+- [Button](/docs/components/button) for the trigger and footer actions.

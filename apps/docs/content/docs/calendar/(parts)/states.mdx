@@ -1,13 +1,14 @@
 ---
 title: States
-description: Loading, failed, offline and conflict, plus the empty state.
+seoTitle: Loading, Error and Empty States in a Calendar
+description: Loading, failed, offline and conflict states in the React calendar, plus the empty state. See each one with an example and how to turn it on.
 ---
 
-`<Calendar>` takes `loading` and an optional `status`. These are the states it shows.
+Calendar states are the loading, failed, offline and conflict screens that `<Calendar>` shows. Use them when your events come from a server, so the user knows what is happening.
 
 <CalendarDemo id="states" />
 
-## Use it
+## Usage
 
 ```tsx
 import { Calendar, CalendarStatusKind } from "@cutecode/calendar/calendar";
@@ -23,11 +24,17 @@ import { Calendar, CalendarStatusKind } from "@cutecode/calendar/calendar";
 | `loading` | `boolean` | Shows the loading state. Wins over `status`. |
 | `status` | `CalendarStatus` | `CalendarStatusKind` plus its detail, such as a sync conflict. |
 
-## States
+## Examples
 
-- Ready, Loading, Failed, Offline and Conflict are the `CalendarStatusKind` values.
+`CalendarStatusKind` has five values: Ready, Loading, Failed, Offline and Conflict.
+
 - Loading sets `aria-busy` and shows decorative skeletons.
 - Failed carries `onRetry` and shows a retry button.
 - Offline carries the ids of events waiting to sync.
-- Conflict carries both versions; the viewer picks Keep mine or Use theirs.
+- Conflict carries both versions, and the user picks **Keep mine** or **Use theirs**.
 - A range with no events shows a short empty message. It is not a status.
+
+## Next steps
+
+- See how to load events in [data fetching](/docs/calendar/data-fetching).
+- Read the [props reference](/docs/calendar/props) for the other props.

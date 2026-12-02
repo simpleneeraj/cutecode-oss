@@ -1,7 +1,10 @@
 ---
 title: Authoring
-description: Write a plugin with definePlugin and typed settings.
+seoTitle: Write a React Calendar Plugin
+description: Write a calendar plugin for React with definePlugin and typed settings. A guide to the pieces of a plugin and how they fit.
 ---
+
+A plugin is one object that `definePlugin` builds from a factory. Use this guide to write a calendar plugin: its manifest, typed settings, components and ids. For a folder to copy, see the [starter](/docs/calendar/starter).
 
 ```ts
 import { PluginCapability, ToolbarPlacement, definePlugin } from "@cutecode/calendar/plugins";
@@ -26,11 +29,11 @@ export const hello = definePlugin((options: Partial<Settings> = {}) => ({
 }));
 ```
 
-Type the factory parameter, not the generic: `definePlugin((options: Options) => ...)` infers the options, the settings and the context type in one go. Type `defaults` with the schema output (`z.infer`) so literal values stay literal.
+Type the factory parameter, not the generic. `definePlugin((options: Options) => ...)` infers the options, the settings and the context type in one go. Type `defaults` with the schema output (`z.infer`) so literal values stay literal.
 
 ## Settings
 
-Settings use [Standard Schema](https://standardschema.dev). Any compliant validator works: zod or zod/mini, valibot, arktype, or a hand-written object.
+Settings use [Standard Schema](https://standardschema.dev). Any compliant validator works: `zod` or `zod/mini`, `valibot`, `arktype`, or a hand-written object.
 
 - The factory options are merged over `defaults` and validated once, when the plugin is created.
 - Invalid options fall back to `defaults` and the issues show as a dev warning.
@@ -68,11 +71,19 @@ export default function HelloButton({ context }: PluginSlotProps<Settings>) {
 
 ## Ids
 
-Use reverse DNS for `manifest.id`. The id grants nothing: `engine` goes only to the first-party plugins in this repo, or to a plugin the app lists with `engine` in `pluginCapabilities`. See [Capabilities](/docs/calendar/capabilities).
+Use a reverse domain name for `manifest.id`, such as `acme.hello`. The id grants nothing.
+
+The `engine` capability goes only to the first-party CuteCode plugins. A third-party plugin gets it when the app lists `engine` in `pluginCapabilities`. See [Capabilities](/docs/calendar/capabilities).
 
 ## Stable sessions
 
-The Calendar keys its plugin session on each plugin's id plus its settings values, not on the plugin object. A new plugin object with the same id and the same settings keeps the running session; changed settings start a new one. So keep every option in `settings`, and pass callbacks that keep their identity between renders (define them outside the component or wrap them in `useCallback`): a function in settings counts by identity, so a new function each render starts a new session each render. In development a warning fires when the session keeps rebuilding.
+The Calendar keys its plugin session on each plugin's id plus its settings values, not on the plugin object.
+
+- A new plugin object with the same id and the same settings keeps the running session.
+- Changed settings start a new session.
+- A function in settings counts by identity, so a new function each render starts a new session each render.
+
+So keep every option in `settings`, and define callbacks outside the component or wrap them in `useCallback`. In development a warning fires when the session keeps rebuilding.
 
 ## Types for views
 
@@ -96,8 +107,14 @@ The Pro plugins build their views from these parts. You can import them too, but
 | `parts/roving-focus/focus-key`, `parts/roving-focus/use-grid-focus` | One tab stop with arrow key focus. |
 | `parts/now-line/clock` | A minute clock for now lines. |
 | `parts/view-motion` | The view switch motion. |
-| `parts/viewport/use-is-phone` | Whether the calendar is phone sized; outside a calendar, the window. |
+| `parts/viewport/use-is-phone` | Whether the calendar is phone sized. Outside a calendar, it reads the window. |
 | `parts/overlay/responsive-dialog` | Dialog on desktop, drawer on phone. |
 | `parts/state/status` | `CalendarStatus` helpers. |
 
 Each path starts with `@cutecode/calendar/`.
+
+## Next steps
+
+- [Slots](/docs/calendar/slots) lists every place a plugin can add to.
+- [Lifecycle](/docs/calendar/lifecycle) shows when each part runs.
+- [Testing](/docs/calendar/testing) covers unit tests without rendering.

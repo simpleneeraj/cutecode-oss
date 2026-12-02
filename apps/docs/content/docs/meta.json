@@ -1,3 +1,11 @@
 {
-  "pages": ["---Getting Started---", "index", "installation", "components", "---Components---", "calendar"]
+  "pages": [
+    "---Getting Started---",
+    "index",
+    "installation",
+    "---Components---",
+    "...components",
+    "---Calendar---",
+    "...calendar"
+  ]
 }

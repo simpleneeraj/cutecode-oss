@@ -1,0 +1,77 @@
+---
+title: Empty
+seoTitle: React Empty State Component on Base UI
+description: A React empty state with a title, a description, an icon tile and actions for views with no content yet. See usage, props and accessibility.
+---
+
+Empty is a centered placeholder for a view with no content yet. Use it when a list, search or inbox has nothing to show and the person needs a next step.
+
+For content that is loading, use [Skeleton](/docs/components/skeleton).
+
+<ComponentDemo name="empty/preview" />
+
+## Installation
+
+<ComponentInstall item="empty" from="@cutecode/ui/components/empty" names={["Empty", "EmptyHeader", "EmptyMedia", "EmptyTitle", "EmptyDescription", "EmptyContent"]} />
+
+## Usage
+
+<ComponentSource name="empty/usage" />
+
+`Empty` centers its content and fills the space it is given. Put `EmptyMedia`, `EmptyTitle` and `EmptyDescription` inside `EmptyHeader`, and actions in `EmptyContent`.
+
+## Examples
+
+### Media
+
+`EmptyMedia` shows an icon plain, or in a tile with stacked cards behind it when `variant="icon"`.
+
+<ComponentDemo name="empty/media" />
+
+### Action
+
+Put buttons in `EmptyContent` to give the person a next step.
+
+<ComponentDemo name="empty/action" />
+
+## Props
+
+### EmptyMedia
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "icon"` | `"default"` | `icon` draws a tile with two cards behind it. |
+
+### EmptyTitle
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a heading. |
+
+### Other parts
+
+`Empty`, `EmptyHeader`, `EmptyDescription` and `EmptyContent` take every native `div` attribute and `className`. `EmptyTitle` renders a `div` by default, so pass `render={<h2 />}` for a heading.
+
+## Accessibility
+
+### Keyboard
+
+The placeholder is not interactive. Buttons in `EmptyContent` follow their own keys, as in [Button](/docs/components/button).
+
+### Screen reader
+
+The title and description are read as plain text. Use `render` on `EmptyTitle` to make the title a heading so it shows in the page outline. The stacked cards behind an icon tile get `aria-hidden="true"`, and the icon you pass needs the same.
+
+### Reduce Motion and Reduce Transparency
+
+The placeholder has no motion and no glass, so neither setting changes it.
+
+### Base UI
+
+Empty uses the Base UI `useRender` and `mergeProps` helpers on `EmptyTitle`, so `render` can swap the element.
+
+## Related
+
+- [Skeleton](/docs/components/skeleton) for loading content.
+- [Button](/docs/components/button) for the next step.
+- [Alert](/docs/components/alert) for a message about something that went wrong.

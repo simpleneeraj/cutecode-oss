@@ -1,0 +1,119 @@
+---
+title: Folder
+seoTitle: React Folder Component with Peek Animation
+description: A React folder that opens on hover or touch to peek at its items, with a tone, a sticker and a count badge. See usage, props, parts and examples.
+---
+
+Folder is a tile that looks like a closed folder and lifts its papers when opened. Use it when a collection should show a peek of what is inside before anyone opens it.
+
+The folder is built from four parts: `Folder`, `FolderItems`, `FolderSticker` and `FolderBadge`. Each part has its own section below.
+
+<ComponentDemo name="folder/preview" />
+
+## Installation
+
+<ComponentInstall item="folder" from="@cutecode/ui/tactile/folder" names={["Folder"]} />
+
+The other parts import from their own paths:
+
+- `FolderItems` from `@cutecode/ui/tactile/folder-items`.
+- `FolderSticker` from `@cutecode/ui/tactile/folder-sticker`.
+- `FolderBadge` from `@cutecode/ui/tactile/folder-badge`.
+- The `FolderItem` enum from `@cutecode/ui/tactile/folder-items/style`.
+- The `Tone` enum from `@cutecode/ui/tactile/tone`.
+
+## Usage
+
+<ComponentSource name="folder/usage" />
+
+`title` and `count` are the two lines under the folder. The folder fills the width of its parent, so size it with the layout around it.
+
+## Examples
+
+### Tones
+
+`tone` tints the front panel. `Tone` has `Neutral`, `Gray` and `Accent`, and `Neutral` is the default.
+
+<ComponentDemo name="folder/tones" />
+
+### Folder items
+
+`FolderItems` places up to three papers or photos behind the front panel. They lift when the folder opens.
+
+<ComponentDemo name="folder/items" />
+
+### Folder sticker
+
+`FolderSticker` puts an app icon with a paperclip on the front panel. Pass it to the `front` prop of `Folder`.
+
+<ComponentDemo name="folder/sticker" />
+
+### Folder badge
+
+`FolderBadge` shows a count in the corner. The digits roll up when the value grows and down when it shrinks, and a value of `0` hides the badge. Values above `99` show as `99+`.
+
+<ComponentDemo name="folder/badge" />
+
+## Props
+
+### Folder
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | `string` | | Required. The name under the folder. |
+| `count` | `string` | | Required. The small line under the title, such as `12 items`. |
+| `tone` | `Tone` | `Tone.Neutral` | Tints the front panel. |
+| `front` | `ReactNode` | | Content on the front panel, usually a `FolderSticker`. |
+| `children` | `ReactNode` | | Content behind the front panel, such as `FolderItems` and `FolderBadge`. |
+
+### FolderItems
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `items` | `FolderItem[]` | | Required. Only the first three are shown. |
+
+`FolderItem` is an enum with `Paper`, `Photo`, `AccentPhoto`, `Sunset`, `Bloom` and `Meadow`. `Paper` draws lines and the others draw a photo. `Sunset`, `Bloom` and `Meadow` currently look like `Photo`.
+
+### FolderSticker
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `icon` | `Icon` | | Required. A Solar icon component. |
+| `tone` | `Tone` | | Tints the icon tile. |
+
+### FolderBadge
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `number` | | Required. The count to show. `0` or less hides it. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | The folder itself is not a tab stop. Wrap it in a link or a button when it needs to be pressed. |
+
+The folder opens on pointer hover or on touch. A touch outside it closes a folder opened by touch.
+
+### Screen reader
+
+`title` and `count` are plain text, so a screen reader reads them in order. `FolderItems` is hidden from assistive tech because it is decoration. Put anything that matters, such as the count, in `title` or `count`.
+
+### Reduce Motion and Reduce Transparency
+
+With Reduce Motion on, the folder does not tilt toward the pointer or scale down when pressed. The papers do not lift, and the badge fades instead of moving.
+
+The front panel uses the glass look, which shows a solid fill with Reduce Transparency on.
+
+### Base UI
+
+Folder does not use Base UI. It is built with the `motion` library, which is where `useReducedMotion` comes from.
+
+## Related
+
+- [Pocket card](/docs/components/pocket-card) for a card with a title, meta and chips.
+- [App icon](/docs/components/app-icon) for the tile inside the sticker.
+- [Chip](/docs/components/chip) for small tags.
+- [Window](/docs/components/window) for a window frame.

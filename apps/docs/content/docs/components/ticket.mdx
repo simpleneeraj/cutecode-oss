@@ -1,0 +1,66 @@
+---
+title: Ticket
+seoTitle: React Ticket Card Component with Stub
+description: A React ticket card with a perforated stub, notches and a barcode built from a code string, in three tones. See usage, props and accessibility notes.
+---
+
+Ticket is a card with a main side, a perforated edge and a stub that holds a barcode and a code. Use it when you want to show an event pass, a coupon or a booking.
+
+The barcode is a picture of the code, not a scannable one.
+
+<ComponentDemo name="ticket/preview" />
+
+## Installation
+
+<ComponentInstall item="ticket" from="@cutecode/ui/tactile/ticket" names={["Ticket"]} />
+
+## Usage
+
+<ComponentSource name="ticket/usage" />
+
+`children` fill the main side and `stub` fills the stub. The bars come from the characters of `code`, so the same code always draws the same bars.
+
+## Examples
+
+### Tones
+
+`tone` takes a `Tone` member from `@cutecode/ui/tactile/tone`.
+
+<ComponentDemo name="ticket/tones" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `code` | `string` | | Required. Drawn as bars and shown as text under them. |
+| `stub` | `ReactNode` | | Required. Content of the stub, above the barcode. |
+| `tone` | `Tone` | | The color treatment. Neutral when unset. |
+| `children` | `ReactNode` | | Required. Content of the main side. |
+
+`Tone` is a string enum with `Neutral`, `Gray` and `Accent`. See the table on the [Chip](/docs/components/chip) page.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Ticket is not focusable. Focusable content inside still takes focus. |
+
+### Screen reader
+
+The main content, the stub and the code text are read in order. The perforation, the notches and the bars are hidden with `aria-hidden="true"`.
+
+### Reduce Motion and Reduce Transparency
+
+Ticket has no motion and no glass, so both settings change nothing.
+
+### Base UI
+
+Ticket does not use a Base UI primitive. It is a styled layout.
+
+## Related
+
+- [Pocket card](/docs/components/pocket-card) for a card with chips.
+- [Price card](/docs/components/price-card) for a plan card.
+- [Chip](/docs/components/chip) for small labels.

@@ -1,0 +1,68 @@
+---
+title: Brand icon
+seoTitle: React Brand Icon Component for X and More
+description: A React SVG logo icon for X, LinkedIn and Facebook that takes the text color. See usage, the Brand enum, props, sizes and accessibility notes.
+---
+
+Brand icon is a small logo icon for X, LinkedIn or Facebook that fills with the current text color. Use it when a link, button or footer needs a social logo that follows your theme.
+
+For general symbols, use a Solar icon instead.
+
+<ComponentDemo name="brand-icon/preview" />
+
+## Installation
+
+<ComponentInstall item="brand-icon" from="@cutecode/ui/components/brand-icon" names={["Brand", "BrandIcon"]} />
+
+## Usage
+
+<ComponentSource name="brand-icon/usage" />
+
+Pass a `Brand` member to `brand`. The icon fills with `currentColor`, so it follows the color of its parent. Set `width` and `height` to size it.
+
+## Examples
+
+### Brands
+
+`Brand` has three members: `X`, `LinkedIn` and `Facebook`.
+
+<ComponentDemo name="brand-icon/brands" />
+
+### Sizes
+
+The icon is a 24 by 24 viewBox that scales to any `width` and `height`.
+
+<ComponentDemo name="brand-icon/sizes" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `brand` | `Brand` | | Required. `Brand.X`, `Brand.LinkedIn` or `Brand.Facebook`. |
+
+BrandIcon also takes every `svg` attribute except `children`, such as `width`, `height`, `className` and `style`. It sets `aria-hidden="true"` by default, and your props are applied after it.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Brand icon is not focusable. Put it inside a link or a button, which takes focus. |
+
+### Screen reader
+
+The icon is hidden from assistive tech with `aria-hidden="true"`. Give the link or button around it a text label, for example `aria-label="Follow on X"`.
+
+### Reduce Motion and Reduce Transparency
+
+Brand icon has no motion, press effect or glass, so both settings change nothing.
+
+### Base UI
+
+Brand icon is a plain SVG and does not use a Base UI primitive.
+
+## Related
+
+- [Button](/docs/components/button) to wrap the icon in a pressable control.
+- [Spinner](/docs/components/spinner) for another small icon that takes the text color.

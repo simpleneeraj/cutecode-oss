@@ -1,0 +1,80 @@
+---
+title: Card
+seoTitle: React Card Component with Header and Footer
+description: A React card surface with a header, panel and footer, plus a framed variant that groups several cards. See usage, props and examples.
+---
+
+Card is a raised surface that groups related content. Use it when a title, a body and an action belong together.
+
+To group several cards under one heading, use `CardFrame` on this page. For a modal surface, use [Dialog](/docs/components/dialog).
+
+<ComponentDemo name="card/preview" />
+
+## Installation
+
+<ComponentInstall item="card" from="@cutecode/ui/components/card" names={["Card", "CardHeader", "CardTitle", "CardDescription", "CardAction", "CardPanel", "CardFooter", "CardFrame", "CardFrameHeader", "CardFrameTitle", "CardFrameDescription", "CardFrameAction", "CardFrameFooter"]} />
+
+## Usage
+
+<ComponentSource name="card/usage" />
+
+Every part is a `div` that you can swap with `render`. A panel right after a header drops its top padding, so the two read as one block. `CardContent` is another name for `CardPanel`.
+
+## Examples
+
+### Header action
+
+Put a `CardAction` inside the header to place a control at the top right, next to the title and description.
+
+<ComponentDemo name="card/action" />
+
+### Card frame
+
+`CardFrame` wraps several cards in a muted tray with its own header and footer. Cards inside it lose their shadow so the tray carries the depth.
+
+<ComponentDemo name="card/frame" />
+
+## Props
+
+Every part takes the same two props, plus every native `div` attribute.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
+| `className` | `string` | | Merged after the base classes. |
+
+The parts are `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardPanel`, `CardFooter`, `CardFrame`, `CardFrameHeader`, `CardFrameTitle`, `CardFrameDescription`, `CardFrameAction` and `CardFrameFooter`.
+
+### CardFrame
+
+`CardFrame` is the outer tray, and its header, title, description, action and footer parts match the card parts with tighter spacing. The header lays out in two columns when it holds a `CardFrameAction`.
+
+## Accessibility
+
+### Keyboard
+
+A card is a plain container, so it adds no keys of its own. Focus moves through the controls inside it.
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next control inside the card. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+
+### Screen reader
+
+Card renders a `div` with no role, so it is not announced as a region. Pass `render={<section aria-labelledby="..." />}` and point it at the title when the card should be a landmark. The title is a `div`, so use `render` to make it a heading.
+
+### Reduce Motion and Reduce Transparency
+
+Card has no motion and no blur, so neither setting changes it.
+
+### Base UI
+
+Every part is built with the Base UI `useRender` and `mergeProps` helpers. That is why `render` can swap the element and your props merge with the defaults.
+
+## Related
+
+- [Dialog](/docs/components/dialog) for a card shaped surface over the page.
+- [Pocket card](/docs/components/pocket-card) for a card face with chips and a caption.
+- [Price card](/docs/components/price-card) for a pricing plan.
+- [Button](/docs/components/button) for the actions in a footer.

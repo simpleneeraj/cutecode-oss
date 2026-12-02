@@ -1,32 +1,20 @@
 ---
 title: Compact month
-description: Soft tile month with a Grid or List toggle and filter chips.
+seoTitle: Compact Month Calendar for React
+description: A compact React month calendar with soft day tiles, a Grid or List toggle and filter chips. See usage, props and examples.
 ---
 
-Busy days are filled tiles holding up to three event lines. Switch between Grid and List. Chips filter by calendar and show counts.
+The compact month is a small month calendar with soft day tiles. Use it when you want a month at a glance that can switch to a list.
+
+Busy days are filled tiles holding up to three event lines. Switch between **Grid** and **List**, and use the chips to filter by calendar.
 
 <CalendarDemo id="compact-month" canResize />
 
-## Import
+## Usage
 
-```tsx
-import { CompactMonth } from "@cutecode/calendar/compact-month";
-```
-
-## Props
-
-| Prop | Type | Notes |
-|---|---|---|
-| `events` | `CalendarEventInput[]` | The same event shape as `<Calendar>`. |
-| `calendars` | `CalendarInput[]` | Optional. Names and colors; events without `calendarId` use the first one. |
-| `value` | `Date \| string \| Temporal \| null` | Optional. Controlled date. |
-| `defaultValue` | `Date \| string \| Temporal \| null` | Optional. Starting date when uncontrolled. |
-| `onValueChange` | `(date: string) => void` | Optional. Called on select. |
-| `loading` | `boolean` | Optional. Shows skeleton tiles. |
-| `locale` | `string` | Optional. Defaults to the browser locale. |
-| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
-| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
-| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
+<Callout title="Not on npm yet">
+`@cutecode/calendar` is not published yet. See the [overview](/docs/calendar#install) for install status.
+</Callout>
 
 ```tsx
 import { CompactMonth } from "@cutecode/calendar/compact-month";
@@ -37,8 +25,26 @@ import { CompactMonth } from "@cutecode/calendar/compact-month";
 />;
 ```
 
-## States
+## Props
 
-- Selected day.
-- Loading.
-- Empty month.
+| Prop | Type | Notes |
+|---|---|---|
+| `events` | `CalendarEventInput[]` | The same event shape as `<Calendar>`. |
+| `calendars` | `CalendarInput[]` | Optional. Names and colors. Events without `calendarId` use the first one. |
+| `value` | `Date \| string \| Temporal \| null` | Optional. Controlled date. |
+| `defaultValue` | `Date \| string \| Temporal \| null` | Optional. Starting date when uncontrolled. |
+| `onValueChange` | `(date: string) => void` | Optional. Called on select. |
+| `loading` | `boolean` | Optional. Shows skeleton tiles. |
+
+It also takes the [shared props](/docs/calendar/props#shared-props) `locale`, `timeZone`, `weekStartsOn` and `now`, which work the same on every calendar part.
+
+## Examples
+
+- Selected day: the chosen day is marked in the grid and the list.
+- Loading: skeleton tiles show while `loading` is true.
+- Empty month: a month with no events shows plain tiles.
+
+## Next steps
+
+- Try the [week strip](/docs/calendar/week-strip) for a single row of days.
+- Use the full [calendar](/docs/calendar/calendar) when you need time grids.

@@ -1,0 +1,108 @@
+---
+title: Toast
+seoTitle: React Toast Component on Base UI
+description: A React toast on Base UI that slides in a short message with an icon, an action and a timeout, stacks and slides away. See usage, props and examples.
+---
+
+Toast is a short message that appears over the page and dismisses itself. Use it when something finished in the background and the person does not need to answer.
+
+For a message that must be answered, use [Alert dialog](/docs/components/alert-dialog). For a message that stays in the page, use [Alert](/docs/components/alert).
+
+<ComponentDemo name="toast/preview" />
+
+## Installation
+
+<ComponentInstall item="toast" from="@cutecode/ui/components/toast" names={["ToastProvider", "toastManager"]} />
+
+## Usage
+
+<ComponentSource name="toast/usage" />
+
+Mount one `ToastProvider` near the root of your app. Then call `toastManager.add` from anywhere, including outside React. Toasts close after 5 seconds, and pausing on hover or focus keeps them open.
+
+## Examples
+
+### Types
+
+`type` picks the icon. It can be `info`, `success`, `warning`, `error` or `loading`, and a toast with no type shows no icon.
+
+<ComponentDemo name="toast/types" />
+
+### Action
+
+`actionProps` adds a button on the toast. Its `children` is the label, and `onClick` runs when it is pressed.
+
+<ComponentDemo name="toast/action" />
+
+### Position
+
+`position` on the provider sets which corner or edge the toasts use.
+
+<ComponentDemo name="toast/position" />
+
+### Timeout
+
+`timeout` is the time in milliseconds before a toast closes. `0` keeps it until the person dismisses it.
+
+<ComponentDemo name="toast/timeout" />
+
+## Props
+
+### ToastProvider
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `position` | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"bottom-right"` | Also sets the directions that dismiss a toast. |
+| `timeout` | `number` | `5000` | The default time in milliseconds before a toast closes. |
+| `limit` | `number` | `3` | The most toasts shown at once. Older toasts are marked limited. |
+| `children` | `ReactNode` | | Your app. |
+
+### toastManager.add
+
+| Option | Type | Default | Notes |
+|---|---|---|---|
+| `title` | `ReactNode` | | The main line. |
+| `description` | `ReactNode` | | A muted second line. |
+| `type` | `string` | | `info`, `success`, `warning`, `error` or `loading` show an icon. |
+| `timeout` | `number` | Provider `timeout` | `0` stops the auto close. |
+| `priority` | `"low" \| "high"` | `"low"` | `low` is announced politely, `high` urgently. |
+| `actionProps` | `ComponentProps<"button">` | | Adds an action button. `children` is its label. |
+| `onClose` | `() => void` | | Called when the toast closes. |
+
+`toastManager` also has `update`, `close` and `promise`, which come from Base UI, and `add` returns the toast id.
+
+### Anchored toasts
+
+`AnchoredToastProvider` and `anchoredToastManager` show a toast next to an element, like a tooltip. Pass `positionerProps` with an `anchor` element to `anchoredToastManager.add`. Set `data: { tooltipStyle: true }` for a compact bubble that shows only the title.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>F6</Kbd> | Moves focus to the toast stack. |
+| <Kbd>Tab</Kbd> | Moves focus to the action button on the toast. |
+| <Kbd>Enter</Kbd> | Presses the focused action. |
+| <Kbd>Space</Kbd> | Presses the focused action. |
+
+### Screen reader
+
+Each toast is announced when it appears. Base UI sets how urgently from `priority`. The icon is decorative, so put the meaning in the title.
+
+### Reduce Motion and Reduce Transparency
+
+Toasts slide in, stack and fade. With Reduce Motion on, the transitions are dropped and the loading spinner stays still.
+
+With Reduce Transparency on, the glass fill turns solid and drops the blur.
+
+### Base UI
+
+Toast is built on the Base UI `Toast` parts and `createToastManager`. Base UI owns the stack, the timers, pause on hover and dismissal by gesture.
+
+## Related
+
+- [Alert](/docs/components/alert) for a message that stays in the page.
+- [Alert dialog](/docs/components/alert-dialog) for a message that needs an answer.
+- [Notification](/docs/components/notification) for a banner with an app icon.
+- [Spinner](/docs/components/spinner) for the loading icon.

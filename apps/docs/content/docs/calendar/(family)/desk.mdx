@@ -1,16 +1,27 @@
 ---
 title: Desk calendar
-description: Flip-date tiles with binder rings on warm paper.
+seoTitle: Desk Calendar Component for React
+description: A desk calendar component for React with flip date tiles and binder rings on warm paper. See how to use it, its props and examples.
 ---
 
-A tactile desk calendar. Tap to flip to the next day.
+The desk calendar is a tactile calendar with flip date tiles and binder rings on warm paper. Use it when you want one day at a time, and flip to the next day by selecting it.
 
 <CalendarDemo id="desk" />
 
-## Import
+## Usage
+
+<Callout title="Not on npm yet">
+`@cutecode/calendar` is not published yet. See the [overview](/docs/calendar#install) for install status.
+</Callout>
 
 ```tsx
 import { DeskCalendar } from "@cutecode/calendar/desk";
+
+<DeskCalendar
+  events={[{ id: "1", title: "Design review", start: "2026-11-18T14:00", end: "2026-11-18T15:00" }]}
+  defaultValue={new Date()}
+  onAdd={(date) => openEditor(date)}
+/>;
 ```
 
 ## Props
@@ -18,17 +29,20 @@ import { DeskCalendar } from "@cutecode/calendar/desk";
 | Prop | Type | Notes |
 |---|---|---|
 | `events` | `CalendarEventInput[]` | The same event shape as `<Calendar>`. |
-| `calendars` | `CalendarInput[]` | Optional. Names and colors; events without `calendarId` use the first one. |
+| `calendars` | `CalendarInput[]` | Optional. Names and colors. Events without `calendarId` use the first one. |
 | `value` | `Date \| string \| Temporal \| null` | Optional. Controlled date. |
 | `defaultValue` | `Date \| string \| Temporal \| null` | Optional. Starting date when uncontrolled. |
 | `onValueChange` | `(date: string) => void` | Optional. Called on flip. |
 | `onAdd` | `(date: string) => void` | Optional. Shows the add control. |
-| `locale` | `string` | Optional. Defaults to the browser locale. |
-| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
-| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
-| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
 
-## States
+It also takes the [shared props](/docs/calendar/props#shared-props) `locale`, `timeZone`, `weekStartsOn` and `now`, which work the same on every calendar part.
 
-- Next day.
-- Nothing planned.
+## Examples
+
+- Next day: selecting the tile flips it and calls `onValueChange` with the new date.
+- Nothing planned: a day with no events shows an empty page.
+
+## Next steps
+
+- Try the [money calendar](/docs/calendar/money) for bills by day.
+- See the [widgets](/docs/calendar/widgets) for small glass cards.

@@ -1,14 +1,28 @@
 ---
 title: Ordering
-description: How contributions from several plugins line up.
+seoTitle: Calendar Plugin Ordering
+description: How contributions from several React calendar plugins line up, so you can predict the order of toolbar items, panels and more.
 ---
+
+Ordering decides which contribution comes first when several plugins add to the same slot. Use `order` when two plugins would otherwise compete.
 
 Every contribution takes an optional `order` (default `0`). Lower comes first. Ties fall back to the order of the `plugins` array, then to the order inside the plugin.
 
 ```ts
 const plugins = [weather(), holidays()];
-// weather toolbar order 40, holidays toolbar order 10 -> holidays first
-// both order 0 -> weather first, because it comes first in the array
 ```
 
-The same rule orders views in the switcher, toolbar items, panels, decorations, actions, commands in the shortcut sheet, and editor fields after the app's own.
+- With weather at toolbar order 40 and holidays at order 10, holidays comes first.
+- With both at order 0, weather comes first, because it comes first in the array.
+
+The same rule orders these:
+
+- Views in the view switcher.
+- Toolbar items, panels, decorations and actions.
+- Commands in the shortcut sheet.
+- Editor fields, after the app's own.
+
+## Next steps
+
+- [Slots](/docs/calendar/slots) lists every slot.
+- [Lifecycle](/docs/calendar/lifecycle) shows when hooks run.

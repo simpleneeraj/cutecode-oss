@@ -1,0 +1,75 @@
+---
+title: Avatar stack
+seoTitle: React Avatar Stack Component on Base UI
+description: A React avatar stack of overlapping initials in neutral, gray or accent tones for showing a group of people. See usage, props and accessibility.
+---
+
+Avatar stack is a row of overlapping initials for a group of people. Use it when you want to show who shares an item without listing names.
+
+For one person with a photo, use [Avatar](/docs/components/avatar).
+
+<ComponentDemo name="avatar-stack/preview" />
+
+## Installation
+
+<ComponentInstall item="avatar-stack" from="@cutecode/ui/tactile/avatar-stack" names={["AvatarStack"]} />
+
+## Usage
+
+<ComponentSource name="avatar-stack/usage" />
+
+Each person needs a unique `id` and their `initials`. The stack draws them in order, each one overlapping the last.
+
+## Examples
+
+### Tones
+
+`tone` colors a person. `Tone.Accent` uses the brand tint, and `Tone.Neutral` and `Tone.Gray` look the same.
+
+<ComponentDemo name="avatar-stack/tones" />
+
+### Single person
+
+One person renders one avatar, and the label reads "1 person".
+
+<ComponentDemo name="avatar-stack/single" />
+
+## Props
+
+### AvatarStack
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `people` | `Person[]` | | The people to show, in order. |
+
+### Person
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `id` | `string` | | Unique key for the avatar. |
+| `initials` | `string` | | The letters shown in the avatar. |
+| `tone` | `Tone` | `Tone.Neutral` | One of `Tone.Neutral`, `Tone.Gray` or `Tone.Accent`, from `@cutecode/ui/tactile/tone`. |
+
+## Accessibility
+
+### Keyboard
+
+The stack is not interactive and takes no focus.
+
+### Screen reader
+
+The stack is one image with a label such as "3 people". The initials inside are hidden with `aria-hidden="true"`, so names are not read. Put the names in nearby text if they matter.
+
+### Reduce Motion and Reduce Transparency
+
+The stack has no motion and no glass, so neither setting changes it.
+
+### Base UI
+
+Avatar stack builds on the Avatar component, which is built on the Base UI `Avatar` primitive. It uses `Avatar` and `AvatarFallback`.
+
+## Related
+
+- [Avatar](/docs/components/avatar) for one person.
+- [Chip](/docs/components/chip) for a tag with a label.
+- [Status badge](/docs/components/status-badge) for a state.

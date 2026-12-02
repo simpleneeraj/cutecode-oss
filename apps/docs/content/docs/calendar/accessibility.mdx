@@ -1,0 +1,35 @@
+---
+title: Accessibility
+seoTitle: React Calendar Accessibility
+description: How the React calendar works with screen readers and keyboards. Grid roles, named events, focus that returns, live announcements and 44pt targets.
+---
+
+Accessibility in the React calendar is built in, not a setting. Use this page to see what a screen reader or keyboard user gets, and what your app still owns.
+
+## Structure
+
+- The week and day views are a `grid` with one tab stop and arrow key movement.
+- The month view is a `grid` whose days name their date and event count.
+- Events are buttons named with their title, day, time, place and read only status.
+- Popovers and drawers are dialogs with a name.
+
+## Focus
+
+- When a popover or drawer opens, focus goes to its title. On close it returns to the slot or event.
+- Focus rings are a 2px gap then a 2px ring, on cells, events and controls.
+- Without touch and hold, an event moves with <Kbd>Space</Kbd> to pick up, the arrow keys to move and <Kbd>Enter</Kbd> to drop. See [Move an event](/docs/calendar/keyboard#move-an-event).
+
+## Announcements
+
+One polite live region announces view changes, focus moves, moves, resizes, refusals and deletes. A polite region waits until the screen reader finishes what it is saying.
+
+Loading sets `aria-busy` on the grid. Skeletons are decorative, so screen readers skip them.
+
+## Touch
+
+Every touch target is 44pt.
+
+## Next steps
+
+- Learn every key in [Keyboard shortcuts](/docs/calendar/keyboard).
+- See the loading and error states in [Calendar states](/docs/calendar/states).

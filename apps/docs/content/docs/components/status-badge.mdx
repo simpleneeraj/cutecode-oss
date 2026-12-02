@@ -1,0 +1,67 @@
+---
+title: Status badge
+seoTitle: React Status Badge Component with Icon
+description: A React status pill that shows a state with a round icon in neutral, gray or accent tones, and any Solar icon. See usage, props and accessibility.
+---
+
+Status badge is a pill that shows a state with a small round icon. Use it when a row or card needs a short label such as Deployed or Pending.
+
+For a count or a tag, use [Badge](/docs/components/badge). For a tag that can be removed, use [Chip](/docs/components/chip).
+
+<ComponentDemo name="status-badge/preview" />
+
+## Installation
+
+<ComponentInstall item="status-badge" from="@cutecode/ui/tactile/status-badge" names={["StatusBadge"]} />
+
+## Usage
+
+<ComponentSource name="status-badge/usage" />
+
+With no `icon`, the badge shows a check circle. With no `tone`, it uses `Tone.Neutral`.
+
+## Examples
+
+### Tones
+
+`tone` colors the round icon. `Tone.Accent` uses the brand fill, and `Tone.Neutral` and `Tone.Gray` look the same.
+
+<ComponentDemo name="status-badge/tones" />
+
+### Icons
+
+`icon` takes any Solar icon component. Pass the component, not an element.
+
+<ComponentDemo name="status-badge/icons" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `tone` | `Tone` | `Tone.Neutral` | One of `Tone.Neutral`, `Tone.Gray` or `Tone.Accent`, from `@cutecode/ui/tactile/tone`. |
+| `icon` | `Icon` | `CheckCircleIcon` | A Solar icon component. |
+| `children` | `ReactNode` | | The label. |
+
+## Accessibility
+
+### Keyboard
+
+The badge is not interactive and takes no focus.
+
+### Screen reader
+
+The label text is read as plain text and the icon gets `aria-hidden="true"`. Color alone does not carry the state, so keep the label clear.
+
+### Reduce Motion and Reduce Transparency
+
+The badge has no motion and no glass, so neither setting changes it.
+
+### Base UI
+
+Status badge is a plain element and does not use a Base UI primitive.
+
+## Related
+
+- [Badge](/docs/components/badge) for a count or a tag.
+- [Chip](/docs/components/chip) for a removable tag.
+- [List group](/docs/components/list-group) for a badge inside a row.

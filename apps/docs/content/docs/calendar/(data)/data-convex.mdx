@@ -1,11 +1,16 @@
 ---
 title: Convex
-description: A reactive Convex query for the visible range, with an optimistic delete.
+seoTitle: React Calendar with Convex
+description: Connect a React calendar to Convex with a reactive query for the visible range and an optimistic delete. Code example included.
 ---
 
-<Callout title="Not run in these docs">
-It needs your own Convex project. The code typechecks against minimal type stubs of `convex@1.51.0`, and was checked once against that version's own types, but it was not executed here.
+Convex is a hosted backend that pushes new query results to the page. Use it when you want the calendar to follow your Convex data with no refetch code.
+
+<Callout title="Code only">
+This guide is code only. It needs your own setup, so it is not run on this site.
 </Callout>
+
+<ExampleSource id="data-convex" />
 
 ## Install
 
@@ -13,13 +18,14 @@ It needs your own Convex project. The code typechecks against minimal type stubs
 npm install convex
 ```
 
-<ExampleSource id="data-convex" />
-
 ## How it works
 
-- `generated-api.ts` stands in for your `convex/_generated/api`, which `npx convex dev` writes. It names four functions you write yourself: `events:list` (takes `start` and `end`, returns events with `id` set from `_id`), `events:create`, `events:update` and `events:remove`.
+- `generated-api.ts` stands in for your `convex/_generated/api`, which `npx convex dev` writes. It names four functions you write yourself: `events:list`, `events:create`, `events:update` and `events:remove`.
+- `events:list` takes `start` and `end` and returns events with `id` set from `_id`.
 - `useQuery(api.events.list, args)` returns `undefined` while it loads, which feeds `loading`. Convex pushes new results, so there is no refetch after a write.
 - A Convex mutation's Promise rejects when the server throws, so `onEventChange` undoes a failed save.
-- The delete uses `withOptimisticUpdate`: it reads the current list with `localStore.getQuery`, and writes a new array (never the old one changed) with `setQuery`.
+- The delete is an optimistic update: the event leaves the screen before the server answers (see the [glossary](/docs/calendar/glossary#optimistic-update)). It uses `withOptimisticUpdate`, which reads the current list with `localStore.getQuery` and writes a new array with `setQuery`. Never change the old array.
 
-Written from the Convex docs: [React client](https://docs.convex.dev/client/react) and [Optimistic updates](https://docs.convex.dev/client/react/optimistic-updates).
+## Sources
+
+Written from the Convex docs: [React client](https://docs.convex.dev/client/react) and [Optimistic updates](https://docs.convex.dev/client/react/optimistic-updates). The code typechecks against minimal type stubs of `convex@1.51.0`.

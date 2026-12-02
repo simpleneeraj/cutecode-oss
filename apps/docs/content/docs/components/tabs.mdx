@@ -1,0 +1,121 @@
+---
+title: Tabs
+seoTitle: React Tabs Component on Base UI
+description: React tabs on Base UI that switch between panels in one place, with a sliding thumb or underline, vertical layout and disabled tabs. See props and usage.
+---
+
+Tabs are a row of triggers that switch between panels of related content in one place. Use it when people move between views of the same thing and only one view should show at a time.
+
+To move between pages, use links in a navigation bar. For sections that open and close, use [Accordion](/docs/components/accordion).
+
+<ComponentDemo name="tabs/preview" />
+
+## Installation
+
+<ComponentInstall item="tabs" from="@cutecode/ui/components/tabs" names={["Tabs", "TabsList", "TabsTab", "TabsPanel"]} />
+
+## Usage
+
+<ComponentSource name="tabs/usage" />
+
+Each `TabsTab` and `TabsPanel` pair shares a `value`. `defaultValue` picks the open tab, and the first tab opens when it is left out.
+
+## Examples
+
+### Underline
+
+`variant="underline"` on `TabsList` swaps the raised thumb for a line under the active tab.
+
+<ComponentDemo name="tabs/underline" />
+
+### Vertical
+
+`orientation="vertical"` on `Tabs` stacks the list beside the panel.
+
+<ComponentDemo name="tabs/vertical" />
+
+### Disabled
+
+`disabled` on a tab dims it and keeps it from being chosen.
+
+<ComponentDemo name="tabs/disabled" />
+
+### Controlled
+
+Pass `value` and `onValueChange` to keep the active tab in your own state.
+
+<ComponentDemo name="tabs/controlled" />
+
+## Props
+
+### Tabs
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `defaultValue` | `string \| number \| null` | `0` | The initial tab when uncontrolled. `null` opens no tab. |
+| `value` | `string \| number \| null` | | Controlled active tab. |
+| `onValueChange` | `(value, eventDetails) => void` | | Runs when the active tab changes. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Layout of the list and the panels. |
+| `className` | `string` | | Merged after the root classes. |
+
+### TabsList
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "underline"` | `"default"` | `default` is a raised thumb on a tray. |
+| `activateOnFocus` | `boolean` | `false` | Opens a tab as soon as arrow keys focus it. |
+| `loopFocus` | `boolean` | `true` | Wraps focus from the last tab to the first. |
+| `className` | `string` | | Merged after the list classes. |
+
+### TabsTab
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `string \| number` | | Required. Matches a `TabsPanel`. |
+| `disabled` | `boolean` | `false` | Dims the tab and ignores presses. |
+| `className` | `string` | | Merged after the tab classes. |
+
+### TabsPanel
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `string \| number` | | Required. Matches a `TabsTab`. |
+| `keepMounted` | `boolean` | `false` | Keeps the hidden panel in the DOM. |
+| `className` | `string` | | Merged after the panel classes. |
+
+The module also exports the aliases `TabsTrigger` and `TabsContent`, and `TabsPrimitive`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the active tab, then into the open panel. |
+| <Kbd>Right</Kbd> | Moves focus to the next tab in a horizontal list. |
+| <Kbd>Left</Kbd> | Moves focus to the previous tab in a horizontal list. |
+| <Kbd>Down</Kbd> | Moves focus to the next tab in a vertical list. |
+| <Kbd>Up</Kbd> | Moves focus to the previous tab in a vertical list. |
+| <Kbd>Enter</Kbd> | Opens the focused tab. |
+| <Kbd>Space</Kbd> | Opens the focused tab. |
+| <Kbd>Home</Kbd> | Moves focus to the first tab. |
+| <Kbd>End</Kbd> | Moves focus to the last tab. |
+
+### Screen reader
+
+The list has `role="tablist"`, each tab `role="tab"` with `aria-selected`, and each panel `role="tabpanel"` linked to its tab. Give every tab a text label, and add an `aria-label` to an icon-only tab.
+
+### Reduce Motion and Reduce Transparency
+
+The thumb or underline slides between tabs. With Reduce Motion on, it jumps to the new tab without a transition. Tabs use solid fills, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Tabs is built with the Base UI Tabs primitive. The sliding indicator reads the CSS variables Base UI sets for the active tab.
+
+## Related
+
+- [Accordion](/docs/components/accordion) for sections that open and close.
+- [Toggle group](/docs/components/toggle-group) for a segmented choice without panels.
+- [Tab bar](/docs/components/tab-bar) for a floating bar of top level sections.
+- [Menu](/docs/components/menu) for actions rather than views.

@@ -1,0 +1,70 @@
+---
+title: Button pair
+seoTitle: React Button Pair Component for Two Choices
+description: A React button pair that joins a primary and a secondary action in one labeled group, with press feedback and a visible focus ring.
+---
+
+Button pair is two buttons shown side by side as one choice. Use it when a person must pick between a main action and its alternative, such as Save and Discard.
+
+For a single action, use [Button](/docs/components/button). For a segmented choice that stays selected, use [Toggle group](/docs/components/toggle-group).
+
+<ComponentDemo name="button-pair/preview" />
+
+## Installation
+
+<ComponentInstall item="button-pair" from="@cutecode/ui/tactile/button-pair" names={["ButtonPair"]} />
+
+## Usage
+
+<ComponentSource name="button-pair/usage" />
+
+`label` names the group for screen readers. Each side takes its own content and its own `onClick` handler.
+
+## Examples
+
+### Icons
+
+`primary` and `secondary` take any node, so a Solar icon can sit before the text.
+
+<ComponentDemo name="button-pair/icons" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | `string` | | The accessible name of the group. Required. |
+| `primary` | `ReactNode` | | Content of the filled button. Required. |
+| `secondary` | `ReactNode` | | Content of the gray button. Required. |
+| `onPrimaryClick` | `() => void` | | Called when the primary button is pressed. Required. |
+| `onSecondaryClick` | `() => void` | | Called when the secondary button is pressed. Required. |
+
+Both buttons are native `button` elements with `type="button"`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the primary button, then to the secondary button. A focus ring shows. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Enter</Kbd> | Presses the focused button. |
+| <Kbd>Space</Kbd> | Presses the focused button. |
+
+### Screen reader
+
+The wrapper has `role="group"` and the `label` as its accessible name. Each button is named by its text, so an icon-only side needs its own text or an accessible name inside its content.
+
+### Reduce Motion and Reduce Transparency
+
+A press scales the buttons down a little through the `press` utility. With Reduce Motion on, that scale is dropped. Button pair uses solid fills, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Button pair uses plain `button` elements and does not import a Base UI primitive.
+
+## Related
+
+- [Button](/docs/components/button) for a single action.
+- [Toggle group](/docs/components/toggle-group) for a segmented control.
+- [Group](/docs/components/group) to join controls in one row.

@@ -1,0 +1,76 @@
+---
+title: Pocket card
+seoTitle: React Pocket Card Component for Collections
+description: A React card with a title, a meta line and chips over a tinted caption, in neutral, gray and accent tones. See usage, props and examples.
+---
+
+Pocket card is a small card face with a title, a meta line, optional chips and a tinted caption strip. Use it when a collection, such as a set of snippets, needs a compact summary tile.
+
+For a tile that opens to show its items, use [Folder](/docs/components/folder).
+
+<ComponentDemo name="pocket-card/preview" />
+
+## Installation
+
+<ComponentInstall item="pocket-card" from="@cutecode/ui/tactile/pocket-card" names={["PocketCard"]} />
+
+The `Tone` enum comes from `@cutecode/ui/tactile/tone`.
+
+## Usage
+
+<ComponentSource name="pocket-card/usage" />
+
+`title`, `meta` and `caption` are required. The card renders an `article` and does not handle presses. Wrap it in a link or a button when it should be pressable.
+
+## Examples
+
+### Tones
+
+`tone` tints the caption and the chips. `Tone` has `Neutral`, `Gray` and `Accent`, and `Neutral` is the default.
+
+<ComponentDemo name="pocket-card/tones" />
+
+### Chips
+
+`chips` is a list of short labels. Leave it out for a card without tags.
+
+<ComponentDemo name="pocket-card/chips" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | `string` | | Required. The main line. |
+| `meta` | `string` | | Required. The small line under the title. |
+| `caption` | `string` | | Required. Text on the tinted strip at the bottom. |
+| `tone` | `Tone` | `Tone.Neutral` | Tints the caption and the chips. |
+| `chips` | `string[]` | `[]` | Labels shown as chips. Each label is its own key, so keep them unique. |
+
+The module also exports the `PocketCardProps` type.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | The card is not a tab stop. Focus goes to a link or button you put around it. |
+
+### Screen reader
+
+The card is an `article`, and the title, meta, chips and caption are plain text read in that order.
+
+### Reduce Motion and Reduce Transparency
+
+Pocket card has no motion and no transparency, so both settings leave it unchanged.
+
+### Base UI
+
+Pocket card does not use Base UI. It is a static element styled with `tv()`.
+
+## Related
+
+- [Folder](/docs/components/folder) for a collection that opens.
+- [Chip](/docs/components/chip) for the tags on the card.
+- [Price card](/docs/components/price-card) for a plan with a price and an action.
+- [Sticky note](/docs/components/sticky-note) for a short message.

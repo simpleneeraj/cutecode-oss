@@ -1,0 +1,79 @@
+---
+title: Meter
+seoTitle: React Meter Component on Base UI
+description: A React meter on Base UI that shows a value inside a known range, with a label, a formatted value and a track. See usage and props.
+---
+
+Meter is a bar that shows a value inside a known range. Use it when the value is a measure such as storage used, not progress of a task.
+
+For work that moves toward done, use a progress bar instead.
+
+<ComponentDemo name="meter/preview" />
+
+## Installation
+
+<ComponentInstall item="meter" from="@cutecode/ui/components/meter" names={["Meter", "MeterLabel", "MeterValue", "MeterTrack", "MeterIndicator"]} />
+
+## Usage
+
+<ComponentSource name="meter/usage" />
+
+With no children, `Meter` draws a track and an indicator. Pass `MeterLabel`, `MeterValue` and your own `MeterTrack` with `MeterIndicator` as children to add text.
+
+## Examples
+
+### Range
+
+`min` and `max` set the range, and the indicator fills in proportion to `value`.
+
+<ComponentDemo name="meter/range" />
+
+### Format
+
+`format` takes `Intl.NumberFormat` options and `locale` picks the language. `MeterValue` shows the formatted text.
+
+<ComponentDemo name="meter/format" />
+
+## Props
+
+### Meter
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `number` | | The current value. Required. |
+| `min` | `number` | `0` | The lowest value. |
+| `max` | `number` | `100` | The highest value. |
+| `format` | `Intl.NumberFormatOptions` | | How to format the value. |
+| `locale` | `Intl.LocalesArgument` | | The locale for formatting. Defaults to the runtime locale. |
+| `getAriaValueText` | `(formattedValue: string, value: number) => string` | | Builds the `aria-valuetext` string. |
+| `children` | `ReactNode` | track and indicator | Replaces the default track. |
+
+### MeterLabel, MeterTrack, MeterIndicator and MeterValue
+
+These take `className`, `render` and the native attributes of their element. `MeterValue` also takes a function child that receives the formatted value and the raw value.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Meter is not interactive and takes no focus. |
+
+### Screen reader
+
+Meter renders with `role="meter"` and sets `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. `MeterLabel` becomes its accessible name, and `getAriaValueText` sets the spoken value.
+
+### Reduce Motion and Reduce Transparency
+
+The indicator animates its width over 500 milliseconds. With Reduce Motion on, the transition is removed and the bar jumps to the new value. Meter has no glass, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Meter is built on the Base UI `Meter` primitive, with `Root`, `Label`, `Track`, `Indicator` and `Value`. It also re-exports the primitive as `MeterPrimitive`.
+
+## Related
+
+- [Spinner](/docs/components/spinner) for work of unknown length.
+- [Skeleton](/docs/components/skeleton) for content that is loading.
+- [Field](/docs/components/field) to pair a meter with a form label.

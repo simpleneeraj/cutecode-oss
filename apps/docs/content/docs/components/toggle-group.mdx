@@ -1,0 +1,120 @@
+---
+title: Toggle group
+seoTitle: React Toggle Group Component on Base UI
+description: A React segmented control on Base UI with a sliding thumb, single or multiple selection, three sizes and a vertical layout. See props and usage.
+---
+
+Toggle group is a segmented control of toggles that share one value. Use it when a person picks a view, a mode or a set of formats from a short list.
+
+For a single button that stays pressed, use [Toggle](/docs/components/toggle). For content panels that switch, use [Tabs](/docs/components/tabs).
+
+<ComponentDemo name="toggle-group/preview" />
+
+## Installation
+
+<ComponentInstall item="toggle-group" from="@cutecode/ui/components/toggle-group" names={["ToggleGroup", "ToggleGroupItem", "ToggleGroupSeparator"]} />
+
+## Usage
+
+<ComponentSource name="toggle-group/usage" />
+
+The value is always an array of item values, even when only one item can be pressed. In single mode a thumb slides between the items. With `multiple`, each pressed item shows its own thumb and nothing slides.
+
+## Examples
+
+### Multiple
+
+`multiple` lets several items stay pressed at once.
+
+<ComponentDemo name="toggle-group/multiple" />
+
+### Sizes
+
+`size` sets the height of every item in the group.
+
+<ComponentDemo name="toggle-group/sizes" />
+
+### Vertical
+
+`orientation="vertical"` stacks the items.
+
+<ComponentDemo name="toggle-group/vertical" />
+
+### Disabled
+
+`disabled` on the group turns off every item. `disabled` on an item turns off only that one.
+
+<ComponentDemo name="toggle-group/disabled" />
+
+### Separator
+
+`ToggleGroupSeparator` draws a thin line between two sets of items. It is vertical by default and takes the props of `Separator`.
+
+<ComponentDemo name="toggle-group/separator" />
+
+## Props
+
+### ToggleGroup
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `string[]` | | The pressed values, for a controlled group. |
+| `defaultValue` | `string[]` | | The pressed values at first render. |
+| `onValueChange` | `(value: string[], eventDetails) => void` | | Called when the pressed set changes. |
+| `multiple` | `boolean` | `false` | Allows more than one pressed item. Each pressed item shows its own thumb. |
+| `size` | `"default" \| "sm" \| "lg"` | `"default"` | Applies to every item and wins over the item `size`. |
+| `variant` | `"default" \| "outline"` | `"default"` | Applies to every item and wins over the item `variant`. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Also sets the arrow keys that move focus. |
+| `disabled` | `boolean` | `false` | Turns off every item. |
+| `loopFocus` | `boolean` | `true` | Wraps focus from the last item to the first. |
+| `className` | `string` | | Merged after the base classes. |
+
+### ToggleGroupItem
+
+`ToggleGroupItem` is the group `Toggle`, also exported as `Toggle`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `string` | | Required in practice. Names the item in the group value. |
+| `disabled` | `boolean` | `false` | Turns off this item. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | The group already renders a `button` with a thumb, so leave it unset. |
+| `className` | `string` | | Merged after the base classes. |
+
+### ToggleGroupSeparator
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | The direction of the line. |
+| `className` | `string` | | Merged after the base classes. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus into the group, then out of it. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back out of the group. |
+| <Kbd>Right</Kbd> or <Kbd>Down</Kbd> | Moves focus to the next item. |
+| <Kbd>Left</Kbd> or <Kbd>Up</Kbd> | Moves focus to the previous item. |
+| <Kbd>Enter</Kbd> | Presses the focused item. |
+| <Kbd>Space</Kbd> | Presses the focused item. |
+
+### Screen reader
+
+Each item is a button with `aria-pressed`, so its state is announced. Give the group an `aria-label` that names the choice, such as "View". The thumb is hidden from assistive tech.
+
+### Reduce Motion and Reduce Transparency
+
+In single mode the thumb slides with a spring. With Reduce Motion on, it jumps with no animation, and the press scale on the items is dropped. The group has no blur, so Reduce Transparency changes nothing.
+
+### Base UI
+
+The group is built on the Base UI `ToggleGroup` and each item on `Toggle`. Base UI owns the value, the pressed state and the arrow key focus.
+
+## Related
+
+- [Toggle](/docs/components/toggle) for one button that stays pressed.
+- [Tabs](/docs/components/tabs) to switch panels of content.
+- [Button](/docs/components/button) for an action instead of a choice.
+- [Separator](/docs/components/separator) for the line `ToggleGroupSeparator` draws.

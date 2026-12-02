@@ -1,16 +1,25 @@
 ---
 title: Week strip
-description: A pill of seven days with a raised selected tile.
+seoTitle: React Week Strip Calendar
+description: A React week strip, a pill of seven days with a raised selected tile. See usage, props and examples for this small calendar.
 ---
 
-A soft pill with a raised selected tile. The Island look is a black pill, with a compact Island pill for headers.
+The week strip is a pill of seven days with a raised selected tile. Use it when you want a small horizontal week picker.
+
+The `Soft` look is a soft pill. The `Island` look is a black pill, with a compact pill for headers.
 
 <CalendarDemo id="week-strip" />
 
-## Import
+## Usage
+
+<Callout title="Not on npm yet">
+`@cutecode/calendar` is not published yet. See the [overview](/docs/calendar#install) for install status.
+</Callout>
 
 ```tsx
 import { WeekStrip, WeekStripLook } from "@cutecode/calendar/week-strip";
+
+<WeekStrip look={WeekStripLook.Island} onValueChange={setDate} isPastLocked />;
 ```
 
 ## Props
@@ -22,14 +31,17 @@ import { WeekStrip, WeekStripLook } from "@cutecode/calendar/week-strip";
 | `onValueChange` | `(date: string) => void` | Optional. Called on select. |
 | `look` | `WeekStripLook` | Optional. `Soft` or `Island`. |
 | `isPastLocked` | `boolean` | Optional. Disables days before today. |
-| `locale` | `string` | Optional. Defaults to the browser locale. |
-| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
-| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
-| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
 
 Without `value` or `defaultValue` the strip opens on today.
 
-## States
+It also takes the [shared props](/docs/calendar/props#shared-props) `locale`, `timeZone`, `weekStartsOn` and `now`, which work the same on every calendar part.
 
-- Selected.
-- Past locked.
+## Examples
+
+- Selected: the chosen day is a raised tile.
+- Past locked: with `isPastLocked`, days before today cannot be picked.
+
+## Next steps
+
+- Use the strip inside the [task agenda](/docs/calendar/task-agenda).
+- Try the [compact month](/docs/calendar/compact-month) for a full month.

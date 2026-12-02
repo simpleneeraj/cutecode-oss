@@ -1,0 +1,81 @@
+---
+title: Props
+seoTitle: React Calendar Props Reference
+description: Every prop of the React Calendar component, with its type and default, plus the shared locale, timeZone, weekStartsOn and now props.
+---
+
+The props reference lists every prop of the React `<Calendar>`, with its type and default. Use it when you need the exact name or default of one prop.
+
+Every prop is optional except `events`. Dates take a `Date`, an ISO 8601 string or a Temporal value, and callbacks hand back ISO strings. The [data model](/docs/calendar/data-model) shows the shapes.
+
+## Data
+
+- `events` (`CalendarEventInput[]`, required): the events to show. Each one is `{ id, title, start, end }` plus optional fields.
+- `calendars` (`CalendarInput[]`): the calendars that group events, each `{ id, name, color?, readOnly?, visible? }`.
+- `onCalendarsChange` (`(calendars) => void`): called with the new list when a sidebar toggle flips `visible`. Without it the toggles stay inside the calendar.
+- `resources` (`Resource[]`): rooms, people or equipment, used by the [resources plugin](/docs/calendar/resources).
+
+## Navigation
+
+- `date`, `defaultDate` (`DateInput`): the shown date, controlled or not. Default: `now` when given, else today.
+- `onDateChange` (`(date: string) => void`): called with the new date as `YYYY-MM-DD`.
+- `view`, `defaultView` (`ViewKey`): the shown view, controlled or not. A `ViewKind` or a plugin view key such as `plugin:acme.weather/forecast`. Default: the first built-in view in `views`, else week.
+- `onViewChange` (`(view) => void`): called when the view changes.
+- `views` (`ViewKey[]`): the views in the switcher. Default: day, week, month and agenda.
+- `onRangeChange` (`(range: VisibleRange) => void`): fires on mount and whenever the visible range, view or zone changes. See [Fetch the visible range](/docs/calendar/calendar#fetch-the-visible-range).
+- `sidebar` (`boolean`): shows the sidebar. Default: off. See [Sidebar](/docs/calendar/views-and-layout#sidebar).
+
+## Handlers
+
+Each handler turns its interaction on. Without them the calendar is read only.
+
+- `onEventClick` (`(occurrence) => void`): called when the user opens an event. The editor opens only with `onEventChange` or `onEventDelete`.
+- `onSelectSlot` (`(slot: CalendarSlot) => void`): turns on select and drag on empty time.
+- `onEventCreate` (`(event: NewCalendarEvent) => unknown`): opens the add event editor on a new slot.
+- `onEventChange` (`(change: CalendarEventChange) => unknown`): turns on drag, resize and edit. Return a Promise and the change shows at once, then goes back if it rejects.
+- `onEventDelete` (`(deletion: CalendarEventDelete) => void`): turns on delete from the editor and the keyboard. `deletion.scope` says which occurrences go.
+- `onEventDuplicate` (`(occurrence) => void`): turns on duplicate from the keyboard.
+- `onUndo` (`() => boolean`): runs on <KbdGroup><Kbd>Cmd or Ctrl</Kbd><Kbd>Z</Kbd></KbdGroup>. Return `true` when something was undone, and the calendar announces it.
+
+## Editor
+
+- `eventFields` (`EventField[]`): extra fields in the built-in editor. Values come back in `event.meta`.
+- `eventEditor` (`ComponentType<EventEditorProps>`): your own editor in place of the built-in one. See [Your own fields and editor](/docs/calendar/calendar#your-own-fields-and-editor).
+
+## Hours and snapping
+
+- `startTime`, `endTime` (`"HH:mm"`): the first and last shown hour. Default: the whole day, `00:00` to `24:00`.
+- `businessHours` (`{ start, end }` as `"HH:mm"`): working hours, the same range every day. Default: none.
+- `hourZoom` (`HourZoom`): the hour height, `Compact`, `Regular` or `Spacious`. Default: `Regular`. On a phone, pinch changes it.
+- `step` (`number`): the minutes that drag, resize, keyboard moves, slot selection and the phone new-event start snap to. Default: 15 for moves and 30 for new slots. The grid lines stay the same.
+- `hourCycle` (`HourCycle`): `Twelve` or `TwentyFour`. Default: from the locale.
+- `secondaryTimeZone` (`string`): an [IANA zone](/docs/calendar/glossary#iana-zone) for a second time column. It needs the [time zones plugin](/docs/calendar/time-zones). Without it the prop is ignored and a dev warning says so.
+
+```tsx
+const plugins = [timeZones()];
+
+<Calendar events={events} plugins={plugins} secondaryTimeZone="Asia/Kolkata" step={30} />;
+```
+
+## Status
+
+- `loading` (`boolean`): shows the loading state. Default: `false`.
+- `status` (`CalendarStatus`): the failed, offline and conflict states. See [Calendar states](/docs/calendar/states).
+
+## Plugins
+
+- `plugins` (`CalendarPlugin[]`): views, toolbar items, panels, commands, fields and sources. Create the list once. See the [plugins overview](/docs/calendar/overview).
+- `pluginCapabilities` (`PluginAllowlist`): narrows what each plugin may do, by plugin id. Once given, a plugin not listed gets no capabilities. See [Capabilities](/docs/calendar/capabilities).
+
+## Shared props
+
+`<Calendar>` and every small calendar take these four props, and they work the same everywhere.
+
+- `locale` (`string`): the language and region for names and formats, such as `en-GB`. Default: the browser locale.
+- `timeZone` (`string`): the [IANA zone](/docs/calendar/glossary#iana-zone) that times render in. Default: the browser zone. A 9 AM standup stays 9 AM local across daylight saving.
+- `weekStartsOn` (`number`): the first day of the week, from `0` (Sunday) to `6` (Saturday). Default: from the locale.
+- `now` (`DateInput`): pins today. The today mark, the now line, where the calendar opens and the **Today** button all follow it, in every view and plugin view. Default: the device clock, so use it for demos and tests.
+
+A server render has no browser to ask. Without `timeZone` it uses UTC, and without `locale` it uses `en-US`. The client then switches to the user's zone and locale during [hydration](/docs/calendar/glossary#hydration).
+
+Pass `timeZone` and `locale` for a server render that matches what the user sees.

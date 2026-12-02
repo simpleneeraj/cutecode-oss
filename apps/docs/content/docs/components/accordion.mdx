@@ -1,0 +1,95 @@
+---
+title: Accordion
+seoTitle: React Accordion Component on Base UI
+description: A React accordion on Base UI with stacked sections that open one at a time or together, with animated height and disabled items. See usage and props.
+---
+
+Accordion is a stack of sections that each open and close. Use it when a page has many short answers and the reader needs only a few at a time.
+
+For content that switches in one place, use [Tabs](/docs/components/tabs). For a single hidden panel, use a button that toggles it.
+
+<ComponentDemo name="accordion/preview" />
+
+## Installation
+
+<ComponentInstall item="accordion" from="@cutecode/ui/components/accordion" names={["Accordion", "AccordionItem", "AccordionTrigger", "AccordionPanel"]} />
+
+## Usage
+
+<ComponentSource name="accordion/usage" />
+
+Only one item is open at a time. Each `AccordionItem` takes a `value` that names it in the open list. `AccordionContent` is another name for `AccordionPanel`.
+
+## Examples
+
+### Open together
+
+`multiple` lets more than one item stay open.
+
+<ComponentDemo name="accordion/multiple" />
+
+### Disabled
+
+`disabled` on an item dims its trigger and takes it out of the tab order. `disabled` on `Accordion` does the same for every item.
+
+<ComponentDemo name="accordion/disabled" />
+
+## Props
+
+### Accordion
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `string[]` | | The open item values, for a controlled accordion. |
+| `defaultValue` | `string[]` | | The open item values at first render. |
+| `onValueChange` | `(value: string[], eventDetails) => void` | | Called when an item opens or closes. |
+| `multiple` | `boolean` | `false` | Allows more than one open item. |
+| `disabled` | `boolean` | `false` | Disables every item. |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | Deprecated. Only sets `data-orientation`. |
+| `keepMounted` | `boolean` | `false` | Keeps closed panels in the DOM. |
+| `hiddenUntilFound` | `boolean` | `false` | Lets browser find in page open a closed panel. |
+
+### AccordionItem
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `string` | | Names the item. A unique id is made when left out. |
+| `disabled` | `boolean` | `false` | Disables this item. |
+| `className` | `string` | | Merged after the base classes. |
+
+### AccordionTrigger
+
+The trigger is a `button` inside a heading. It adds a chevron that turns when the panel opens, and takes `className`, `disabled` and the native `button` attributes.
+
+### AccordionPanel
+
+The panel animates its height. It takes `className`, which applies to the inner block that holds the children, and `keepMounted`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next trigger. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus to the previous trigger. |
+| <Kbd>Enter</Kbd> | Opens or closes the focused item. |
+| <Kbd>Space</Kbd> | Opens or closes the focused item. |
+
+### Screen reader
+
+Each trigger sits inside a heading and carries `aria-expanded`, so its state is announced. The panel is linked to its trigger with `aria-controls`. The chevron is decorative.
+
+### Reduce Motion and Reduce Transparency
+
+The panel height and the chevron turn animate. With Reduce Motion on, both transitions are dropped and the panel opens at once. Accordion has no blur, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Accordion is built on the Base UI `Accordion`. Base UI owns the open state, the heading and trigger roles.
+
+## Related
+
+- [Tabs](/docs/components/tabs) to switch panels in one place.
+- [Toggle group](/docs/components/toggle-group) for a short choice.
+- [Separator](/docs/components/separator) for a plain divider.

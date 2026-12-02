@@ -1,0 +1,95 @@
+---
+title: Input
+seoTitle: React Input Component on Base UI
+description: A React single line text input on Base UI with three sizes, search and file styling, and disabled and invalid states. See usage, props and examples.
+---
+
+Input is a single line text field. Use it when a person types a short value such as a title, an email or a search.
+
+For several lines, use [Textarea](/docs/components/textarea). To add a label, a hint and an error, wrap it in [Field](/docs/components/field).
+
+<ComponentDemo name="input/preview" />
+
+## Installation
+
+<ComponentInstall item="input" from="@cutecode/ui/components/input" names={["Input"]} />
+
+## Usage
+
+<ComponentSource name="input/usage" />
+
+Input renders a `span` shell around a native `input`, so the focus ring and the invalid ring sit on the whole field. An input with no visible label needs an `aria-label`.
+
+## Examples
+
+### Sizes
+
+`size` sets the height. It also accepts a number, which becomes the native `size` attribute and sets the width in characters.
+
+<ComponentDemo name="input/sizes" />
+
+### Types
+
+`type="search"` gives a muted, borderless look. `type="file"` styles the file button, and `password` works as in any input.
+
+<ComponentDemo name="input/types" />
+
+### Disabled
+
+`disabled` dims the field and ignores typing.
+
+<ComponentDemo name="input/disabled" />
+
+### Invalid
+
+Set `aria-invalid` to show a red ring. Inside a [Field](/docs/components/field), the error state sets it for you.
+
+<ComponentDemo name="input/invalid" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"sm" \| "default" \| "lg" \| number` | `"default"` | A number is passed to the native `size` attribute. |
+| `unstyled` | `boolean` | `false` | Drops the shell styles, so you draw the border and background. |
+| `nativeInput` | `boolean` | `false` | Renders a plain `input` instead of the Base UI `Input`. |
+| `value` | `string \| number \| readonly string[]` | | The value, for a controlled input. |
+| `defaultValue` | `string \| number \| readonly string[]` | | The value at first render. |
+| `onValueChange` | `(value: string, eventDetails) => void` | | Called with the new text. Not available with `nativeInput`. |
+| `type` | `string` | `"text"` | Any native input type. |
+| `disabled` | `boolean` | `false` | Native `disabled`. |
+| `className` | `string` | | Applied to the shell `span`, not the `input`. |
+
+Input also takes every native `input` attribute, such as `placeholder`, `name`, `required` and `autoComplete`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus into the field. A focus ring shows. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Enter</Kbd> | Submits the form the field is in. |
+
+### Screen reader
+
+Tie a visible [Label](/docs/components/label) to the field, or pass `aria-label`. Placeholder text is not a label.
+
+`aria-invalid` is announced as invalid. Pair it with an error message that the field points to through `aria-describedby`, which [Field](/docs/components/field) does for you.
+
+### Reduce Motion and Reduce Transparency
+
+Input has no motion beyond a short shadow change on focus, and no blur. Reduce Motion and Reduce Transparency change nothing.
+
+### Base UI
+
+Input is built on the Base UI `Input`, which connects to Base UI `Field` for labels, errors and validation.
+
+## Related
+
+- [Field](/docs/components/field) for a label, a hint and an error.
+- [Label](/docs/components/label) for the text tied to the field.
+- [Textarea](/docs/components/textarea) for several lines.
+- [Group](/docs/components/group) to join an input and a button.
+- [Autocomplete](/docs/components/autocomplete) for suggestions as you type.

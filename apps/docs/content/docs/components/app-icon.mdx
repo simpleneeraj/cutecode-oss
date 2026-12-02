@@ -1,0 +1,90 @@
+---
+title: App icon
+seoTitle: React App Icon Tile Component
+description: A React app icon tile with a rounded squircle shape and a Solar icon inside, in five sizes and three tones. See usage, props and examples.
+---
+
+App icon is a rounded tile that holds one Solar icon, like an app on a home screen. Use it when a row, a notification or a card needs a small recognizable mark.
+
+For the same tile inside a message, see [Notification](/docs/components/notification).
+
+<ComponentDemo name="app-icon/preview" />
+
+## Installation
+
+<ComponentInstall item="app-icon" from="@cutecode/ui/tactile/app-icon" names={["AppIcon"]} />
+
+## Usage
+
+<ComponentSource name="app-icon/usage" />
+
+Pass the icon component, not an element. The tile is `medium` and `neutral` by default, and it is hidden from screen readers unless you pass a `label`.
+
+## Examples
+
+### Sizes
+
+`size` takes an `AppIconSize` value. Import `AppIconSize` from `@cutecode/ui/tactile/app-icon/style`.
+
+<ComponentDemo name="app-icon/sizes" />
+
+### Tones
+
+`tone` takes a `Tone` value from `@cutecode/ui/tactile/tone`. `neutral` and `gray` look the same, and `accent` fills the tile with the brand color.
+
+<ComponentDemo name="app-icon/tones" />
+
+### Label
+
+`label` turns the tile into an image with that name, for a tile that stands alone.
+
+<ComponentDemo name="app-icon/label" />
+
+## Props
+
+### AppIcon
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `icon` | `Icon` | | Required. A Solar icon component. |
+| `tone` | `Tone` | `Tone.Neutral` | `Tone.Neutral`, `Tone.Gray` or `Tone.Accent`. |
+| `size` | `AppIconSize` | `AppIconSize.Medium` | See the next table. |
+| `label` | `string` | | The accessible name. Without it the tile is decorative. |
+
+### AppIconSize
+
+| Value | Tile | Icon |
+|---|---|---|
+| `AppIconSize.ExtraSmall` | 24 px | 14 px |
+| `AppIconSize.Small` | 40 px | 22 px |
+| `AppIconSize.Medium` | 64 px | 34 px |
+| `AppIconSize.Large` | 88 px | 46 px |
+| `AppIconSize.ExtraLarge` | 120 px | 62 px |
+
+## Accessibility
+
+### Keyboard
+
+App icon is not interactive. Wrap it in a [Button](/docs/components/button) or a link when it should act.
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Skips the tile. |
+
+### Screen reader
+
+Without `label`, the tile gets `aria-hidden="true"` and is skipped. With `label`, it gets `role="img"` and that `aria-label`. When the tile sits next to text that already names it, leave `label` out.
+
+### Reduce Motion and Reduce Transparency
+
+App icon has no motion and no blur, so both settings leave it unchanged.
+
+### Base UI
+
+App icon is plain markup and does not use a Base UI part.
+
+## Related
+
+- [Notification](/docs/components/notification) for a banner that shows an app icon.
+- [List group](/docs/components/list-group) for rows with icons.
+- [Chip](/docs/components/chip) for a small tag with an icon.

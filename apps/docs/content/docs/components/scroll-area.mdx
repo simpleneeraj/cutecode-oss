@@ -1,0 +1,86 @@
+---
+title: Scroll area
+seoTitle: React Scroll Area Component on Base UI
+description: A React scroll area on Base UI with slim overlay scroll bars, an optional edge fade and a gutter. See usage, props and accessibility notes.
+---
+
+Scroll area is a scrolling box with slim scroll bars that appear on hover and while you scroll. Use it when content can be taller or wider than its box and the native bars look too heavy.
+
+The box needs a set height or width from its parent, because it fills the space it is given. For a full page of content, let the page scroll instead.
+
+<ComponentDemo name="scroll-area/preview" />
+
+## Installation
+
+<ComponentInstall item="scroll-area" from="@cutecode/ui/components/scroll-area" names={["ScrollArea", "ScrollBar"]} />
+
+## Usage
+
+<ComponentSource name="scroll-area/usage" />
+
+`ScrollArea` fills its parent with `size-full` and shows both a vertical and a horizontal bar when there is overflow. The bars stay hidden until you hover or scroll.
+
+## Examples
+
+### Scroll fade
+
+`scrollFade` masks the edges of the viewport so content fades out where more can be scrolled.
+
+<ComponentDemo name="scroll-area/fade" />
+
+### Scrollbar gutter
+
+`scrollbarGutter` adds padding on the side of a bar, so content never sits under it.
+
+<ComponentDemo name="scroll-area/gutter" />
+
+## Props
+
+### ScrollArea
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `scrollFade` | `boolean` | `false` | Fades the viewport edges that have more content. |
+| `scrollbarGutter` | `boolean` | `false` | Adds end and bottom padding while the content overflows. |
+| `children` | `ReactNode` | | Rendered inside the scrolling viewport. |
+| `className` | `string` | | Merged after `size-full min-h-0`. |
+
+`ScrollArea` also takes the Base UI `ScrollArea.Root` props, such as `render`.
+
+### ScrollBar
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | `ScrollArea` already renders one of each. |
+| `className` | `string` | | Merged after the bar classes. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the viewport. A focus ring shows. |
+| <Kbd>Down</Kbd> | Scrolls down while the viewport has focus. |
+| <Kbd>Up</Kbd> | Scrolls up. |
+| <Kbd>Right</Kbd> | Scrolls right when the content is wider. |
+| <Kbd>Left</Kbd> | Scrolls left. |
+| <Kbd>Space</Kbd> | Scrolls down one page. |
+
+### Screen reader
+
+The scroll bars are decorative and add nothing to the reading order. Content inside the viewport is read as normal.
+
+### Reduce Motion and Reduce Transparency
+
+The scroll bars fade in and out with a short opacity transition. The component has no scale or shift motion and uses no glass, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Scroll area is built on the Base UI `ScrollArea` primitive: `Root`, `Viewport`, `Scrollbar`, `Thumb` and `Corner`.
+
+## Related
+
+- [Table](/docs/components/table) for rows that scroll sideways.
+- [List group](/docs/components/list-group) for a grouped list inside a scroll box.
+- [Menu](/docs/components/menu) for long action lists.

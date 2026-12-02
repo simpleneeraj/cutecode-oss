@@ -1,0 +1,82 @@
+---
+title: Table
+seoTitle: React Table Component for Data Rows
+description: A React table with a header, body, footer, caption and selected rows. It scrolls sideways in narrow spaces. See usage, props and examples.
+---
+
+Table is rows and columns of data under a header. Use it when people compare values across the same set of fields.
+
+For a short list of settings with icons, use [List group](/docs/components/list-group). For a scroll box around other content, use [Scroll area](/docs/components/scroll-area).
+
+<ComponentDemo name="table/preview" />
+
+## Installation
+
+<ComponentInstall item="table" from="@cutecode/ui/components/table" names={["Table", "TableHeader", "TableBody", "TableFooter", "TableRow", "TableHead", "TableCell", "TableCaption"]} />
+
+## Usage
+
+<ComponentSource name="table/usage" />
+
+`Table` wraps a native `table` in a box that scrolls sideways when the columns do not fit. Rows highlight on hover, and cells do not wrap.
+
+## Examples
+
+### Footer and caption
+
+`TableFooter` adds a summary row on a muted fill. `TableCaption` sits below the table and describes it.
+
+<ComponentDemo name="table/footer" />
+
+### Selected row
+
+Set `data-state="selected"` on a `TableRow` to give it the brand tint. Table does not hold selection, so your code decides which row is selected.
+
+<ComponentDemo name="table/selected" />
+
+## Props
+
+Every part takes the native attributes of its element and a `className` merged after the base classes. None adds a prop of its own.
+
+| Part | Element | Notes |
+|---|---|---|
+| `Table` | `table` | Wrapped in a `div` that scrolls horizontally. The caption sits below the rows. |
+| `TableHeader` | `thead` | Draws a line under its rows. |
+| `TableBody` | `tbody` | The last row has no bottom line. |
+| `TableFooter` | `tfoot` | Muted fill and medium weight. |
+| `TableRow` | `tr` | Hover tint. `data-state="selected"` gives the brand tint. |
+| `TableHead` | `th` | 40 point height, muted text, no wrapping. |
+| `TableCell` | `td` | Padded, no wrapping. |
+| `TableCaption` | `caption` | Muted text below the table. |
+
+A checkbox placed in a `TableHead` or `TableCell` shrinks the column to the width of the checkbox.
+
+## Accessibility
+
+### Keyboard
+
+A table is not interactive and takes no focus. Interactive content in a cell, such as a button or a link, follows its own keys.
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next control inside a cell. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus to the previous control. |
+| <Kbd>Enter</Kbd> | Presses a button or follows a link in a cell. |
+
+### Screen reader
+
+The native table elements give screen readers the row and column structure. Use `TableHead` for column titles and add `TableCaption` to name the table. Selection by `data-state` is visual only, so also set `aria-selected` or a checkbox when selection matters.
+
+### Reduce Motion and Reduce Transparency
+
+The row tint fades with a short color transition. Table has no scale or shift motion and no glass surface, so neither setting changes it.
+
+### Base UI
+
+Table uses no Base UI part. It is the native table elements with styles.
+
+## Related
+
+- [Scroll area](/docs/components/scroll-area) for slim scroll bars around wide content.
+- [List group](/docs/components/list-group) for a short grouped list.
+- [Badge](/docs/components/badge) for a status inside a cell.

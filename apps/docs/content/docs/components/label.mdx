@@ -1,0 +1,72 @@
+---
+title: Label
+seoTitle: React Label Component on Base UI
+description: A React label on Base UI that names a form control and focuses it on press. See usage with inputs and checkboxes, props and accessibility notes.
+---
+
+Label is the text that names a form control. Use it when a control needs a visible name that also focuses or toggles the control on press.
+
+To pair a label with a description and an error, use [Field](/docs/components/field).
+
+<ComponentDemo name="label/preview" />
+
+## Installation
+
+<ComponentInstall item="label" from="@cutecode/ui/components/label" names={["Label"]} />
+
+## Usage
+
+<ComponentSource name="label/usage" />
+
+Label renders a native `label`. Link it to a control with `htmlFor` and the control `id`, or wrap the control inside the label.
+
+## Examples
+
+### With an input
+
+Match `htmlFor` to the input `id`. Pressing the label focuses the input.
+
+<ComponentDemo name="label/input" />
+
+### Wrapping a checkbox
+
+A label can wrap a control and its text. Pressing the text toggles the checkbox.
+
+<ComponentDemo name="label/checkbox" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `htmlFor` | `string` | | The `id` of the control to name. Not needed when the control is inside the label. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the label props merged in. |
+| `className` | `string` | | Merged after the label classes. |
+
+Label also takes every native `label` attribute.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Label is not focusable. Focus goes to the control it names. |
+
+### Screen reader
+
+A linked label becomes the accessible name of its control. Every input, checkbox and select should have one, or an `aria-label` when no visible text fits.
+
+### Reduce Motion and Reduce Transparency
+
+Label has no motion and no transparency, so both settings leave it unchanged.
+
+### Base UI
+
+Label is built with the Base UI `useRender` and `mergeProps` helpers. That is why `render` can swap the element and your props merge with the defaults.
+
+## Related
+
+- [Field](/docs/components/field) to add a description and an error.
+- [Input](/docs/components/input) for a text field.
+- [Checkbox](/docs/components/checkbox) for a box that turns an option on or off.
+- [Switch](/docs/components/switch) for an on and off setting.

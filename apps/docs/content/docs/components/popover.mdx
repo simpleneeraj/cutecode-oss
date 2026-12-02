@@ -1,0 +1,103 @@
+---
+title: Popover
+seoTitle: React Popover Component on Base UI
+description: A React popover on Base UI that opens a glass panel anchored to its trigger, with placement, a title, a description and a close button.
+---
+
+Popover is a small panel that opens next to the control that triggered it. Use it when a short piece of content or a few controls should appear without leaving the page.
+
+For a short text hint, use [Tooltip](/docs/components/tooltip). For a task that needs full focus, use [Dialog](/docs/components/dialog).
+
+<ComponentDemo name="popover/preview" />
+
+## Installation
+
+<ComponentInstall item="popover" from="@cutecode/ui/components/popover" names={["Popover", "PopoverTrigger", "PopoverPopup", "PopoverTitle", "PopoverDescription", "PopoverClose"]} />
+
+## Usage
+
+<ComponentSource name="popover/usage" />
+
+`Popover` holds the open state. `PopoverTrigger` opens it and `PopoverPopup` is the glass panel. Pass `render` to `PopoverTrigger` to use a `Button` as the trigger.
+
+## Examples
+
+### Placement
+
+`side` picks the edge of the trigger and `align` picks where along that edge. The popup flips when there is no room.
+
+<ComponentDemo name="popover/placement" />
+
+### Title, description and close
+
+`PopoverTitle` and `PopoverDescription` name and describe the panel for screen readers. `PopoverClose` closes it from inside.
+
+<ComponentDemo name="popover/close" />
+
+### Tooltip style
+
+`tooltipStyle` shrinks the panel to fit its text and uses smaller type and padding.
+
+<ComponentDemo name="popover/tooltip-style" />
+
+## Props
+
+### Popover
+
+`Popover` is the Base UI `Popover.Root`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `open` | `boolean` | | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Initial open state when uncontrolled. |
+| `onOpenChange` | `(open: boolean, details) => void` | | Called when the state changes. |
+| `modal` | `boolean \| "trap-focus"` | `false` | Blocks outside interaction while open. |
+| `handle` | `PopoverHandle` | | Links a trigger that sits outside the root. Create one with `PopoverCreateHandle`. |
+
+### PopoverPopup
+
+`PopoverContent` is an alias of `PopoverPopup`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` | Edge of the trigger to open on. |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | Alignment along that edge. |
+| `sideOffset` | `number` | `4` | Gap from the trigger in pixels. |
+| `alignOffset` | `number` | `0` | Shift along the alignment edge in pixels. |
+| `tooltipStyle` | `boolean` | `false` | Compact, text-fitting panel. |
+| `anchor` | `Element \| RefObject \| null` | | Anchors to another element than the trigger. |
+| `keepMounted` | `boolean` | | Keeps the panel in the DOM while closed. |
+
+### PopoverTrigger, PopoverTitle, PopoverDescription and PopoverClose
+
+These take `className`, `render` and the native attributes of their element. The Base UI trigger also takes `openOnHover`, `delay` and `closeDelay`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the trigger, then through the popup when it is open. |
+| <Kbd>Enter</Kbd> | Opens or closes the popup from the trigger. |
+| <Kbd>Space</Kbd> | Opens or closes the popup from the trigger. |
+| <Kbd>Esc</Kbd> | Closes the popup and returns focus to the trigger. |
+
+### Screen reader
+
+The trigger gets `aria-expanded` and `aria-controls`. `PopoverTitle` and `PopoverDescription` label and describe the popup, so add them when the content is more than a line.
+
+### Reduce Motion and Reduce Transparency
+
+The popup fades and scales in. With Reduce Motion on, that transition is removed. With Reduce Transparency on, the glass popup shows a solid fill.
+
+### Base UI
+
+Popover is built on the Base UI `Popover` primitive, with `Root`, `Trigger`, `Portal`, `Positioner`, `Popup`, `Viewport`, `Title`, `Description` and `Close`. It also re-exports the primitive as `PopoverPrimitive`.
+
+## Related
+
+- [Tooltip](/docs/components/tooltip) for a short text hint.
+- [Menu](/docs/components/menu) for a list of actions.
+- [Dialog](/docs/components/dialog) for a task that needs full focus.
+- [Select](/docs/components/select) for picking a value.

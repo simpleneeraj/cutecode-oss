@@ -1,13 +1,18 @@
 ---
 title: Supabase realtime
-description: Read the range from a Supabase table and refetch when another client changes it.
+seoTitle: React Calendar with Supabase Realtime
+description: Read a React calendar's visible range from a Supabase table and refetch when another client changes it, using Supabase realtime.
 ---
 
-<Callout title="Not run in these docs">
-It needs your own Supabase project. The code typechecks against minimal type stubs of `@supabase/supabase-js@2.119.2`, and was checked once against that version's own types, but it was not executed against a real project.
+Supabase is a hosted Postgres database with a realtime feed of row changes. Use it when several users edit one calendar and each should see the others' changes.
+
+<Callout title="Code only">
+This guide is code only. It needs your own setup, so it is not run on this site.
 </Callout>
 
-Same SWR range key as the [live SWR example](/docs/calendar/data-swr).
+This uses the same range key as the [SWR guide](/docs/calendar/data-swr).
+
+<ExampleSource id="data-supabase" />
 
 ## Install
 
@@ -15,13 +20,15 @@ Same SWR range key as the [live SWR example](/docs/calendar/data-swr).
 npm install @supabase/supabase-js swr
 ```
 
-<ExampleSource id="data-supabase" />
-
 ## How it works
 
-- The `events` table has `id`, `title`, `starts_at`, `ends_at` and `all_day`. The `Database` type is what `supabase gen types` writes for that table. The range query asks for rows that start before the range ends and end after it starts (`lt` and `gt`).
+- The `events` table has `id`, `title`, `starts_at`, `ends_at` and `all_day`. The `Database` type is what `supabase gen types` writes for that table.
+- The range query asks for rows that start before the range ends and end after it starts (`lt` and `gt`).
 - Supabase returns `{ error }` instead of throwing. Each helper throws when `error` is set, so `onEventChange` rejects and the calendar undoes a failed save.
 - `useSWRSubscription` opens one `postgres_changes` channel and refetches the range on every change, from this tab or any other. It removes the channel when the last calendar unmounts.
-- Add the table to the `supabase_realtime` publication, and turn on row level security with policies for your users.
+- Add the table to the `supabase_realtime` publication, the list of tables Supabase sends changes for.
+- Turn on row level security, which limits which rows each user can read or write, and add policies for your users.
 
-Written from the Supabase docs: [select](https://supabase.com/docs/reference/javascript/select), [update](https://supabase.com/docs/reference/javascript/update) and [Postgres changes](https://supabase.com/docs/guides/realtime/postgres-changes), and the SWR docs: [subscription](https://swr.vercel.app/docs/subscription).
+## Sources
+
+Written from the Supabase docs: [select](https://supabase.com/docs/reference/javascript/select), [update](https://supabase.com/docs/reference/javascript/update) and [Postgres changes](https://supabase.com/docs/guides/realtime/postgres-changes), and the SWR docs: [subscription](https://swr.vercel.app/docs/subscription). The code typechecks against minimal type stubs of `@supabase/supabase-js@2.119.2`.

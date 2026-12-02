@@ -1,0 +1,84 @@
+---
+title: Alert
+seoTitle: React Alert Component with Variants
+description: A React alert box for info, success, warning and error messages with a title, a description, an icon slot and an action. See usage, props and examples.
+---
+
+Alert is a message box that sits in the page flow. Use it when the reader needs to know something about the current view and it should not disappear.
+
+For a message that dismisses itself, use [Toast](/docs/components/toast).
+
+<ComponentDemo name="alert/preview" />
+
+## Installation
+
+<ComponentInstall item="alert" from="@cutecode/ui/components/alert" names={["Alert", "AlertTitle", "AlertDescription", "AlertAction"]} />
+
+## Usage
+
+<ComponentSource name="alert/usage" />
+
+Alert renders a `div` with `role="alert"`. It is `default` unless you pass a `variant`, and a Solar icon placed first gets its own column.
+
+## Examples
+
+### Variants
+
+`variant` is `default`, `info`, `success`, `warning` or `error`. Each one tints the icon, and `error` also tints the box.
+
+<ComponentDemo name="alert/variants" />
+
+### Action
+
+`AlertAction` holds buttons. On a phone it sits under the text, and from the `sm` breakpoint it sits at the end.
+
+<ComponentDemo name="alert/action" />
+
+### Title only
+
+`AlertDescription` is optional. A single line works with just the title.
+
+<ComponentDemo name="alert/title-only" />
+
+## Props
+
+### Alert
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "error" \| "info" \| "success" \| "warning"` | `"default"` | Sets the icon and box color. |
+| `className` | `string` | | Merged after the variant classes. |
+
+Alert takes every native `div` attribute.
+
+### AlertTitle, AlertDescription and AlertAction
+
+Each one renders a `div` and takes every native `div` attribute plus `className`. Use `AlertTitle` for the heading line, `AlertDescription` for the body and `AlertAction` for buttons.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to a button inside `AlertAction`. The alert itself is not focusable. |
+| <Kbd>Enter</Kbd> | Presses the focused button. |
+
+### Screen reader
+
+`role="alert"` makes a screen reader read the message as soon as it appears, so use it for messages that need attention. A message that is on the page from the start is read in order like other text. Set `aria-hidden="true"` on the icon, because the title carries the meaning and color alone must not.
+
+### Reduce Motion and Reduce Transparency
+
+Alert has no motion and no blur, so both settings leave it unchanged.
+
+### Base UI
+
+Alert is plain markup and does not use a Base UI part.
+
+## Related
+
+- [Toast](/docs/components/toast) for a message that dismisses itself.
+- [Alert dialog](/docs/components/alert-dialog) to confirm an action.
+- [Empty](/docs/components/empty) for a view with no content.
+- [Button](/docs/components/button) for the action.

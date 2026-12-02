@@ -1,23 +1,43 @@
 ---
 title: Weather example
-description: A third-party plugin built only on the public plugin API.
+seoTitle: Weather Plugin Example for the Calendar
+description: A third-party React calendar plugin built only on the public plugin API. Read the weather example to learn from a full plugin.
 ---
+
+The weather example is a calendar plugin built only on the public plugin API. Read it when you want to see every slot a third party can use in one working plugin.
 
 <CalendarDemo id="plugin-weather" canResize />
 
-`acme.weather` lives in the docs app and imports only `@cutecode/calendar/plugins` and `@cutecode/ui/*`. It reads a static `/forecast.json`, so the demo makes no external call.
+`acme.weather` lives in the docs app and imports only `@cutecode/calendar/plugins` and `@cutecode/ui/*`. It reads a static `/forecast.json`, so the demo makes no external call. It is not part of the packages, so there is nothing to install.
 
-It shows every slot kind a third party can use:
+## What it contributes
 
-- A **view**: Forecast, seven days, in the view switcher.
-- A **toolbar** item: the °C and °F toggle.
-- A **panel**: this week's forecast, with loading, failed and empty states.
-- An **event decoration**: a sky icon and the high on events with Outdoor on.
-- An **editor field**: the Outdoor switch.
-- A **command**: `mod+shift+W` hides or shows the forecast, listed in the shortcut sheet.
-- **Messages** in English and German.
+- A view: **Forecast**, seven days, in the view switcher.
+- A toolbar item: the °C and °F toggle.
+- A panel: this week's forecast, with loading, failed and empty states.
+- An event decoration: a sky icon and the high on events with **Outdoor** on.
+- An editor field: the **Outdoor** switch.
+- A command: <KbdGroup><Kbd>Cmd or Ctrl</Kbd><Kbd>Shift</Kbd><Kbd>W</Kbd></KbdGroup> hides or shows the forecast, and the shortcut sheet lists it.
+- Messages in English and German.
 - A hand-written Standard Schema for its settings.
+
+## Settings
+
+| Setting | Type | Default | Notes |
+|---|---|---|---|
+| `unit` | `TemperatureUnit` (`Celsius`, `Fahrenheit`) | `Celsius` | The unit the view, panel and decoration show. |
+
+## States
+
+- The panel shows loading, failed and empty states.
+- Events without **Outdoor** on get no decoration.
 
 ## Capabilities
 
-`events.read`, `network`, `ui.toolbar`, `ui.panel`, `ui.view`, `ui.event`, `ui.editor`, `commands`.
+`events.read`, `network`, `ui.toolbar`, `ui.panel`, `ui.view`, `ui.event`, `ui.editor`, `commands`. See [Capabilities](/docs/calendar/capabilities).
+
+## Next steps
+
+- [Slots](/docs/calendar/slots) explains each place the plugin adds to.
+- [Starter](/docs/calendar/starter) is a smaller folder to copy.
+- [Authoring](/docs/calendar/authoring) explains the manifest and settings.

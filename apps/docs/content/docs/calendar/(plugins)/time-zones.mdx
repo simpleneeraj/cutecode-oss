@@ -1,17 +1,24 @@
 ---
-title: Time zones plugin
-description: A second zone in the hour gutter and the zone banner, as one plugin.
+title: Time zones
+seoTitle: Time Zones in a React Calendar
+description: Show a second time zone in the hour gutter of a React calendar, with a zone banner, using one plugin. Install and settings.
 ---
 
 <ProBadge /> Part of `@cutecode/calendar-pro`.
 
-The plugin adds a second zone to the hour gutter. The banner warns when the device zone differs from the calendar zone and offers to switch. Events keep the zone they were made in, so a 9 AM standup stays 9 AM local across daylight saving.
+The time zones plugin shows a second time zone in the hour gutter of a React calendar. Use it when users plan across zones.
+
+- The second zone is a column in the hour gutter.
+- The zone banner warns when the device zone differs from the calendar zone and offers to switch.
+- Events keep the zone they were made in, so a 9 AM standup stays 9 AM local across daylight saving.
 
 <CalendarDemo id="plugin-time-zones" canResize />
 
-The banner shows when the device zone differs from the calendar zone, so on a device in Auckland it stays hidden. The Clock change state opens on 24 October 2026 with London as the second zone, where the gutter marks the hour London leaves summer time.
+The banner shows when the device zone differs from the calendar zone, so on a device in Auckland it stays hidden. The **Clock change** state opens on 24 October 2026 with London as the second zone. The gutter marks the hour London leaves summer time.
 
-## Import
+## Install and use
+
+See the [calendar overview](/docs/calendar) for install status. Then import the plugin:
 
 ```tsx
 import { timeZones } from "@cutecode/calendar-pro/plugins/time-zones";
@@ -21,7 +28,7 @@ const [plugins] = useState(() => [timeZones({ secondaryTimeZone: "America/Los_An
 <Calendar events={events} plugins={plugins} timeZone={timeZone} />;
 ```
 
-You can also set the second zone on the Calendar with `secondaryTimeZone`, which wins over the setting:
+You can also set the second zone with the Calendar `secondaryTimeZone` prop, which wins over the setting. The prop is served by the plugin's [engine](/docs/calendar/slots#engine) contribution:
 
 ```tsx
 const plugins = [timeZones()];
@@ -33,26 +40,26 @@ const plugins = [timeZones()];
 
 | Setting | Type | Default | Notes |
 |---|---|---|---|
-| `secondaryTimeZone` | `string` | none | IANA zone for the second gutter column. |
+| `secondaryTimeZone` | `string` | none | An [IANA zone](/docs/calendar/glossary#iana-zone) for the second gutter column. |
 | `showBanner` | `boolean` | `true` | The zone banner under the toolbar. |
-| `onTimeZoneChange` | `(timeZone: string) => void` | none | Called when the reader picks the device zone. |
+| `onTimeZoneChange` | `(timeZone: string) => void` | none | Called when the user picks the device zone. |
 
 ## States
 
-- Banner hidden when the zones match.
-- Dismissing the banner is remembered for the browser session.
-- On a clock change day the second column labels the hour the offset shifts.
+- Matching zones: the banner is hidden.
+- Dismissed: the banner stays away for the browser session.
+- Clock change day: the second column labels the hour the offset shifts.
 
 ## Accessibility
 
 - The banner is announced once in the live region when it appears.
-- Both banner actions are buttons with a 44pt tap area.
+- Both banner actions are buttons with a 44pt hit area.
 - The banner slides in, and only fades under reduced motion.
 
 ## Capabilities
 
-`ui.toolbar`, `engine`.
+`ui.toolbar`, `engine`. See [Capabilities](/docs/calendar/capabilities).
 
 ## Size
 
-8.5 kB gzipped (size-limit entry `plugin-time-zones` in calendar-pro), with the lazy banner, Calendar core excluded. The banner loads when it first shows.
+See the [size table](/docs/calendar/overview#size) in the plugins overview.

@@ -1,17 +1,24 @@
 ---
 title: Plain fetch
-description: The bare contract with fetch and an AbortController, no data library.
+seoTitle: React Calendar with Plain Fetch
+description: Load calendar events with plain fetch and an AbortController, no data library. The bare contract a React calendar needs from your API.
 ---
+
+Plain fetch loads events with no data library. Use it to see the bare contract, then switch to [SWR](/docs/calendar/data-swr) in a real app.
 
 <CalendarDemo id="data-fetch" canResize />
 
-Use SWR in real apps; this shows the bare contract.
+## Install
+
+This page needs no package. It uses the browser's `fetch` and `AbortController`.
 
 ## How it works
 
-- `onRangeChange` aborts the last request, keeps an `AbortController` in a ref, sets loading, fetches, and stores the events. An aborted request is ignored, so a fast click through weeks never shows an old week.
-- There is no effect: the fetch starts in the handler the calendar calls.
+- `onRangeChange` aborts the last request, keeps an `AbortController` in a ref, sets loading, fetches, and stores the events. An aborted request is ignored, so a fast move through weeks never shows an old week.
+- There is no effect. The fetch starts in the handler the calendar calls.
 - `onEventChange` and `onEventCreate` save, refetch the current range, and return that Promise, so a failed save rejects and the calendar undoes it.
-- Deletes are not shown early here: the event leaves after the server answers. The SWR page shows how to remove it at once.
+- Deletes are not shown early here. The event leaves after the server answers. The SWR page shows how to remove it at once.
 
-Demo data lives in server memory and resets on deploy or cold start.
+## Sources
+
+The demo talks to the mock API described in [Data fetching](/docs/calendar/data-fetching#the-demo-server). Demo data lives in server memory and resets on deploy or cold start.

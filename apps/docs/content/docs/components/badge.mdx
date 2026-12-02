@@ -1,0 +1,93 @@
+---
+title: Badge
+seoTitle: React Badge Component on Base UI
+description: A React badge for counts, statuses and tags with eight tones and three sizes. It can render as a link or button. See usage, props and examples.
+---
+
+Badge is a small label for a count, a status or a tag. Use it when a short word or number should sit next to other content.
+
+For a tag with an icon that you place on a card, use [Chip](/docs/components/chip). For a state pill with an icon, use [Status badge](/docs/components/status-badge).
+
+<ComponentDemo name="badge/preview" />
+
+## Installation
+
+<ComponentInstall item="badge" from="@cutecode/ui/components/badge" names={["Badge"]} />
+
+## Usage
+
+<ComponentSource name="badge/usage" />
+
+A badge renders a `span`. Pass `render` to make it a link or a button, and it gets a press effect and a larger touch target.
+
+## Examples
+
+### Variants
+
+`variant` sets the tone. `default` is the filled primary tone, and `success` and `warning` use a raised card surface.
+
+<ComponentDemo name="badge/variants" />
+
+### Sizes
+
+`size` sets the height and the text size.
+
+<ComponentDemo name="badge/sizes" />
+
+### Icons
+
+Put a Solar icon before the label, or use a number alone. Icons shrink to fit the size.
+
+<ComponentDemo name="badge/icons" />
+
+### As a link
+
+`render` swaps the element and keeps the badge look. Pass a Next.js `Link` to move to another page.
+
+<ComponentDemo name="badge/link" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "secondary" \| "outline" \| "info" \| "success" \| "warning" \| "error" \| "destructive"` | `"default"` | Sets the tone. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Sets the height, padding and text size. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the badge props merged in. |
+| `className` | `string` | | Merged after the variant classes. |
+
+Badge also takes every native `span` attribute.
+
+The module also exports `badgeVariants`. Call `badgeVariants({ variant, size })` to give another element the same classes.
+
+## Accessibility
+
+### Keyboard
+
+A plain badge is not interactive and takes no focus. A badge rendered as a link or a button follows that element.
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to a badge rendered as a link or button. A focus ring shows. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Enter</Kbd> | Follows the link or presses the button. |
+| <Kbd>Space</Kbd> | Presses a button. A link ignores it. |
+
+### Screen reader
+
+The text is read inline with the content around it. Color alone does not carry the meaning, so write the state in words such as "Paid" or "Failed".
+
+### Reduce Motion and Reduce Transparency
+
+A badge rendered as a link or button scales down a little on press. With Reduce Motion on, the scale and shift are dropped.
+
+Badge uses no glass surface, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Badge is built with the Base UI `useRender` and `mergeProps` helpers. That is why `render` can swap the element and your props merge with the defaults.
+
+## Related
+
+- [Chip](/docs/components/chip) for a small rounded tag with an icon.
+- [Status badge](/docs/components/status-badge) for a pill that shows a state.
+- [Button](/docs/components/button) for an action.

@@ -1,7 +1,10 @@
 ---
 title: Starter
-description: A plugin folder to copy.
+seoTitle: Calendar Plugin Starter Template
+description: A calendar plugin folder to copy. Start a new React calendar plugin from the starter instead of a blank file, then add your own code.
 ---
+
+The starter is a small plugin folder with a manifest, settings, messages, one toolbar component and a test. Copy it when you start a new plugin, then rename the id and add your own code.
 
 ```txt
 acme-hello/
@@ -50,3 +53,9 @@ export default function HelloToolbar({ context }: PluginSlotProps<{ name: string
 ```
 
 Import only from `@cutecode/calendar/plugins`, `@cutecode/calendar/testing` and `@cutecode/ui/*`. Those entries are the stable plugin API.
+
+## Next steps
+
+- [Testing](/docs/calendar/testing) shows what to put in `index.test.ts`.
+- [Authoring](/docs/calendar/authoring) explains each part of the manifest.
+- [Weather example](/docs/calendar/weather-example) is a full plugin built the same way.

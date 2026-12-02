@@ -1,0 +1,79 @@
+---
+title: Textarea
+seoTitle: React Textarea Component on Base UI
+description: A React textarea on Base UI that grows with its text, in three sizes, with disabled and invalid states. See usage, props and accessibility notes.
+---
+
+Textarea is a multi line text field that grows as you type. Use it when a value runs longer than one line, such as a note or a message.
+
+For one line, use [Input](/docs/components/input).
+
+<ComponentDemo name="textarea/preview" />
+
+## Installation
+
+<ComponentInstall item="textarea" from="@cutecode/ui/components/textarea" names={["Textarea"]} />
+
+## Usage
+
+<ComponentSource name="textarea/usage" />
+
+Inside a `Field`, the textarea joins the label, description and error automatically. Outside one, give it an `aria-label`.
+
+## Examples
+
+### Sizes
+
+`size` sets the minimum height and the padding.
+
+<ComponentDemo name="textarea/sizes" />
+
+### Disabled
+
+`disabled` dims the field and blocks typing.
+
+<ComponentDemo name="textarea/disabled" />
+
+### Error
+
+Mark the `Field` as `invalid` to give the textarea a red ring and `aria-invalid`.
+
+<ComponentDemo name="textarea/error" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"sm" \| "default" \| "lg" \| number` | `"default"` | Only the three names change the height. A number is written to `data-size` and does nothing else. |
+| `unstyled` | `boolean` | `false` | Skips the frame styles on the wrapper. |
+| `className` | `string` | | Applied to the wrapper. |
+
+Textarea also takes every native `textarea` attribute, such as `placeholder`, `rows`, `value` and `onChange`. The module also exports the `TextareaProps` type and `FieldPrimitive`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the field. A focus ring shows. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Enter</Kbd> | Adds a new line. |
+
+### Screen reader
+
+Use a `FieldLabel` or an `aria-label` so the field has a name. A `FieldDescription` and a `FieldError` in the same `Field` are read with it. Invalid state sets `aria-invalid`.
+
+### Reduce Motion and Reduce Transparency
+
+The focus ring fades in with a short transition and has no other motion. Textarea has no glass, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Textarea renders the Base UI `Field.Control` from `@base-ui/react/field` and merges props with `mergeProps` from `@base-ui/react/merge-props`.
+
+## Related
+
+- [Input](/docs/components/input) for a single line text field.
+- [Field](/docs/components/field) for labels, descriptions and errors.
+- [Form](/docs/components/form) to submit and validate fields.

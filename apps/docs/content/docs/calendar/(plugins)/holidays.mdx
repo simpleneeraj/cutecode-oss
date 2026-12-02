@@ -1,31 +1,49 @@
 ---
 title: Holidays
-description: Public holidays as read only all-day events.
+seoTitle: Holidays Plugin for a React Calendar
+description: Show public holidays in a React calendar as read only all-day events with the holidays plugin. Install, settings and usage.
 ---
+
+Part of `@cutecode/calendar`.
+
+The holidays plugin shows public holidays in a React calendar as read only all-day events. Use it when users should see days off next to their own events.
 
 <CalendarDemo id="plugin-holidays" canResize />
 
-## Import
+## Install and use
+
+See the [calendar overview](/docs/calendar) for install status. Then import the plugin:
 
 ```tsx
 import { HolidayRegion, holidays } from "@cutecode/calendar/plugins/holidays";
 
 const plugins = [holidays({ region: HolidayRegion.UnitedKingdom })];
+
+<Calendar events={events} plugins={plugins} />;
 ```
 
-A small static data set: fixed dates and rules like the fourth Thursday of November. Easter-based holidays are not included.
+It is a small static data set: fixed dates and rules like the fourth Thursday of November. Easter based holidays are not included. The events come from a [source](/docs/calendar/slots#sources).
 
 ## Settings
 
-| Setting | Type | Default |
-|---|---|---|
-| `region` | `HolidayRegion` (`UnitedStates`, `UnitedKingdom`, `Germany`) | `UnitedStates` |
-| `calendar` | `string` | none |
+| Setting | Type | Default | Notes |
+|---|---|---|---|
+| `region` | `HolidayRegion` (`UnitedStates`, `UnitedKingdom`, `Germany`) | `UnitedStates` | The country whose holidays show. |
+| `calendar` | `string` | none | Optional calendar id for the holiday events. |
+
+## States
+
+- Holidays are read only, so they cannot be edited or dragged.
+- A region with no holiday in the visible range adds nothing.
+
+## Accessibility
+
+- The plugin adds no controls of its own. Holidays are events in the Calendar and use its keyboard and focus handling.
 
 ## Capabilities
 
-`sources`.
+`sources`. See [Capabilities](/docs/calendar/capabilities).
 
 ## Size
 
-3.4 kB gzipped (size-limit entry `plugin-holidays`). The plugin runtime it needs is measured on its own (`plugin-host`, 26.9 kB) and loads the first time a Calendar gets plugins. Settings are checked with the package's own validator.
+See the [size table](/docs/calendar/overview#size) in the plugins overview.

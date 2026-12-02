@@ -1,21 +1,33 @@
 ---
 title: Google Calendar
-description: Read and write a Google calendar with plain fetch under SWR.
+seoTitle: Google Calendar in a React Calendar
+description: Read and write a Google calendar from a React calendar with plain fetch under SWR. Code example for the visible range and saves.
 ---
 
-<Callout title="Not run in these docs">
-It needs a Google OAuth token. No library is involved; the code typechecks with the docs, but it was not executed against a real Google account.
+Google Calendar is a hosted calendar with a REST API. Use it when your events already live in a Google account.
+
+<Callout title="Code only">
+This guide is code only. It needs your own setup, so it is not run on this site.
 </Callout>
 
-The token comes from your own OAuth flow. This page never asks for, stores or sends one. Ask for the narrowest scope that works, `https://www.googleapis.com/auth/calendar.events`.
-
 <ExampleSource id="data-google-calendar" />
+
+## Install
+
+This page adds no package. It uses plain `fetch` under [SWR](/docs/calendar/data-swr), so install `swr` as shown there.
+
+The token comes from your own OAuth flow. This page never asks for, stores or sends one. Ask for the narrowest scope that works, `https://www.googleapis.com/auth/calendar.events`.
 
 ## How it works
 
 - The list call sends `timeMin` and `timeMax` (RFC 3339 text from `startStr` and `endStr`), `singleEvents=true` so repeating events come back as single ones, and `orderBy=startTime`.
-- An event with `start.dateTime` is timed; one with `start.date` is all day. Google's end is exclusive, which matches the calendar.
-- Writes use `POST` to add, `PATCH` to change and `DELETE` to remove. A response that is not 2xx throws, so `onEventChange` rejects and the calendar undoes a failed save.
+- RFC 3339 is a date and time text format. See the [glossary](/docs/calendar/glossary#rfc-3339).
+- An event with `start.dateTime` is timed. One with `start.date` is all day.
+- Google's end is exclusive, which matches the calendar.
+- Writes use `POST` to add, `PATCH` to change and `DELETE` to remove.
+- A response that is not 2xx throws, so `onEventChange` rejects and the calendar undoes a failed save.
 - One page holds up to 2500 events. For more, follow `nextPageToken`.
+
+## Sources
 
 Written from the Google Calendar API reference: [events.list](https://developers.google.com/workspace/calendar/api/v3/reference/events/list), [events.insert](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert), [events.patch](https://developers.google.com/workspace/calendar/api/v3/reference/events/patch), [events.delete](https://developers.google.com/workspace/calendar/api/v3/reference/events/delete) and the [Event resource](https://developers.google.com/workspace/calendar/api/v3/reference/events).

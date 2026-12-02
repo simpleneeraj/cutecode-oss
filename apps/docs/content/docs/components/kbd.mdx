@@ -1,0 +1,94 @@
+---
+title: Kbd
+seoTitle: React Kbd Keyboard Key Component
+description: A React kbd component for keys and shortcuts, with a KbdGroup for combos and a Shortcut row that pairs a label with keys. See usage and props.
+---
+
+Kbd is a small keycap that shows a key the reader presses. Use it when docs or a menu should name a key or a shortcut.
+
+For a label with its keys on one row, use `Shortcut`, which is covered below.
+
+<ComponentDemo name="kbd/preview" />
+
+## Installation
+
+<ComponentInstall item="kbd" from="@cutecode/ui/components/kbd" names={["Kbd", "KbdGroup", "Shortcut"]} />
+
+## Usage
+
+<ComponentSource name="kbd/usage" />
+
+Kbd renders a native `kbd` element. Write one key per `Kbd`, and write the key as the user reads it, such as `Enter` and `Esc`.
+
+## Examples
+
+### Group
+
+`KbdGroup` joins several keys that are pressed together. Each key stays its own `Kbd`.
+
+<ComponentDemo name="kbd/group" />
+
+### Icon key
+
+A `Kbd` can hold a Solar icon. Give it an `aria-label`, and set `aria-hidden="true"` on the icon.
+
+<ComponentDemo name="kbd/icon" />
+
+### Shortcut
+
+`Shortcut` puts a label on the left and its keys on the right. Pass the keys as an array of strings.
+
+<ComponentDemo name="kbd/shortcut" />
+
+## Props
+
+### Kbd
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the keycap classes. |
+
+Kbd takes every native `kbd` attribute, such as `aria-label`.
+
+### KbdGroup
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the layout classes. |
+
+KbdGroup renders a `kbd` element too, and takes every native `kbd` attribute.
+
+### Shortcut
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `ReactNode` | | The label on the left. |
+| `keys` | `string[]` | | One `Kbd` per string. Each string is also the React key, so keep them unique. |
+
+## Accessibility
+
+### Keyboard
+
+Kbd shows keys. It is not interactive and never takes focus.
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Skips a `Kbd`. It is not a control. |
+
+### Screen reader
+
+A screen reader reads the text inside each `Kbd`. A keycap with only an icon needs an `aria-label`, and the icon gets `aria-hidden="true"`.
+
+### Reduce Motion and Reduce Transparency
+
+Kbd has no motion and no blur, so both settings leave it as is. It sets `pointer-events-none`, so it cannot be pressed or selected by a pointer.
+
+### Base UI
+
+Kbd is plain markup and does not use a Base UI part.
+
+## Related
+
+- [Button](/docs/components/button) for a control that runs an action.
+- [Menu](/docs/components/menu) for a list of actions that can show shortcuts.
+- [Tooltip](/docs/components/tooltip) for a hint that can name a shortcut.

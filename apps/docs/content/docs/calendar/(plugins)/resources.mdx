@@ -1,15 +1,23 @@
 ---
 title: Resources
-description: One column per room or person, with bookable hours.
+seoTitle: React Resource Calendar for Rooms and People
+description: A React resource calendar with one column per room or person and bookable hours. Install the resources plugin, set its options and check its states.
 ---
 
 <ProBadge /> Part of `@cutecode/calendar-pro`.
 
-The day view with resources as columns. Headers carry a glyph and a detail line. Dragging across columns rebooks, and a drop outside the resource's bookable hours is refused with a hint. On phone a picker chooses the resource.
+The resources plugin turns the day view into a resource calendar with one column per room or person. Use it for room booking or a team schedule.
+
+- Headers carry a glyph and a detail line.
+- Dragging across columns rebooks.
+- A drop outside the resource's bookable hours is refused with a hint.
+- On phone a picker chooses the resource.
 
 <CalendarDemo id="plugin-resources" canResize />
 
-## Import
+## Install and use
+
+See the [calendar overview](/docs/calendar) for install status. Then import the plugin:
 
 ```tsx
 import { resources } from "@cutecode/calendar-pro/plugins/resources";
@@ -19,35 +27,33 @@ const plugins = [resources()];
 <Calendar events={events} plugins={plugins} resources={rooms} defaultView={ViewKind.Day} />;
 ```
 
-Resources come from the `resources` prop on `<Calendar>`. An event books a resource through `resourceId`, and a new event made in a column gets that column's `resourceId`. The plugin swaps the built-in day view for the resources day view, so create, drag and the editor work as they do in the plain day view.
+Resources come from the `resources` prop on `<Calendar>`. An event books a resource through `resourceId`, and a new event made in a column gets that column's `resourceId`. The plugin swaps the built-in day view for the resources day view. Create, drag and the editor work as they do in the plain day view.
 
 ## Settings
 
-None.
+This plugin has no settings. It reads two things from the Calendar:
 
-## Options
-
-| Prop on `<Calendar>` | Type | Notes |
-|---|---|---|
-| `resources` | `Resource[]` | Rooms, people or equipment, each with an optional `capacity`, `detail` and `bookableHours`. |
-| `events[].resourceId` | `string` | The column the event shows in. |
+| Setting | Type | Default | Notes |
+|---|---|---|---|
+| `resources` (prop on `<Calendar>`) | `Resource[]` | none | Rooms, people or equipment, each with an optional `capacity`, `detail` and `bookableHours`. |
+| `resourceId` (on each event) | `string` | none | The column the event shows in. |
 
 ## States
 
-- No resources: the day view shows a single column.
-- A drop outside a resource's bookable hours is refused with a hint.
-- On phone, a picker shows one resource at a time.
+- Empty: with no resources, the day view shows a single column.
+- Refused: a drop outside a resource's bookable hours is refused with a hint.
+- Phone: a picker shows one resource at a time.
 
 ## Accessibility
 
 - Column headers name the resource, its kind and its detail line.
-- The phone picker is a labelled select with 44pt taps.
+- The phone picker is a labelled select with 44pt hit areas.
 - Refused drops are announced in the calendar live region.
 
 ## Capabilities
 
-`engine`.
+`engine`. See [Capabilities](/docs/calendar/capabilities).
 
 ## Size
 
-8.6 kB gzipped (size-limit entry `plugin-resources` in calendar-pro) with its lazy day view, Calendar core excluded. The plugin entry itself is a loader; the view loads the first time the day view shows.
+See the [size table](/docs/calendar/overview#size) in the plugins overview.

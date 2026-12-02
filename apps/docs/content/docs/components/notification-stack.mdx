@@ -1,0 +1,78 @@
+---
+title: Notification stack
+seoTitle: React Notification Stack on Glass
+description: A React notification stack that shows the newest glass notification on top with up to two plates behind it. See usage, props and accessibility.
+---
+
+Notification stack is a pile of notifications with the newest on top. Use it when more messages arrived than the space can list.
+
+For one banner, use [Notification](/docs/components/notification). For short messages that dismiss themselves, use [Toast](/docs/components/toast).
+
+<ComponentDemo name="notification-stack/preview" />
+
+## Installation
+
+<ComponentInstall item="notification-stack" from="@cutecode/ui/tactile/notification-stack" names={["NotificationStack"]} />
+
+## Usage
+
+<ComponentSource name="notification-stack/usage" />
+
+The last item in the array is the one shown on top. Behind it, up to two glass plates hint at the rest, so a long list does not grow the stack.
+
+## Examples
+
+### Single notification
+
+With one item the stack shows the notification and no plates. An empty array renders nothing.
+
+<ComponentDemo name="notification-stack/single" />
+
+## Props
+
+### NotificationStack
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `notifications` | `StackedNotification[]` | | Required. The last item is shown on top. |
+
+### StackedNotification
+
+A `StackedNotification` is a [Notification](/docs/components/notification) with an `id`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `id` | `string` | | Required. Unique in the stack. |
+| `icon` | `Icon` | | Required. A Solar icon component. |
+| `tone` | `Tone` | | `Tone.Neutral`, `Tone.Gray` or `Tone.Accent`. Import `Tone` from `@cutecode/ui/tactile/tone`. |
+| `title` | `string` | | Required. The app or sender. |
+| `time` | `string` | | Required. The time text, such as `now`. |
+| `body` | `string` | | Required. The message. |
+
+## Accessibility
+
+### Keyboard
+
+The stack is not interactive and takes no focus.
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Skips the stack. |
+
+### Screen reader
+
+The stack is a `group` named with the count, such as "3 notifications". The top notification is read as a list item. The plates behind it are hidden from screen readers.
+
+### Reduce Motion and Reduce Transparency
+
+The stack has no motion. The notification and the plates use the glass surface. With Reduce Transparency on, they show a solid fill with no blur.
+
+### Base UI
+
+Notification stack uses no Base UI part. It composes [Notification](/docs/components/notification) with styled plates.
+
+## Related
+
+- [Notification](/docs/components/notification) for one banner.
+- [Toast](/docs/components/toast) for messages that dismiss themselves.
+- [Card stack](/docs/components/card-stack) for a fanned deck of cards.

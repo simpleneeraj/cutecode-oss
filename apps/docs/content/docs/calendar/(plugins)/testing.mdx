@@ -1,7 +1,10 @@
 ---
 title: Testing
-description: Unit test a plugin without rendering a Calendar.
+seoTitle: Test a React Calendar Plugin
+description: Unit test a React calendar plugin without rendering a Calendar. Learn how to test plugin logic in isolation with plain tests.
 ---
+
+Plugin testing is checking a plugin without rendering a Calendar. Use it when you want fast tests for hooks, sources and capabilities.
 
 `createTestContext` from `@cutecode/calendar/testing` gives a real plugin context with recorded toasts, announcements and changes.
 
@@ -22,6 +25,21 @@ describe("holidays", () => {
 });
 ```
 
-Options: `range`, `events` (what `events.list` returns), `locale`, `settings` (the `context.viewSettings`) and `allowlist`. The context honours the manifest capabilities, so a test also proves a helper is absent without its capability.
+`createTestContext` takes these options:
+
+| Option | Type | Notes |
+|---|---|---|
+| `range` | `VisibleRange \| null` | The visible range. |
+| `events` | `CalendarEventInput[]` | What `events.list` returns. |
+| `locale` | `string` | The Calendar locale. |
+| `settings` | `ViewSettings` | The `context.viewSettings`. |
+| `allowlist` | `PluginAllowlist` | The app's `pluginCapabilities`, keyed by plugin id. |
+
+The context respects the manifest capabilities, so a test also proves a helper is absent without its capability.
 
 Test hooks by calling `plugin.hooks.beforeChange(change, context)` directly. Test components the way you test any React component in your app.
+
+## Next steps
+
+- [Starter](/docs/calendar/starter) has a test file to copy.
+- [Capabilities](/docs/calendar/capabilities) lists which helpers each capability adds.

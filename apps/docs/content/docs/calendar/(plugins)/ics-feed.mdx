@@ -1,13 +1,20 @@
 ---
-title: ICS feed
-description: Show a read only iCalendar feed next to your own events.
+title: ICS feed plugin
+seoTitle: ICS Feed Plugin for a React Calendar
+description: Show a read only iCalendar feed next to your own events in a React calendar with the ics feed plugin. Install and settings.
 ---
+
+Part of `@cutecode/calendar`.
+
+The ICS feed plugin shows a read only iCalendar (.ics) feed next to your own events in a React calendar. Use it to show a team or subscription feed. For a step by step guide, see [Show an ICS feed](/docs/calendar/data-ics).
 
 <CalendarDemo id="plugin-ics" canResize />
 
-Switch the preview to Failed feed: a toast says the feed could not load and your own events stay.
+Switch the preview to **Failed feed**. A toast says the feed could not load and your own events stay.
 
-## Import
+## Install and use
+
+See the [calendar overview](/docs/calendar) for install status. Then import the plugin:
 
 ```tsx
 import { ics } from "@cutecode/calendar/plugins/ics";
@@ -20,20 +27,43 @@ const plugins = [
 <Calendar calendars={[{ id: "team", name: "Team feed", readOnly: true }]} events={events} plugins={plugins} />;
 ```
 
-The feed is fetched for each new range and kept until the calendar unmounts. A feed that does not answer within 20 seconds shows as failed, and a range whose feed failed is fetched again when you come back to it, while other sources still show. Repeating events expand up to the end of the range. `TZID` times read in that zone, with or without a `VTIMEZONE` block, floating times read in the Calendar's `timeZone`, moved exceptions (`RECURRENCE-ID`) show at their new time, and all-day events stay plain dates. The parser (`ical.js`) loads only when the first fetch returns. The server must allow your origin (CORS).
+How the feed loads:
+
+- The feed is fetched for each new range and kept until the calendar unmounts.
+- A feed that does not answer within 20 seconds shows as failed. A range whose feed failed is fetched again when you come back to it, while other [sources](/docs/calendar/slots#sources) still show.
+- The parser (`ical.js`) loads only when the first fetch returns.
+- The server must allow your origin ([CORS](/docs/calendar/glossary#cors)).
+
+How events read:
+
+- Repeating events expand up to the end of the range.
+- `TZID` times read in that zone, with or without a `VTIMEZONE` block.
+- Floating times read in the Calendar's `timeZone`.
+- Moved exceptions (`RECURRENCE-ID`) show at their new time.
+- All-day events stay plain dates.
 
 ## Settings
 
-| Setting | Type | Notes |
-|---|---|---|
-| `id` | `string` | Required. Unique per feed; the plugin id becomes `cutecode.ics.<id>`. |
-| `url` | `string` | Required. |
-| `calendar` | `string` | Optional calendar id for the feed events. |
+| Setting | Type | Default | Notes |
+|---|---|---|---|
+| `id` | `string` | none | Required. Unique per feed. The plugin id becomes `cutecode.ics.<id>`. |
+| `url` | `string` | none | Required. The address of the feed. |
+| `calendar` | `string` | none | Optional calendar id for the feed events. |
+
+## States
+
+- Loading: the Calendar is `aria-busy` while the feed loads, and your own events stay on screen.
+- Failed: one toast for that range, and your own events stay.
+- Read only: feed events cannot be edited.
+
+## Accessibility
+
+- The plugin adds no controls of its own. Feed events are events in the Calendar and use its keyboard and focus handling.
 
 ## Capabilities
 
-`sources`, `network`.
+`sources`, `network`. See [Capabilities](/docs/calendar/capabilities).
 
 ## Size
 
-28.2 kB gzipped (size-limit entry `plugin-ics`), which counts the lazy parser. The parser alone (`plugin-ics-parser`) is 25.4 kB and loads on the first fetch. The plugin runtime is measured on its own (`plugin-host`, 26.9 kB).
+See the [size table](/docs/calendar/overview#size) in the plugins overview.

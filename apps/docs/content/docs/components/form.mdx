@@ -1,0 +1,68 @@
+---
+title: Form
+seoTitle: React Form Component on Base UI
+description: A React form on Base UI that links field errors from validation or the server to each field. See usage, props, error examples and accessibility notes.
+---
+
+Form is a form element that connects each named field to its errors. Use it when you validate on submit or show errors that come back from the server.
+
+Fields, labels and error text come from [Field](/docs/components/field). Form only adds the layout and the error wiring.
+
+<ComponentDemo name="form/preview" />
+
+## Installation
+
+<ComponentInstall item="form" from="@cutecode/ui/components/form" names={["Form"]} />
+
+## Usage
+
+<ComponentSource name="form/usage" />
+
+Give each `Field` a `name`. Form lays its children out in a column with a gap. It validates on submit by default.
+
+## Examples
+
+### Server errors
+
+`errors` maps a field `name` to a message. The message shows in the matching `FieldError` and marks the control invalid.
+
+<ComponentDemo name="form/errors" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `errors` | `Record<string, string \| string[]>` | | Errors by field name, usually from the server. |
+| `onFormSubmit` | `(formValues, eventDetails) => void` | | Runs with the parsed values when the form is valid. |
+| `validationMode` | `"onSubmit" \| "onBlur" \| "onChange"` | `"onSubmit"` | When fields validate. |
+| `className` | `string` | | Merged after the layout classes. |
+
+Form also takes every native `form` attribute, such as `onSubmit` and `action`. The module also exports `FormPrimitive`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus through the fields and the submit button. |
+| <Kbd>Enter</Kbd> | Submits the form from a text field. |
+
+### Screen reader
+
+An invalid field gets `aria-invalid`, and its `FieldError` is linked to it. Keep a visible label on every field. After a failed submit, focus moves to the first invalid field.
+
+### Reduce Motion and Reduce Transparency
+
+Form has no motion or glass of its own, so both settings change nothing. Its fields and buttons follow their own rules.
+
+### Base UI
+
+Form wraps the Base UI `Form` primitive from `@base-ui/react/form`.
+
+## Related
+
+- [Field](/docs/components/field) for labels, descriptions and error text.
+- [Input](/docs/components/input) for a single line text field.
+- [Textarea](/docs/components/textarea) for a multi line text field.
+- [Button](/docs/components/button) for the submit button.

@@ -1,0 +1,86 @@
+---
+title: List group
+seoTitle: React List Group Component for Settings
+description: A React grouped settings list with a header, icon rows, values, chevrons and a footer. Rows can render as links. See usage and props.
+---
+
+List group is a grouped list of rows with icons, values and chevrons. Use it when a screen needs a settings list or a menu of destinations.
+
+For rows that carry data in columns, use [Table](/docs/components/table).
+
+<ComponentDemo name="list-group/preview" />
+
+## Installation
+
+<ComponentInstall item="list-group" from="@cutecode/ui/tactile/list-group" names={["ListGroup", "ListGroupHeader", "ListGroupRows", "ListGroupRow", "ListGroupTitle", "ListGroupValue", "ListGroupChevron", "ListGroupFooter"]} />
+
+## Usage
+
+<ComponentSource name="list-group/usage" />
+
+`ListGroup` wraps an optional `ListGroupHeader`, the `ListGroupRows`, and an optional `ListGroupFooter`. Each `ListGroupRow` takes a Solar icon and holds a `ListGroupTitle`, then a `ListGroupValue` or a `ListGroupChevron`.
+
+## Examples
+
+### Tones
+
+`tone` colors the icon tile. `Tone.Accent` uses the brand fill, and `Tone.Neutral` and `Tone.Gray` look the same.
+
+<ComponentDemo name="list-group/tones" />
+
+### Links
+
+`render` swaps the row element, and the row gains a hover and press state. Pass a Next.js `Link` to move to another page.
+
+<ComponentDemo name="list-group/links" />
+
+## Props
+
+### ListGroupRow
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `icon` | `Icon` | | A Solar icon shown in a tile before the content. |
+| `tone` | `Tone` | `Tone.Neutral` | Colors the icon tile. |
+| `render` | `useRender.RenderProp` | | Renders another element, such as a link. The row becomes interactive. |
+| `children` | `ReactNode` | | Row content. |
+
+### ListGroupTitle
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `subtitle` | `ReactNode` | | A second line under the title. |
+| `children` | `ReactNode` | | The title text. |
+
+### Other parts
+
+`ListGroup`, `ListGroupHeader`, `ListGroupRows`, `ListGroupValue` and `ListGroupFooter` each take only `children`. `ListGroupChevron` takes no props.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to a row that renders a link or button. A focus ring shows. |
+| <Kbd>Enter</Kbd> | Follows the link on a focused row. |
+
+Rows that stay a `div` are not focusable.
+
+### Screen reader
+
+Rows have no list role of their own. The row text is read in order, and a row from `render` takes the role of the element you pass. The row icon and the chevron get `aria-hidden="true"`.
+
+### Reduce Motion and Reduce Transparency
+
+The hover and press states change the background color with no motion. The list uses no glass, so Reduce Transparency changes nothing.
+
+### Base UI
+
+List group uses the Base UI `useRender` helper on `ListGroupRow`, so `render` can swap the element.
+
+## Related
+
+- [Table](/docs/components/table) for columns of data.
+- [Menu](/docs/components/menu) for a list of actions.
+- [Status badge](/docs/components/status-badge) for a state inside a row.

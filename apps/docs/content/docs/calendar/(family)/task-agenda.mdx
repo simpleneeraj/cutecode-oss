@@ -1,16 +1,39 @@
 ---
 title: Task agenda
-description: Week strip, task groups and a floating tab bar.
+seoTitle: React Agenda View with Week Strip and Tasks
+description: A React agenda view with a week strip, task groups and a floating tab bar. See usage, props and examples for the task agenda.
 ---
 
-A week strip over To do, Completed and Pending. Tasks group as Morning, Workload and Night with checkboxes and neutral glyph tiles.
+The task agenda is an agenda view with a week strip over a list of tasks. Use it when you want a day of tasks on a phone sized screen.
+
+The filters are **To do**, **Completed** and **Pending**. Tasks group as **Morning**, **Workload** and **Night** with checkboxes and neutral glyph tiles.
 
 <CalendarDemo id="task-agenda" canResize startWidth="phone" />
 
-## Import
+## Usage
+
+<Callout title="Not on npm yet">
+`@cutecode/calendar` is not published yet. See the [overview](/docs/calendar#install) for install status.
+</Callout>
 
 ```tsx
-import { TaskAgenda } from "@cutecode/calendar/task-agenda";
+import { TaskAgenda, TaskGlyph, TaskPeriod, TaskStatus } from "@cutecode/calendar/task-agenda";
+
+<TaskAgenda
+  tasks={[
+    {
+      id: "coffee",
+      title: "Make coffee and plan",
+      date: "2026-11-18",
+      time: "07:30",
+      period: TaskPeriod.Morning,
+      status: TaskStatus.Todo,
+      glyph: TaskGlyph.Coffee,
+    },
+  ]}
+  onTaskToggle={toggleTask}
+  onTaskAdd={openTaskEditor}
+/>;
 ```
 
 ## Props
@@ -28,13 +51,16 @@ import { TaskAgenda } from "@cutecode/calendar/task-agenda";
 | `onTabChange` | `(tab: AgendaTab) => void` | Optional. The tab bar shows when `tab`, `defaultTab` or this is set. |
 | `loading` | `boolean` | Optional. Shows skeleton rows. |
 | `defaultFilter` | `TaskFilter` | Optional. Starting filter. Defaults to To do. |
-| `locale` | `string` | Optional. Defaults to the browser locale. |
-| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
-| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
-| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
 
-## States
+It also takes the [shared props](/docs/calendar/props#shared-props) `locale`, `timeZone`, `weekStartsOn` and `now`, which work the same on every calendar part.
 
-- Completed.
-- Loading.
-- All done.
+## Examples
+
+- Completed: checked tasks move to the **Completed** filter.
+- Loading: skeleton rows show while `loading` is true.
+- All done: a day with no open tasks shows a finished message.
+
+## Next steps
+
+- Use the [week strip](/docs/calendar/week-strip) on its own.
+- Try the [money calendar](/docs/calendar/money) for payments.

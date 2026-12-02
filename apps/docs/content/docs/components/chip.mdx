@@ -1,0 +1,79 @@
+---
+title: Chip
+seoTitle: React Chip Tag Component with Tones
+description: A React chip that renders a small rounded tag with an optional Solar icon and three tones. See usage, the Tone enum, props and accessibility notes.
+---
+
+Chip is a small rounded tag with an optional icon. Use it when an item needs a short label such as a status, a topic or a language.
+
+A chip is static and not pressable. For an action, use [Button](/docs/components/button).
+
+<ComponentDemo name="chip/preview" />
+
+## Installation
+
+<ComponentInstall item="chip" from="@cutecode/ui/tactile/chip" names={["Chip"]} />
+
+## Usage
+
+<ComponentSource name="chip/usage" />
+
+A chip renders a `span` with the neutral tone. Its text stays on one line.
+
+## Examples
+
+### Tones
+
+`tone` takes a `Tone` member from `@cutecode/ui/tactile/tone`.
+
+<ComponentDemo name="chip/tones" />
+
+### Icons
+
+`icon` takes a Solar icon component. The chip marks it `aria-hidden`.
+
+<ComponentDemo name="chip/icons" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `tone` | `Tone` | `Tone.Neutral` | The color treatment. |
+| `icon` | `Icon` | | A Solar icon component, shown before the text. |
+| `children` | `ReactNode` | | Required. The label. |
+
+### Tone
+
+`Tone` is a string enum shared by the tactile parts. Import it from `@cutecode/ui/tactile/tone`.
+
+| Member | Value | Look on Chip |
+|---|---|---|
+| `Tone.Neutral` | `"neutral"` | Card fill with dark text and a soft shadow. |
+| `Tone.Gray` | `"gray"` | Secondary fill with muted text. |
+| `Tone.Accent` | `"accent"` | Brand tint with brand text. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Chip is not focusable. |
+
+### Screen reader
+
+The label is read as plain text. The icon is hidden, so do not put meaning in the icon alone.
+
+### Reduce Motion and Reduce Transparency
+
+Chip has no motion, press effect or glass, so both settings change nothing.
+
+### Base UI
+
+Chip does not use a Base UI primitive. It is a styled `span`.
+
+## Related
+
+- [Status badge](/docs/components/status-badge) for a state with a dot.
+- [Pocket card](/docs/components/pocket-card) which shows chips on a card.
+- [Button](/docs/components/button) for a pressable action.

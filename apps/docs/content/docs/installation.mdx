@@ -1,9 +1,12 @@
 ---
 title: Installation
-description: Add CuteUI parts to your app with the shadcn CLI.
+seoTitle: Install CuteCode UI with the shadcn CLI
+description: Add CuteCode UI parts to your React app with the shadcn CLI. Follow the install steps, then import a component and use it.
 ---
 
-CuteUI is distributed through the shadcn CLI as a registry. Parts are copied into your project, so you own the code.
+Installation is adding CuteCode UI parts to your app through the shadcn CLI. Use it when you want the part source copied into your project so you own the code.
+
+The CLI reads the shadcn registry, so each part arrives with its dependencies.
 
 ## Requirements
 
@@ -12,12 +15,16 @@ CuteUI is distributed through the shadcn CLI as a registry. Parts are copied int
 
 ## Add the registry
 
-Add the `@cutecode` namespace to the `registries` field of your `components.json`.
+<Callout title="Registry not published yet">
+The CuteCode UI registry is not published yet, so this config does not work today. The URL below is a placeholder for the planned shape.
+</Callout>
+
+Add the `@cutecode` namespace to the `registries` field of your `components.json`. Replace `<registry-host>` with the registry address once it is published.
 
 ```json title="components.json"
 {
   "registries": {
-    "@cutecode": "[REGISTRY URL]/{name}.json"
+    "@cutecode": "https://<registry-host>/r/{name}.json"
   }
 }
 ```
@@ -29,3 +36,16 @@ npx shadcn@latest add @cutecode/button
 ```
 
 The CLI copies the part and installs its dependencies.
+
+## Use a part
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+<Button>Save</Button>;
+```
+
+## Next steps
+
+- Browse every part live on [Components](/docs/components).
+- Read the [calendar overview](/docs/calendar) to add a calendar.

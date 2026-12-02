@@ -1,0 +1,76 @@
+---
+title: Tab bar
+seoTitle: React Tab Bar with Glass Icon Tabs
+description: A React tab bar of icon links on a floating glass pill for top level sections, with a current state and Next.js Link support. See usage and props.
+---
+
+Tab bar is a floating bar of icon tabs for top level sections. Use it when a few pages need navigation in one step, like the bottom of a phone app.
+
+For tabs that switch panels on one page, use [Tabs](/docs/components/tabs). For a row of actions, use [Toolbar](/docs/components/toolbar).
+
+<ComponentDemo name="tab-bar/preview" />
+
+## Installation
+
+<ComponentInstall item="tab-bar" from="@cutecode/ui/tactile/tab-bar" names={["TabBar", "TabBarTab"]} />
+
+## Usage
+
+<ComponentSource name="tab-bar/usage" />
+
+Each tab is a link, so it needs an `href`. Set `isCurrent` on the tab for the page you are on, which marks it with `aria-current="page"` and a soft fill.
+
+## Examples
+
+### As a Next.js link
+
+`render` swaps the element and keeps the tab look. Pass a Next.js `Link` for client side navigation.
+
+<ComponentSource name="tab-bar/link" />
+
+## Props
+
+### TabBar
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | `string` | | Required. The accessible name of the navigation. |
+| `children` | `ReactNode` | | Required. Usually `TabBarTab` parts. |
+
+### TabBarTab
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `href` | `string` | | Required. Where the link goes. |
+| `icon` | `Icon` | | Required. A Solar icon component, hidden from screen readers. |
+| `isCurrent` | `boolean` | | Marks the tab as the current page. |
+| `render` | `useRender.RenderProp` | | Renders another element, such as a Next.js `Link`. |
+| `children` | `ReactNode` | | Required. The label under the icon. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next tab. A focus ring shows. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus to the previous tab. |
+| <Kbd>Enter</Kbd> | Follows the link. |
+
+### Screen reader
+
+The bar is a `nav` landmark named by `label`, and each tab is a link named by its label text. The current tab is announced as the current page. The icons are hidden from screen readers.
+
+### Reduce Motion and Reduce Transparency
+
+A press scales a tab down a little. With Reduce Motion on, the scale and shift are dropped. The bar uses the glass surface, so with Reduce Transparency on it shows a solid fill and the blur is removed.
+
+### Base UI
+
+Tab bar is built with the Base UI `useRender` helper. That is why `render` can swap the link element.
+
+## Related
+
+- [Tabs](/docs/components/tabs) for switching panels on one page.
+- [Toolbar](/docs/components/toolbar) for a row of actions.
+- [Page control](/docs/components/page-control) for dots that show the current page.

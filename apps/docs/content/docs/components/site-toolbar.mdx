@@ -1,0 +1,104 @@
+---
+title: Site toolbar
+seoTitle: React Site Toolbar and Header Component
+description: A React glass site header bar with a brand, a nav of links and an actions slot, with a current page state and Next.js link support. See usage and props.
+---
+
+Site toolbar is a glass header bar with a brand, links and actions. Use it when a site needs a top bar that floats over its content.
+
+For a row of controls that move with arrow keys, use [Toolbar](/docs/components/toolbar). For a floating bar of icon tabs, use [Tab bar](/docs/components/tab-bar).
+
+<ComponentDemo name="site-toolbar/preview" />
+
+## Installation
+
+<ComponentInstall item="site-toolbar" from="@cutecode/ui/tactile/toolbar" names={["Toolbar", "ToolbarBrand", "ToolbarLinks", "ToolbarLink", "ToolbarActions"]} />
+
+## Usage
+
+<ComponentSource name="site-toolbar/usage" />
+
+`Toolbar` renders a `header`. Place `ToolbarBrand`, `ToolbarLinks` and `ToolbarActions` inside it in that order, and each part is optional.
+
+## Examples
+
+### Current page
+
+`isCurrent` marks the link for the page the reader is on.
+
+<ComponentDemo name="site-toolbar/current" />
+
+### Next.js links
+
+`render` swaps the `a` for another element. Pass a Next.js `Link` for client side navigation.
+
+<ComponentDemo name="site-toolbar/link" />
+
+## Props
+
+### Toolbar
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `ReactNode` | | The brand, links and actions. Required. |
+
+### ToolbarBrand
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `href` | `string` | | Where the brand links to. Required. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a Next.js `Link`. |
+| `children` | `ReactNode` | | The brand name or logo. Required. |
+
+### ToolbarLinks
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | `string` | | The accessible name of the `nav`, such as "Main". Required. |
+| `children` | `ReactNode` | | The `ToolbarLink` items. Required. |
+
+### ToolbarLink
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `href` | `string` | | The link target. Required. |
+| `isCurrent` | `boolean` | | Marks the current page with `aria-current="page"` and a filled look. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a Next.js `Link`. |
+| `children` | `ReactNode` | | The link text. Required. |
+
+### ToolbarActions
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `ReactNode` | | Buttons or other controls at the end of the bar. Required. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next link or action. A focus ring shows. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Enter</Kbd> | Follows the focused link or presses the focused button. |
+
+### Screen reader
+
+The bar is a `header` landmark and the links sit in a `nav` named by `label`. The current link has `aria-current="page"`. Give each page a unique `label` if it has more than one `nav`.
+
+### Reduce Motion and Reduce Transparency
+
+Links and the brand scale down a little when pressed. With Reduce Motion on, the scale is dropped.
+
+With Reduce Transparency on, the bar shows a solid fill instead of blurred glass. Links keep a touch target of at least 44 by 44 points.
+
+### Base UI
+
+Site toolbar is built with the Base UI `useRender` helper. That is why `render` can swap the brand and link elements.
+
+## Related
+
+- [Toolbar](/docs/components/toolbar) for controls that move with arrow keys.
+- [Tab bar](/docs/components/tab-bar) for a floating bar of icon tabs.
+- [Button](/docs/components/button) for the actions.
+- [Menu](/docs/components/menu) for a list of actions behind a button.

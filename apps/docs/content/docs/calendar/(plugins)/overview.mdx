@@ -1,13 +1,26 @@
 ---
-title: Plugins
-description: Add views, toolbar items, panels, badges, commands, editor fields and event sources to the Calendar.
+title: Plugins overview
+seoTitle: React Calendar Plugins Overview
+description: "Extend the React calendar with plugins: add views, toolbar items, panels, badges, commands, editor fields and event sources."
 ---
+
+A plugin extends the React calendar with views, toolbar items, panels, badges, commands, editor fields and event sources. Use it when the built-in views are not enough.
 
 A plugin is one object made with `definePlugin`. Pass it in `plugins` and the Calendar picks up what it contributes. A plain `<Calendar>` without plugins loads none of this code.
 
+Use a ready plugin:
+
+- [Holidays](/docs/calendar/holidays) and [ICS feed](/docs/calendar/ics-feed) add read only events.
+- [Time zones](/docs/calendar/time-zones), [Repeat rules](/docs/calendar/repeat-rules) and [Resources](/docs/calendar/resources) change how the grid works.
+- [Heat](/docs/calendar/heat) and [Quick add](/docs/calendar/quick-add) add views and a toolbar field.
+
+Write your own: start with the [starter](/docs/calendar/starter) or the [weather example](/docs/calendar/weather-example), then read [Authoring](/docs/calendar/authoring).
+
 <CalendarDemo id="plugins-overview" canResize />
 
-This demo runs two plugins: US holidays and the weather example. Open an event to see the Outdoor switch, press `⌘ ⇧ W` (`Ctrl Shift W` elsewhere) to toggle the forecast, and pick Forecast in the view switcher.
+This demo runs two plugins: US holidays and the weather example. Open an event to see the **Outdoor** switch.
+
+Press <KbdGroup><Kbd>Cmd or Ctrl</Kbd><Kbd>Shift</Kbd><Kbd>W</Kbd></KbdGroup> to toggle the forecast. Pick **Forecast** in the view switcher.
 
 ```tsx
 import { Calendar } from "@cutecode/calendar/calendar";
@@ -18,7 +31,13 @@ const plugins = [holidays({ region: HolidayRegion.UnitedStates })];
 <Calendar events={events} plugins={plugins} />;
 ```
 
-Create the `plugins` list once, outside render, in `useState` or in `useMemo`. The Calendar keys its plugin session on each plugin's id plus its settings values, so a new plugin object with the same id and settings keeps the session, and changed settings start a new one that loads its sources for the range on screen. Keep options in settings and pass stable callbacks; in development a warning fires when the session keeps rebuilding. See [Stable sessions](/docs/calendar/authoring#stable-sessions).
+Create the `plugins` list once:
+
+- Build it outside render, in `useState` or in `useMemo`.
+- Keep options in settings and pass callbacks that keep their identity.
+- In development a warning fires when the [session](/docs/calendar/glossary#session) keeps rebuilding.
+
+See [Stable sessions](/docs/calendar/authoring#stable-sessions) for why.
 
 ## The shape
 
@@ -60,13 +79,26 @@ const weather = definePlugin((options: WeatherOptions = {}) => ({
 
 - Every UI contribution is lazy. `load` runs the first time the slot shows.
 - Each contribution renders in its own error boundary. A throwing hook, command, source or `when` is logged with the plugin id and skipped.
-- Plugins see only a stable context: the visible range, settings, the selected event, `announce`, `toast`, `on` and `off`, scoped storage, and the event and network helpers their capabilities allow.
-- In development the Calendar warns about duplicate ids, an `apiVersion` mismatch, a missing `requires`, `conflicts`, capability misuse, reserved shortcuts, field name clashes, invalid settings, and a `secondaryTimeZone` or RRULE string with no plugin to serve it. The checks are stripped from production builds.
+- Plugins see only a stable context:
+  - the visible range, settings and the selected event
+  - `announce`, `toast`, `on` and `off`
+  - scoped storage
+  - the event and network helpers their [capabilities](/docs/calendar/glossary#capability) allow
+- In development the Calendar warns about:
+  - duplicate ids, an `apiVersion` mismatch, a missing `requires` and `conflicts`
+  - capability misuse, reserved shortcuts and field name clashes
+  - invalid settings
+  - a `secondaryTimeZone` or RRULE string with no plugin to serve it
+- The checks are stripped from production builds.
 - Plugin text comes from `messages` and follows the Calendar `locale`.
 
 ## Size
 
-Gzipped, one run of `yarn workspace @cutecode/calendar size` and `yarn workspace @cutecode/calendar-pro size`, with React, Base UI, motion and `@cutecode/ui` excluded. Each row is its own size-limit entry measured on its own, so rows share code and do not add up.
+Each plugin page links here for its size.
+
+Sizes are gzipped, from one run of `yarn workspace @cutecode/calendar size` and `yarn workspace @cutecode/calendar-pro size`. React, Base UI, motion and `@cutecode/ui` are excluded.
+
+Each row is its own size-limit entry, so rows share code and do not add up. Heat loads each of its two views the first time it shows. Quick add loads its dialog and parser on demand.
 
 | Setup | size-limit entry | Gzipped | Notes |
 |---|---|---|---|

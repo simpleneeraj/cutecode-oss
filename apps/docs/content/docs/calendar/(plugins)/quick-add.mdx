@@ -1,15 +1,23 @@
 ---
 title: Quick add
-description: Type a sentence, get an event.
+seoTitle: "Quick Add Plugin: Type a Sentence, Get an Event"
+description: Type a sentence and get an event. The quick add plugin turns plain text into a new event in the React calendar. Install and use.
 ---
 
 <ProBadge /> Part of `@cutecode/calendar-pro`.
 
-A toolbar button opens one field that parses as you type into chips: title, day, time, length, repeat, with and where. Chips are tappable to fix. It opens as a dialog on desktop and a drawer on phone. The parser loads when the field is focused.
+The quick add plugin turns a typed sentence into a new event. Use it when users would rather type "lunch with Sam tomorrow at noon" than fill a form.
+
+- A toolbar button opens one field that parses as you type.
+- The parts show as chips: title, day, time, length, repeat, with and where. Select a chip to fix it.
+- It opens as a dialog on desktop and a drawer on phone.
+- The parser loads when the field is focused.
 
 <CalendarDemo id="plugin-quick-add" canResize />
 
-## Import
+## Install and use
+
+See the [calendar overview](/docs/calendar) for install status. Then import the plugin:
 
 ```tsx
 import { quickAdd } from "@cutecode/calendar-pro/plugins/quick-add";
@@ -19,31 +27,35 @@ const plugins = [quickAdd({ calendarId: "work" })];
 <Calendar events={events} onEventCreate={addEvent} plugins={plugins} />;
 ```
 
-The parsed event comes back through `onEventCreate`, the same handler the built-in editor uses. Without `onEventCreate` the toolbar button does not show. A typed repeat such as "every Tuesday" only repeats when the [repeat rules](/docs/calendar/repeat-rules) plugin is installed too.
+The parsed event comes back through `onEventCreate`, the same handler the built-in editor uses. Without `onEventCreate` the toolbar button does not show. A typed repeat such as "every Tuesday" only repeats when the [repeat rules](/docs/calendar/repeat-rules) plugin is used too.
 
 ## Settings
 
 | Setting | Type | Default | Notes |
 |---|---|---|---|
-| `calendarId` | `string` | none | The calendar new events go on. Without it the calendar's first calendar is used. People named with "with" come back as `attendees`. |
+| `calendarId` | `string` | none | The calendar new events go on. Without it the first calendar is used. |
+
+People named with "with" are not a setting. They come back as `attendees` on the event.
 
 ## States
 
-- Empty with an example hint.
-- Typing and parsed into chips.
+- Empty: the field shows an example hint.
+- Typing: the text is parsed into chips.
 - A missing day goes on today.
-- A missing time makes it all-day.
+- A missing time makes the event all day.
 - Unknown text stays in the title.
 
 ## Accessibility
 
-- The toolbar button is named Quick add and has a 44pt tap area.
+- The toolbar button is named **Quick add** and has a 44pt hit area.
 - The dialog and drawer have a title and a description.
 
 ## Capabilities
 
-`ui.toolbar`, `events.write`, `commands`. With `commands` the plugin takes `mod+K` (Command K on a Mac, Ctrl K elsewhere) to open the field, and the shortcut sheet lists it under Quick add.
+`ui.toolbar`, `events.write`, `commands`. See [Capabilities](/docs/calendar/capabilities).
+
+With `commands` the plugin takes `mod+K` to open the field: <KbdGroup><Kbd>Cmd or Ctrl</Kbd><Kbd>K</Kbd></KbdGroup>. The shortcut sheet lists it under **Quick add**.
 
 ## Size
 
-30.3 kB gzipped (size-limit entry `plugin-quick-add` in calendar-pro) with the lazy dialog and parser, Calendar core excluded. Only the toolbar loader ships with the plugin entry.
+See the [size table](/docs/calendar/overview#size) in the plugins overview.

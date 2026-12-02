@@ -1,5 +1,19 @@
 {
   "title": "Calendar",
   "defaultOpen": true,
-  "pages": ["index", "calendar", "migration", "(parts)", "(family)", "(plugins)", "(data)"]
+  "pages": [
+    "index",
+    "calendar",
+    "views-and-layout",
+    "props",
+    "keyboard",
+    "accessibility",
+    "data-model",
+    "glossary",
+    "(parts)",
+    "(family)",
+    "(plugins)",
+    "(data)",
+    "migration"
+  ]
 }

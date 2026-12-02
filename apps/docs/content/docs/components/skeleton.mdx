@@ -1,0 +1,65 @@
+---
+title: Skeleton
+seoTitle: React Skeleton Loading Placeholder
+description: A React skeleton that shows a soft placeholder shape while content loads. You set its size and shape to match the content that replaces it.
+---
+
+Skeleton is a soft placeholder shape that stands in for content while it loads. Use it when you know the layout in advance and want the page to hold its shape.
+
+For a spinning loader on a button or a small area, use [Spinner](/docs/components/spinner). For a view with nothing to show, use [Empty](/docs/components/empty).
+
+<ComponentDemo name="skeleton/preview" />
+
+## Installation
+
+<ComponentInstall item="skeleton" from="@cutecode/ui/components/skeleton" names={["Skeleton"]} />
+
+## Usage
+
+<ComponentSource name="skeleton/usage" />
+
+A skeleton is a `div` with a muted fill and small rounded corners. It has no size of its own, so set the width and height to match the content that replaces it.
+
+## Examples
+
+### Shapes
+
+Set `style` or `className` for the size and the radius. A round avatar, a line of text and a card are three shapes.
+
+<ComponentDemo name="skeleton/shapes" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after `rounded-sm bg-muted`. Use it for size and radius. |
+
+Skeleton also takes every native `div` attribute, such as `style` and `aria-hidden`.
+
+## Accessibility
+
+### Keyboard
+
+A skeleton is not interactive and takes no focus.
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Skips the skeleton. |
+
+### Screen reader
+
+A skeleton carries no text and adds no role. Mark the loading region with `aria-busy="true"` on its container, so screen readers know content is on the way.
+
+### Reduce Motion and Reduce Transparency
+
+Skeleton has no motion, so Reduce Motion changes nothing. It has no glass surface, so Reduce Transparency changes nothing either.
+
+### Base UI
+
+Skeleton uses no Base UI part. It is a styled `div`.
+
+## Related
+
+- [Spinner](/docs/components/spinner) for a spinning loader.
+- [Empty](/docs/components/empty) for a view with no content.
+- [Avatar](/docs/components/avatar) for the content a round skeleton replaces.

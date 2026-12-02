@@ -1,0 +1,86 @@
+---
+title: Avatar
+seoTitle: React Avatar Component on Base UI
+description: A React avatar on Base UI that shows a person's image and falls back to initials or an icon. See usage, props, fallback and examples.
+---
+
+Avatar is a round image of a person that falls back to initials or an icon. Use it when a name or account needs a small visual mark.
+
+For several people in one overlapping row, use [Avatar stack](/docs/components/avatar-stack).
+
+<ComponentDemo name="avatar/preview" />
+
+## Installation
+
+<ComponentInstall item="avatar" from="@cutecode/ui/components/avatar" names={["Avatar", "AvatarImage", "AvatarFallback"]} />
+
+## Usage
+
+<ComponentSource name="avatar/usage" />
+
+`Avatar` is a 32 pixel circle. `AvatarImage` shows the photo once it loads, and `AvatarFallback` shows in its place while the image loads or if it fails.
+
+## Examples
+
+### Fallback
+
+`AvatarFallback` takes initials or a Solar icon as children.
+
+<ComponentDemo name="avatar/fallback" />
+
+### Fallback delay
+
+`delay` on `AvatarFallback` waits that many milliseconds before it shows. This avoids a flash of initials when the image loads fast.
+
+<ComponentDemo name="avatar/delay" />
+
+## Props
+
+### Avatar
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the avatar props merged in. |
+| `className` | `string \| (state) => string` | | Merged after the base classes. The base size is `size-8`. |
+
+### AvatarImage
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `src` | `string` | | The image address. |
+| `alt` | `string` | | Describes the person. Leave it empty if a name sits next to the avatar. |
+| `onLoadingStatusChange` | `(status: "idle" \| "loading" \| "loaded" \| "error") => void` | | Called as the image load state changes. |
+
+### AvatarFallback
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `delay` | `number` | | Milliseconds to wait before the fallback shows. |
+
+Each part also takes `className`, `render` and the native attributes of its element.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Avatar is not interactive and takes no focus. Wrap it in a button or link to make it one. |
+
+### Screen reader
+
+`AvatarImage` renders a native `img`, so `alt` is its accessible name. Fallback text such as initials is read as plain text, so add a visible or hidden name nearby.
+
+### Reduce Motion and Reduce Transparency
+
+Avatar has no motion and no glass, so both settings change nothing.
+
+### Base UI
+
+Avatar is built on the Base UI `Avatar` primitive, with `Root`, `Image` and `Fallback`. It also re-exports the primitive as `AvatarPrimitive`.
+
+## Related
+
+- [Avatar stack](/docs/components/avatar-stack) for overlapping initials.
+- [Badge](/docs/components/badge) for a status next to a person.
+- [Card](/docs/components/card) to place an avatar in a profile.

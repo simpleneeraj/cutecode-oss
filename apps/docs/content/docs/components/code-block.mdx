@@ -1,0 +1,78 @@
+---
+title: Code block
+seoTitle: React Code Block Component with Line Numbers
+description: A React code block drawn as a stacked paper sheet with line numbers, a highlighted line and a saved mark. See usage, props and examples.
+---
+
+Code block is a stacked paper sheet that shows numbered lines of code. Use it when a snippet is the main thing on screen and should feel like an object.
+
+It does not color syntax. Pass lines that are already highlighted, or plain text. For a copyable shell command, use [Install command](/docs/components/install-command).
+
+<ComponentDemo name="code-block/preview" />
+
+## Installation
+
+<ComponentInstall item="code-block" from="@cutecode/ui/tactile/code-block" names={["CodeBlock"]} />
+
+## Usage
+
+<ComponentSource name="code-block/usage" />
+
+Each item in `lines` becomes one numbered row, starting at 1. Spaces are kept, so indent a line with leading spaces.
+
+## Examples
+
+### Highlighted line
+
+`highlightedLine` marks one row by its number, counting from 1.
+
+<ComponentDemo name="code-block/highlighted" />
+
+### Saved
+
+`isSaved` adds a small saved mark on the sheet.
+
+<ComponentDemo name="code-block/saved" />
+
+### Children
+
+With no `lines`, the sheet shows `children` as one unnumbered block.
+
+<ComponentDemo name="code-block/children" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `lines` | `ReactNode[]` | `[]` | One item per row. When empty, `children` is shown instead. |
+| `highlightedLine` | `number` | | The row to mark, counting from 1. |
+| `isSaved` | `boolean` | `false` | Shows the saved mark. |
+| `children` | `ReactNode` | | Shown as one block when `lines` is empty. |
+
+## Accessibility
+
+### Keyboard
+
+The code block is not interactive, so it takes no focus and has no keys of its own.
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Skips the block and moves to the next control. |
+
+### Screen reader
+
+The code sits in a `pre`, so line breaks are kept. Line numbers and the sheet layers are hidden from assistive tech, so only the code is read. The saved mark is an image with the label "Saved".
+
+### Reduce Motion and Reduce Transparency
+
+Code block has no motion and no blur. Reduce Motion and Reduce Transparency change nothing.
+
+### Base UI
+
+Code block is built from plain elements and does not use a Base UI primitive.
+
+## Related
+
+- [Install command](/docs/components/install-command) for a copyable command.
+- [Sticky note](/docs/components/sticky-note) for a taped paper note.
+- [Window](/docs/components/window) to frame code in a desktop window.

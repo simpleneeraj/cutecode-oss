@@ -1,106 +1,43 @@
 ---
 title: Calendar
-description: One component with day, week, month and agenda views. Pass events and it renders.
+seoTitle: "React Calendar Component: Day, Week, Month, Agenda"
+description: A React calendar component with day, week, month and agenda views. Pass an events array and it renders. See usage, props and examples.
 ---
 
-```tsx
-<Calendar events={[{ id: "1", title: "Standup", start: "2026-11-23T09:00", end: "2026-11-23T09:15" }]} />
-```
-
-That is the whole minimum. It opens on this week, in the reader's locale and time zone, read only.
+The Calendar is a React calendar component with day, week, month and agenda views. Use it when your app needs a full event calendar with time grids.
 
 <CalendarDemo id="calendar" canResize />
 
-## Import
+## Usage
+
+<Callout title="Not on npm yet">
+`@cutecode/calendar` is not published yet. See the [overview](/docs/calendar#install) for install status.
+</Callout>
 
 ```tsx
 import { Calendar } from "@cutecode/calendar/calendar";
+
+<Calendar events={[{ id: "1", title: "Standup", start: "2026-11-23T09:00", end: "2026-11-23T09:15" }]} />;
 ```
 
-## Views
-
-Day, week, month and agenda are views of one `<Calendar>`. Pick the first one with `defaultView`, or control it with `view` and `onViewChange`. Limit the switcher with `views`.
-
-<CalendarDemo id="calendar-views" canResize />
-
-```tsx
-<Calendar defaultView={ViewKind.Month} events={events} views={[ViewKind.Week, ViewKind.Month]} />
-```
-
-- **Week and day.** Day headers, an all-day row and an hour grid. Overlapping events sit side by side, with a +N chip after three. With `onEventChange`, drag an event to move it and drag the bottom grip to resize. With `onSelectSlot` or `onEventCreate`, click or drag on empty time to add.
-- **Month.** Seven columns, five or six rows sharing the height. Multi-day events are bars under the date. A day holds as many chips as fit, then a +N more that opens the day.
-- **Agenda.** A list grouped by day with sticky headers. All-day first, then time order. Past rows are dimmed. The list is virtualized.
-- **States.** Loading sets `aria-busy` and shows skeletons. A refused drop puts the event back and a polite message says why. Read only calendars show a lock and cannot be moved.
-
-### Day
-
-The Day view puts one day in focus. Try it with the Day variant above.
-
-- **Day strip.** Seven day pills sit above the grid with the weekday and date. Today is filled, the selected day has a sliding thumb, and dots show how busy each day is. Tap a pill to jump, or use the arrow keys and Enter.
-- **Side panel.** When the calendar itself is at least 56rem wide, a panel on the right shows a mini month, the event in focus with a join link, and the day's schedule. Narrower, the grid takes the full width.
-- **Empty day.** A calm "Nothing planned" card. With `onSelectSlot` or `onEventCreate` it adds a hint to click or tap a time.
-
-A plugin that brings its own Day view, such as resources, replaces this one.
-
-### Phone and tablet
-
-The layout follows the calendar's own width, not the window. Below 40rem it shows the phone layout:
-
-- A large title, a day strip and swipe between days.
-- Pinch, or the S, M and L control, to change the hour height.
-- Long press an event to pick it up. Near the top or bottom edge the timeline scrolls.
-- A tab bar for Day, Month, Agenda and plugin views. Week and Year show as Day.
-- With `onSelectSlot` or `onEventCreate`, an add button that opens the editor.
-- The editor and the +N list open as drawers.
-- On a short landscape screen it shows 5 days.
-
-<CalendarDemo id="calendar-views" canResize startWidth="phone" />
-
-The phone frame drives the layout, so the preview shows what a phone shows.
-
-From 40rem to 64rem it shows the tablet layout: the desktop views at a narrower width. With `sidebar` on, a button above the view opens the sidebar as an overlay from the leading edge, or the trailing edge in right-to-left.
-
-## Sidebar
-
-Pass `sidebar` to add search, a mini month, calendar toggles and an Up next card next to the views.
-
-<CalendarDemo id="calendar-sidebar" canResize />
-
-```tsx
-<Calendar calendars={calendars} events={events} sidebar />
-```
-
-- **Search.** Type to search titles, places and notes a year either side of today. Results replace the mini month until you clear the field. Pick a result to open it.
-- **Mini month.** This week is banded and busy days have a dot. Pick a day to go to it.
-- **Calendars.** Toggles grouped as My calendars and Other. A `readOnly` calendar sits under Other with a lock. A toggle hides the calendar in every view and in search, and a polite message says so.
-- **Up next.** The next event in the coming 30 days, with its time and place.
-- **Where it shows.** From 64rem of the calendar's own width it is a pane on the leading side that stays in view as the page scrolls. Narrower, a button above the view opens it as an overlay. On the phone layout a button in the header opens it as a drawer. With the sidebar on, the Day view's side panel leaves out its own mini month.
-
-The sidebar code loads only when `sidebar` is on.
-
-Toggles start from `calendars[].visible`. Without `onCalendarsChange` the calendar keeps the toggles itself. With it, you get the new `calendars` list and yours wins:
-
-```tsx
-const [calendars, setCalendars] = useState(initialCalendars);
-
-<Calendar calendars={calendars} events={events} onCalendarsChange={setCalendars} sidebar />;
-```
-
-Calendars that are not in your list, such as the one for events without a `calendarId`, keep their toggles inside the calendar.
+That is the whole minimum. It opens on this week, in the user's locale and time zone, and stays read only.
 
 ## Turn on what you need
 
 The calendar stays read only until you pass a handler.
 
-- `onSelectSlot` turns on click and drag on empty time and hands you the range.
+- `onSelectSlot` turns on select and drag on empty time and hands you the range.
 - `onEventCreate` opens the add event editor on a slot and hands you the new event.
-- `onEventChange` turns on drag, resize and edit. Without it the editor has no Edit button. Return a Promise and the move shows at once and goes back if it rejects. A handler that throws is treated the same as a rejected save.
-- `onEventDelete` and `onEventDuplicate` turn on delete and duplicate, from the editor and the keyboard.
+- `onEventChange` turns on drag, resize and edit. Without it the editor has no **Edit** button.
+- `onEventDelete` turns on delete, from the editor and the keyboard.
+- `onEventDuplicate` turns on duplicate from the keyboard.
+
+Return a Promise from `onEventChange` and the move shows at once. It goes back if the Promise rejects. A handler that throws counts as a rejected save.
 
 <CalendarDemo id="calendar-controlled" canResize />
 
 ```tsx
-async function saveChange({ event, previous }: CalendarEventChange) {
+async function saveChange({ event }: CalendarEventChange) {
   await fetch(`/api/events/${event.id}`, { method: "PATCH", body: JSON.stringify(event) });
 }
 
@@ -109,7 +46,7 @@ async function saveChange({ event, previous }: CalendarEventChange) {
 
 ### Repeating events
 
-For a repeating event, what the times in `change.event` mean depends on `change.scope`:
+For a repeating event, the times in `change.event` depend on `change.scope`:
 
 - `ChangeScope.All`: the shifted series times, ready to replace the series start and end.
 - `ChangeScope.This` and `ChangeScope.Following`: the edited occurrence's times. `change.originalStart` is where that occurrence was before the edit.
@@ -118,13 +55,19 @@ So a handler must branch on `change.scope`. Writing `change.event` over the seri
 
 ## Fetch the visible range
 
-`onRangeChange` fires on mount and on every move or view change with `{ start, end, startStr, endStr, view, timeZone }`. Use `startStr` and `endStr` as the fetch key. In Day view the range is the whole week, so the day strip and a phone's landscape days have their events. On the server, `getVisibleRange` gives the same range for the first fetch. Import it from `@cutecode/calendar/calendar/visible-range`, which has no client code, so a server component can call it. Client code can also import it from `@cutecode/calendar/calendar`.
+`onRangeChange` fires on mount and on every move or view change. It hands you `{ start, end, startStr, endStr, view, timeZone }`. Use `startStr` and `endStr` as the fetch key.
+
+- In Day view the range is the whole week, so the day strip and a phone's landscape days have their events.
+- On the server, `getVisibleRange` gives the same range for the first fetch.
+- Import it from `@cutecode/calendar/calendar/visible-range`, which has no client code, so a [server component](/docs/calendar/glossary#server-component) can call it. Client code can also import it from `@cutecode/calendar/calendar`.
 
 ```ts
 import { getVisibleRange } from "@cutecode/calendar/calendar/visible-range";
 
 const range = getVisibleRange({ date: "2026-11-23", view: ViewKind.Week, timeZone: "America/Los_Angeles" });
 ```
+
+See [Fetch events](/docs/calendar/data-fetching) for a guide per data library.
 
 ## Your own fields and editor
 
@@ -138,49 +81,26 @@ Add fields to the built-in editor with `eventFields`. The values come back in `e
 />
 ```
 
-Or replace the editor with `eventEditor`. Your component gets `open`, `mode` (create or edit), `event`, `anchor`, `onSave`, `onCancel` and `onDelete`. Ours is then never loaded.
+Or replace the editor with `eventEditor`. Your component gets `open`, `mode` (create or edit), `event`, `anchor`, `onSave`, `onCancel` and `onDelete`. The built-in editor is then never loaded.
 
-The built-in editor and its form code load the first time someone opens it, not with the calendar.
+The built-in editor and its form code load the first time the user opens it, not with the calendar.
 
-Saves from the built-in editor show at once. A new event appears with a temporary id until your `events` change; an edit shows right away and goes back if the Promise from `onEventChange` rejects. Edits to "this" or "following" of a repeating event wait for your handler.
+Saves from the built-in editor show at once:
 
-## Snapping, second zone and rule text
+- A new event appears with a temporary id until your `events` change.
+- An edit shows right away and goes back if the Promise from `onEventChange` rejects.
+- An edit to **This event** or **This and following** of a repeating event waits for your handler.
 
-- `step` sets the minutes that drag, resize, keyboard moves, slot selection and the phone new-event start snap to. It defaults to 15 for moves and 30 for new slots. The grid lines stay the same.
-- `secondaryTimeZone` shows a second time column. It needs the `timeZones()` plugin; without it the prop is ignored and a dev warning says so.
-- `rrule` takes a `Recurrence` object or an RRULE string such as `"FREQ=WEEKLY;BYDAY=MO,WE"`. Strings need the `repeatRules()` plugin. A string you pass in comes back as a string in `onEventChange`.
-
-```tsx
-const plugins = [timeZones(), repeatRules()];
-
-<Calendar events={events} plugins={plugins} secondaryTimeZone="Asia/Kolkata" step={30} />
-```
-
-## Today, zone and server render
-
-- `now` pins today for every view and every plugin view: the today mark, the now line, where the calendar opens and the Today button all follow it. Without it they follow the device clock.
-- Without a `timeZone` prop a server render uses UTC, and without `locale` it uses `en-US`, until hydration switches to the reader's zone and locale. For a server render that matches what the reader sees, pass `timeZone` and `locale`.
+See the [event editor](/docs/calendar/quick-event) for more.
 
 ## Props
 
-| Prop | Type | Notes |
-|---|---|---|
-| `events` | `CalendarEventInput[]` | `{ id, title, start, end }` plus optional `allDay`, `calendarId`, `color`, `rrule` (`Recurrence` or RRULE string), `resourceId`, `location`, `description`, `attendees`, `status` (`EventStatus`), `editable`, `meta`. |
-| `calendars` | `CalendarInput[]` | Optional. `{ id, name, color?, readOnly?, visible? }`. |
-| `onCalendarsChange` | `(calendars) => void` | Optional. Called with the new list when a sidebar toggle flips `visible`. Without it the toggles stay inside the calendar. |
-| `sidebar` | `boolean` | Shows the sidebar: a pane from 64rem, an overlay narrower, a drawer on phone. Off by default. |
-| `resources` | `Resource[]` | Optional rooms, people or equipment. |
-| `date`, `defaultDate`, `onDateChange` | `DateInput`, `string` | Controlled or not. Defaults to today. |
-| `view`, `defaultView`, `onViewChange`, `views` | `ViewKey` | A `ViewKind` or a plugin view key such as `plugin:acme.weather/forecast`. Defaults to week. Views default to day, week, month, agenda. |
-| `onRangeChange` | `(range) => void` | Fires on mount and on navigation. |
-| `onEventClick`, `onSelectSlot`, `onEventCreate`, `onEventChange`, `onEventDelete`, `onEventDuplicate`, `onUndo` | functions | Each one turns its interaction on. |
-| `eventFields`, `eventEditor` | `EventField[]`, component | Extend or replace the editor. |
-| `startTime`, `endTime`, `businessHours`, `hourZoom` | `"HH:mm"`, `HourZoom` | Shown hours and working hours. |
-| `step` | `number` | Minutes that drag, resize and selection snap to. Defaults to 15 for moves and 30 for new slots. |
-| `secondaryTimeZone` | `string` | IANA zone for a second time column. Needs `timeZones()`. |
-| `locale`, `timeZone`, `weekStartsOn`, `hourCycle` | `string`, `0` to `6`, `HourCycle` | Default from the browser and the locale. `0` is Sunday. |
-| `now`, `loading`, `status` | `DateInput`, `boolean`, `CalendarStatus` | Pin now, show the loading state, or pass offline and conflict states. |
-| `plugins` | `CalendarPlugin[]` | Optional. Views, toolbar items, panels, commands, fields and sources. See [Plugins](/docs/calendar/overview). Create the list once. |
-| `pluginCapabilities` | `PluginAllowlist` | Optional. Narrows what each plugin may do, by plugin id. Once given, a plugin not listed gets no capabilities. See [Capabilities](/docs/calendar/capabilities). |
+Every prop, its type and its default are listed on the [Props](/docs/calendar/props) page.
 
-Dates take a `Date`, an ISO string or a Temporal value. Callbacks hand back ISO strings.
+## Next steps
+
+- See each view, the phone and tablet layouts and the sidebar in [Views and layout](/docs/calendar/views-and-layout).
+- Look up every prop and default in [Props](/docs/calendar/props).
+- Read the event shape in the [data model](/docs/calendar/data-model).
+- Learn the [keyboard shortcuts](/docs/calendar/keyboard).
+- Extend the calendar with [plugins](/docs/calendar/overview).

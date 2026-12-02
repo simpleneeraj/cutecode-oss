@@ -1,22 +1,24 @@
 {
   "title": "Plugins",
-  "defaultOpen": true,
+  "defaultOpen": false,
   "pages": [
+    "---Use plugins---",
     "overview",
-    "authoring",
-    "capabilities",
-    "slots",
-    "lifecycle",
-    "ordering",
-    "testing",
-    "starter",
-    "time-zones-plugin",
+    "holidays",
+    "ics-feed",
+    "time-zones",
     "repeat-rules",
     "resources",
     "heat",
     "quick-add",
-    "ics-feed",
-    "holidays",
-    "weather-example"
+    "---Build a plugin---",
+    "starter",
+    "weather-example",
+    "authoring",
+    "slots",
+    "capabilities",
+    "lifecycle",
+    "ordering",
+    "testing"
   ]
 }

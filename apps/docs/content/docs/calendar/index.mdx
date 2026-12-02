@@ -1,36 +1,45 @@
 ---
-title: Overview
-description: Views, interaction and a family of small calendars, built on one engine with a headless engine and React views.
+title: Calendar overview
+seoTitle: "React Event Calendar: Overview and Packages"
+description: "Overview of the CuteCode UI Calendar: a headless engine, React views and small calendars for events. The package is not published to npm yet."
 ---
 
-CuteUI Calendar is two packages. `@cutecode/calendar` is the engine and the React views. `@cutecode/calendar-pro` adds the heavier features as plugins. Every part is its own import path, so an app ships only what it uses.
+The CuteCode UI Calendar is a React event calendar built from a headless engine, React views and a family of small calendars. Use it when your app shows events by day, week or month.
 
-The engine does the calendar math and returns plain data. It is correct on daylight saving days, across midnight, with weeks that start on Sunday or Monday, with 12 or 24 hour clocks, and in right-to-left layouts.
+The [engine](/docs/calendar/glossary#engine) does the calendar math and returns plain data. It stays correct on daylight saving days, across midnight and in right-to-left layouts. It handles weeks that start on Sunday or Monday and 12 or 24 hour clocks.
 
-## Free and Pro
+## Packages
+
+The calendar comes in two packages:
+
+- `@cutecode/calendar` is the engine, the React views and the small calendars. It is free.
+- `@cutecode/calendar-pro` adds the heavier features as plugins. It is a paid add-on.
 
 The free package never imports Pro. Every Pro feature is a plugin you pass to `<Calendar plugins>`.
 
 | Part | Package |
 |---|---|
 | `<Calendar>` with day, week, month and agenda views, on phone, tablet and desktop | Free |
-| Drag, resize, the event editor, keyboard and screen reader support | Free |
+| Drag, resize, the built-in editor, keyboard and screen reader support | Free |
 | Compact month, week strip, date and range pickers, desk, widgets, task agenda, money | Free |
 | Resources plugin <ProBadge /> | Pro |
-| Heat plugin: heat month and year <ProBadge /> | Pro |
+| Heat plugin, with the heat month and the year view <ProBadge /> | Pro |
 | Quick add plugin <ProBadge /> | Pro |
-| Time zones plugin: second zone column and banner <ProBadge /> | Pro |
-| Repeat rules plugin: repeating events and the This, Following, All edit <ProBadge /> | Pro |
+| Time zones plugin, with a second zone column and a banner <ProBadge /> | Pro |
+| Repeat rules plugin, with repeating events and the **This event**, **This and following**, **All events** choice <ProBadge /> | Pro |
 
 ## Install
 
-Not yet available. `@cutecode/calendar` is not published and its peer `@cutecode/ui` ships only through the shadcn registry, so there is no install command today.
+<Callout title="Not on npm yet">
+`@cutecode/calendar` is not published yet, so there is no install command today.
+</Callout>
 
-Pro (`@cutecode/calendar-pro`) is a paid add-on that is not out yet.
+- Its peer `@cutecode/ui` ships only through the shadcn registry. See [Installation](/docs/installation).
+- Pro (`@cutecode/calendar-pro`) is a paid add-on that is not out yet.
 
 ## Import
 
-Import from a subpath, never from a root barrel.
+Import each part from its own subpath, never from a root barrel. An app then ships only the parts it uses.
 
 ```tsx
 import { Calendar } from "@cutecode/calendar/calendar";
@@ -45,81 +54,13 @@ const plugins = [resources()];
 
 Pro exports only `plugins/<id>` entries: `time-zones`, `repeat-rules`, `resources`, `heat` and `quick-add`.
 
-Each demo has an `example` subpath, such as `@cutecode/calendar/calendar/example`, which is the component its page here previews. The Code tab on each page shows the demo source: the example file under its public path, plus any demo helper it imports by repo path.
+Each demo has an `example` subpath, such as `@cutecode/calendar/calendar/example`. It is the component that the page here previews. The **Code** tab on each page shows that example file, plus any demo helper it imports.
 
-## Data model
+## Next steps
 
-Times are ISO 8601 strings in the data your callbacks return, so the shapes stay flat and store well in Postgres JSON or DynamoDB as they are. `<Calendar events>` takes `CalendarEventInput` and `calendars` takes `CalendarInput`.
-
-```ts
-type CalendarEventInput = {
-  id: string;
-  title: string;
-  start: DateInput;
-  end: DateInput;
-  allDay?: boolean;
-  calendarId?: string;
-  color?: CalendarTone;
-  rrule?: Recurrence | string;
-  resourceId?: string;
-  location?: string;
-  description?: string;
-  attendees?: Attendee[];
-  status?: EventStatus;
-  editable?: boolean;
-  meta?: EventMeta;
-};
-
-type CalendarInput = {
-  id: string;
-  name: string;
-  color?: CalendarTone;
-  readOnly?: boolean;
-  visible?: boolean;
-};
-```
-
-- `DateInput` is a `Date`, an ISO string or a Temporal value. `end` is exclusive. All-day events use plain dates; a three-day trip is `2026-11-20` to `2026-11-23`.
-- The rendering zone is the Calendar `timeZone` prop, so a 9 AM standup stays 9 AM local across daylight saving.
-- `Resource` is a room, person or equipment with an optional capacity and bookable hours. An event picks one with `resourceId`.
-- `rrule` is an RFC 5545 subset: frequency, interval, weekdays, month days, set position, count, until and exception dates. Occurrences are expanded per visible range and never stored.
-- `CalendarEventChange` reports a move or resize with the new `event`, the `previous` one, the `originalStart`, its `scope` (this, following or all) and its `source` (drag, resize, keyboard, form or quick add).
-- Callbacks hand back `CalendarEventData`: the same fields, with `start` and `end` as ISO strings and `allDay` always set.
-
-The engine types, such as `CalendarEvent`, `Calendar` and `EventChange`, live in `@cutecode/calendar/types`. You need them only when you call the engine modules directly.
-
-## Keyboard shortcuts
-
-| Key | Action |
-|---|---|
-| T | Today |
-| Left, Right | Previous or next day (mirrored in right-to-left) |
-| Up, Down | Previous or next hour |
-| Shift + Left, Right | Previous or next week |
-| D, W, M, A | Day, Week, Month, Agenda |
-| Y | Year view. Acts only when the heat plugin adds the year view |
-| N | New event at the focused slot |
-| Return | Open the focused event |
-| Delete, Backspace | Delete the focused event (not on read only calendars) |
-| Cmd + D | Duplicate the focused event |
-| Space on an event | Pick up; arrows move by 15 minutes or a day; Return drops; Esc cancels |
-| Cmd + Z | Undo |
-| / | Search |
-| Cmd + K | Quick add. Acts only when quick add is installed, such as the quick add plugin; otherwise it does nothing |
-| ? | Show keyboard shortcuts |
-| Esc | Close the popover or sheet, or cancel a drag |
-
-Cmd is Ctrl on Windows and Linux.
-
-The views never keep history. Delete, duplicate and undo call your handlers; your app owns the undo stack.
-
-## Accessibility
-
-- Week and day are a `grid` with one tab stop and arrow key movement. Month is a `grid` whose days name their date and event count.
-- Events are buttons named with title, day, time, place and read only status.
-- Popovers and drawers are dialogs with a name. Focus goes to the title and returns to the slot or event on close.
-- One polite live region announces view changes, focus moves, moves, resizes, refusals and deletes.
-- Loading sets `aria-busy` on the grid. Skeletons are decorative.
-- Every touch target is 44pt.
-- Without long press, an event moves with Space to pick up, arrows to move and Return to drop.
-- Focus rings are a 2px gap then a 2px ring on cells, events and controls.
+- Start with the [Calendar](/docs/calendar/calendar) component.
+- See the [views and layout](/docs/calendar/views-and-layout) and every [prop](/docs/calendar/props).
+- Learn the [keyboard shortcuts](/docs/calendar/keyboard) and the [accessibility](/docs/calendar/accessibility) support.
+- Read the [data model](/docs/calendar/data-model) before you store events.
+- Look up a term in the [glossary](/docs/calendar/glossary).
+- Coming from another library? Read the [migration guide](/docs/calendar/migration).

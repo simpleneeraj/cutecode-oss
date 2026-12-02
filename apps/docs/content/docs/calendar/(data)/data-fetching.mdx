@@ -1,24 +1,27 @@
 ---
 title: Data fetching
-description: Load events for the visible range, save changes, and let a failed save undo itself.
+seoTitle: Fetch Events for a React Calendar
+description: How to load events for the visible range in a React calendar, save changes, and undo a failed save. Pick a data guide from the list.
 ---
 
-`<Calendar>` does not fetch. It tells you which range is on screen, and it calls you when someone moves, edits, adds or deletes an event. Your data library does the rest.
+Fetching events is how your app loads data into a React calendar, because `<Calendar>` does not fetch. Use it when you need to load the visible range and save changes.
+
+`<Calendar>` tells you which range is on screen. It calls you when the user moves, edits, adds or deletes an event, and your data library does the rest.
 
 ## The contract
 
 | Prop | What it does |
 |---|---|
-| `onRangeChange(range)` | Fires on mount and on every navigation. `range` has `start`, `end` (dates), `startStr`, `endStr` (ISO text), `view` and `timeZone`. Use `startStr` and `endStr` in your cache key. In Day view the range is the whole week. |
-| `getVisibleRange(input)` | Works out the same range before the calendar mounts, from `date`, `view`, `timeZone`, `locale` and `weekStartsOn`. Use it for a first fetch. In a server component, import it from `@cutecode/calendar/calendar/visible-range`. |
-| `onEventChange(change)` | Fires after a drag, a resize or an edit. Return a Promise. While it is pending the calendar shows the change; if it rejects, the change is undone. |
-| `onEventCreate(event)` | Fires when someone adds an event. Return a Promise and the new event shows at once; it goes away when your `events` change. |
-| `onEventDelete(deletion)` | Fires when someone deletes an event. It returns nothing, so the calendar does not keep deletes on screen for you. Each page shows how its library does it. |
+| `onRangeChange` | Fires on mount and on every navigation. It receives a `range` with `start`, `end` (dates), `startStr`, `endStr` (ISO text), `view` and `timeZone`. Use `startStr` and `endStr` in your cache key. In Day view the range is the whole week. |
+| `getVisibleRange` | Works out the same range before the calendar mounts, from `date`, `view`, `timeZone`, `locale` and `weekStartsOn`. Use it for a first fetch. In a server component, import it from `@cutecode/calendar/calendar/visible-range`. |
+| `onEventChange` | Fires after a drag, a resize or an edit. Return a Promise. While it is pending the calendar shows the change, and if it rejects the change is undone. |
+| `onEventCreate` | Fires when the user adds an event. Return a Promise and the new event shows at once and goes away when your `events` change. |
+| `onEventDelete` | Fires when the user deletes an event. It returns nothing, so the calendar does not keep deletes on screen for you. Each page shows how its library does it. |
 | `loading` | Shows the loading state. Pass your library's "no data yet" flag. |
 
 Edits to a repeating event from the editor are not shown early: they wait for your `events` to change.
 
-## Which page do I need
+## Which page do I need?
 
 1. [SWR](/docs/calendar/data-swr). Start here. It is the shortest correct version, and it runs on this site.
 2. [Next.js App Router](/docs/calendar/data-nextjs). A server component does the first fetch, server actions do the writes. Runs on this site.
@@ -28,6 +31,8 @@ Edits to a repeating event from the editor are not shown early: they wait for yo
 
 ## The demo server
 
-The live pages talk to a small mock API at `/api/data-demo/events`. It needs no account. Each visitor gets their own events through a cookie, and the server waits 400 ms on every call so you can see the loading and saving states. Use the Server fails switch on a card to watch a save undo itself.
+The live pages talk to a small mock API at `/api/data-demo/events`. It needs no account. Each user gets their own events through a cookie.
+
+The server waits 400 ms on every call so you can see the loading and saving states. Use the **Server fails** switch on a card to watch a save undo itself.
 
 Demo data lives in server memory and resets on deploy or cold start.

@@ -1,0 +1,89 @@
+---
+title: Data model
+seoTitle: Calendar Event Data Model
+description: The event and calendar shapes the React calendar takes and returns. ISO 8601 times, exclusive ends, repeat rules and the change object.
+---
+
+The data model is the shape of the events and calendars that `<Calendar>` takes and hands back. Use this page before you design the table or API that stores your events.
+
+Times are [ISO 8601](/docs/calendar/glossary#iso-8601) strings in the data your callbacks return. So the shapes stay flat and store well as they are, in Postgres JSON or DynamoDB.
+
+## Events and calendars
+
+`<Calendar events>` takes `CalendarEventInput` and `calendars` takes `CalendarInput`.
+
+```ts
+type CalendarEventInput = {
+  id: string;
+  title: string;
+  start: DateInput;
+  end: DateInput;
+  allDay?: boolean;
+  calendarId?: string;
+  color?: CalendarTone;
+  rrule?: Recurrence | string;
+  resourceId?: string;
+  location?: string;
+  description?: string;
+  attendees?: Attendee[];
+  status?: EventStatus;
+  editable?: boolean;
+  meta?: EventMeta;
+};
+
+type CalendarInput = {
+  id: string;
+  name: string;
+  color?: CalendarTone;
+  readOnly?: boolean;
+  visible?: boolean;
+};
+```
+
+- `DateInput` is a `Date`, an ISO string or a [Temporal](/docs/calendar/glossary#temporal) value.
+- `end` is exclusive. All-day events use plain dates, so a three-day trip is `2026-11-20` to `2026-11-23`.
+- `color` takes a `CalendarTone`: `Accent`, `Ink`, `Grey` or `Line`. It is not a CSS color.
+- `status` takes an `EventStatus`: `Confirmed`, `Tentative` or `Cancelled`.
+- `editable: false` locks one event. `readOnly` on a calendar locks all of its events.
+- `meta` is a record of strings. Fields from `eventFields` land here.
+- `resourceId` picks a `Resource`: a room, person or equipment with an optional capacity and bookable hours.
+
+Times render in the Calendar `timeZone`. See [Shared props](/docs/calendar/props#shared-props).
+
+## Repeating events
+
+`rrule` takes a `Recurrence` object or an RRULE string such as `"FREQ=WEEKLY;BYDAY=MO,WE"`.
+
+- Strings need the [repeat rules plugin](/docs/calendar/repeat-rules), `repeatRules()`. A string you pass in comes back as a string in `onEventChange`.
+- A rule is a subset of [RFC 5545](/docs/calendar/glossary#rfc-5545): frequency, interval, weekdays, month days, set position, count, until and exception dates.
+- Occurrences, the single dates a rule produces, are worked out per visible range and never stored.
+
+## What callbacks hand back
+
+Callbacks hand back `CalendarEventData`. It has the same fields, with `start` and `end` as ISO strings and `allDay` always set.
+
+`onEventChange` gets a `CalendarEventChange` for a move, resize or edit:
+
+- `event`: the event after the change.
+- `previous`: the event before it.
+- `originalStart`: where the changed occurrence started.
+- `scope`: `ChangeScope.This`, `ChangeScope.Following` or `ChangeScope.All`.
+- `source`: `ChangeSource.Drag`, `Resize`, `Keyboard`, `Form` or `QuickAdd`.
+
+For a repeating event, read [Repeating events](/docs/calendar/calendar#repeating-events) before you write the handler.
+
+The other callbacks use these shapes:
+
+- `CalendarEventOccurrence` for `onEventClick` and `onEventDuplicate`: `{ event, start, end }`.
+- `CalendarEventDelete` for `onEventDelete`: an occurrence plus its `scope`.
+- `CalendarSlot` for `onSelectSlot`: `{ start, end, allDay, calendarId?, resourceId? }`.
+- `NewCalendarEvent` for `onEventCreate`: the event data without an `id`.
+
+## Engine types
+
+The [engine](/docs/calendar/glossary#engine) types, such as `CalendarEvent`, `Calendar` and `EventChange`, live in `@cutecode/calendar/types`. You need them only when you call the engine modules directly.
+
+## Next steps
+
+- Load events for the visible range with a [data guide](/docs/calendar/data-fetching).
+- Look up each prop in [Props](/docs/calendar/props).

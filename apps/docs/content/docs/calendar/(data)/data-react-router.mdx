@@ -1,13 +1,18 @@
 ---
 title: React Router
-description: A route clientLoader reads the range from the URL; writes revalidate it.
+seoTitle: React Router Calendar with clientLoader
+description: Use a React Router clientLoader to read the visible range from the URL for a React calendar, and revalidate the route after writes.
 ---
 
-<Callout title="Not run in these docs">
-It needs your own React Router app in framework mode. The code typechecks against minimal type stubs of `react-router@8.5.3`, and was checked once against that version's own types, but it was not executed here.
+A `clientLoader` is a React Router function that loads a route's data in the browser. Use it when the visible range should live in the URL.
+
+<Callout title="Code only">
+This guide is code only. It needs your own setup, so it is not run on this site.
 </Callout>
 
-Same contract as the [live SWR example](/docs/calendar/data-swr), with the same `events-client.ts` helpers.
+This uses the same contract as the [SWR guide](/docs/calendar/data-swr), with the same `events-client.ts` helpers.
+
+<ExampleSource id="data-react-router" />
 
 ## Install
 
@@ -15,12 +20,15 @@ Same contract as the [live SWR example](/docs/calendar/data-swr), with the same 
 npm install react-router
 ```
 
-<ExampleSource id="data-react-router" />
-
 ## How it works
 
 - The visible range lives in the URL. `onRangeChange` calls `setSearchParams` with `start` and `end` and `replace: true`, which runs the route's `clientLoader` again.
-- `clientLoader` reads `start` and `end` from `request.url` (or falls back to `getVisibleRange()`) and passes `request.signal` on. `HydrateFallback` shows the calendar's loading state on the first load.
-- Writes call the API, then `useRevalidator().revalidate()`. They do not go through `useFetcher`: `fetcher.submit` returns `Promise<void>`, its docs do not say it rejects when the action fails, and `fetcher.data` read inside a handler is the value from the last render. `onEventChange` needs a Promise that rejects on failure to undo a save.
+- `clientLoader` reads `start` and `end` from `request.url`, or falls back to `getVisibleRange()`, and passes `request.signal` on.
+- `HydrateFallback` shows the calendar's loading state on the first load.
+- Writes call the API, then `useRevalidator().revalidate()`.
+- Writes do not go through `useFetcher`. `fetcher.submit` returns `Promise<void>`, and its docs do not say it rejects when the action fails.
+- `fetcher.data` read inside a handler is the value from the last render. `onEventChange` needs a Promise that rejects on failure to undo a save.
 
-Written from the React Router docs: [Data loading](https://reactrouter.com/start/framework/data-loading), [Actions](https://reactrouter.com/start/framework/actions), [useFetcher](https://reactrouter.com/api/hooks/useFetcher) and [useSearchParams](https://reactrouter.com/api/hooks/useSearchParams).
+## Sources
+
+Written from the React Router docs: [Data loading](https://reactrouter.com/start/framework/data-loading), [Actions](https://reactrouter.com/start/framework/actions), [useFetcher](https://reactrouter.com/api/hooks/useFetcher) and [useSearchParams](https://reactrouter.com/api/hooks/useSearchParams). The code typechecks against minimal type stubs of `react-router@8.5.3`.

@@ -1,0 +1,126 @@
+---
+title: Select
+seoTitle: React Select Component on Base UI
+description: A React select on Base UI with a button trigger, a glass list, groups, three sizes and full keyboard use. See usage, props and examples.
+---
+
+Select is a button that opens a list so a person can pick one value. Use it when there are a handful of fixed options and no need to search.
+
+For a long list that needs typing to filter, use [Combobox](/docs/components/combobox).
+
+<ComponentDemo name="select/preview" />
+
+## Installation
+
+<ComponentInstall item="select" from="@cutecode/ui/components/select" names={["Select", "SelectTrigger", "SelectValue", "SelectPopup", "SelectItem"]} />
+
+## Usage
+
+<ComponentSource name="select/usage" />
+
+Pass `items` to `Select` so the trigger can show the label of the chosen value. `SelectValue` takes a `placeholder` that shows until a value is picked.
+
+## Examples
+
+### Sizes
+
+`size` on `SelectTrigger` sets the height. The options are `sm`, `default` and `lg`.
+
+<ComponentDemo name="select/sizes" />
+
+### Groups
+
+`SelectGroup` with `SelectGroupLabel` names a set of items, and `SelectSeparator` draws a line between sets.
+
+<ComponentDemo name="select/groups" />
+
+### Disabled
+
+`disabled` on `Select` dims the trigger and ignores presses. `disabled` on a `SelectItem` makes just that option unavailable.
+
+<ComponentDemo name="select/disabled" />
+
+## Props
+
+### Select
+
+`Select` is the Base UI `Select.Root`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `items` | `Record<string, ReactNode> \| { label: ReactNode; value: Value }[]` | | Lets the trigger show the label of the selected value. |
+| `value` | `Value` | | Controlled value. |
+| `defaultValue` | `Value` | | Initial value when uncontrolled. |
+| `onValueChange` | `(value: Value, details) => void` | | Called when the value changes. |
+| `multiple` | `boolean` | `false` | Allows more than one value. |
+| `disabled` | `boolean` | `false` | Disables the whole select. |
+| `name` | `string` | | Name for form submission. |
+
+### SelectTrigger
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Height and padding. |
+| `className` | `string` | | Merged after the base classes. |
+
+### SelectButton
+
+`SelectButton` gives any element the trigger look without the Base UI trigger behavior. It takes `size`, `render` and the native `button` attributes, and defaults to `type="button"`. The module also exports `selectTriggerVariants` for the same classes.
+
+### SelectValue
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `placeholder` | `ReactNode` | | Shown while nothing is selected. |
+| `children` | `ReactNode \| (value) => ReactNode` | | Custom display of the selected value. |
+
+### SelectPopup
+
+`SelectContent` is an alias of `SelectPopup`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` | Edge of the trigger to open on. |
+| `align` | `"start" \| "center" \| "end"` | `"start"` | Alignment along that edge. |
+| `sideOffset` | `number` | `4` | Gap from the trigger in pixels. |
+| `alignOffset` | `number` | `0` | Shift along the alignment edge. |
+| `alignItemWithTrigger` | `boolean` | `true` | Lines the selected item up with the trigger. |
+| `anchor` | `Element \| RefObject \| null` | | Anchors to another element. |
+
+### SelectItem, SelectGroup, SelectGroupLabel and SelectSeparator
+
+`SelectItem` takes a `value` and `disabled`. The others take `className`, `render` and the native attributes of their element. Long item text wraps instead of overflowing.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the trigger. A focus ring shows. |
+| <Kbd>Enter</Kbd> | Opens the list, or picks the highlighted item. |
+| <Kbd>Space</Kbd> | Opens the list, or picks the highlighted item. |
+| <Kbd>Down</Kbd> | Opens the list, or moves to the next item. |
+| <Kbd>Up</Kbd> | Moves to the previous item. |
+| <Kbd>Esc</Kbd> | Closes the list. |
+
+Typing a letter jumps to the next item that starts with it.
+
+### Screen reader
+
+The trigger has a combobox role with `aria-expanded`. The list uses the listbox role, and the picked item is announced as selected. Label the trigger with a [Label](/docs/components/label) or `aria-label`.
+
+### Reduce Motion and Reduce Transparency
+
+The press has no scale, and the list has no custom motion beyond Base UI defaults. With Reduce Transparency on, the glass list shows a solid fill.
+
+### Base UI
+
+Select is built on the Base UI `Select` primitive, with `Root`, `Trigger`, `Value`, `Portal`, `Positioner`, `Popup`, `List`, `Item` and `Group`. `SelectButton` uses `useRender` and `mergeProps`.
+
+## Related
+
+- [Combobox](/docs/components/combobox) for a searchable list.
+- [Menu](/docs/components/menu) for a list of actions.
+- [Field](/docs/components/field) to add a label and an error.
+- [Radio group](/docs/components/radio-group) for few options shown in full.

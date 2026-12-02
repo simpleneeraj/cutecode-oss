@@ -1,0 +1,65 @@
+---
+title: Keyboard
+seoTitle: React Calendar Keyboard Shortcuts
+description: Every keyboard shortcut in the React calendar. Move between days and hours, open, move and delete events, and undo, all without a mouse.
+---
+
+Keyboard shortcuts let users use the whole React calendar without a mouse. Use this page to look up a key, or to see which handler a key needs.
+
+Press <Kbd>?</Kbd> in the calendar to see the shortcut sheet. "Cmd or Ctrl" means either key works, on any system.
+
+## Navigate
+
+| Key | Action |
+|---|---|
+| <Kbd>T</Kbd> | Go to today. |
+| <Kbd>Left</Kbd> <Kbd>Right</Kbd> | Previous or next day. Mirrored in right-to-left. |
+| <Kbd>Up</Kbd> <Kbd>Down</Kbd> | Previous or next hour. In the month view, previous or next week. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Left</Kbd></KbdGroup> <KbdGroup><Kbd>Shift</Kbd><Kbd>Right</Kbd></KbdGroup> | Previous or next week. |
+| <Kbd>D</Kbd> <Kbd>W</Kbd> <Kbd>M</Kbd> <Kbd>A</Kbd> | Day, Week, Month or Agenda view. |
+| <Kbd>Y</Kbd> | Year view, only when the [heat plugin](/docs/calendar/heat) adds it. |
+
+## Events
+
+| Key | Action |
+|---|---|
+| <Kbd>N</Kbd> | New event at the focused slot. Needs `onSelectSlot` or `onEventCreate`. |
+| <Kbd>Enter</Kbd> | Open the focused event. |
+| <Kbd>Delete</Kbd> or <Kbd>Backspace</Kbd> | Delete the focused event. Needs `onEventDelete`. |
+| <KbdGroup><Kbd>Cmd or Ctrl</Kbd><Kbd>D</Kbd></KbdGroup> | Duplicate the focused event. Needs `onEventDuplicate`. |
+| <KbdGroup><Kbd>Cmd or Ctrl</Kbd><Kbd>Z</Kbd></KbdGroup> | Undo. Needs `onUndo`. |
+
+Delete and duplicate do nothing on a read only calendar.
+
+## Move an event
+
+Without a mouse or touch and hold, an event moves in three steps: pick it up, move it, drop it.
+
+| Key | Action |
+|---|---|
+| <Kbd>Space</Kbd> on an event | Pick it up. Not on a read only calendar. |
+| <Kbd>Up</Kbd> <Kbd>Down</Kbd> | Move by the `step`, 15 minutes by default. |
+| <Kbd>Left</Kbd> <Kbd>Right</Kbd> | Move a day. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Left</Kbd></KbdGroup> <KbdGroup><Kbd>Shift</Kbd><Kbd>Right</Kbd></KbdGroup> | Move a week. |
+| <Kbd>Enter</Kbd> | Drop. |
+| <Kbd>Esc</Kbd> | Cancel and put the event back. |
+
+## General
+
+| Key | Action |
+|---|---|
+| <Kbd>/</Kbd> | Search, when `sidebar` is on. |
+| <KbdGroup><Kbd>Cmd or Ctrl</Kbd><Kbd>K</Kbd></KbdGroup> | Quick add, only when a quick add field is installed, such as the [quick add plugin](/docs/calendar/quick-add). |
+| <Kbd>?</Kbd> | Show the keyboard shortcuts. |
+| <Kbd>Esc</Kbd> | Close the popover or sheet, or cancel a drag. |
+
+## Undo is yours
+
+The views never keep history. Delete, duplicate and undo call your handlers, so your app owns the undo stack.
+
+Plugins can add their own shortcuts, but cannot take a built-in key. See [Commands](/docs/calendar/slots#commands).
+
+## Next steps
+
+- See how focus and announcements work in [Accessibility](/docs/calendar/accessibility).
+- Look up `step` and the handlers in [Props](/docs/calendar/props).

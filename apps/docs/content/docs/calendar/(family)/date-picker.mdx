@@ -1,16 +1,30 @@
 ---
 title: Date picker
-description: One tinted frame with month and year selects and Confirm.
+seoTitle: React Date Picker with Month and Year Select
+description: A React date picker calendar in one tinted frame, with month and year selects and a Confirm button. See usage, props and examples.
 ---
 
-A single date picker in one tinted frame. Month and year selects, Confirm and Cancel.
+The date picker is a single date picker in one tinted frame. Use it when the user picks one day, with month and year selects and **Confirm** and **Cancel** buttons.
 
 <CalendarDemo id="date-picker" canResize />
 
-## Import
+## Usage
+
+<Callout title="Not on npm yet">
+`@cutecode/calendar` is not published yet. See the [overview](/docs/calendar#install) for install status.
+</Callout>
 
 ```tsx
 import { DatePicker } from "@cutecode/calendar/date-picker";
+
+const [date, setDate] = useState<string | null>(null);
+
+<DatePicker
+  value={date}
+  onValueChange={setDate}
+  min={new Date()}
+  isDateDisabled={(day) => day === "2026-12-25"}
+/>;
 ```
 
 ## Props
@@ -26,26 +40,15 @@ import { DatePicker } from "@cutecode/calendar/date-picker";
 | `isDateDisabled` | `(date: string) => boolean` | Optional. Return true to block a date. |
 | `label` | `string` | Optional. Frame title. |
 | `tone` | `FrameTone` | Optional. `Accent` (default) or `Neutral`. |
-| `locale` | `string` | Optional. Defaults to the browser locale. |
-| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
-| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
-| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
 
-```tsx
-import { DatePicker } from "@cutecode/calendar/date-picker";
+It also takes the [shared props](/docs/calendar/props#shared-props) `locale`, `timeZone`, `weekStartsOn` and `now`, which work the same on every calendar part.
 
-const [date, setDate] = useState<string | null>(null);
+## Examples
 
-<DatePicker
-  value={date}
-  onValueChange={setDate}
-  min={new Date()}
-  isDateDisabled={(day) => day === "2026-12-25"}
-/>;
-```
+- Single selection: pick a day, then select **Confirm** to send it to `onValueChange`.
+- Disabled dates: days outside `min` and `max`, or blocked by `isDateDisabled`, cannot be picked.
+- Nothing picked yet: **Confirm** stays off until a day is chosen.
 
-## States
+## Next steps
 
-- Single selection.
-- Disabled dates.
-- Nothing picked yet.
+- Pick two dates with the [range picker](/docs/calendar/range-picker).

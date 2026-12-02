@@ -1,0 +1,117 @@
+---
+title: Sheet
+seoTitle: React Sheet Component on Base UI
+description: A React sheet on Base UI that slides in from the right, left, top or bottom edge, with an inset look, a scroll panel and a footer. See usage and props.
+---
+
+Sheet is a panel that slides in from any edge of the screen. Use it when a task or a set of details needs room next to the page.
+
+For a small centered window, use [Dialog](/docs/components/dialog). For a bottom panel that slides away, use [Drawer](/docs/components/drawer).
+
+<ComponentDemo name="sheet/preview" />
+
+## Installation
+
+<ComponentInstall item="sheet" from="@cutecode/ui/components/sheet" names={["Sheet", "SheetTrigger", "SheetPopup", "SheetHeader", "SheetTitle", "SheetDescription", "SheetPanel", "SheetFooter", "SheetClose"]} />
+
+## Usage
+
+<ComponentSource name="sheet/usage" />
+
+`SheetPopup` renders the backdrop, the positioning layer and the panel for you. It slides in from the right and shows a close button by default.
+
+## Examples
+
+### Sides
+
+`side` on `SheetPopup` picks the edge. The `bottom` sheet also shows a grabber bar.
+
+<ComponentDemo name="sheet/sides" />
+
+### Inset
+
+`variant="inset"` leaves a gap around the sheet and rounds all its corners on screens wider than 640 pixels.
+
+<ComponentDemo name="sheet/inset" />
+
+### Footer and close buttons
+
+`SheetFooter` holds the actions. Use `SheetClose` with `render` to close the sheet from a button, and set `showCloseButton={false}` when the footer does the job.
+
+<ComponentDemo name="sheet/footer" />
+
+## Props
+
+### Sheet
+
+The Base UI `Dialog.Root`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `open` | `boolean` | | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Initial state when uncontrolled. |
+| `onOpenChange` | `(open: boolean, eventDetails) => void` | | Runs when the sheet opens or closes. |
+| `onOpenChangeComplete` | `(open: boolean) => void` | | Runs after the open or close animation ends. |
+| `modal` | `boolean \| "trap-focus"` | `true` | Blocks the page behind the sheet. |
+| `disablePointerDismissal` | `boolean` | `false` | Stops a press outside from closing the sheet. |
+| `handle` | `DialogHandle` | | Links triggers that live elsewhere. |
+| `actionsRef` | `RefObject<DialogRoot.Actions>` | | Gives `close` and `unmount` methods. |
+
+### SheetPopup
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `side` | `"right" \| "left" \| "top" \| "bottom"` | `"right"` | Edge the sheet slides from. |
+| `variant` | `"default" \| "inset"` | `"default"` | `inset` floats the sheet away from the edge on wide screens. |
+| `showCloseButton` | `boolean` | `true` | Shows the close icon button at the top end. |
+| `closeProps` | `Dialog.Close.Props` | | Props for the close icon button. |
+| `className` | `string` | | Merged after the base classes. |
+
+### SheetFooter
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "bare"` | `"default"` | `default` adds a top line and a muted fill. `bare` has neither. |
+
+### SheetPanel
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `scrollFade` | `boolean` | `true` | Fades the edges of the scrolling content. |
+
+### Other parts
+
+`SheetTrigger`, `SheetClose`, `SheetTitle` and `SheetDescription` take their Base UI `Dialog` props, and the trigger and close parts take `render`. `SheetHeader` is a `div` with a title and a description. `SheetPortal`, `SheetBackdrop` and `SheetViewport` are the layers `SheetPopup` uses, for custom layouts.
+
+`SheetOverlay` and `SheetContent` are aliases of `SheetBackdrop` and `SheetPopup`.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Enter</Kbd> | Opens the sheet from the trigger. |
+| <Kbd>Space</Kbd> | Opens the sheet from the trigger. |
+| <Kbd>Tab</Kbd> | Moves focus to the next control inside the sheet. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Esc</Kbd> | Closes the sheet and returns focus to the trigger. |
+
+### Screen reader
+
+The sheet has the `dialog` role and is named by `SheetTitle` and described by `SheetDescription`. Always include a title. The close button has `aria-label="Close"`, and the bottom grabber is hidden from screen readers.
+
+### Reduce Motion and Reduce Transparency
+
+The sheet fades in and slides in by a short distance. With Reduce Motion on, the slide and the fade are dropped. The sheet uses a solid popover surface and a scrim, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Sheet is built on the Base UI `Dialog` primitive. It uses `Dialog.Root`, `Trigger`, `Portal`, `Backdrop`, `Viewport`, `Popup`, `Title`, `Description` and `Close`.
+
+## Related
+
+- [Dialog](/docs/components/dialog) for a centered modal.
+- [Drawer](/docs/components/drawer) for a bottom panel that slides away.
+- [Alert dialog](/docs/components/alert-dialog) to confirm an action.
+- [Button](/docs/components/button) for the trigger and the footer actions.

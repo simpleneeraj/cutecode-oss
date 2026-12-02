@@ -1,16 +1,37 @@
 ---
 title: Money calendar
-description: Bills and subscriptions by day with totals and filters.
+seoTitle: Money Calendar for Bills and Subscriptions
+description: A React money calendar that shows bills and subscriptions by day, with totals and filters. See usage, props and examples.
 ---
 
-Total and Upcoming, filter chips for All, Bill, Subscription and Debt, a neutral glyph per payment and +N when a day holds more.
+The money calendar shows bills and subscriptions by day. Use it when you want a month of payments with totals.
+
+It shows **Total** and **Upcoming**, filter chips for **All**, **Bill**, **Subscription** and **Debt**, a neutral glyph per payment and +N when a day holds more.
 
 <CalendarDemo id="money" canResize startWidth="phone" />
 
-## Import
+## Usage
+
+<Callout title="Not on npm yet">
+`@cutecode/calendar` is not published yet. See the [overview](/docs/calendar#install) for install status.
+</Callout>
 
 ```tsx
-import { MoneyCalendar } from "@cutecode/calendar/money";
+import { MoneyCalendar, PaymentGlyph, PaymentKind } from "@cutecode/calendar/money";
+
+<MoneyCalendar
+  currency="USD"
+  payments={[
+    {
+      id: "rent",
+      title: "Rent",
+      date: "2026-11-20",
+      amountCents: 120000,
+      kind: PaymentKind.Bill,
+      glyph: PaymentGlyph.Home,
+    },
+  ]}
+/>;
 ```
 
 ## Props
@@ -22,12 +43,15 @@ import { MoneyCalendar } from "@cutecode/calendar/money";
 | `value` | `Date \| string \| Temporal \| null` | Optional. Controlled date. |
 | `defaultValue` | `Date \| string \| Temporal \| null` | Optional. Starting date when uncontrolled. |
 | `onValueChange` | `(date: string) => void` | Optional. Called when a day or month is picked. |
-| `locale` | `string` | Optional. Defaults to the browser locale. |
-| `timeZone` | `string` | Optional. IANA zone. Defaults to the browser zone. |
-| `weekStartsOn` | `number` | Optional. 0 is Sunday, 6 is Saturday. Defaults to the locale. |
-| `now` | `Date \| string \| Temporal` | Optional. Pins the clock, for demos and tests. |
 
-## States
+It also takes the [shared props](/docs/calendar/props#shared-props) `locale`, `timeZone`, `weekStartsOn` and `now`, which work the same on every calendar part.
 
-- A day with a payment.
-- Nothing due: "No payments due. Tap another day."
+## Examples
+
+- A day with a payment lists each payment with its glyph and amount.
+- A day with nothing due shows "No payments due. Select another day."
+
+## Next steps
+
+- Try the [task agenda](/docs/calendar/task-agenda) for a day of tasks.
+- Use the full [calendar](/docs/calendar/calendar) for events.

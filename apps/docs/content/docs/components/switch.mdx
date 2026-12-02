@@ -1,0 +1,85 @@
+---
+title: Switch
+seoTitle: React Switch Component on Base UI
+description: A React switch on Base UI for a setting that turns on or off at once, with controlled and uncontrolled use and a disabled state. See usage and props.
+---
+
+Switch is an on and off control for a setting that applies at once. Use it when the change takes effect without a Save button.
+
+For a choice that is confirmed on submit, use [Checkbox](/docs/components/checkbox). For one choice among several, use [Radio group](/docs/components/radio-group).
+
+<ComponentDemo name="switch/preview" />
+
+## Installation
+
+<ComponentInstall item="switch" from="@cutecode/ui/components/switch" names={["Switch"]} />
+
+## Usage
+
+<ComponentSource name="switch/usage" />
+
+A switch has no text, so give it a name. Wrap it in a [Field](/docs/components/field) label, or pass `aria-label`.
+
+## Examples
+
+### States
+
+A switch can be off, on, or disabled in either state.
+
+<ComponentDemo name="switch/states" />
+
+### Controlled
+
+Pass `checked` and `onCheckedChange` to keep the value in your own state.
+
+<ComponentDemo name="switch/controlled" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `checked` | `boolean` | | Controlled value. |
+| `defaultChecked` | `boolean` | `false` | Initial value when uncontrolled. |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void` | | Runs when the value changes. |
+| `disabled` | `boolean` | `false` | Dims the switch and ignores input. |
+| `readOnly` | `boolean` | `false` | Keeps the value and ignores input. |
+| `required` | `boolean` | `false` | Marks the switch as required in a form. |
+| `name` | `string` | | Name sent with the form value. |
+| `value` | `string` | | Form value when on. |
+| `uncheckedValue` | `string` | | Form value when off. |
+| `form` | `string` | | Id of the form the switch belongs to. |
+| `id` | `string` | | Id of the switch. |
+| `inputRef` | `Ref<HTMLInputElement>` | | Ref to the hidden input. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element. |
+| `className` | `string` | | Merged after the base classes. |
+
+The module also exports `SwitchPrimitive`, the Base UI `Switch` namespace.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the switch. A focus ring shows. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Space</Kbd> | Turns the switch on or off. |
+
+### Screen reader
+
+The switch has the `switch` role and reports whether it is on or off. It needs a name from a label or `aria-label`. The touch target grows to at least 44 by 44 points.
+
+### Reduce Motion and Reduce Transparency
+
+The thumb slides and the track changes color. With Reduce Motion on, both transitions are dropped. The switch has no glass surface, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Switch is built on the Base UI `Switch` primitive, with `Switch.Root` and `Switch.Thumb`.
+
+## Related
+
+- [Field](/docs/components/field) to add a label and a description.
+- [Checkbox](/docs/components/checkbox) for a choice confirmed on submit.
+- [Toggle](/docs/components/toggle) for a button that stays pressed.
+- [List group](/docs/components/list-group) for a settings list with switches.

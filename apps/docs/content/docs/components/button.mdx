@@ -1,0 +1,152 @@
+---
+title: Button
+seoTitle: React Button Component on Base UI
+description: A React button on Base UI with filled, gray, tinted, glass and destructive tones, five sizes, icon sizes and a loading state. See usage and examples.
+---
+
+Button is a pressable control that starts an action. Use it when a press should save, send, open or confirm something.
+
+For a toggle that stays pressed, use [Toggle](/docs/components/toggle). For two joined choices, use [Button pair](/docs/components/button-pair).
+
+<ComponentDemo name="button/preview" />
+
+## Installation
+
+<ComponentInstall item="button" from="@cutecode/ui/components/button" names={["Button"]} />
+
+## Usage
+
+<ComponentSource name="button/usage" />
+
+A button renders a native `button` with `type="button"`, so it never submits a form by accident. Pass `type="submit"` inside a form.
+
+## Examples
+
+### Variants
+
+`variant` sets the tone. `filled` is the default, and `glass` blurs what sits behind it.
+
+<ComponentDemo name="button/variants" />
+
+### Sizes
+
+`size` sets the height and padding.
+
+<ComponentDemo name="button/sizes" />
+
+### Icons
+
+Put a Solar icon before or after the label. The `icon` sizes make a square button for an icon alone, which needs an `aria-label`.
+
+<ComponentDemo name="button/icons" />
+
+### Disabled
+
+`disabled` dims the button, removes it from the tab order and ignores presses.
+
+<ComponentDemo name="button/disabled" />
+
+### Loading
+
+`loading` shows a spinner in place of the label and keeps the button width, so the row never shifts. Press **Save changes** to see it.
+
+<ComponentDemo name="button/loading" />
+
+### Destructive confirm
+
+Pair a `destructive` button with a `gray` **Cancel**, and name what gets deleted in the label.
+
+<ComponentDemo name="button/destructive-confirm" />
+
+### Icon toolbar
+
+Join icon buttons with [Group](/docs/components/group) for a format bar. Each button needs its own `aria-label`.
+
+<ComponentDemo name="button/toolbar" />
+
+### Sign in with a brand
+
+Put a [Brand icon](/docs/components/brand-icon) before the label for a social sign in.
+
+<ComponentDemo name="button/sign-in" />
+
+### Split button
+
+Join a main action and a [Menu](/docs/components/menu) trigger in a `Group` to offer more ways to run it.
+
+<ComponentDemo name="button/split" />
+
+### As a link
+
+`render` swaps the element and keeps the button look. Pass a Next.js `Link` to move to another page.
+
+<ComponentSource name="button/link" />
+
+## API reference
+
+### Button
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "filled" \| "gray" \| "secondary" \| "tinted" \| "plain" \| "outline" \| "ghost" \| "link" \| "glass" \| "destructive" \| "destructive-outline"` | `"default"` | `default` and `filled` match, and so do `gray` and `secondary`. |
+| `size` | `"default" \| "xs" \| "sm" \| "lg" \| "xl" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg" \| "icon-xl"` | `"default"` | The `icon` sizes are square. |
+| `loading` | `boolean` | `false` | Hides the label behind a centered `Spinner`, sets `aria-busy` and `data-loading`, and disables the button. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the button props merged in. |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` | Left unset when `render` is passed. |
+| `disabled` | `boolean` | `false` | Native `disabled`. |
+| `className` | `string` | | Merged after the variant classes. |
+
+Button also takes every native `button` attribute, such as `onClick`, `aria-label` and `form`.
+
+### buttonVariants
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | Same as Button | `"default"` | |
+| `size` | Same as Button | `"default"` | |
+| `className` | `string` | | Added after the variant classes. |
+
+Call `buttonVariants({ variant, size })` to give another element the same classes.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the button. A focus ring shows. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Enter</Kbd> | Presses the button. |
+| <Kbd>Space</Kbd> | Presses the button. A link from `render` ignores it. |
+
+### Screen reader
+
+The label text is the accessible name. An icon alone needs `aria-label`, and the icon gets `aria-hidden="true"`.
+
+While `loading` is on, the label stays in the page for screen readers and `aria-busy` tells them the action is running.
+
+With `aria-disabled` instead of `disabled`, the button stays focusable and still fires `onClick`. Guard your handler if you use it.
+
+### Reduce Motion and Reduce Transparency
+
+A press scales the button down a little. With Reduce Motion on, the scale and shift are dropped.
+
+With Reduce Transparency on, `glass` drops the blur and shows a solid fill. On touch screens, the touch target grows to at least 44 by 44 points on every size.
+
+### Base UI
+
+Button is built with the Base UI `useRender` and `mergeProps` helpers. That is why `render` can swap the element and your props merge with the defaults.
+
+## Related
+
+- [Toggle](/docs/components/toggle) for a button that stays pressed.
+- [Toggle group](/docs/components/toggle-group) for a segmented control.
+- [Button pair](/docs/components/button-pair) for a primary and a secondary choice.
+- [Group](/docs/components/group) to join buttons into one row.
+- [Spinner](/docs/components/spinner) for loading states outside a button.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build menus for a split button with [Menu](/docs/components/menu).

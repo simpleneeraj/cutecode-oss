@@ -1,0 +1,93 @@
+---
+title: Orbit
+seoTitle: React Orbit Icon Ring Component
+description: A React orbit that places app icons on three concentric rings around a center item. See usage, ring positions, tones, props and accessibility notes.
+---
+
+Orbit is a set of icons placed on rings around a center item. Use it when a hero or a feature block should show a hub and the things around it.
+
+The icons are decoration. Put the meaning in nearby text.
+
+<ComponentDemo name="orbit/preview" />
+
+## Installation
+
+<ComponentInstall item="orbit" from="@cutecode/ui/tactile/orbit" names={["Orbit"]} />
+
+## Usage
+
+<ComponentSource name="orbit/usage" />
+
+Orbit fills the width of its parent as a square. The children sit in the center, and each item sits on a ring at an angle.
+
+## Examples
+
+### Rings
+
+`ring` takes an `OrbitRing` member and puts the item at a distance from the center.
+
+<ComponentDemo name="orbit/rings" />
+
+### Tones and sizes
+
+An item takes a `tone` and a `size`, which follow the app icon.
+
+<ComponentDemo name="orbit/tones" />
+
+## Props
+
+### Orbit
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `items` | `OrbitItem[]` | | Required. The icons to place. |
+| `children` | `ReactNode` | | The center content. |
+
+### OrbitItem
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `id` | `string` | | Required. Used as the key. |
+| `icon` | `Icon` | | Required. A Solar icon component. |
+| `ring` | `OrbitRing` | | Required. The ring to sit on. |
+| `angle` | `number` | | Required. Degrees. 0 is right and 90 is down. |
+| `tone` | `Tone` | | Passed to the app icon. |
+| `size` | `AppIconSize` | `AppIconSize.Small` | Passed to the app icon. |
+
+### OrbitRing
+
+`OrbitRing` is a string enum from `@cutecode/ui/tactile/orbit/style`.
+
+| Member | Value | Distance from the center |
+|---|---|---|
+| `OrbitRing.Inner` | `"inner"` | 40 percent of the radius. |
+| `OrbitRing.Middle` | `"middle"` | 64 percent of the radius. |
+| `OrbitRing.Outer` | `"outer"` | 88 percent of the radius. |
+
+The module also exports the `OrbitItem` type.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Orbit is not focusable. Focusable content in the center still takes focus. |
+
+### Screen reader
+
+The rings and the icons are hidden with `aria-hidden="true"`. Only the center content is read.
+
+### Reduce Motion and Reduce Transparency
+
+Orbit has no motion and no glass, so both settings change nothing.
+
+### Base UI
+
+Orbit does not use a Base UI primitive. It is a layout of [App icon](/docs/components/app-icon) parts.
+
+## Related
+
+- [App icon](/docs/components/app-icon) for the icons on the rings.
+- [Avatar stack](/docs/components/avatar-stack) for a row of people.
+- [Chip](/docs/components/chip) for small labels.

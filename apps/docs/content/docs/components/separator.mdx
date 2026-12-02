@@ -1,0 +1,63 @@
+---
+title: Separator
+seoTitle: React Separator Component on Base UI
+description: A React separator on Base UI that draws a thin horizontal or vertical line between groups of content. See usage, props and examples.
+---
+
+Separator is a thin line that divides content. Use it when two groups sit close together and need a visible break.
+
+For a gap with no line, use spacing instead.
+
+<ComponentDemo name="separator/preview" />
+
+## Installation
+
+<ComponentInstall item="separator" from="@cutecode/ui/components/separator" names={["Separator"]} />
+
+## Usage
+
+<ComponentSource name="separator/usage" />
+
+A separator is horizontal by default. It fills the width of its parent and is one pixel tall.
+
+## Examples
+
+### Vertical
+
+`orientation="vertical"` draws a one pixel wide line that stretches to the height of a flex row.
+
+<ComponentDemo name="separator/vertical" />
+
+## Props
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Sets the direction of the line and the `aria-orientation` value. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the separator props merged in. |
+| `className` | `string \| (state) => string` | | Merged after the base classes. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Separator is not interactive and takes no focus. |
+
+### Screen reader
+
+Separator renders with `role="separator"` and an `aria-orientation` that matches `orientation`. Screen readers announce it as a divider.
+
+### Reduce Motion and Reduce Transparency
+
+Separator has no motion and no glass, so both settings change nothing.
+
+### Base UI
+
+Separator is built on the Base UI `Separator` primitive. It also re-exports the primitive as `SeparatorPrimitive`.
+
+## Related
+
+- [Card](/docs/components/card) to divide sections inside a card.
+- [Group](/docs/components/group) to join controls in one row.
+- [Toolbar](/docs/components/toolbar) for grouped actions with dividers.

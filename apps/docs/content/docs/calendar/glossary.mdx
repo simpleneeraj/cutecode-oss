@@ -1,0 +1,71 @@
+---
+title: Glossary
+seoTitle: Calendar Docs Glossary
+description: Plain definitions of the terms used across the calendar docs, from manifest and capability to IANA zone, RFC 5545 and optimistic update.
+---
+
+The glossary defines the terms used across the calendar docs in plain words. Use it when a page uses a word you do not know.
+
+## Capability
+
+A permission a plugin lists in its [manifest](#manifest). It decides what the plugin may do, such as read events or add a toolbar item. Your app can narrow it with `pluginCapabilities`, as [Capabilities](/docs/calendar/capabilities) shows.
+
+## Contribution
+
+Something a plugin adds to the calendar, such as a view, a toolbar item, a panel or a command. Contributions go in the plugin's `contributes` object.
+
+## CORS
+
+Cross-origin resource sharing. A browser rule that lets a page read a response from another site only when that server allows the page's origin.
+
+## Engine
+
+The headless part of the calendar. It does the date math, such as ranges, overlaps, repeat rules and time zones, and returns plain data with no UI. The `engine` [capability](#capability) lets a plugin change how it works.
+
+## Hydration
+
+The step where React in the browser takes over HTML that the server rendered. The first client render must match the server, so values only the browser knows, such as the user's zone, switch after it.
+
+## IANA zone
+
+A time zone name from the IANA time zone database, such as `America/New_York` or `Asia/Kolkata`. It knows each place's daylight saving rules, so use it in place of a fixed offset like `-05:00`.
+
+## ISO 8601
+
+The standard text format for dates and times, such as `2026-11-23` or `2026-11-23T09:00`. The calendar takes and returns times in it.
+
+## Manifest
+
+The `manifest` object at the top of a plugin. It holds the plugin id, name and version, the calendar versions it works with and the [capabilities](#capability) it asks for.
+
+## Optimistic update
+
+Showing a change on screen before the server confirms it, then undoing it if the save fails. The calendar does this when `onEventChange` returns a Promise.
+
+## RFC 3339
+
+A stricter form of [ISO 8601](#iso-8601) for dates and times on the internet, such as `2026-11-23T09:00:00Z`. The Google Calendar API uses it.
+
+## RFC 5545
+
+The iCalendar standard. It defines `.ics` files and the RRULE text for repeating events, such as `FREQ=WEEKLY;BYDAY=MO,WE`.
+
+## Server component
+
+A React component that renders on the server only. It can read data directly and ships no JavaScript to the browser.
+
+## Session
+
+The running set of a calendar's plugins. The Calendar keys it on each plugin's id plus its settings values. Changed settings end the session and start a new one, as [Stable sessions](/docs/calendar/authoring#stable-sessions) shows.
+
+## Slot
+
+Where a [contribution](#contribution) shows in the calendar, such as the toolbar, a panel or the editor. See [Slots](/docs/calendar/slots). A time slot is a different thing: a stretch of empty time in the grid, as in `onSelectSlot`.
+
+## Source
+
+A plugin's way to add events for the visible range, such as holidays or an ICS feed. Sources go in the plugin's `sources` list. See [Sources](/docs/calendar/slots#sources).
+
+## Temporal
+
+A newer JavaScript API for dates and times. The calendar takes any Temporal value whose `toString()` gives an ISO 8601 string.

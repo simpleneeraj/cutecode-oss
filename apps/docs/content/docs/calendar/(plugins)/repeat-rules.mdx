@@ -1,15 +1,24 @@
 ---
 title: Repeat rules
-description: Repeating events, the repeat picker and This, Following or All changes.
+seoTitle: Recurring Events in a React Calendar
+description: "Recurring events in a React calendar: the repeat picker and This, Following or All changes. Install and use the repeat rules plugin."
 ---
 
 <ProBadge /> Part of `@cutecode/calendar-pro`.
 
-Repeating events follow an RFC 5545 subset and are expanded per visible range, never stored. Editing This event writes an exception. This and following splits the series. All events edits the series.
+The repeat rules plugin adds recurring events to a React calendar. Use it when an event repeats and the user needs to change one occurrence or the whole series.
+
+Events follow a subset of [RFC 5545](/docs/calendar/glossary#rfc-5545) and are expanded per visible range, never stored.
+
+- Editing **This event** writes an exception.
+- **This and following** splits the series.
+- **All events** edits the series.
 
 <CalendarDemo id="plugin-repeat-rules" canResize />
 
-## Import
+## Install and use
+
+See the [calendar overview](/docs/calendar) for install status. Then import the plugin:
 
 ```tsx
 import { repeatRules } from "@cutecode/calendar-pro/plugins/repeat-rules";
@@ -19,7 +28,24 @@ const plugins = [repeatRules()];
 <Calendar events={events} onEventChange={saveChange} plugins={plugins} />;
 ```
 
-Events repeat through `rrule` on the event input, as a `Recurrence` object or an RRULE string such as `"FREQ=WEEKLY;BYDAY=MO,WE;COUNT=5"` (an `RRULE:` prefix is fine; a `DTSTART` line is skipped because the event start anchors the series, and `EXDATE` lines become exception dates). A string you pass in comes back as a string in `onEventChange`: a save keeps its `EXDATE` lines and the exact `UNTIL` instant, and a rule the edit did not touch comes back exactly as you passed it. A rule with parts the picker cannot show, such as `BYHOUR`, does not repeat, and a save keeps it as it was. Without the plugin, a text `rrule` on `events` does not repeat and a dev warning says so; rules that arrive through plugin sources are not checked. The plugin expands them for the visible range, applies moves with the series rules, and swaps the locked repeat row in the editor for the real picker. Moving one occurrence asks This, Following or All, and the choice comes back as `change.scope`.
+Events repeat through `rrule` on the event input, as a `Recurrence` object or an RRULE string such as `"FREQ=WEEKLY;BYDAY=MO,WE;COUNT=5"`.
+
+- An `RRULE:` prefix is fine.
+- A `DTSTART` line is skipped, because the event start anchors the series.
+- `EXDATE` lines become exception dates.
+
+A string you pass in comes back as a string in `onEventChange`:
+
+- A save keeps its `EXDATE` lines and the exact `UNTIL` instant.
+- A rule the edit did not touch comes back exactly as you passed it.
+- A rule with parts the picker cannot show, such as `BYHOUR`, does not repeat, and a save keeps it as it was.
+
+What the plugin does:
+
+- It expands rules for the visible range and applies moves with the series rules.
+- It swaps the locked repeat row in the editor for the real picker.
+- Moving one occurrence asks **This event**, **This and following** or **All events**, and the choice comes back as `change.scope`.
+- Without the plugin, a text `rrule` on `events` does not repeat and a dev warning says so. Rules that arrive through plugin sources are not checked.
 
 ## Saving a change
 
@@ -29,7 +55,7 @@ The save handler in this demo branches on `change.scope`:
 - This: it adds `change.originalStart` to the series' exception dates and adds the edited occurrence as a one-off event with the times in `change.event`.
 - Following: it ends the series just before `change.originalStart` and adds a new series that starts at the edited occurrence.
 
-Your handler needs the same branches; writing `change.event` over the series for every scope moves the whole series to one occurrence's times.
+Your handler needs the same branches. Writing `change.event` over the series for every scope moves the whole series to one occurrence's times.
 
 To expand a series outside the calendar, such as for a server export, import the expander from the same entry:
 
@@ -39,23 +65,23 @@ import { expandRecurrences } from "@cutecode/calendar-pro/plugins/repeat-rules";
 
 ## Settings
 
-None.
+This plugin has no settings.
 
 ## States
 
-- Scope question: This event, This and following, All events.
+- Scope question: **This event**, **This and following**, **All events**.
 - A rule with a `count` or `until` stops on its last occurrence.
-- A custom rule shows as Custom in the picker and keeps its fields.
+- A custom rule shows as **Custom** in the picker and keeps its fields.
 
 ## Accessibility
 
-- The repeat picker is a labelled select with 44pt taps.
+- The repeat picker is a labelled select with 44pt hit areas.
 - An occurrence that was moved on its own shows a locked repeat row instead of the picker.
 
 ## Capabilities
 
-`engine`, `ui.editor`, `events.write`.
+`engine`, `ui.editor`, `events.write`. See [Capabilities](/docs/calendar/capabilities).
 
 ## Size
 
-19.3 kB gzipped (size-limit entry `plugin-repeat-rules` in calendar-pro) with the lazy repeat picker, Calendar core excluded. Rule expansion has to run before the first paint; the picker loads with the editor.
+See the [size table](/docs/calendar/overview#size) in the plugins overview.

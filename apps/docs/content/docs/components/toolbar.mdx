@@ -1,0 +1,106 @@
+---
+title: Toolbar
+seoTitle: React Toolbar Component on Base UI
+description: A React toolbar on Base UI that holds buttons, links and inputs in one glass bar you move through with arrow keys. See usage, props and examples.
+---
+
+Toolbar is a glass bar that groups related controls under one tab stop. Use it when a set of actions, such as text formatting or editor tools, should be reached with arrow keys.
+
+For a site header with a brand and links, use Site toolbar from the gallery. For controls that only need to sit side by side, use [Group](/docs/components/group).
+
+<ComponentDemo name="toolbar/preview" />
+
+## Installation
+
+<ComponentInstall item="toolbar" from="@cutecode/ui/components/toolbar" names={["Toolbar", "ToolbarButton", "ToolbarGroup", "ToolbarSeparator"]} />
+
+## Usage
+
+<ComponentSource name="toolbar/usage" />
+
+`ToolbarButton`, `ToolbarLink` and `ToolbarInput` add no styles of their own. Pass `render={<Button />}` to give a toolbar button the CuteCode look, and always give the toolbar an `aria-label`.
+
+## Examples
+
+### Input and link
+
+`ToolbarInput` and `ToolbarLink` join the arrow key order with the buttons.
+
+<ComponentDemo name="toolbar/input-and-link" />
+
+### Vertical
+
+`orientation="vertical"` stacks the items and moves focus with <Kbd>Up</Kbd> and <Kbd>Down</Kbd>.
+
+<ComponentDemo name="toolbar/vertical" />
+
+### Disabled
+
+`disabled` on the toolbar disables every item inside it.
+
+<ComponentDemo name="toolbar/disabled" />
+
+## Props
+
+### Toolbar
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Sets the layout direction and the arrow keys used. |
+| `disabled` | `boolean` | `false` | Disables every item. |
+| `loopFocus` | `boolean` | `true` | Wraps focus from the last item to the first. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element. |
+| `className` | `string` | | Merged after the glass bar classes. |
+
+### ToolbarButton, ToolbarLink and ToolbarInput
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `disabled` | `boolean` | `false` | Button and input only. Dims the item and ignores presses. |
+| `focusableWhenDisabled` | `boolean` | `true` | Button and input only. A disabled item stays in the arrow key order. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a CuteCode `Button`. |
+| `className` | `string` | | Merged after any classes you pass. `ToolbarLink` has no `disabled` or `focusableWhenDisabled`. |
+
+### ToolbarGroup and ToolbarSeparator
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `disabled` | `boolean` | `false` | Group only. Disables every item in the group. |
+| `className` | `string` | | Group adds `flex items-center gap-1`. Separator draws a thin line. |
+
+The module also re-exports `ToolbarPrimitive`, the Base UI namespace.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus into the toolbar, then out to the next control. The toolbar is one tab stop. |
+| <Kbd>Right</Kbd> | Moves focus to the next item in a horizontal toolbar. |
+| <Kbd>Left</Kbd> | Moves focus to the previous item in a horizontal toolbar. |
+| <Kbd>Down</Kbd> | Moves focus to the next item in a vertical toolbar. |
+| <Kbd>Up</Kbd> | Moves focus to the previous item in a vertical toolbar. |
+| <Kbd>Home</Kbd> | Moves focus to the first item. |
+| <Kbd>End</Kbd> | Moves focus to the last item. |
+| <Kbd>Enter</Kbd> | Presses the focused button or follows the focused link. |
+| <Kbd>Space</Kbd> | Presses the focused button. |
+
+### Screen reader
+
+Toolbar has `role="toolbar"` and the matching `aria-orientation`. Name it with `aria-label` so a screen reader announces its purpose when focus enters.
+
+### Reduce Motion and Reduce Transparency
+
+Toolbar has no motion of its own. With Reduce Transparency on, the glass bar shows a solid fill instead of a blur.
+
+### Base UI
+
+Toolbar is built with the Base UI Toolbar primitive. `ToolbarButton`, `ToolbarLink`, `ToolbarInput`, `ToolbarGroup` and `ToolbarSeparator` wrap the matching parts.
+
+## Related
+
+- [Button](/docs/components/button) to render inside a toolbar button.
+- [Group](/docs/components/group) to join controls without arrow key navigation.
+- [Toggle group](/docs/components/toggle-group) for a segmented control.
+- [Menu](/docs/components/menu) for a list of actions behind one button.

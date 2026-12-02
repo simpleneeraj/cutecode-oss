@@ -1,0 +1,104 @@
+---
+title: Price card
+seoTitle: React Pricing Card Component
+description: A React pricing card with a plan name, a price, a feature list and an action, plus a featured style with a brand ring and a badge. See props and usage.
+---
+
+Price card is a card for one pricing plan. Use it when a page lists plans side by side and one of them should stand out.
+
+<ComponentDemo name="price-card/preview" />
+
+## Installation
+
+<ComponentInstall item="price-card" from="@cutecode/ui/tactile/price-card" names={["PriceCard", "PriceCardHeader", "PriceCardAmount", "PriceCardNote", "PriceCardFeatures", "PriceCardAction"]} />
+
+## Usage
+
+<ComponentSource name="price-card/usage" />
+
+`PriceCard` is the frame. Fill it with the header, the amount, an optional note, the features and the action, in reading order.
+
+## Examples
+
+### Featured
+
+`isFeatured` adds a brand ring and a raised shadow to the card. Pass it to `PriceCardAction` as well to fill the button. Add a `badge` to the header for a label such as Popular.
+
+<ComponentDemo name="price-card/featured" />
+
+### Action as a link
+
+`render` on `PriceCardAction` swaps the button for another element, such as a Next.js `Link`.
+
+<ComponentDemo name="price-card/link" />
+
+## Props
+
+### PriceCard
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `isFeatured` | `boolean` | `false` | Adds the brand ring. |
+| `children` | `ReactNode` | | Required. The parts of the card. |
+
+### PriceCardHeader
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `name` | `string` | | Required. The plan name, rendered as an `h3`. |
+| `badge` | `string` | | A small accent chip next to the name. |
+
+### PriceCardAmount
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `price` | `string` | | Required. The price text, such as `$6`. |
+| `period` | `string` | | Required. The text after it, such as `per month`. |
+
+### PriceCardNote
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `ReactNode` | | Required. A small line of muted text. |
+
+### PriceCardFeatures
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `features` | `string[]` | | Required. One check row per string. Each string is also the React key. |
+
+### PriceCardAction
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `isFeatured` | `boolean` | `false` | Uses the `filled` button, otherwise `gray`. |
+| `render` | `useRender.RenderProp` | | Renders another element with the button look. |
+| `children` | `ReactNode` | | Required. The button label. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the action. |
+| <Kbd>Enter</Kbd> | Presses the action. |
+| <Kbd>Space</Kbd> | Presses the action. A link from `render` ignores it. |
+
+### Screen reader
+
+The card is an `article` and the plan name is an `h3`, so pick a page where that heading level fits. The check icons are hidden, and the features read as a list.
+
+### Reduce Motion and Reduce Transparency
+
+The card has no motion and no blur. The action is a [Button](/docs/components/button), so it follows the Button press behavior.
+
+### Base UI
+
+Price card uses the Base UI `useRender` type for the `render` prop on its action. The action itself is the Button, which uses `useRender` and `mergeProps`.
+
+## Related
+
+- [Button](/docs/components/button) for the action.
+- [Chip](/docs/components/chip) for the badge.
+- [Pocket card](/docs/components/pocket-card) for a card face with a caption.

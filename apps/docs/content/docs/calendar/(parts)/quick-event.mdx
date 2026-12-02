@@ -1,15 +1,22 @@
 ---
 title: Event editor
-description: The built-in editor that adds and edits events, and how to extend or replace it.
+seoTitle: React Calendar Event Editor
+description: The built-in React calendar event editor that adds and edits events. Add your own fields with eventFields, or replace the editor with your own form.
 ---
 
-Pass `onEventCreate` and `<Calendar>` opens its editor on an empty slot. Pass `onEventChange` and the editor gets an Edit button for each event. It holds title, time, calendar, invitees, place and your own fields. Return saves, Esc closes. On a phone sized window it opens as a drawer. Editing a repeating event asks This event, This and following or All events.
+The event editor is the built-in form that adds and edits events in `<Calendar>`. Use it when you want a ready editor, or extend or replace it with your own.
+
+Pass `onEventCreate` and `<Calendar>` opens the editor on an empty slot. Pass `onEventChange` and each event gets an **Edit** button.
+
+The editor holds title, time, calendar, invitees, place and your own fields. Press <Kbd>Enter</Kbd> to save and <Kbd>Esc</Kbd> to close. On a phone sized window it opens as a drawer.
 
 <CalendarDemo id="calendar-editor" canResize />
 
-The editor and its form code load the first time someone opens it, not with the calendar.
+The editor and its form code load the first time the user opens it, not with the calendar.
 
-## Use it
+Editing a repeating event asks **This event**, **This and following** or **All events**.
+
+## Usage
 
 ```tsx
 import { Calendar, EventFieldKind } from "@cutecode/calendar/calendar";
@@ -28,15 +35,20 @@ import { Calendar, EventFieldKind } from "@cutecode/calendar/calendar";
 | Prop | Type | Notes |
 |---|---|---|
 | `onEventCreate` | `(event: NewCalendarEvent) => unknown` | Turns on the add editor. Return a Promise and the new event shows at once. |
-| `onEventChange` | `(change: CalendarEventChange) => unknown` | Turns on Edit. A rejected Promise puts the event back. |
-| `onEventDelete` | `(deletion: CalendarEventDelete) => void` | Shows Delete in the editor. |
+| `onEventChange` | `(change: CalendarEventChange) => unknown` | Turns on **Edit**. A rejected Promise puts the event back. |
+| `onEventDelete` | `(deletion: CalendarEventDelete) => void` | Shows **Delete** in the editor. |
 | `eventFields` | `EventField[]` | Extra fields. Values come back in `event.meta`. |
-| `eventEditor` | `ComponentType<EventEditorProps>` | Your own editor. Ours is then never loaded. |
+| `eventEditor` | `ComponentType<EventEditorProps>` | Your own editor. The built-in editor is then never loaded. |
 
 Your `eventEditor` gets `open`, `mode` (`EventEditorMode.Create` or `Edit`), `event`, `anchor`, `onSave`, `onCancel` and `onDelete`.
 
 ## States
 
-- Adding and editing.
-- A missing title shows as you type.
+- Adding opens the editor empty, and editing opens it with the event filled in.
+- A missing title shows an error as you type.
 - The scope question for repeating events needs the `repeatRules()` plugin.
+
+## Next steps
+
+- Add the [repeat rules plugin](/docs/calendar/repeat-rules) for repeating events.
+- Read about [plugin slots](/docs/calendar/slots) to add editor fields from a plugin.

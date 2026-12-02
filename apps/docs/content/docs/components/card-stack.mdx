@@ -1,0 +1,87 @@
+---
+title: Card stack
+seoTitle: React Card Stack with Drag and Keys
+description: A React card stack that fans a deck of cards and lets people drag, select or use arrow keys to bring one forward. See usage, props and accessibility.
+---
+
+Card stack is a fanned deck of cards you drag or select to bring forward. Use it when a few related items, such as folders or collections, should share one small space.
+
+To show one card on its own, use [Pocket card](/docs/components/pocket-card). For a stack of messages, use [Notification stack](/docs/components/notification-stack).
+
+<ComponentDemo name="card-stack/preview" />
+
+## Installation
+
+<ComponentInstall item="card-stack" from="@cutecode/ui/tactile/card-stack" names={["CardStack"]} />
+
+## Usage
+
+<ComponentSource name="card-stack/usage" />
+
+The last card in the array starts on top. Give every card a stable `id`, because the stack keeps its order by id when the list changes.
+
+## Examples
+
+### Tones
+
+`tone` tints a card. Each card in a stack can use its own tone.
+
+<ComponentDemo name="card-stack/tones" />
+
+### Chips
+
+`chips` adds a label for each string on the card.
+
+<ComponentDemo name="card-stack/chips" />
+
+## Props
+
+### CardStack
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `cards` | `StackedCard[]` | | Required. The last item starts on top. |
+
+### StackedCard
+
+A `StackedCard` is a [Pocket card](/docs/components/pocket-card) with an `id`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `id` | `string` | | Required. Stable and unique in the stack. |
+| `title` | `string` | | Required. The card title. |
+| `meta` | `string` | | Required. The line under the title. |
+| `caption` | `string` | | Required. The text on the tinted strip. |
+| `tone` | `Tone` | `Tone.Neutral` | `Tone.Neutral`, `Tone.Gray` or `Tone.Accent`. Import `Tone` from `@cutecode/ui/tactile/tone`. |
+| `chips` | `string[]` | `[]` | Chip labels on the card. |
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the top card. A focus ring shows. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Right</Kbd> or <Kbd>Down</Kbd> | Sends the top card to the back. |
+| <Kbd>Left</Kbd> or <Kbd>Up</Kbd> | Brings the back card to the top. |
+
+### Screen reader
+
+The stack is a `listbox` named "Card stack" with the number of cards, and each card is an `option`. The top card has `aria-selected` and its position in the set is announced. Focus stays on the top card as the order changes.
+
+### Reduce Motion and Reduce Transparency
+
+Hovering fans the deck open, and dragging the top card tilts it. With Reduce Motion on, the fan and the drag are off, and cards change place with a short cross fade. Selecting a card and the arrow keys still work.
+
+Card stack has no glass surface, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Card stack uses no Base UI part. It is built with the `motion` library.
+
+## Related
+
+- [Pocket card](/docs/components/pocket-card) for a single card face.
+- [Notification stack](/docs/components/notification-stack) for stacked notifications.
+- [Folder](/docs/components/folder) for a folder that opens.
