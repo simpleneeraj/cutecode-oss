@@ -40,12 +40,14 @@ function AlertDialogViewport({ className, ...props }: AlertDialogPrimitive.Viewp
 function AlertDialogPopup({
   className,
   bottomStickOnMobile = true,
+  portalProps,
   ...props
 }: AlertDialogPrimitive.Popup.Props & {
   bottomStickOnMobile?: boolean;
+  portalProps?: AlertDialogPrimitive.Portal.Props;
 }) {
   return (
-    <AlertDialogPortal>
+    <AlertDialogPortal {...portalProps}>
       <AlertDialogBackdrop />
       <AlertDialogViewport className={cn(bottomStickOnMobile && "max-sm:grid-rows-end max-sm:p-0 max-sm:pt-12")}>
         <AlertDialogPrimitive.Popup

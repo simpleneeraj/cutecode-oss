@@ -24,7 +24,7 @@ function Card({ className, render, ...props }: useRender.ComponentProps<"div">) 
 function CardFrame({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
     className: cn(
-      "squircle relative flex flex-col gap-1.5 rounded-density-overlay edge bg-muted p-1.5 text-card-foreground shadow-rest *:data-[slot=card]:shadow-none",
+      "squircle relative flex flex-col gap-1.5 rounded-density-overlay edge bg-muted p-1.5 text-card-foreground shadow-rest *:data-[slot=card]:rounded-density-overlay-inner *:data-[slot=card]:shadow-none",
       className,
     ),
     "data-slot": "card-frame",

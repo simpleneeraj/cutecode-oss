@@ -26,9 +26,14 @@ const toastIcons = new Map<string, ReactNode>([
 
 type ToastPosition = "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
 
-type ToastProviderProps = Toast.Provider.Props & {
-  position?: ToastPosition;
+type ToastPortalProps = {
+  portalProps?: Toast.Portal.Props;
 };
+
+type ToastProviderProps = Toast.Provider.Props &
+  ToastPortalProps & {
+    position?: ToastPosition;
+  };
 
 function readSwipeDirections(position: ToastPosition): Toast.Root.Props["swipeDirection"] {
   const verticalDirection = position.startsWith("top") ? "up" : "down";
@@ -45,11 +50,11 @@ function readTooltipStyle(data: unknown) {
   return typeof data === "object" && data !== null && "tooltipStyle" in data && data.tooltipStyle === true;
 }
 
-function ToastProvider({ children, position = "bottom-right", ...props }: ToastProviderProps) {
+function ToastProvider({ children, position = "bottom-right", portalProps, ...props }: ToastProviderProps) {
   return (
     <Toast.Provider toastManager={toastManager} {...props}>
       {children}
-      <Toasts position={position} />
+      <Toasts portalProps={portalProps} position={position} />
     </Toast.Provider>
   );
 }
@@ -70,11 +75,11 @@ function ToastIcon({ type }: { type?: string }) {
   );
 }
 
-function Toasts({ position = "bottom-right" }: { position: ToastPosition }) {
+function Toasts({ position = "bottom-right", portalProps }: ToastPortalProps & { position: ToastPosition }) {
   const { toasts } = Toast.useToastManager();
 
   return (
-    <Toast.Portal data-slot="toast-portal">
+    <Toast.Portal data-slot="toast-portal" {...portalProps}>
       <Toast.Viewport
         className="toast-viewport fixed z-50 mx-auto flex max-w-90 data-[position*=bottom]:bottom-(--toast-inset) data-[position*=left]:left-(--toast-inset) data-[position*=right]:right-(--toast-inset) data-[position*=top]:top-(--toast-inset) data-[position*=center]:left-1/2 data-[position*=center]:-translate-x-1/2"
         data-position={position}
@@ -112,20 +117,20 @@ function Toasts({ position = "bottom-right" }: { position: ToastPosition }) {
   );
 }
 
-function AnchoredToastProvider({ children, ...props }: Toast.Provider.Props) {
+function AnchoredToastProvider({ children, portalProps, ...props }: Toast.Provider.Props & ToastPortalProps) {
   return (
     <Toast.Provider toastManager={anchoredToastManager} {...props}>
       {children}
-      <AnchoredToasts />
+      <AnchoredToasts portalProps={portalProps} />
     </Toast.Provider>
   );
 }
 
-function AnchoredToasts() {
+function AnchoredToasts({ portalProps }: ToastPortalProps) {
   const { toasts } = Toast.useToastManager();
 
   return (
-    <Toast.Portal data-slot="toast-portal-anchored">
+    <Toast.Portal data-slot="toast-portal-anchored" {...portalProps}>
       <Toast.Viewport className="outline-none" data-slot="toast-viewport-anchored">
         {toasts.map((toast) => {
           const tooltipStyle = readTooltipStyle(toast.data);

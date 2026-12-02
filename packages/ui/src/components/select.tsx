@@ -13,11 +13,12 @@ import type * as React from "react";
 
 import { cn } from "../lib/cn";
 import { popupClassNames } from "./popup-classes";
+import { stateClassNames } from "./state-classes";
 
 const Select = SelectPrimitive.Root;
 
 const selectTriggerVariants = cva(
-  "hit-area relative inline-flex min-h-control-medium w-full min-w-36 cursor-pointer select-none items-center justify-between gap-2 rounded-density-field edge bg-card px-control-inset-medium text-left text-density-body text-foreground outline-none inset-ring inset-ring-input transition-shadow in-data-[slot=toolbar]:rounded-control focus-visible:shadow-focus aria-invalid:inset-ring-destructive-foreground data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  `hit-area relative inline-flex min-h-control-medium w-full min-w-36 select-none items-center justify-between gap-2 rounded-density-field edge bg-card px-control-inset-medium text-left text-density-body text-foreground outline-none inset-ring inset-ring-input not-disabled:inset-shadow-depth transition-shadow in-data-[slot=toolbar]:rounded-control focus-visible:shadow-focus ${stateClassNames.invalid} ${stateClassNames.disabled} [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0`,
   {
     defaultVariants: {
       size: "default",
@@ -113,7 +114,9 @@ function SelectScrollDownArrow() {
 }
 
 type SelectPopupProps = SelectPrimitive.Popup.Props &
-  Pick<SelectPrimitive.Positioner.Props, "side" | "sideOffset" | "align" | "alignOffset" | "alignItemWithTrigger" | "anchor">;
+  Pick<SelectPrimitive.Positioner.Props, "side" | "sideOffset" | "align" | "alignOffset" | "alignItemWithTrigger" | "anchor"> & {
+    portalProps?: SelectPrimitive.Portal.Props;
+  };
 
 function SelectPopup({
   className,
@@ -124,10 +127,11 @@ function SelectPopup({
   alignOffset = 0,
   alignItemWithTrigger = true,
   anchor,
+  portalProps,
   ...props
 }: SelectPopupProps) {
   return (
-    <SelectPrimitive.Portal>
+    <SelectPrimitive.Portal {...portalProps}>
       <SelectPrimitive.Positioner
         align={align}
         alignItemWithTrigger={alignItemWithTrigger}
@@ -166,7 +170,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
   return (
     <SelectPrimitive.Item
       className={cn(
-        "grid min-h-row in-data-[side=none]:min-w-anchor-inset cursor-pointer grid-cols-[1rem_minmax(0,1fr)] items-center gap-2 rounded-density-control py-1 ps-row-inset pe-4 text-density-body outline-none data-disabled:pointer-events-none data-highlighted:bg-foreground/7 data-disabled:opacity-64 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "grid min-h-row in-data-[side=none]:min-w-anchor-inset grid-cols-[1rem_minmax(0,1fr)] items-center gap-2 rounded-density-control py-1 ps-row-inset pe-4 text-density-body outline-none data-disabled:pointer-events-none data-highlighted:bg-foreground/7 data-disabled:opacity-64 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className,
       )}
       data-slot="select-item"

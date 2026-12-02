@@ -7,7 +7,10 @@ import { cn } from "../lib/cn";
 function Toolbar({ className, ...props }: ToolbarPrimitive.Root.Props) {
   return (
     <ToolbarPrimitive.Root
-      className={cn("glass relative flex gap-2 rounded-2xl edge p-1 text-foreground shadow-glass", className)}
+      className={cn(
+        "glass relative flex gap-2 rounded-density-surface edge p-1 text-foreground shadow-glass",
+        className,
+      )}
       data-slot="toolbar"
       {...props}
     />
@@ -15,15 +18,33 @@ function Toolbar({ className, ...props }: ToolbarPrimitive.Root.Props) {
 }
 
 function ToolbarButton({ className, ...props }: ToolbarPrimitive.Button.Props) {
-  return <ToolbarPrimitive.Button className={cn(className)} data-slot="toolbar-button" {...props} />;
+  return (
+    <ToolbarPrimitive.Button
+      className={cn("rounded-density-surface-inner", className)}
+      data-slot="toolbar-button"
+      {...props}
+    />
+  );
 }
 
 function ToolbarLink({ className, ...props }: ToolbarPrimitive.Link.Props) {
-  return <ToolbarPrimitive.Link className={cn(className)} data-slot="toolbar-link" {...props} />;
+  return (
+    <ToolbarPrimitive.Link
+      className={cn("rounded-density-surface-inner", className)}
+      data-slot="toolbar-link"
+      {...props}
+    />
+  );
 }
 
 function ToolbarInput({ className, ...props }: ToolbarPrimitive.Input.Props) {
-  return <ToolbarPrimitive.Input className={cn(className)} data-slot="toolbar-input" {...props} />;
+  return (
+    <ToolbarPrimitive.Input
+      className={cn("rounded-density-surface-inner", className)}
+      data-slot="toolbar-input"
+      {...props}
+    />
+  );
 }
 
 function ToolbarGroup({ className, ...props }: ToolbarPrimitive.Group.Props) {

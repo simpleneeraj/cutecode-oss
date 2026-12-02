@@ -8,6 +8,7 @@ import * as React from "react";
 
 import { cn } from "../lib/cn";
 import { motion as motionTokens } from "../tokens/motion";
+import { SegmentSize, segmentSizeClassNames } from "./segment-sizes";
 import { Separator } from "./separator";
 import { Toggle as ToggleComponent, type toggleVariants } from "./toggle";
 
@@ -29,7 +30,7 @@ function SegmentThumb({ thumbId }: { thumbId?: string }) {
   return (
     <motion.span
       aria-hidden="true"
-      className="-z-10 pointer-events-none absolute inset-0 rounded-control-inner bg-segment-thumb shadow-thumb"
+      className="-z-10 pointer-events-none absolute inset-0 rounded-density-control-inner bg-segment-thumb shadow-thumb"
       layoutId={thumbId}
       transition={transition}
     />
@@ -51,7 +52,7 @@ function ToggleGroup({
   return (
     <ToggleGroupPrimitive
       className={cn(
-        "isolate flex w-fit items-center gap-0.5 rounded-control bg-secondary p-0.5",
+        "isolate flex w-fit items-center gap-0.5 rounded-density-control edge bg-secondary p-0.5",
         orientation === "vertical" && "flex-col",
         className,
       )}
@@ -77,11 +78,11 @@ function Toggle({
   const context = React.useContext(ToggleGroupContext);
 
   const resolvedVariant = context.variant || variant;
-  const resolvedSize = context.size || size;
+  const resolvedSize = context.size || size || SegmentSize.Default;
 
   return (
     <ToggleComponent
-      className={className}
+      className={cn(segmentSizeClassNames[resolvedSize], className)}
       data-size={resolvedSize}
       data-variant={resolvedVariant}
       render={(buttonProps, state) => (

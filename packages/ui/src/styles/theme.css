@@ -16,12 +16,14 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-segment-thumb: var(--segment-thumb);
+  --color-control-fill: var(--control-fill);
   --color-on-fill: var(--on-fill);
   --color-scrim: var(--scrim);
   --color-ring: var(--ring);
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
   --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-hover: var(--brand-soft-hover);
   --color-tone-accent: var(--tone-accent);
   --color-tone-accent-ink: var(--tone-accent-ink);
   --color-tone-accent-bar: var(--tone-accent-bar);
@@ -57,6 +59,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-soft-hover: var(--destructive-soft-hover);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
   --color-glass: var(--glass);
@@ -90,21 +93,23 @@
   --shadow-thumb: var(--elevation-thumb);
   --shadow-glass: var(--elevation-glass);
   --shadow-focus: var(--focus-ring);
+  --shadow-focus-invalid: var(--focus-ring-invalid);
+  --shadow-focus-offset: var(--focus-ring-offset);
+
+  --inset-shadow-depth: inset 0 1px var(--edge-highlight);
 }
 
 @theme inline reference {
   --radius-chip: var(--radius-chip);
   --radius-chip-half: calc(var(--radius-chip) / 2);
   --radius-control: var(--radius-control);
-  --radius-control-inner: max(0px, calc(var(--radius-control) - 2px));
   --radius-surface: var(--radius-surface);
-  --radius-surface-inner: max(0px, calc(var(--radius-surface) - 4px));
   --radius-overlay: var(--radius-overlay);
-  --radius-overlay-inner: max(0px, calc(var(--radius-overlay) - 6px));
   --radius-sheet: var(--radius-sheet);
   --radius-icon: var(--radius-icon);
   --radius-field: var(--radius-field);
   --radius-inherit: inherit;
+  --radius-thumb: var(--thumb-size) / calc(var(--thumb-size) * 1.1);
 
   --font-heading: var(--font-heading);
   --font-sans: var(--font-sans);
@@ -116,6 +121,9 @@
   --spacing-control-small: var(--control-height-small);
   --spacing-control-medium: var(--control-height-medium);
   --spacing-control-large: var(--control-height-large);
+  --spacing-segment-small: calc(var(--control-height-small) - 0.25rem - 2 * var(--edge-width));
+  --spacing-segment-medium: calc(var(--control-height-medium) - 0.25rem - 2 * var(--edge-width));
+  --spacing-segment-large: calc(var(--control-height-large) - 0.25rem - 2 * var(--edge-width));
   --spacing-field: var(--field-height);
   --spacing-field-inner: calc(var(--field-height) - 0.5rem);
   --spacing-row: var(--row-height);
@@ -128,6 +136,10 @@
   --radius-density-field: max(0px, calc(var(--radius-field) - var(--radius-step)));
   --radius-density-surface: max(0px, calc(var(--radius-surface) - var(--radius-step)));
   --radius-density-overlay: max(0px, calc(var(--radius-overlay) - var(--radius-step)));
+  --radius-density-control-inner: max(0px, calc(var(--radius-control) - var(--radius-step) - 2px - var(--edge-width)));
+  --radius-item: max(4px, calc(var(--radius-control) - var(--radius-step) - 4px - var(--edge-width)));
+  --radius-density-surface-inner: max(0px, calc(var(--radius-surface) - var(--radius-step) - 4px - var(--edge-width)));
+  --radius-density-overlay-inner: max(0px, calc(var(--radius-overlay) - var(--radius-step) - 6px - var(--edge-width)));
 
   --text-density-body: var(--body-size);
   --text-density-body--line-height: var(--body-leading);

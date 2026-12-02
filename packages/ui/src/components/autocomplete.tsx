@@ -8,6 +8,7 @@ import { Fragment } from "react";
 import { cn } from "../lib/cn";
 import { Input } from "./input";
 import { popupClassNames } from "./popup-classes";
+import { stateClassNames } from "./state-classes";
 import { ScrollArea } from "./scroll-area";
 
 const Autocomplete = AutocompletePrimitive.Root;
@@ -58,7 +59,7 @@ function AutocompleteInput({
   ...props
 }: AutocompleteInputProps) {
   return (
-    <div className={cn(popupClassNames.inputShell, "has-disabled:opacity-64")}>
+    <div className={cn(popupClassNames.inputShell, stateClassNames.disabledWithin)}>
       {startAddon && (
         <div aria-hidden="true" className={cn(popupClassNames.inputStartAddon, "ps-control-inset-medium [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:-mx-0.5")} data-slot="autocomplete-start-addon">
           {startAddon}
@@ -71,7 +72,7 @@ function AutocompleteInput({
           className,
         )}
         data-slot="autocomplete-input"
-        render={<Input nativeInput size={size} />}
+        render={<Input className="has-disabled:opacity-100" nativeInput size={size} />}
         {...props}
       />
       <AutocompleteInputButtons clearProps={clearProps} showClear={showClear} showTrigger={showTrigger} triggerProps={triggerProps} />
@@ -80,7 +81,9 @@ function AutocompleteInput({
 }
 
 type AutocompletePopupProps = AutocompletePrimitive.Popup.Props &
-  Pick<AutocompletePrimitive.Positioner.Props, "align" | "sideOffset" | "alignOffset" | "side" | "anchor">;
+  Pick<AutocompletePrimitive.Positioner.Props, "align" | "sideOffset" | "alignOffset" | "side" | "anchor"> & {
+    portalProps?: AutocompletePrimitive.Portal.Props;
+  };
 
 function AutocompletePopup({
   className,
@@ -90,10 +93,11 @@ function AutocompletePopup({
   alignOffset,
   align = "start",
   anchor,
+  portalProps,
   ...props
 }: AutocompletePopupProps) {
   return (
-    <AutocompletePrimitive.Portal>
+    <AutocompletePrimitive.Portal {...portalProps}>
       <AutocompletePrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
@@ -103,13 +107,7 @@ function AutocompletePopup({
         side={side}
         sideOffset={sideOffset}
       >
-        <span
-          className={cn(
-            popupClassNames.anchored,
-            popupClassNames.glass,
-            className,
-          )}
-        >
+        <span className={cn(popupClassNames.anchored, popupClassNames.glass, className)}>
           <AutocompletePrimitive.Popup
             className="max-h-popup flex flex-1 flex-col text-foreground"
             data-slot="autocomplete-popup"
@@ -127,7 +125,7 @@ function AutocompleteItem({ className, children, ...props }: AutocompletePrimiti
   return (
     <AutocompletePrimitive.Item
       className={cn(
-        "flex min-h-row cursor-pointer select-none items-center rounded-density-control px-row-inset py-1 text-density-body outline-none data-disabled:pointer-events-none data-highlighted:bg-foreground/7 data-disabled:opacity-64",
+        "flex min-h-row select-none items-center rounded-density-control px-row-inset py-1 text-density-body outline-none data-disabled:pointer-events-none data-highlighted:bg-foreground/7 data-disabled:opacity-64",
         className,
       )}
       data-slot="autocomplete-item"

@@ -5,6 +5,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import type * as React from "react";
 
 import { cn } from "../lib/cn";
+import { stateClassNames } from "./state-classes";
 
 type TextareaProps = React.ComponentProps<"textarea"> & {
   size?: "sm" | "default" | "lg" | number;
@@ -17,7 +18,9 @@ function Textarea({ className, size = "default", unstyled = false, ...props }: T
       className={
         cn(
           !unstyled &&
-            "relative inline-grid w-full rounded-density-field edge bg-card text-density-body text-foreground inset-ring inset-ring-input transition-shadow has-focus-visible:shadow-focus has-aria-invalid:inset-ring-destructive/36 has-focus-visible:has-aria-invalid:inset-ring-destructive/64 has-disabled:opacity-64",
+            "relative inline-grid w-full rounded-density-field edge bg-card text-density-body text-foreground inset-ring inset-ring-input transition-shadow has-focus-visible:shadow-focus",
+          !unstyled && stateClassNames.invalidWithin,
+          !unstyled && stateClassNames.disabledWithin,
           className,
         ) || undefined
       }

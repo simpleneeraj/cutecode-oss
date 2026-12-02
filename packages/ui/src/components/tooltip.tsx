@@ -20,6 +20,7 @@ function TooltipPopup({
   sideOffset = 4,
   side = "top",
   anchor,
+  portalProps,
   children,
   ...props
 }: TooltipPrimitive.Popup.Props & {
@@ -27,9 +28,10 @@ function TooltipPopup({
   side?: TooltipPrimitive.Positioner.Props["side"];
   sideOffset?: TooltipPrimitive.Positioner.Props["sideOffset"];
   anchor?: TooltipPrimitive.Positioner.Props["anchor"];
+  portalProps?: TooltipPrimitive.Portal.Props;
 }) {
   return (
-    <TooltipPrimitive.Portal>
+    <TooltipPrimitive.Portal {...portalProps}>
       <TooltipPrimitive.Positioner
         align={align}
         anchor={anchor}

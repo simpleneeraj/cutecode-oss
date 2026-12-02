@@ -3,6 +3,7 @@
 import { cn } from "../lib/cn";
 import type * as React from "react";
 import { Separator } from "./separator";
+import { stateClassNames } from "./state-classes";
 import { OTPField as OTPFieldPrimitive } from "@base-ui/react/otp-field";
 
 export function OTPField({
@@ -14,10 +15,7 @@ export function OTPField({
 }): React.ReactElement {
   return (
     <OTPFieldPrimitive.Root
-      className={cn(
-        "flex items-center gap-2 has-disabled:opacity-64",
-        className,
-      )}
+      className={cn("flex items-center gap-2", stateClassNames.disabledWithin, className)}
       data-size={size}
       data-slot="otp-field"
       {...props}
@@ -32,7 +30,8 @@ export function OTPFieldInput({
   return (
     <OTPFieldPrimitive.Input
       className={cn(
-        "relative size-control-medium min-w-0 rounded-density-field edge bg-card text-center text-density-body text-foreground outline-none inset-ring inset-ring-input transition-shadow in-[[data-slot=otp-field][data-size=lg]]:size-control-large in-[[data-slot=otp-field][data-size=lg]]:text-lg focus-visible:z-10 focus-visible:shadow-focus aria-invalid:inset-ring-destructive/36 aria-invalid:focus-visible:inset-ring-destructive/64 sm:in-[[data-slot=otp-field][data-size=lg]]:text-base",
+        "relative size-control-medium min-w-0 rounded-density-field edge bg-card text-center text-density-body text-foreground outline-none inset-ring inset-ring-input transition-shadow in-[[data-slot=otp-field][data-size=lg]]:size-control-large in-[[data-slot=otp-field][data-size=lg]]:text-lg focus-visible:z-10 focus-visible:shadow-focus sm:in-[[data-slot=otp-field][data-size=lg]]:text-base",
+        stateClassNames.invalid,
         className,
       )}
       data-slot="otp-field-input"

@@ -24,10 +24,29 @@ function DrawerBackdrop({ className, ...props }: DrawerPrimitive.Backdrop.Props)
   );
 }
 
-function DrawerPopup({ className, children, ...props }: DrawerPrimitive.Popup.Props) {
+function DrawerCloseButton() {
+  return (
+    <DrawerPrimitive.Close
+      aria-label="Close"
+      className="absolute end-2 top-2 z-1"
+      render={<Button size="icon" variant="ghost" />}
+    >
+      <CloseIcon aria-hidden="true" />
+    </DrawerPrimitive.Close>
+  );
+}
+
+function DrawerPopup({
+  className,
+  children,
+  portalProps,
+  ...props
+}: DrawerPrimitive.Popup.Props & {
+  portalProps?: DrawerPrimitive.Portal.Props;
+}) {
   return (
     <DrawerPrimitive.VirtualKeyboardProvider>
-      <DrawerPrimitive.Portal>
+      <DrawerPrimitive.Portal {...portalProps}>
         <DrawerBackdrop />
         <DrawerPrimitive.Viewport
           className="fixed inset-0 z-50 grid touch-none grid-rows-end pt-safe"
@@ -47,13 +66,7 @@ function DrawerPopup({ className, children, ...props }: DrawerPrimitive.Popup.Pr
               data-slot="drawer-grabber"
             />
             {children}
-            <DrawerPrimitive.Close
-              aria-label="Close"
-              className="absolute end-2 top-2 z-1"
-              render={<Button size="icon" variant="ghost" />}
-            >
-              <CloseIcon aria-hidden="true" />
-            </DrawerPrimitive.Close>
+            <DrawerCloseButton />
           </DrawerPrimitive.Popup>
         </DrawerPrimitive.Viewport>
       </DrawerPrimitive.Portal>

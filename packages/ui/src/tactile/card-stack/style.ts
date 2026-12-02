@@ -44,7 +44,6 @@ export const cardStackStyles = tv(
     variants: {
       isDraggable: {
         true: { card: "cursor-grab active:cursor-grabbing" },
-        false: { card: "cursor-pointer" },
       },
     },
   },

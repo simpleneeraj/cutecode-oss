@@ -16,6 +16,7 @@
   --border: #dedbd5;
   --input: #8a8a8e;
   --segment-thumb: #ffffff;
+  --control-fill: var(--card);
   --on-fill: #ffffff;
   --scrim: rgba(28, 26, 22, 0.28);
   --orange: #ffeed6;
@@ -50,6 +51,7 @@
   --destructive: #ff3b30;
   --destructive-foreground: #c40013;
   --destructive-soft: #fdebe9;
+  --destructive-soft-hover: color-mix(in oklab, var(--destructive-soft) 80%, transparent);
   --info: var(--brand);
   --info-foreground: var(--brand-ink);
   --glass: rgba(255, 255, 255, 0.6);
@@ -78,6 +80,7 @@
   --brand: #262626;
   --brand-ink: #171717;
   --brand-soft: #f0f0f0;
+  --brand-soft-hover: color-mix(in oklab, var(--brand-soft) 80%, transparent);
   --primary: #262626;
   --primary-foreground: #fafafa;
   --ring: #737373;
@@ -101,6 +104,8 @@
   --elevation-thumb: 0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
   --elevation-glass: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6), 0 8px 30px -8px rgba(0, 0, 0, 0.18);
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
   --surface-blur: 30px;
   --surface-saturate: 180%;
   --press-scale: 0.97;
@@ -126,6 +131,7 @@
   --border: #2f2f31;
   --input: #7c7c80;
   --segment-thumb: #48484a;
+  --control-fill: color-mix(in srgb, var(--input) 32%, transparent);
   --scrim: rgba(0, 0, 0, 0.56);
   --orange: #49361a;
   --orange-ink: #ffb340;
@@ -157,7 +163,8 @@
   --warning-foreground: #ffb340;
   --destructive: #ff453a;
   --destructive-foreground: #ff6961;
-  --destructive-soft: #3b1c1a;
+  --destructive-soft: rgba(255, 105, 97, 0.08);
+  --destructive-soft-hover: rgba(255, 105, 97, 0.1);
   --glass: rgba(40, 40, 42, 0.56);
   --glass-edge: rgba(255, 255, 255, 0.12);
   --glass-solid: #262628;
@@ -179,7 +186,8 @@
   --syntax-comment: #98989d;
   --brand: #636366;
   --brand-ink: #e5e5e5;
-  --brand-soft: #2c2c2e;
+  --brand-soft: rgba(229, 229, 229, 0.08);
+  --brand-soft-hover: rgba(229, 229, 229, 0.1);
   --primary: #f5f5f5;
   --primary-foreground: #262626;
   --ring: #a3a3a3;
@@ -195,12 +203,15 @@
   --elevation-thumb: 0 3px 8px rgba(0, 0, 0, 0.5), 0 3px 1px rgba(0, 0, 0, 0.2);
   --elevation-glass: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10), 0 8px 30px -8px rgba(0, 0, 0, 0.7);
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
 }
 
 [data-palette="neutral"] {
   --brand: #262626;
   --brand-ink: #171717;
   --brand-soft: #f0f0f0;
+  --brand-soft-hover: color-mix(in oklab, var(--brand-soft) 80%, transparent);
   --primary: #262626;
   --primary-foreground: #fafafa;
   --ring: #737373;
@@ -212,7 +223,8 @@
 .dark[data-palette="neutral"], .dark [data-palette="neutral"] {
   --brand: #636366;
   --brand-ink: #e5e5e5;
-  --brand-soft: #2c2c2e;
+  --brand-soft: rgba(229, 229, 229, 0.08);
+  --brand-soft-hover: rgba(229, 229, 229, 0.1);
   --primary: #f5f5f5;
   --primary-foreground: #262626;
   --ring: #a3a3a3;
@@ -225,6 +237,7 @@
   --brand: #007aff;
   --brand-ink: #0066cc;
   --brand-soft: #d6eaff;
+  --brand-soft-hover: color-mix(in oklab, var(--brand-soft) 80%, transparent);
   --primary: #0071e3;
   --primary-foreground: #ffffff;
   --ring: #007aff;
@@ -236,7 +249,8 @@
 .dark[data-palette="blue"], .dark [data-palette="blue"] {
   --brand: #0a84ff;
   --brand-ink: #409cff;
-  --brand-soft: #18314b;
+  --brand-soft: rgba(64, 156, 255, 0.08);
+  --brand-soft-hover: rgba(64, 156, 255, 0.1);
   --ring: #0a84ff;
   --tone-accent: var(--brand-soft);
   --tone-accent-ink: var(--brand-ink);
@@ -247,6 +261,7 @@
   --brand: #5856d6;
   --brand-ink: #3634a3;
   --brand-soft: #e4e4f8;
+  --brand-soft-hover: color-mix(in oklab, var(--brand-soft) 80%, transparent);
   --primary: #5856d6;
   --primary-foreground: #ffffff;
   --ring: #5856d6;
@@ -258,7 +273,8 @@
 .dark[data-palette="indigo"], .dark [data-palette="indigo"] {
   --brand: #5e5ce6;
   --brand-ink: #9796ff;
-  --brand-soft: #292946;
+  --brand-soft: rgba(151, 150, 255, 0.08);
+  --brand-soft-hover: rgba(151, 150, 255, 0.1);
   --ring: #5e5ce6;
   --tone-accent: var(--brand-soft);
   --tone-accent-ink: var(--brand-ink);
@@ -269,6 +285,7 @@
   --brand: #af52de;
   --brand-ink: #8944ab;
   --brand-soft: #f2e3fa;
+  --brand-soft-hover: color-mix(in oklab, var(--brand-soft) 80%, transparent);
   --primary: #aa47dc;
   --primary-foreground: #ffffff;
   --ring: #af52de;
@@ -280,7 +297,8 @@
 .dark[data-palette="purple"], .dark [data-palette="purple"] {
   --brand: #bf5af2;
   --brand-ink: #da8fff;
-  --brand-soft: #3d2848;
+  --brand-soft: rgba(218, 143, 255, 0.08);
+  --brand-soft-hover: rgba(218, 143, 255, 0.1);
   --ring: #bf5af2;
   --tone-accent: var(--brand-soft);
   --tone-accent-ink: var(--brand-ink);
@@ -291,6 +309,7 @@
   --brand: #ff2d55;
   --brand-ink: #b80c3c;
   --brand-soft: #ffdde4;
+  --brand-soft-hover: color-mix(in oklab, var(--brand-soft) 80%, transparent);
   --primary: #ed002d;
   --primary-foreground: #ffffff;
   --ring: #ff2d55;
@@ -302,7 +321,8 @@
 .dark[data-palette="pink"], .dark [data-palette="pink"] {
   --brand: #ff375f;
   --brand-ink: #ff6482;
-  --brand-soft: #49212b;
+  --brand-soft: rgba(255, 100, 130, 0.08);
+  --brand-soft-hover: rgba(255, 100, 130, 0.1);
   --ring: #ff375f;
   --tone-accent: var(--brand-soft);
   --tone-accent-ink: var(--brand-ink);
@@ -313,6 +333,7 @@
   --brand: #ff9500;
   --brand-ink: #c93400;
   --brand-soft: #ffeed6;
+  --brand-soft-hover: color-mix(in oklab, var(--brand-soft) 80%, transparent);
   --primary: #ad6500;
   --primary-foreground: #ffffff;
   --ring: #cd7700;
@@ -324,7 +345,8 @@
 .dark[data-palette="orange"], .dark [data-palette="orange"] {
   --brand: #ff9f0a;
   --brand-ink: #ffb340;
-  --brand-soft: #49361a;
+  --brand-soft: rgba(255, 179, 64, 0.08);
+  --brand-soft-hover: rgba(255, 179, 64, 0.1);
   --ring: #ff9f0a;
   --tone-accent: var(--brand-soft);
   --tone-accent-ink: var(--brand-ink);
@@ -335,6 +357,7 @@
   --brand: #34c759;
   --brand-ink: #1d7334;
   --brand-soft: #dff6e4;
+  --brand-soft-hover: color-mix(in oklab, var(--brand-soft) 80%, transparent);
   --primary: #24883d;
   --primary-foreground: #ffffff;
   --ring: #2aa048;
@@ -346,7 +369,8 @@
 .dark[data-palette="green"], .dark [data-palette="green"] {
   --brand: #30d158;
   --brand-ink: #30db5b;
-  --brand-soft: #20402a;
+  --brand-soft: rgba(48, 219, 91, 0.08);
+  --brand-soft-hover: rgba(48, 219, 91, 0.1);
   --ring: #30d158;
   --tone-accent: var(--brand-soft);
   --tone-accent-ink: var(--brand-ink);
@@ -357,6 +381,7 @@
   --brand: #30b0c7;
   --brand-ink: #0071a4;
   --brand-soft: #def2f6;
+  --brand-soft-hover: color-mix(in oklab, var(--brand-soft) 80%, transparent);
   --primary: #238192;
   --primary-foreground: #ffffff;
   --ring: #2a99ae;
@@ -368,7 +393,8 @@
 .dark[data-palette="teal"], .dark [data-palette="teal"] {
   --brand: #40c8e0;
   --brand-ink: #5de6ff;
-  --brand-soft: #233e45;
+  --brand-soft: rgba(93, 230, 255, 0.08);
+  --brand-soft-hover: rgba(93, 230, 255, 0.1);
   --ring: #40c8e0;
   --tone-accent: var(--brand-soft);
   --tone-accent-ink: var(--brand-ink);
@@ -379,6 +405,7 @@
   --brand: #8e8e93;
   --brand-ink: #6b6b6f;
   --brand-soft: #ededee;
+  --brand-soft-hover: color-mix(in oklab, var(--brand-soft) 80%, transparent);
   --primary: #76767c;
   --primary-foreground: #ffffff;
   --ring: #8b8b91;
@@ -390,7 +417,8 @@
 .dark[data-palette="graphite"], .dark [data-palette="graphite"] {
   --brand: #98989d;
   --brand-ink: #aeaeb2;
-  --brand-soft: #353537;
+  --brand-soft: rgba(174, 174, 178, 0.08);
+  --brand-soft-hover: rgba(174, 174, 178, 0.1);
   --ring: #98989d;
   --tone-accent: var(--primary);
   --tone-accent-ink: var(--primary-foreground);
@@ -415,6 +443,8 @@
   --elevation-thumb: 0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
   --elevation-glass: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6), 0 8px 30px -8px rgba(0, 0, 0, 0.18);
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
   --surface-blur: 30px;
   --surface-saturate: 180%;
   --press-scale: 0.97;
@@ -434,6 +464,8 @@
   --elevation-thumb: 0 3px 8px rgba(0, 0, 0, 0.5), 0 3px 1px rgba(0, 0, 0, 0.2);
   --elevation-glass: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10), 0 8px 30px -8px rgba(0, 0, 0, 0.7);
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
 }
 
 [data-style="glass"] {
@@ -456,6 +488,8 @@
   --elevation-thumb: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 10px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
   --elevation-glass: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 10px 36px -10px rgba(0, 0, 0, 0.20);
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
   --surface-blur: 30px;
   --surface-saturate: 180%;
   --press-scale: 0.97;
@@ -477,6 +511,8 @@
   --elevation-thumb: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 3px 10px rgba(0, 0, 0, 0.5);
   --elevation-glass: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 10px 36px -10px rgba(0, 0, 0, 0.75);
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
 }
 
 [data-style="pop"] {
@@ -496,7 +532,7 @@
   --radius-chip: 6px;
   --radius-control: 12px;
   --radius-surface: 16px;
-  --radius-overlay: 16px;
+  --radius-overlay: 22px;
   --radius-sheet: 24px;
   --radius-field: 12px;
   --radius-icon: 22.37%;
@@ -510,6 +546,8 @@
   --elevation-thumb: 2px 2px 0 #16130d;
   --elevation-glass: 4px 4px 0 #16130d;
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
   --surface-blur: 0px;
   --surface-saturate: 100%;
   --press-scale: 1;
@@ -542,6 +580,8 @@
   --elevation-thumb: 2px 2px 0 #f6efdf;
   --elevation-glass: 4px 4px 0 #f6efdf;
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
 }
 
 [data-style="clay"] {
@@ -562,6 +602,8 @@
   --elevation-thumb: inset 0 2px 3px rgba(255, 255, 255, 0.95), inset 0 -2px 4px rgba(0, 0, 0, 0.06), 0 4px 10px rgba(0, 0, 0, 0.15);
   --elevation-glass: inset 0 2px 4px rgba(255, 255, 255, 0.85), inset 0 -4px 10px rgba(0, 0, 0, 0.05), 0 12px 32px -10px rgba(0, 0, 0, 0.20);
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
   --surface-blur: 24px;
   --surface-saturate: 160%;
   --press-scale: 0.97;
@@ -581,6 +623,8 @@
   --elevation-thumb: inset 0 2px 3px rgba(255, 255, 255, 0.14), inset 0 -2px 4px rgba(0, 0, 0, 0.4), 0 4px 10px rgba(0, 0, 0, 0.6);
   --elevation-glass: inset 0 2px 4px rgba(255, 255, 255, 0.10), inset 0 -4px 10px rgba(0, 0, 0, 0.45), 0 12px 32px -10px rgba(0, 0, 0, 0.8);
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
 }
 
 [data-style="paper"] {
@@ -600,7 +644,7 @@
   --radius-chip: 4px;
   --radius-control: 8px;
   --radius-surface: 12px;
-  --radius-overlay: 14px;
+  --radius-overlay: 18px;
   --radius-sheet: 20px;
   --radius-field: 8px;
   --radius-icon: 22.37%;
@@ -614,6 +658,8 @@
   --elevation-thumb: 0 0 0 1px #1c1b19;
   --elevation-glass: 1px 1px 0 #1c1b19;
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
   --surface-blur: 0px;
   --surface-saturate: 100%;
   --press-scale: 0.98;
@@ -646,13 +692,15 @@
   --elevation-thumb: 0 0 0 1px #e9e5db;
   --elevation-glass: 1px 1px 0 #e9e5db;
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
 }
 
 [data-style="minimal"] {
   --radius-chip: 4px;
   --radius-control: 8px;
   --radius-surface: 10px;
-  --radius-overlay: 12px;
+  --radius-overlay: 16px;
   --radius-sheet: 18px;
   --radius-field: 8px;
   --radius-icon: 22.37%;
@@ -666,6 +714,8 @@
   --elevation-thumb: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
   --elevation-glass: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 4px 16px -4px rgba(0, 0, 0, 0.12);
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
   --surface-blur: 20px;
   --surface-saturate: 150%;
   --press-scale: 0.98;
@@ -685,6 +735,8 @@
   --elevation-thumb: 0 1px 3px rgba(0, 0, 0, 0.5);
   --elevation-glass: inset 0 0 0 0.5px rgba(255, 255, 255, 0.10), 0 4px 16px -4px rgba(0, 0, 0, 0.7);
   --focus-ring: 0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent);
+  --focus-ring-invalid: 0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent);
+  --focus-ring-offset: 0 0 0 1px var(--background), 0 0 0 3px var(--ring);
 }
 
 [data-font="system"] {

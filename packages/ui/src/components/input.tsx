@@ -4,6 +4,7 @@ import { Input as InputPrimitive } from "@base-ui/react/input";
 import type * as React from "react";
 
 import { cn } from "../lib/cn";
+import { stateClassNames } from "./state-classes";
 
 type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputElement>, "size"> & {
   size?: "sm" | "default" | "lg" | number;
@@ -11,8 +12,7 @@ type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputEleme
   nativeInput?: boolean;
 };
 
-const inputControlClassName =
-  "relative inline-flex w-full rounded-density-field edge bg-card text-density-body text-foreground inset-ring inset-ring-input transition-shadow in-data-[slot=toolbar]:rounded-control has-focus-visible:shadow-focus has-aria-invalid:inset-ring-destructive/36 has-focus-visible:has-aria-invalid:inset-ring-destructive/64 has-autofill:bg-foreground/4 has-disabled:opacity-64";
+const inputControlClassName = `relative inline-flex w-full rounded-density-field edge bg-card text-density-body text-foreground inset-ring inset-ring-input transition-shadow in-data-[slot=toolbar]:rounded-control has-focus-visible:shadow-focus has-autofill:bg-foreground/4 ${stateClassNames.invalidWithin} ${stateClassNames.disabledWithin}`;
 
 function Input({ className, size = "default", unstyled = false, nativeInput = false, style, ...props }: InputProps) {
   const inputClassName = cn(

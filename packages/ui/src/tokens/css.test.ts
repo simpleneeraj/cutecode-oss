@@ -5,7 +5,7 @@ import { densities, Density } from "./density";
 import { tokensFile } from "./file";
 import { FontPairing } from "./fonts";
 import { Palette } from "./palettes";
-import { Style } from "./styles";
+import { Style, styles } from "./styles";
 
 it("tokens.css matches the generator output", () => {
   expect(readFileSync(tokensFile, "utf8")).toBe(renderTokensCss());
@@ -19,6 +19,32 @@ it("renders one combination as root and dark variables", () => {
   expect(css).toContain("  --edge-width: 2px;");
   expect(css).toContain('  --font-heading: "Archivo Black"');
   expect(css).not.toContain("[data-");
+});
+
+describe.each(Object.values(Style))("%s radii and focus rings", (style) => {
+  const tokens = styles[style];
+  const framePadding = 6;
+
+  it("leaves room for the frame padding between overlay and surface", () => {
+    expect(Number.parseFloat(tokens.radiusOverlay) - Number.parseFloat(tokens.radiusSurface)).toBeGreaterThanOrEqual(
+      framePadding,
+    );
+  });
+
+  it("emits the invalid and offset focus rings", () => {
+    const css = renderThemeCss({ style, palette: Palette.Neutral, font: FontPairing.System });
+    expect(css).toContain("  --focus-ring-invalid: ");
+    expect(css).toContain("  --focus-ring-offset: ");
+  });
+});
+
+it("defines the density-aware nested radii in the theme", () => {
+  const themeCss = readFileSync(new URL("../styles/theme.css", import.meta.url), "utf8");
+  ["density-control-inner", "density-surface-inner", "density-overlay-inner"].forEach((name) =>
+    expect(themeCss).toContain(`  --radius-${name}: max(0px, `),
+  );
+  expect(themeCss).toContain("  --radius-item: max(4px, ");
+  expect(themeCss).not.toMatch(/--radius-(control|surface|overlay)-inner/);
 });
 
 it("renders the default combination as the head of tokens.css", () => {

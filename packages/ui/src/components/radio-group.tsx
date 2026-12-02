@@ -4,6 +4,7 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 
 import { cn } from "../lib/cn";
+import { stateClassNames } from "./state-classes";
 
 function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return <RadioGroupPrimitive className={cn("flex flex-col gap-3", className)} data-slot="radio-group" {...props} />;
@@ -13,7 +14,9 @@ function Radio({ className, ...props }: RadioPrimitive.Root.Props) {
   return (
     <RadioPrimitive.Root
       className={cn(
-        "hit-area relative inline-flex size-4.5 shrink-0 cursor-pointer items-center justify-center rounded-full bg-card outline-none inset-ring inset-ring-input transition-colors focus-visible:shadow-focus aria-invalid:inset-ring-destructive/36 focus-visible:aria-invalid:inset-ring-destructive/64 data-checked:bg-brand data-checked:inset-ring-0 data-disabled:cursor-not-allowed data-disabled:opacity-64 sm:size-4",
+        "hit-area relative inline-flex size-4.5 shrink-0 items-center justify-center rounded-full bg-card outline-none inset-ring inset-ring-input transition-colors focus-visible:shadow-focus-offset data-checked:bg-brand data-checked:inset-ring-0 sm:size-4",
+        stateClassNames.invalid,
+        stateClassNames.disabled,
         className,
       )}
       data-slot="radio"

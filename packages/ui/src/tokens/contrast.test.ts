@@ -28,6 +28,8 @@ const translucentColorPattern = /^rgba\((\d+), (\d+), (\d+), ([\d.]+)\)$/;
 
 const aliasPattern = /^var\((--[a-z-]+)\)$/;
 
+const transparentMixPattern = /^color-mix\(in oklab, var\((--[a-z-]+)\) (\d+)%, transparent\)$/;
+
 const gradientTopStopPattern = /^linear-gradient\(\d+deg, (rgba\([^)]+\))/;
 
 const noLayer = "none";
@@ -36,6 +38,11 @@ function pairLayered(foregrounds: ColorName[], stacks: ColorName[][], minimum: n
   return foregrounds.flatMap((foreground) =>
     stacks.map((layers) => ({ foreground, layers, surface: layers.toReversed().join(" over "), minimum })),
   );
+}
+
+function layerOnSurfaces(fills: ColorName[]): ColorName[][] {
+  const surfaces: ColorName[] = ["background", "card", "popover"];
+  return surfaces.flatMap((surface) => fills.map((fill) => [surface, fill]));
 }
 
 function pairEach(foregrounds: ColorName[], backgrounds: ColorName[], minimum: number): ContrastPair[] {
@@ -64,11 +71,16 @@ const contrastPairs = [
     ],
     minimumContrast.text,
   ),
-  ...pairEach(["destructiveForeground"], ["destructiveSoft"], minimumContrast.text),
+  ...pairLayered(
+    ["destructiveForeground"],
+    layerOnSurfaces(["destructiveSoft", "destructiveSoftHover"]),
+    minimumContrast.text,
+  ),
   ...pairEach(["noteInk"], ["note"], minimumContrast.text),
   ...pairEach(["islandInk"], ["island"], minimumContrast.text),
   ...pairEach(["syntaxType", "syntaxString", "syntaxComment"], ["card"], minimumContrast.text),
-  ...pairEach(["brandInk"], ["background", "card", "brandSoft"], minimumContrast.text),
+  ...pairEach(["brandInk"], ["background", "card"], minimumContrast.text),
+  ...pairLayered(["brandInk"], layerOnSurfaces(["brandSoft", "brandSoftHover"]), minimumContrast.text),
   ...pairEach(["foreground"], ["segmentThumb"], minimumContrast.text),
   ...pairEach(["destructiveForeground"], ["pink"], minimumContrast.text),
   ...pairEach(["primaryForeground"], ["primary"], minimumContrast.text),
@@ -126,6 +138,11 @@ function resolveColor(variables: Map<string, string>, name: string): string {
 
 function readLayerColor(variables: Map<string, string>, name: string) {
   const color = resolveColor(variables, name);
+  const transparentMix = transparentMixPattern.exec(color);
+  if (transparentMix) {
+    const [red, green, blue] = readHexChannels(resolveColor(variables, transparentMix[1]));
+    return `rgba(${red}, ${green}, ${blue}, ${Number(transparentMix[2]) / 100})`;
+  }
   return gradientTopStopPattern.exec(color)?.[1] ?? color;
 }
 

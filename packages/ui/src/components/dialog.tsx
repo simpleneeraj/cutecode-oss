@@ -50,15 +50,17 @@ function DialogPopup({
   bottomStickOnMobile = true,
   closeProps,
   backdropClassName,
+  portalProps,
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean;
   bottomStickOnMobile?: boolean;
   closeProps?: DialogPrimitive.Close.Props;
   backdropClassName?: string;
+  portalProps?: DialogPrimitive.Portal.Props;
 }) {
   return (
-    <DialogPortal>
+    <DialogPortal {...portalProps}>
       <DialogBackdrop className={backdropClassName} />
       <DialogViewport className={cn(bottomStickOnMobile && "max-sm:grid-rows-end max-sm:p-0 max-sm:pt-12")}>
         <DialogPrimitive.Popup

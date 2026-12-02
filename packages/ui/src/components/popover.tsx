@@ -27,6 +27,7 @@ function PopoverPopup({
   tooltipStyle = false,
   anchor,
   keepMounted,
+  portalProps,
   ...props
 }: PopoverPrimitive.Popup.Props & {
   side?: PopoverPrimitive.Positioner.Props["side"];
@@ -36,9 +37,10 @@ function PopoverPopup({
   tooltipStyle?: boolean;
   anchor?: PopoverPrimitive.Positioner.Props["anchor"];
   keepMounted?: PopoverPrimitive.Portal.Props["keepMounted"];
+  portalProps?: PopoverPrimitive.Portal.Props;
 }) {
   return (
-    <PopoverPrimitive.Portal keepMounted={keepMounted}>
+    <PopoverPrimitive.Portal keepMounted={keepMounted} {...portalProps}>
       <PopoverPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}

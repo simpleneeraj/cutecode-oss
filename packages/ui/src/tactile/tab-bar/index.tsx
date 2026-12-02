@@ -12,7 +12,7 @@ type TabBarProps = {
 };
 
 type TabBarTabProps = {
-  href: string;
+  href?: string;
   icon: Icon;
   isCurrent?: boolean;
   render?: useRender.RenderProp;
@@ -29,12 +29,23 @@ function TabBar({ label, children }: TabBarProps) {
   );
 }
 
+function currentValueOf(isCurrent: boolean | undefined, href: string | undefined) {
+  if (!isCurrent) {
+    return undefined;
+  }
+  const isLink = href !== undefined;
+  if (isLink) {
+    return "page";
+  }
+  return "true";
+}
+
 function TabBarTab({ href, icon: Glyph, isCurrent, render, children }: TabBarTabProps) {
   return useRender({
     defaultTagName: "a",
     render,
     props: {
-      "aria-current": isCurrent ? "page" : undefined,
+      "aria-current": currentValueOf(isCurrent, href),
       className: styles.tab(),
       "data-current": isCurrent ? "" : undefined,
       "data-slot": "tab-bar-tab",

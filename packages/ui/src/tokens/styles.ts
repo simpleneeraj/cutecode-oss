@@ -31,6 +31,8 @@ export type StyleTokens = NeutralOverrides & {
   elevationThumb: AppearanceValue;
   elevationGlass: AppearanceValue;
   focusRing: AppearanceValue;
+  focusRingInvalid: AppearanceValue;
+  focusRingOffset: AppearanceValue;
   surfaceBlur: string;
   surfaceSaturate: string;
   pressScale: string;
@@ -57,6 +59,14 @@ const focusRings = {
   onCanvas: {
     light: "0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent)",
     dark: "0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent)",
+  },
+  invalid: {
+    light: "0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent)",
+    dark: "0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent)",
+  },
+  offset: {
+    light: "0 0 0 1px var(--background), 0 0 0 3px var(--ring)",
+    dark: "0 0 0 1px var(--background), 0 0 0 3px var(--ring)",
   },
 } satisfies Record<string, AppearanceValue>;
 
@@ -103,6 +113,8 @@ export const styles = {
       dark: "inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10), 0 8px 30px -8px rgba(0, 0, 0, 0.7)",
     },
     focusRing: focusRings.onWhite,
+    focusRingInvalid: focusRings.invalid,
+    focusRingOffset: focusRings.offset,
     surfaceBlur: "30px",
     surfaceSaturate: "180%",
     pressScale: "0.97",
@@ -153,6 +165,8 @@ export const styles = {
       dark: "inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.06), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 10px 36px -10px rgba(0, 0, 0, 0.75)",
     },
     focusRing: focusRings.onWhite,
+    focusRingInvalid: focusRings.invalid,
+    focusRingOffset: focusRings.offset,
     surfaceBlur: "30px",
     surfaceSaturate: "180%",
     pressScale: "0.97",
@@ -178,7 +192,7 @@ export const styles = {
     radiusChip: "6px",
     radiusControl: "12px",
     radiusSurface: "16px",
-    radiusOverlay: "16px",
+    radiusOverlay: "22px",
     radiusSheet: "24px",
     radiusField: "12px",
     radiusIcon: "22.37%",
@@ -192,6 +206,8 @@ export const styles = {
     elevationThumb: offsetShadow("2px 2px 0", inkColors.pop),
     elevationGlass: offsetShadow("4px 4px 0", inkColors.pop),
     focusRing: focusRings.onCanvas,
+    focusRingInvalid: focusRings.invalid,
+    focusRingOffset: focusRings.offset,
     surfaceBlur: "0px",
     surfaceSaturate: "100%",
     pressScale: "1",
@@ -242,6 +258,8 @@ export const styles = {
       dark: "inset 0 2px 4px rgba(255, 255, 255, 0.10), inset 0 -4px 10px rgba(0, 0, 0, 0.45), 0 12px 32px -10px rgba(0, 0, 0, 0.8)",
     },
     focusRing: focusRings.onWhite,
+    focusRingInvalid: focusRings.invalid,
+    focusRingOffset: focusRings.offset,
     surfaceBlur: "24px",
     surfaceSaturate: "160%",
     pressScale: "0.97",
@@ -267,7 +285,7 @@ export const styles = {
     radiusChip: "4px",
     radiusControl: "8px",
     radiusSurface: "12px",
-    radiusOverlay: "14px",
+    radiusOverlay: "18px",
     radiusSheet: "20px",
     radiusField: "8px",
     radiusIcon: "22.37%",
@@ -281,6 +299,8 @@ export const styles = {
     elevationThumb: offsetShadow("0 0 0 1px", inkColors.paper),
     elevationGlass: offsetShadow("1px 1px 0", inkColors.paper),
     focusRing: focusRings.onCanvas,
+    focusRingInvalid: focusRings.invalid,
+    focusRingOffset: focusRings.offset,
     surfaceBlur: "0px",
     surfaceSaturate: "100%",
     pressScale: "0.98",
@@ -293,7 +313,7 @@ export const styles = {
     radiusChip: "4px",
     radiusControl: "8px",
     radiusSurface: "10px",
-    radiusOverlay: "12px",
+    radiusOverlay: "16px",
     radiusSheet: "18px",
     radiusField: "8px",
     radiusIcon: "22.37%",
@@ -322,6 +342,8 @@ export const styles = {
       dark: "inset 0 0 0 0.5px rgba(255, 255, 255, 0.10), 0 4px 16px -4px rgba(0, 0, 0, 0.7)",
     },
     focusRing: focusRings.onWhite,
+    focusRingInvalid: focusRings.invalid,
+    focusRingOffset: focusRings.offset,
     surfaceBlur: "20px",
     surfaceSaturate: "150%",
     pressScale: "0.98",
