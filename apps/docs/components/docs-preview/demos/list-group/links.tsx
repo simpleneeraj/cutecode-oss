@@ -1,6 +1,12 @@
 "use client";
 
-import { ListGroup, ListGroupChevron, ListGroupRow, ListGroupRows, ListGroupTitle } from "@cutecode/ui/tactile/list-group";
+import {
+  ListGroup,
+  ListGroupChevron,
+  ListGroupRow,
+  ListGroupRows,
+  ListGroupTitle,
+} from "@cutecode/ui/tactile/list-group";
 import { SettingsIcon } from "@solar-icons/react/linear/settings";
 import Link from "next/link";
 

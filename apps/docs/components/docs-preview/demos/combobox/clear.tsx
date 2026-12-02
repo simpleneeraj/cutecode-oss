@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  Combobox,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-  ComboboxPopup,
-} from "@cutecode/ui/components/combobox";
+import { Combobox, ComboboxInput, ComboboxItem, ComboboxList, ComboboxPopup } from "@cutecode/ui/components/combobox";
 import { MagnifierIcon } from "@solar-icons/react/linear/magnifier";
 
 const fruits = ["Apple", "Banana", "Cherry"];

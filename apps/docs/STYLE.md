@@ -10,7 +10,7 @@ The docs follow the kit `content-writing` skill (voice, words, punctuation, SEO 
 ## Truth
 - Read the source before you describe a prop, default, key or behavior. Copy versions, sizes and package names from code, `package.json` or a measured run.
 - Anything not shipped gets the shared callout, such as "Not on npm yet" or "Registry not published yet". Never show a command or URL as if it works today.
-- The public domain is `cutecode.app`.
+- The public domain is `cuteui.dev`. The studio lives on `cutecode.app`.
 
 ## Page shape
 - Line one is "X is …. Use it when …." Put it before any demo, callout or code.

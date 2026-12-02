@@ -14,7 +14,8 @@ type ThemesPageProps = {
 
 export const metadata: Metadata = createPageMetadata({
   title: "Theme Builder",
-  description: "Pick a CuteUI style, palette and font, preview them on a live app with real components, then copy the CSS or share a link.",
+  description:
+    "Pick a CuteUI style, palette and font, preview them on a live app with real components, then copy the CSS or share a link.",
   path: "/themes",
   kind: PageKind.Website,
 });

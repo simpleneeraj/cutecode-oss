@@ -6,7 +6,7 @@ export function GroupAddons() {
   return (
     <Group>
       <GroupText>https://</GroupText>
-      <Input aria-label="Site address" placeholder="cutecode.app" />
+      <Input aria-label="Site address" placeholder="cuteui.dev" />
       <Button>Go</Button>
     </Group>
   );

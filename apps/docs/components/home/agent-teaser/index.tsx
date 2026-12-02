@@ -43,8 +43,8 @@ export function AgentTeaser() {
       <div className={section.feature()}>
         <div className={styles.copy()}>
           <SectionHeading
-            eyebrow={<Chip tone={Tone.Gray}>Coming soon</Chip>}
-            lead="An MCP server and an llms.txt file, so your editor can find the right part, read its props and add it for you."
+            eyebrow={<Chip tone={Tone.Gray}>For AI agents</Chip>}
+            lead="A shadcn registry and an llms.txt file, so your agent can find the right part, read its props and add it for you."
             title="Your AI editor will know every part."
           >
             <FeatureList points={agentPoints} />
@@ -56,7 +56,7 @@ export function AgentTeaser() {
             <div className={styles.llmsHead()}>
               <span className={styles.llmsName()}>
                 <DocumentTextIcon aria-hidden="true" className={styles.llmsIcon()} />
-                cutecode.app/llms.txt
+                cuteui.dev/llms.txt
               </span>
               <Chip tone={Tone.Gray}>Soon</Chip>
             </div>

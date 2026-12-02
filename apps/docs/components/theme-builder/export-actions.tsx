@@ -56,7 +56,12 @@ export function ExportActions({ settings, onReset }: ExportActionsProps) {
             {applyLabel}
           </SwapLabel>
         </Button>
-        <CopyTextButton copiedLabel="Link copied" icon={LinkIcon} label="Share" readText={() => readShareLink(settings)} />
+        <CopyTextButton
+          copiedLabel="Link copied"
+          icon={LinkIcon}
+          label="Share"
+          readText={() => readShareLink(settings)}
+        />
         <Button aria-disabled={isDefault} aria-label="Reset" onClick={resetSettings} size="icon" variant="ghost">
           <RestartIcon aria-hidden="true" />
         </Button>

@@ -5,6 +5,11 @@ import { MusicNoteIcon } from "@solar-icons/react/linear/music-note";
 
 export function FolderStickerDemo() {
   return (
-    <Folder count="20 songs" front={<FolderSticker icon={MusicNoteIcon} tone={Tone.Accent} />} title="Music" tone={Tone.Accent} />
+    <Folder
+      count="20 songs"
+      front={<FolderSticker icon={MusicNoteIcon} tone={Tone.Accent} />}
+      title="Music"
+      tone={Tone.Accent}
+    />
   );
 }

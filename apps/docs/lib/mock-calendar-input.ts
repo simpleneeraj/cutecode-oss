@@ -12,7 +12,8 @@ export enum InputCheck {
 
 export type EventFields = Pick<CalendarEventData, "title" | "start" | "end" | "allDay">;
 
-export type ParsedInput = { check: InputCheck.Valid; fields: EventFields } | { check: InputCheck.Invalid; problem: string };
+export type ParsedInput =
+  { check: InputCheck.Valid; fields: EventFields } | { check: InputCheck.Invalid; problem: string };
 
 export const inputLimits = {
   titleLength: 200,

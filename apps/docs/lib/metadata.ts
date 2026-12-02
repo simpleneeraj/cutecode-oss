@@ -19,7 +19,13 @@ type PageMetadataInput = {
   image?: string;
 };
 
-export function createPageMetadata({ title, description, path, kind, image = site.imagePath }: PageMetadataInput): Metadata {
+export function createPageMetadata({
+  title,
+  description,
+  path,
+  kind,
+  image = site.imagePath,
+}: PageMetadataInput): Metadata {
   return {
     title,
     description,

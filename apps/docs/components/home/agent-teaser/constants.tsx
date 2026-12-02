@@ -5,9 +5,9 @@ import { agentTeaserStyles } from "./style";
 const styles = agentTeaserStyles();
 
 export const agentPoints = [
-  "MCP server to search, read and install parts",
+  "A shadcn registry to add any part with one command",
   "llms.txt with every docs page as plain text",
-  "Works in any editor that speaks MCP",
+  "Rules in AGENTS.md, so agents write parts the CuteUI way",
 ];
 
 export const agentCode = (

@@ -18,9 +18,7 @@ export function ComboboxMultiple() {
     <Combobox defaultValue={["Apple", "Mango"]} items={fruits} multiple>
       <ComboboxChips>
         <ComboboxValue>
-          {(selected: string[]) =>
-            selected.map((fruit) => <ComboboxChip key={fruit}>{fruit}</ComboboxChip>)
-          }
+          {(selected: string[]) => selected.map((fruit) => <ComboboxChip key={fruit}>{fruit}</ComboboxChip>)}
         </ComboboxValue>
         <ComboboxChipsInput placeholder="Add fruit" />
       </ComboboxChips>

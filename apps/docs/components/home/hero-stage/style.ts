@@ -5,19 +5,19 @@ import { ScenePlace } from "./constants";
 export const heroStageStyles = tv(
   {
     slots: {
-      root: "relative w-full overflow-hidden rounded-overlay squircle wallpaper lg:h-145",
+      root: "relative w-full overflow-hidden rounded-overlay wallpaper squircle lg:h-145",
       desktop: "hidden lg:block",
       phone: "flex flex-col items-center gap-6 px-4 pt-6 pb-5 lg:hidden",
       windowBody: "flex gap-5",
       sidebar: "hidden w-32 shrink-0 flex-col gap-0.5 xl:flex",
-      sidebarLabel: "px-2 pt-2 pb-1 font-semibold text-caption1 text-muted-foreground",
-      sidebarRow: "flex h-8 items-center gap-2 rounded-field px-2 text-foreground text-subheadline",
+      sidebarLabel: "px-2 pt-2 pb-1 text-caption1 font-semibold text-muted-foreground",
+      sidebarRow: "flex h-8 items-center gap-2 rounded-field px-2 text-subheadline text-foreground",
       sidebarIcon: "size-4.5 shrink-0 text-muted-foreground",
       tagDot: "size-2.5 shrink-0 rounded-full bg-foreground/28",
       windowMain: "flex min-w-0 flex-1 flex-col gap-4 pt-3",
       windowGrid: "grid grid-cols-3 gap-4",
       windowStatus: "text-center text-footnote text-muted-foreground",
-      dock: "glass flex items-center gap-2.5 rounded-control edge p-2 shadow-glass",
+      dock: "flex items-center gap-2.5 rounded-control edge glass p-2 shadow-glass",
       ticket: "flex w-67",
       sticky: "flex w-49",
       phoneDeck: "flex w-full justify-center",

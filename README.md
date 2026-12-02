@@ -5,6 +5,10 @@
   <a href="https://cutecode.app"><strong>cutecode.app</strong></a>
 </div>
 
+## CuteUI
+
+CuteUI is an agentic UI library for premium interfaces. It lives in `packages/ui` and its docs in `apps/docs`: React components on Base UI that an agent can install from a shadcn registry and learn from `llms.txt`.
+
 ## Features
 
 - **70 presets** in 9 groups: Seasonal, Brands, Lofi, Night, Cozy, Romantic, Vintage, Retro and Classic. Most are animated scenes with dark and light modes.

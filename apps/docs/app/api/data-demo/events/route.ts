@@ -1,7 +1,15 @@
 import type { NextRequest } from "next/server";
 
 import { ensureVisitorId, readVisitorId } from "@/lib/demo-visitor";
-import { createEvent, deleteEvent, failureOf, listEvents, mockLimits, updateEvent, waitForLatency } from "@/lib/mock-calendar-api";
+import {
+  createEvent,
+  deleteEvent,
+  failureOf,
+  listEvents,
+  mockLimits,
+  updateEvent,
+  waitForLatency,
+} from "@/lib/mock-calendar-api";
 import { InputCheck, MockFailure, parseEventInput } from "@/lib/mock-calendar-input";
 
 const noStore = { "Cache-Control": "no-store" };

@@ -67,7 +67,10 @@ const loadedFamilies = new Map([
 ]);
 
 function swapLoadedFamilies(stack: string) {
-  return stack.replace(/"([^"]+)"/g, (quoted, family: string) => loadedFamilies.get(family)?.style.fontFamily ?? quoted);
+  return stack.replace(
+    /"([^"]+)"/g,
+    (quoted, family: string) => loadedFamilies.get(family)?.style.fontFamily ?? quoted,
+  );
 }
 
 function renderPairingRule(pairing: FontPairing) {

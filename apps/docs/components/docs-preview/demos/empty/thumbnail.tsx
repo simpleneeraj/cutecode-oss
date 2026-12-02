@@ -1,5 +1,12 @@
 import { Button } from "@cutecode/ui/components/button";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@cutecode/ui/components/empty";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@cutecode/ui/components/empty";
 import { FolderIcon } from "@solar-icons/react/linear/folder";
 
 export function EmptyThumbnail() {

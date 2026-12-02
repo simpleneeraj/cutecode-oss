@@ -12,7 +12,7 @@ export const siteSearchStyles = tv(
       key: "grid size-6 place-items-center rounded-chip bg-foreground/7",
       keyIcon: "size-3.5",
       empty: "flex flex-col gap-1 px-4 py-10 text-center text-footnote text-muted-foreground",
-      emptyTitle: "font-medium text-foreground text-subheadline",
+      emptyTitle: "text-subheadline font-medium text-foreground",
     },
     variants: {
       isPage: {

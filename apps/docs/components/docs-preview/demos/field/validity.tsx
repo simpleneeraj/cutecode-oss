@@ -7,9 +7,7 @@ export function FieldValidityExample() {
     <Field>
       <FieldLabel>Code</FieldLabel>
       <FieldControl placeholder="cute" required minLength={4} />
-      <FieldValidity>
-        {(state) => <span>{state.validity.valid ? "Looks good" : "Not valid yet"}</span>}
-      </FieldValidity>
+      <FieldValidity>{(state) => <span>{state.validity.valid ? "Looks good" : "Not valid yet"}</span>}</FieldValidity>
     </Field>
   );
 }

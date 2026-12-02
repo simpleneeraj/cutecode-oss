@@ -6,8 +6,22 @@ import { CodeIcon } from "@solar-icons/react/linear/code";
 
 const notifications = [
   { id: "build", icon: CodeIcon, tone: Tone.Neutral, title: "Build", time: "5m ago", body: "Your export finished." },
-  { id: "calendar", icon: CalendarIcon, tone: Tone.Gray, title: "Calendar", time: "2m ago", body: "Review starts soon." },
-  { id: "messages", icon: ChatRoundIcon, tone: Tone.Accent, title: "Messages", time: "now", body: "Ada sent a snippet." },
+  {
+    id: "calendar",
+    icon: CalendarIcon,
+    tone: Tone.Gray,
+    title: "Calendar",
+    time: "2m ago",
+    body: "Review starts soon.",
+  },
+  {
+    id: "messages",
+    icon: ChatRoundIcon,
+    tone: Tone.Accent,
+    title: "Messages",
+    time: "now",
+    body: "Ada sent a snippet.",
+  },
 ];
 
 export function NotificationStackPreview() {

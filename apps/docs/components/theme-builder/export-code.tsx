@@ -1,12 +1,7 @@
 "use client";
 
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@cutecode/ui/components/tabs";
-import {
-  renderThemeCss,
-  serializeStyleSettings,
-  type StyleSettings,
-  styleSettingsCookie,
-} from "@cutecode/ui/provider";
+import { renderThemeCss, serializeStyleSettings, type StyleSettings, styleSettingsCookie } from "@cutecode/ui/provider";
 import { CopyIcon } from "@solar-icons/react/linear/copy";
 import { useState } from "react";
 
@@ -28,8 +23,7 @@ const exportReaders = {
   [ExportFormat.Css]: (settings: StyleSettings) => renderThemeCss(settings).trimEnd(),
   [ExportFormat.Html]: (settings: StyleSettings) =>
     `<html data-style="${settings.style}" data-palette="${settings.palette}" data-font="${settings.font}">`,
-  [ExportFormat.Cookie]: (settings: StyleSettings) =>
-    `${styleSettingsCookie.name}=${serializeStyleSettings(settings)}`,
+  [ExportFormat.Cookie]: (settings: StyleSettings) => `${styleSettingsCookie.name}=${serializeStyleSettings(settings)}`,
 } satisfies Record<ExportFormat, (settings: StyleSettings) => string>;
 
 export function ExportCode({ settings }: ExportCodeProps) {

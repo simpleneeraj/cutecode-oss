@@ -1,4 +1,3 @@
-import { Button } from "@cutecode/ui/components/button";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -32,11 +31,6 @@ export function SiteHeader({ actions, layout = HeaderLayout.Floating }: SiteHead
           <ThemeToggle />
           <span className={styles.wide()}>
             <GithubLink />
-          </span>
-          <span className={styles.extraWide()}>
-            <Button render={<Link href={siteLinks.installation} />} size="sm">
-              Get started
-            </Button>
           </span>
           <PhoneMenu />
         </div>

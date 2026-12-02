@@ -161,7 +161,7 @@
   }
 
   #nd-docs-layout > [data-layout-main] {
-    @apply edge squircle rounded-t-overlay bg-card md:me-2 md:mt-2 xl:me-0;
+    @apply squircle rounded-t-overlay bg-background inset-ring inset-ring-border md:me-2 md:mt-2 xl:me-0;
   }
 
   #nd-page {

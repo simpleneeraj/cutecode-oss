@@ -8,7 +8,12 @@ import { GalleryIcon } from "@solar-icons/react/linear/gallery";
 
 export function FolderPreview() {
   return (
-    <Folder count="12 items" front={<FolderSticker icon={GalleryIcon} tone={Tone.Neutral} />} title="Screenshots" tone={Tone.Neutral}>
+    <Folder
+      count="12 items"
+      front={<FolderSticker icon={GalleryIcon} tone={Tone.Neutral} />}
+      title="Screenshots"
+      tone={Tone.Neutral}
+    >
       <FolderItems items={[FolderItem.Paper, FolderItem.Photo, FolderItem.AccentPhoto]} />
       <FolderBadge value={3} />
     </Folder>

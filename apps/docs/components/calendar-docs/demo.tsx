@@ -25,14 +25,25 @@ type ExampleSourceProps = {
 
 const dataExamples = "../apps/docs/components/data-examples";
 
-const eventsClientSource = { file: `${dataExamples}/live/events-client.ts`, title: "data-examples/live/events-client.ts" };
+const eventsClientSource = {
+  file: `${dataExamples}/live/events-client.ts`,
+  title: "data-examples/live/events-client.ts",
+};
 
 const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
   [ExampleId.Calendar]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
-  [ExampleId.CalendarControlled]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
-  [ExampleId.CalendarViews]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
-  [ExampleId.CalendarEditor]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
-  [ExampleId.CalendarSidebar]: [{ file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" }],
+  [ExampleId.CalendarControlled]: [
+    { file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" },
+  ],
+  [ExampleId.CalendarViews]: [
+    { file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" },
+  ],
+  [ExampleId.CalendarEditor]: [
+    { file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" },
+  ],
+  [ExampleId.CalendarSidebar]: [
+    { file: "calendar/src/calendar/example.tsx", title: "@cutecode/calendar/calendar/example" },
+  ],
   [ExampleId.States]: [
     { file: "calendar/src/parts/state/example.tsx", title: "@cutecode/calendar/parts/state/example" },
   ],
@@ -48,9 +59,7 @@ const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
   [ExampleId.RangePicker]: [
     { file: "calendar/src/family/range-picker/example.tsx", title: "@cutecode/calendar/range-picker/example" },
   ],
-  [ExampleId.Desk]: [
-    { file: "calendar/src/family/desk/example.tsx", title: "@cutecode/calendar/desk/example" },
-  ],
+  [ExampleId.Desk]: [{ file: "calendar/src/family/desk/example.tsx", title: "@cutecode/calendar/desk/example" }],
   [ExampleId.WidgetSmall]: [
     { file: "calendar/src/family/widgets/small/example.tsx", title: "@cutecode/calendar/widgets/small/example" },
     { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
@@ -60,7 +69,10 @@ const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
     { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
   ],
   [ExampleId.WidgetMediumNotch]: [
-    { file: "calendar/src/family/widgets/medium-notch/example.tsx", title: "@cutecode/calendar/widgets/medium-notch/example" },
+    {
+      file: "calendar/src/family/widgets/medium-notch/example.tsx",
+      title: "@cutecode/calendar/widgets/medium-notch/example",
+    },
     { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
   ],
   [ExampleId.WidgetLarge]: [
@@ -84,32 +96,45 @@ const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
     { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
   ],
   [ExampleId.WidgetCountdown]: [
-    { file: "calendar/src/family/widgets/countdown/example.tsx", title: "@cutecode/calendar/widgets/countdown/example" },
+    {
+      file: "calendar/src/family/widgets/countdown/example.tsx",
+      title: "@cutecode/calendar/widgets/countdown/example",
+    },
     { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
   ],
   [ExampleId.WidgetWeekGlance]: [
-    { file: "calendar/src/family/widgets/week-glance/example.tsx", title: "@cutecode/calendar/widgets/week-glance/example" },
+    {
+      file: "calendar/src/family/widgets/week-glance/example.tsx",
+      title: "@cutecode/calendar/widgets/week-glance/example",
+    },
     { file: "calendar/src/family/widgets/shared/example.tsx", title: "demo helper: family/widgets/shared/example.tsx" },
   ],
   [ExampleId.TaskAgenda]: [
     { file: "calendar/src/family/task-agenda/example.tsx", title: "@cutecode/calendar/task-agenda/example" },
   ],
-  [ExampleId.Money]: [
-    { file: "calendar/src/family/money/example.tsx", title: "@cutecode/calendar/money/example" },
-  ],
+  [ExampleId.Money]: [{ file: "calendar/src/family/money/example.tsx", title: "@cutecode/calendar/money/example" }],
   [ExampleId.PluginsOverview]: [
     { file: "../apps/docs/components/plugin-examples/overview-example.tsx", title: "overview-example.tsx" },
   ],
   [ExampleId.PluginTimeZones]: [
-    { file: "calendar-pro/src/plugins/time-zones/example.tsx", title: "@cutecode/calendar-pro/plugins/time-zones/example" },
+    {
+      file: "calendar-pro/src/plugins/time-zones/example.tsx",
+      title: "@cutecode/calendar-pro/plugins/time-zones/example",
+    },
     { file: "calendar-pro/src/plugins/time-zones/index.ts", title: "@cutecode/calendar-pro/plugins/time-zones" },
   ],
   [ExampleId.PluginRepeatRules]: [
-    { file: "calendar-pro/src/plugins/repeat-rules/example.tsx", title: "@cutecode/calendar-pro/plugins/repeat-rules/example" },
+    {
+      file: "calendar-pro/src/plugins/repeat-rules/example.tsx",
+      title: "@cutecode/calendar-pro/plugins/repeat-rules/example",
+    },
     { file: "calendar-pro/src/plugins/repeat-rules/index.ts", title: "@cutecode/calendar-pro/plugins/repeat-rules" },
   ],
   [ExampleId.PluginResources]: [
-    { file: "calendar-pro/src/plugins/resources/example.tsx", title: "@cutecode/calendar-pro/plugins/resources/example" },
+    {
+      file: "calendar-pro/src/plugins/resources/example.tsx",
+      title: "@cutecode/calendar-pro/plugins/resources/example",
+    },
     { file: "calendar-pro/src/plugins/resources/index.ts", title: "@cutecode/calendar-pro/plugins/resources" },
   ],
   [ExampleId.PluginHeat]: [
@@ -117,7 +142,10 @@ const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
     { file: "calendar-pro/src/plugins/heat/index.ts", title: "@cutecode/calendar-pro/plugins/heat" },
   ],
   [ExampleId.PluginQuickAdd]: [
-    { file: "calendar-pro/src/plugins/quick-add/example.tsx", title: "@cutecode/calendar-pro/plugins/quick-add/example" },
+    {
+      file: "calendar-pro/src/plugins/quick-add/example.tsx",
+      title: "@cutecode/calendar-pro/plugins/quick-add/example",
+    },
     { file: "calendar-pro/src/plugins/quick-add/index.ts", title: "@cutecode/calendar-pro/plugins/quick-add" },
   ],
   [ExampleId.PluginIcs]: [
@@ -133,8 +161,14 @@ const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
     { file: "../apps/docs/components/plugin-examples/weather/badge.tsx", title: "weather/badge.tsx" },
     { file: "../apps/docs/components/plugin-examples/weather/example.tsx", title: "weather/example.tsx" },
   ],
-  [ExampleId.DataSwr]: [{ file: `${dataExamples}/live/swr.tsx`, title: "data-examples/live/swr.tsx" }, eventsClientSource],
-  [ExampleId.DataFetch]: [{ file: `${dataExamples}/live/fetch.tsx`, title: "data-examples/live/fetch.tsx" }, eventsClientSource],
+  [ExampleId.DataSwr]: [
+    { file: `${dataExamples}/live/swr.tsx`, title: "data-examples/live/swr.tsx" },
+    eventsClientSource,
+  ],
+  [ExampleId.DataFetch]: [
+    { file: `${dataExamples}/live/fetch.tsx`, title: "data-examples/live/fetch.tsx" },
+    eventsClientSource,
+  ],
   [ExampleId.DataNextjs]: [
     { file: `${dataExamples}/live/nextjs/page-example.tsx`, title: "data-examples/live/nextjs/page-example.tsx" },
     { file: `${dataExamples}/live/nextjs/calendar.tsx`, title: "data-examples/live/nextjs/calendar.tsx" },
@@ -145,7 +179,10 @@ const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
     eventsClientSource,
   ],
   [SourceExampleId.DataReactRouter]: [
-    { file: `${dataExamples}/code-only/react-router/route.tsx`, title: "data-examples/code-only/react-router/route.tsx" },
+    {
+      file: `${dataExamples}/code-only/react-router/route.tsx`,
+      title: "data-examples/code-only/react-router/route.tsx",
+    },
     eventsClientSource,
   ],
   [SourceExampleId.DataTrpc]: [
@@ -154,9 +191,14 @@ const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
   ],
   [SourceExampleId.DataConvex]: [
     { file: `${dataExamples}/code-only/convex/calendar.tsx`, title: "data-examples/code-only/convex/calendar.tsx" },
-    { file: `${dataExamples}/code-only/convex/generated-api.ts`, title: "data-examples/code-only/convex/generated-api.ts" },
+    {
+      file: `${dataExamples}/code-only/convex/generated-api.ts`,
+      title: "data-examples/code-only/convex/generated-api.ts",
+    },
   ],
-  [SourceExampleId.DataSupabase]: [{ file: `${dataExamples}/code-only/supabase.tsx`, title: "data-examples/code-only/supabase.tsx" }],
+  [SourceExampleId.DataSupabase]: [
+    { file: `${dataExamples}/code-only/supabase.tsx`, title: "data-examples/code-only/supabase.tsx" },
+  ],
   [SourceExampleId.DataGoogle]: [
     { file: `${dataExamples}/code-only/google-calendar.tsx`, title: "data-examples/code-only/google-calendar.tsx" },
   ],
@@ -165,7 +207,9 @@ const exampleSources: Record<ExampleId | SourceExampleId, SourceFile[]> = {
 const packagesRoot = path.join(process.cwd(), "../../packages");
 
 function highlightFile(file: string, title?: string) {
-  return readFile(path.join(packagesRoot, file), "utf8").then((code) => highlightCode({ code, language: CodeLanguage.Tsx, title }));
+  return readFile(path.join(packagesRoot, file), "utf8").then((code) =>
+    highlightCode({ code, language: CodeLanguage.Tsx, title }),
+  );
 }
 
 async function renderSources(files: SourceFile[]) {

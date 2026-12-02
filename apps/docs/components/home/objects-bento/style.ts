@@ -5,13 +5,13 @@ import { TileSpan } from "./constants";
 export const objectTileStyles = tv(
   {
     slots: {
-      root: "flex min-w-0 flex-col gap-3 rounded-surface squircle edge bg-card p-1.5 pb-4 text-card-foreground shadow-rest transition duration-snappy ease-snappy hover:-translate-y-0.5 hover:shadow-raised motion-reduce:hover:translate-y-0",
+      root: "flex min-w-0 flex-col gap-3 rounded-surface edge bg-card p-1.5 pb-4 text-card-foreground shadow-rest transition duration-snappy ease-snappy squircle hover:-translate-y-0.5 hover:shadow-raised motion-reduce:hover:translate-y-0",
       stage:
-        "wallpaper relative flex min-h-60 flex-1 items-center justify-center rounded-surface squircle px-4 pt-12 pb-6",
+        "relative flex min-h-60 flex-1 items-center justify-center rounded-surface wallpaper px-4 pt-12 pb-6 squircle",
       hint: "absolute top-3 left-3 flex",
       text: "flex flex-col gap-0.5 px-3",
-      name: "font-semibold text-body text-foreground",
-      line: "text-pretty text-muted-foreground text-subheadline",
+      name: "text-body font-semibold text-foreground",
+      line: "text-subheadline text-pretty text-muted-foreground",
     },
     variants: {
       span: {
@@ -34,15 +34,15 @@ export const objectsBentoStyles = tv(
       deck: "flex w-full justify-center",
       stack: "flex w-full justify-center",
       icons: "grid grid-cols-2 gap-x-4 gap-y-3",
-      iconCell: "flex flex-col items-center gap-1.5 font-medium text-caption1 text-foreground",
+      iconCell: "flex flex-col items-center gap-1.5 text-caption1 font-medium text-foreground",
       note: "flex w-full max-w-49 justify-center",
       ticket: "flex w-full max-w-67",
       chrome: "flex flex-col items-center gap-4",
       window: "flex w-full max-w-56",
       noteBody: "flex flex-col gap-2.5 pb-1",
       noteLine: "h-2 rounded-control bg-muted last:w-2/3",
-      also: "flex flex-col items-start gap-3 rounded-surface squircle bg-secondary p-5 md:flex-row md:items-center md:justify-between md:px-6",
-      alsoText: "text-pretty text-muted-foreground text-subheadline",
+      also: "flex flex-col items-start gap-3 rounded-surface bg-secondary p-5 squircle md:flex-row md:items-center md:justify-between md:px-6",
+      alsoText: "text-subheadline text-pretty text-muted-foreground",
       alsoStrong: "font-semibold text-foreground",
     },
   },

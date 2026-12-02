@@ -6,10 +6,7 @@ import { Fragment } from "react";
 
 import { customizer } from "./constants";
 import { CustomizerOverlays } from "./overlays";
-import { customizerStyles } from "./style";
 import { useCustomizerOverlay } from "./use-customizer-overlay";
-
-const styles = customizerStyles();
 
 export function Customizer() {
   const { overlay, isOpen, triggerRef, openCustomizer, closeCustomizer, returnFocus } = useCustomizerOverlay();
@@ -19,13 +16,13 @@ export function Customizer() {
       <Button
         aria-expanded={isOpen}
         aria-haspopup="dialog"
+        aria-label={customizer.title}
         onClick={openCustomizer}
         ref={triggerRef}
-        size="sm"
-        variant="gray"
+        size="icon"
+        variant="ghost"
       >
         <PaletteIcon aria-hidden="true" />
-        <span className={styles.triggerLabel()}>{customizer.title}</span>
       </Button>
       <CustomizerOverlays onClose={closeCustomizer} overlay={overlay} returnFocus={returnFocus} />
     </Fragment>

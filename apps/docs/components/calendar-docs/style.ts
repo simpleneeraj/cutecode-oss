@@ -10,10 +10,9 @@ export const calendarDocsStyles = tv(
       divider: "mx-1 h-5 w-px shrink-0 bg-border",
       widthIcon: "size-4.5",
       variantSelect: "w-fit min-w-32 shrink-0 rounded-full bg-foreground/5 inset-ring-0 not-disabled:inset-shadow-none",
-      stage: "wallpaper relative flex h-demo min-w-0 flex-col overflow-clip rounded-surface squircle p-3 md:p-5",
+      stage: "relative flex h-demo min-w-0 flex-col overflow-clip rounded-surface wallpaper p-3 squircle md:p-5",
       skeleton: "aspect-preview w-full rounded-field bg-muted/40",
-      codeStack:
-        "flex h-demo flex-col overflow-hidden rounded-surface squircle wallpaper",
+      codeStack: "flex h-demo flex-col overflow-hidden rounded-surface wallpaper squircle",
       dialogPopup: "row-span-3 row-start-1 h-full max-w-none",
       drawerPopup: "row-span-2 row-start-1 h-full",
       overlayPanel: "flex h-full min-h-0 flex-col",
@@ -28,16 +27,18 @@ export const deviceStyles = tv(
     slots: {
       shell: "flex min-h-0 w-full min-w-0 flex-1 flex-col",
       fit: "flex min-h-0 w-full min-w-0 flex-1 flex-col items-center justify-center",
-      phone: "device-rim relative shrink-0 rounded-device p-0.5 shadow-raised",
+      phone: "relative shrink-0 rounded-device device-rim p-0.5 shadow-raised",
       phoneBezel: "rounded-device bg-island p-2",
-      phoneScreen: "relative flex aspect-phone w-phone flex-col overflow-hidden rounded-screen bg-background text-foreground",
+      phoneScreen:
+        "relative flex aspect-phone w-phone flex-col overflow-hidden rounded-screen bg-background text-foreground",
       island: "pointer-events-none absolute top-3 left-1/2 h-9 w-31 -translate-x-1/2 rounded-full bg-island",
-      tablet: "device-rim relative shrink-0 rounded-tablet p-0.5 shadow-raised",
+      tablet: "relative shrink-0 rounded-tablet device-rim p-0.5 shadow-raised",
       tabletBezel: "relative rounded-tablet bg-island p-3",
       camera: "absolute top-0.75 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-island-ink/20",
-      tabletScreen: "relative flex aspect-tablet w-tablet flex-col overflow-hidden rounded-tablet-screen bg-background text-foreground",
+      tabletScreen:
+        "relative flex aspect-tablet w-tablet flex-col overflow-hidden rounded-tablet-screen bg-background text-foreground",
       viewport: "stage-viewport flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-6",
-      glare: "device-glare pointer-events-none absolute inset-0",
+      glare: "pointer-events-none absolute inset-0 device-glare",
       status: "flex items-center gap-1.5",
       signal: "flex items-end gap-px",
       battery: "flex h-2.5 w-5 items-center rounded-sm border border-foreground/60 p-px",
@@ -52,8 +53,8 @@ export const fitStyles = tv(
     base: "flex flex-col",
     variants: {
       device: {
-        phone: "device-scale w-fit items-center",
-        tablet: "device-scale w-fit items-center",
+        phone: "w-fit device-scale items-center",
+        tablet: "w-fit device-scale items-center",
         desktop: "fit-bleed min-w-0 items-stretch self-stretch overflow-y-auto overscroll-contain",
       },
     },
@@ -89,7 +90,7 @@ export const homeBarStyles = tv(
 
 export const sideButtonStyles = tv(
   {
-    base: "device-button absolute",
+    base: "absolute device-button",
     variants: {
       position: {
         mute: "top-1/6 -left-1 h-8 w-1 rounded-l-sm",

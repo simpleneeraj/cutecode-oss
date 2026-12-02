@@ -1,5 +1,11 @@
 import { Button } from "@cutecode/ui/components/button";
-import { Popover, PopoverDescription, PopoverPopup, PopoverTitle, PopoverTrigger } from "@cutecode/ui/components/popover";
+import {
+  Popover,
+  PopoverDescription,
+  PopoverPopup,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@cutecode/ui/components/popover";
 
 export function PopoverPreview() {
   return (

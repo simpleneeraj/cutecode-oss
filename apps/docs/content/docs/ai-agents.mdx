@@ -1,0 +1,44 @@
+---
+title: Use CuteUI with AI agents
+seoTitle: Use CuteUI with AI agents and llms.txt
+description: Let a coding agent add CuteUI parts through the shadcn registry, read llms.txt for the docs and follow the repo rules for premium results.
+---
+
+Using CuteUI with AI agents means giving a coding agent three things: a way to install parts, the docs as plain text, and the style rules. Use it when Claude Code, Cursor or Codex builds screens in your app.
+
+<Callout title="Registry not published yet">
+The `@cutecode` registry is not published yet, so the install commands below do not work today. They show the planned shape.
+</Callout>
+
+## Install parts from the registry
+
+Each part is a registry item at `https://cuteui.dev/r/<name>.json`. With the `@cutecode` namespace in your `components.json` (see [Installation](/docs/installation)), the agent adds a part with one command.
+
+```npm
+npx shadcn@latest add @cutecode/button
+```
+
+The CLI copies the source into your project and installs its dependencies, so the agent edits real files you own.
+
+## Point the agent at llms.txt
+
+[`/llms.txt`](/llms.txt) lists every docs page with a link. [`/llms-full.txt`](/llms-full.txt) holds every page as plain text in one file. Each docs page also has a **Copy Markdown** button for a single page.
+
+Tell the agent to read `llms.txt` first, then open the page for the part it is about to use. Props, defaults and keyboard behavior come from the page, so the agent does not guess them.
+
+## Give the agent the repo rules
+
+The repo keeps its rules for agents in [`packages/ui/AGENTS.md`](https://github.com/simpleneeraj/cutecode-oss/blob/main/packages/ui/AGENTS.md). Ask the agent to read it before it adds or edits a part.
+
+The parts follow the coss style rules, built on Base UI:
+
+- Style through slots and props, never by changing a primitive's `data-slot` internals.
+- Use theme tokens only: no hex values, raw palette colors or bracket values.
+- Use Solar icons, one import per icon.
+- Keep motion to transform, and keep loops still under reduced motion.
+
+## Next steps
+
+- Follow [Installation](/docs/installation) to add the `@cutecode` namespace.
+- Browse every part on [Components](/docs/components).
+- Read the [Introduction](/docs) for what the library includes.

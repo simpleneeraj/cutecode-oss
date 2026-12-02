@@ -1,7 +1,14 @@
 "use client";
 
 import { Button } from "@cutecode/ui/components/button";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@cutecode/ui/components/empty";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@cutecode/ui/components/empty";
 import { Input } from "@cutecode/ui/components/input";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "@cutecode/ui/components/select";
 import { motion as motionTokens } from "@cutecode/ui/tokens/motion";
@@ -67,7 +74,9 @@ function useFadeTransition() {
   return isReducedMotion ? instantTransition : motionTokens.fade;
 }
 
-const alphabeticalCatalog = catalog.toSorted((first, second) => first.name.localeCompare(second.name, "en", { sensitivity: "base" }));
+const alphabeticalCatalog = catalog.toSorted((first, second) =>
+  first.name.localeCompare(second.name, "en", { sensitivity: "base" }),
+);
 
 function searchTextOf(entry: CatalogEntry) {
   return `${entry.name} ${entry.description} ${groupLabels[entry.group]}`.toLowerCase();

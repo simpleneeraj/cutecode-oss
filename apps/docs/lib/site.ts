@@ -1,9 +1,9 @@
 export const site = {
   name: "CuteUI",
-  url: "https://cutecode.app",
-  title: "CuteUI: React components that feel like real objects",
+  url: "https://cuteui.dev",
+  title: "CuteUI: an agentic UI library for premium interfaces",
   description:
-    "React components that feel like real objects. Folders open, cards fan out, glass catches the light. Built on Base UI with Solar icons.",
+    "Agentic React components for premium interfaces. Install from a shadcn registry, read llms.txt, and build on Base UI with Solar icons.",
   locale: "en_US",
   imagePath: "/og/image.png",
 };

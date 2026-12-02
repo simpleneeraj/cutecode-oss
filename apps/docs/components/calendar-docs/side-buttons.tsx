@@ -6,5 +6,7 @@ type SideButtonsProps = {
 };
 
 export function SideButtons({ buttons }: SideButtonsProps) {
-  return buttons.map((position) => <span aria-hidden="true" className={sideButtonStyles({ position })} key={position} />);
+  return buttons.map((position) => (
+    <span aria-hidden="true" className={sideButtonStyles({ position })} key={position} />
+  ));
 }

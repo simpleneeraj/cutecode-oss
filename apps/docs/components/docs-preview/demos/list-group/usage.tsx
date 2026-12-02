@@ -1,6 +1,12 @@
 "use client";
 
-import { ListGroup, ListGroupRow, ListGroupRows, ListGroupTitle, ListGroupValue } from "@cutecode/ui/tactile/list-group";
+import {
+  ListGroup,
+  ListGroupRow,
+  ListGroupRows,
+  ListGroupTitle,
+  ListGroupValue,
+} from "@cutecode/ui/tactile/list-group";
 import { BellIcon } from "@solar-icons/react/linear/bell";
 
 export function ListGroupUsage() {

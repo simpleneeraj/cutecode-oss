@@ -49,8 +49,22 @@ export const previewFolders = [
 ];
 
 export const previewNotifications = [
-  { id: "calendar", icon: CalendarIcon, tone: Tone.Accent, title: "Calendar", time: "2h", body: "Design review at 3 PM" },
-  { id: "message", icon: ChatRoundDotsIcon, tone: Tone.Gray, title: "Maya", time: "20m", body: "The new theme looks great" },
+  {
+    id: "calendar",
+    icon: CalendarIcon,
+    tone: Tone.Accent,
+    title: "Calendar",
+    time: "2h",
+    body: "Design review at 3 PM",
+  },
+  {
+    id: "message",
+    icon: ChatRoundDotsIcon,
+    tone: Tone.Gray,
+    title: "Maya",
+    time: "20m",
+    body: "The new theme looks great",
+  },
   { id: "deploy", icon: Widget5Icon, tone: Tone.Gray, title: "Deploys", time: "now", body: "Preview is live" },
 ];
 
@@ -63,7 +77,10 @@ export const previewPlan = {
 };
 
 export const exportFormats = {
-  [ExportFormat.Css]: { label: "CSS", hint: "Every token for this theme, light and dark. Paste it after importing @cutecode/ui/globals.css." },
+  [ExportFormat.Css]: {
+    label: "CSS",
+    hint: "Every token for this theme, light and dark. Paste it after importing @cutecode/ui/globals.css.",
+  },
   [ExportFormat.Html]: {
     label: "HTML",
     hint: "Or skip the CSS and set these on your html tag. globals.css already ships every style, palette and font.",

@@ -15,14 +15,15 @@ export const siteLinks = {
   tactile: "/docs/components?group=collections",
   themes: "/themes",
   pricing: "/#pricing",
+  calendar: "/docs/calendar",
+  studio: "https://cutecode.app",
 };
 
 export const navigationLinks = [
   { label: "Components", href: siteLinks.components },
-  { label: "Tactile", href: siteLinks.tactile },
-  { label: "Themes", href: siteLinks.themes },
   { label: "Docs", href: siteLinks.docs },
-  { label: "Pricing", href: siteLinks.pricing },
+  { label: "Themes", href: siteLinks.themes },
+  { label: "Studio", href: siteLinks.studio },
 ];
 
 export const dockTabs = [

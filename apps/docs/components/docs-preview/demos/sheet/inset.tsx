@@ -1,5 +1,12 @@
 import { Button } from "@cutecode/ui/components/button";
-import { Sheet, SheetDescription, SheetHeader, SheetPopup, SheetTitle, SheetTrigger } from "@cutecode/ui/components/sheet";
+import {
+  Sheet,
+  SheetDescription,
+  SheetHeader,
+  SheetPopup,
+  SheetTitle,
+  SheetTrigger,
+} from "@cutecode/ui/components/sheet";
 
 export function SheetInset() {
   return (

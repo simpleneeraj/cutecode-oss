@@ -1,9 +1,4 @@
-import {
-  PriceCard,
-  PriceCardAction,
-  PriceCardAmount,
-  PriceCardHeader,
-} from "@cutecode/ui/tactile/price-card";
+import { PriceCard, PriceCardAction, PriceCardAmount, PriceCardHeader } from "@cutecode/ui/tactile/price-card";
 
 export function PriceCardThumbnail() {
   return (

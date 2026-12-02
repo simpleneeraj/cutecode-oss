@@ -11,7 +11,16 @@ import {
   DialogTrigger,
 } from "@cutecode/ui/components/dialog";
 
-const terms = ["Use the snippets as you like.", "Keep your own copy of anything you rely on.", "Share links only with people you trust.", "Delete a snippet to remove its link.", "Changes apply to new visitors at once.", "Ask us if anything here is unclear.", "These terms may change with notice.", "Thanks for using the app."];
+const terms = [
+  "Use the snippets as you like.",
+  "Keep your own copy of anything you rely on.",
+  "Share links only with people you trust.",
+  "Delete a snippet to remove its link.",
+  "Changes apply to new visitors at once.",
+  "Ask us if anything here is unclear.",
+  "These terms may change with notice.",
+  "Thanks for using the app.",
+];
 
 export function DialogScrolling() {
   return (

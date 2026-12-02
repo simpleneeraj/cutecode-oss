@@ -32,11 +32,11 @@ export function Hero() {
           <Chip>Base UI and Solar icons</Chip>
         </motion.div>
         <motion.h1 className={styles.title()} variants={lift}>
-          UI you can almost <em className={styles.accent()}>touch</em>
+          An agentic UI library for <em className={styles.accent()}>premium</em> interfaces
         </motion.h1>
         <motion.p className={styles.lead()} variants={lift}>
-          React components that feel like real objects. Folders open, cards fan out, glass catches the light. Built on
-          Base UI and Apple&apos;s guidelines.
+          React components that feel like real objects, built on Base UI. Your agent installs them from the registry and
+          reads llms.txt for the rules.
         </motion.p>
         <motion.div className={styles.actions()} variants={item}>
           <Button className={styles.action()} render={<Link href={siteLinks.components} />} size="lg">

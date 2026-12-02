@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
+import { Customizer } from "@/components/customizer";
 import { SiteHeader } from "@/components/site-header";
 import { HeaderLayout } from "@/components/site-header/style";
 import { source } from "@/lib/source";
@@ -12,7 +13,20 @@ type DocsRootLayoutProps = {
 
 export default function DocsRootLayout({ children }: DocsRootLayoutProps) {
   return (
-    <DocsShell header={<SiteHeader actions={<MenuTrigger />} layout={HeaderLayout.Docked} />} tree={source.getPageTree()}>
+    <DocsShell
+      header={
+        <SiteHeader
+          actions={
+            <Fragment>
+              <Customizer />
+              <MenuTrigger />
+            </Fragment>
+          }
+          layout={HeaderLayout.Docked}
+        />
+      }
+      tree={source.getPageTree()}
+    >
       {children}
     </DocsShell>
   );

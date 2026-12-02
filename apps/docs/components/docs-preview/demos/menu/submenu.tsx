@@ -1,5 +1,13 @@
 import { Button } from "@cutecode/ui/components/button";
-import { Menu, MenuItem, MenuPopup, MenuSub, MenuSubPopup, MenuSubTrigger, MenuTrigger } from "@cutecode/ui/components/menu";
+import {
+  Menu,
+  MenuItem,
+  MenuPopup,
+  MenuSub,
+  MenuSubPopup,
+  MenuSubTrigger,
+  MenuTrigger,
+} from "@cutecode/ui/components/menu";
 
 export function MenuSubmenu() {
   return (
