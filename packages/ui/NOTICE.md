@@ -14,6 +14,8 @@ The root `LICENSE` covers our own code. Files below are ported from or derived f
 | File | Date | Source |
 |---|---|---|
 | `src/lib/cn.ts` | 2026-11-21 | COSS primitives moved from the studio copy, restyled |
+| `src/lib/sidebar-cookie.ts` | 2026-12-02 | Derived from the COSS `sidebar.tsx` cookie handling |
+| `src/lib/use-media-query.ts` | 2026-12-02 | Ported from COSS `hooks/use-media-query.ts`, plain media queries only |
 | `src/components/accordion.tsx` | 2026-11-21 | COSS primitives moved from the studio copy, restyled |
 | `src/components/alert-dialog.tsx` | 2026-11-21 | COSS primitives moved from the studio copy, restyled |
 | `src/components/alert.tsx` | 2026-11-21 | COSS primitives moved from the studio copy, restyled |
@@ -57,6 +59,7 @@ The root `LICENSE` covers our own code. Files below are ported from or derived f
 | `src/components/select.tsx` | 2026-11-21 | COSS primitives moved from the studio copy, restyled |
 | `src/components/separator.tsx` | 2026-11-21 | COSS primitives moved from the studio copy, restyled |
 | `src/components/sheet.tsx` | 2026-11-21 | COSS primitives moved from the studio copy, restyled |
+| `src/components/sidebar.tsx` | 2026-12-02 | Ported from COSS `sidebar.tsx`, phones use our left Drawer, Solar icons |
 | `src/components/skeleton.tsx` | 2026-11-21 | COSS primitives moved from the studio copy, restyled |
 | `src/components/slider.tsx` | 2026-12-02 | Ported from COSS `slider.tsx`, restyled |
 | `src/components/spinner.tsx` | 2026-11-21 | COSS primitives moved from the studio copy, restyled |

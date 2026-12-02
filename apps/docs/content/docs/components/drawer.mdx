@@ -12,13 +12,15 @@ On a desktop, prefer [Dialog](/docs/components/dialog). For a panel from any edg
 
 ## Installation
 
-<ComponentInstall item="drawer" from="@cutecode/ui/components/drawer" names={["Drawer", "DrawerPopup", "DrawerHeader", "DrawerTitle", "DrawerDescription", "DrawerPanel", "DrawerFooter", "DrawerPrimitive"]} />
+<ComponentInstall item="drawer" from="@cutecode/ui/components/drawer" names={["Drawer", "DrawerPosition", "DrawerPopup", "DrawerHeader", "DrawerTitle", "DrawerDescription", "DrawerPanel", "DrawerFooter", "DrawerPrimitive"]} />
 
 ## Usage
 
 <ComponentSource name="drawer/usage" />
 
 Open it with `DrawerPrimitive.Trigger`, or control it with `open` and `onOpenChange`. `DrawerPopup` adds the backdrop, the grabber and a close button, so you only write the content. `DrawerPrimitive.Close` closes it from a footer button.
+
+`position={DrawerPosition.Left}` slides the drawer in from the start edge instead, closes with a drag toward that edge and drops the grabber. [Sidebar](/docs/components/sidebar) uses it on phones.
 
 ## Examples
 
@@ -38,17 +40,18 @@ Put long content in `DrawerPanel`. It scrolls inside the drawer and fades at the
 
 ### Drawer
 
-`Drawer` is the Base UI root with `swipeDirection` set to `down`.
+`Drawer` is the Base UI root with `swipeDirection` set from `position`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
+| `position` | `DrawerPosition` | `Bottom` | `Bottom` or `Left`. Sets the edge it slides from and the drag direction that closes it. |
 | `open` | `boolean` | | The controlled open state. |
 | `defaultOpen` | `boolean` | `false` | The initial open state. |
 | `onOpenChange` | `(open: boolean, details) => void` | | Runs when it opens or closes. |
 | `onOpenChangeComplete` | `(open: boolean) => void` | | Runs after the animation ends. |
 | `modal` | `boolean \| "trap-focus"` | `true` | Locks the page behind it. |
 | `disablePointerDismissal` | `boolean` | `false` | Ignores selection of the backdrop. |
-| `swipeDirection` | `DrawerSwipeDirection` | `"down"` | Which drag direction closes it. |
+| `swipeDirection` | `DrawerSwipeDirection` | from `position` | Which drag direction closes it. |
 | `snapPoints` | `DrawerSnapPoint[]` | | Heights the drawer can rest at. |
 | `snapPoint` | `DrawerSnapPoint \| null` | | The controlled snap point. |
 | `defaultSnapPoint` | `DrawerSnapPoint \| null` | | The initial snap point. |
@@ -91,5 +94,6 @@ Drawer is built on the Base UI `Drawer` part, with `Root`, `Portal`, `Backdrop`,
 
 - [Dialog](/docs/components/dialog) for a centered window.
 - [Sheet](/docs/components/sheet) for a panel from any edge.
+- [Sidebar](/docs/components/sidebar) for app navigation that becomes a left drawer on phones.
 - [Alert dialog](/docs/components/alert-dialog) to confirm an action.
 - [Button](/docs/components/button) for the trigger and footer actions.

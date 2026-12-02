@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-cookie",
+  "description": "Reads and writes the sidebar open state cookie.",
+  "files": [
+    {
+      "path": "lib/sidebar-cookie.ts",
+      "content": "export const sidebarCookie = {\n  name: \"sidebar_state\",\n  maxAgeSeconds: 60 * 60 * 24 * 7,\n};\n\nexport function readSidebarOpen(cookieValue: string | undefined) {\n  return cookieValue !== \"false\";\n}\n\nexport function writeSidebarCookie(open: boolean) {\n  document.cookie = `${sidebarCookie.name}=${open}; path=/; max-age=${sidebarCookie.maxAgeSeconds}; samesite=lax`;\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

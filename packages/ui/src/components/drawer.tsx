@@ -1,8 +1,9 @@
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
+import { useDirection } from "@base-ui/react/direction-provider";
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
 import { CloseIcon } from "@solar-icons/react/linear/close";
 
@@ -10,8 +11,55 @@ import { cn } from "../lib/cn";
 import { Button } from "./button";
 import { ScrollArea } from "./scroll-area";
 
-function Drawer(props: DrawerPrimitive.Root.Props) {
-  return <DrawerPrimitive.Root swipeDirection="down" {...props} />;
+enum DrawerPosition {
+  Bottom = "bottom",
+  Left = "left",
+}
+
+type DrawerSwipeDirection = NonNullable<DrawerPrimitive.Root.Props["swipeDirection"]>;
+
+type DrawerPositionDetails = {
+  swipeDirection: DrawerSwipeDirection;
+  rtlSwipeDirection: DrawerSwipeDirection;
+  viewport: string;
+  popup: string;
+};
+
+const drawerBaseClassNames = {
+  viewport: "fixed inset-0 z-50 touch-none",
+  popup:
+    "relative flex max-h-full min-h-0 min-w-0 touch-none flex-col edge bg-popover pb-safe-inset text-popover-foreground shadow-raised transition-transform duration-drawer ease-drawer will-change-transform outline-none squircle data-ending-style:duration-drawer-swipe data-swiping:select-none motion-reduce:transition-none",
+};
+
+const drawerPositions: Record<DrawerPosition, DrawerPositionDetails> = {
+  [DrawerPosition.Bottom]: {
+    swipeDirection: "down",
+    rtlSwipeDirection: "down",
+    viewport: `${drawerBaseClassNames.viewport} grid grid-rows-end pt-safe`,
+    popup: `${drawerBaseClassNames.popup} row-start-2 w-full translate-y-(--drawer-swipe-movement-y) rounded-t-density-overlay pt-2 data-ending-style:translate-y-full data-starting-style:translate-y-full`,
+  },
+  [DrawerPosition.Left]: {
+    swipeDirection: "left",
+    rtlSwipeDirection: "right",
+    viewport: `${drawerBaseClassNames.viewport} flex justify-start`,
+    popup: `${drawerBaseClassNames.popup} h-full w-11/12 max-w-xs translate-x-(--drawer-swipe-movement-x) rounded-e-density-overlay pt-safe-compact ltr:data-ending-style:-translate-x-full ltr:data-starting-style:-translate-x-full rtl:data-ending-style:translate-x-full rtl:data-starting-style:translate-x-full`,
+  },
+};
+
+const DrawerPositionContext = React.createContext(DrawerPosition.Bottom);
+
+function Drawer({
+  position = DrawerPosition.Bottom,
+  ...props
+}: DrawerPrimitive.Root.Props & { position?: DrawerPosition }) {
+  const details = drawerPositions[position];
+  const swipeDirection = useDirection() === "rtl" ? details.rtlSwipeDirection : details.swipeDirection;
+
+  return (
+    <DrawerPositionContext value={position}>
+      <DrawerPrimitive.Root swipeDirection={swipeDirection} {...props} />
+    </DrawerPositionContext>
+  );
 }
 
 function DrawerBackdrop({ className, ...props }: DrawerPrimitive.Backdrop.Props) {
@@ -39,9 +87,33 @@ function DrawerCloseButton() {
   );
 }
 
+function DrawerGrabber() {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute inset-x-0 top-3 mx-auto h-1 w-12 rounded-full bg-input/60"
+      data-slot="drawer-grabber"
+    />
+  );
+}
+
+function DrawerPositionedPopup({ className, children, ...props }: DrawerPrimitive.Popup.Props) {
+  const position = React.useContext(DrawerPositionContext);
+  const classNames = drawerPositions[position];
+  const hasGrabber = position === DrawerPosition.Bottom;
+
+  return (
+    <DrawerPrimitive.Viewport className={classNames.viewport} data-slot="drawer-viewport">
+      <DrawerPrimitive.Popup className={cn(classNames.popup, className)} data-slot="drawer-popup" {...props}>
+        {hasGrabber && <DrawerGrabber />}
+        {children}
+        <DrawerCloseButton />
+      </DrawerPrimitive.Popup>
+    </DrawerPrimitive.Viewport>
+  );
+}
+
 function DrawerPopup({
-  className,
-  children,
   portalProps,
   ...props
 }: DrawerPrimitive.Popup.Props & {
@@ -51,27 +123,7 @@ function DrawerPopup({
     <DrawerPrimitive.VirtualKeyboardProvider>
       <DrawerPrimitive.Portal {...portalProps}>
         <DrawerBackdrop />
-        <DrawerPrimitive.Viewport
-          className="fixed inset-0 z-50 grid touch-none grid-rows-end pt-safe"
-          data-slot="drawer-viewport"
-        >
-          <DrawerPrimitive.Popup
-            className={cn(
-              "relative row-start-2 flex max-h-full min-h-0 w-full min-w-0 translate-y-(--drawer-swipe-movement-y) touch-none flex-col rounded-t-density-overlay edge bg-popover pt-2 pb-safe-inset text-popover-foreground shadow-raised transition-transform duration-drawer ease-drawer will-change-transform outline-none squircle data-ending-style:translate-y-full data-ending-style:duration-drawer-swipe data-starting-style:translate-y-full data-swiping:select-none motion-reduce:transition-none",
-              className,
-            )}
-            data-slot="drawer-popup"
-            {...props}
-          >
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 top-3 mx-auto h-1 w-12 rounded-full bg-input/60"
-              data-slot="drawer-grabber"
-            />
-            {children}
-            <DrawerCloseButton />
-          </DrawerPrimitive.Popup>
-        </DrawerPrimitive.Viewport>
+        <DrawerPositionedPopup {...props} />
       </DrawerPrimitive.Portal>
     </DrawerPrimitive.VirtualKeyboardProvider>
   );
@@ -146,6 +198,8 @@ function DrawerFooter({ className, render, ...props }: useRender.ComponentProps<
 
 export {
   Drawer,
+  DrawerPosition,
+  drawerPositions,
   DrawerPopup,
   DrawerHeader,
   DrawerTitle,

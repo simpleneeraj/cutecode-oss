@@ -74,6 +74,21 @@ import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValu
 import { RadioGroup } from "./radio-group";
 import { SegmentedControl, SegmentedControlItem } from "./segmented-control";
 import { Separator } from "./separator";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "./sidebar";
 import { Skeleton } from "./skeleton";
 import { Slider, SliderValue } from "./slider";
 import { Spinner } from "./spinner";
@@ -445,6 +460,47 @@ const renderCases: RenderCase[] = [
       </PreviewCard>
     ),
     slots: ["preview-card-trigger"],
+  },
+  {
+    name: "Sidebar",
+    element: (
+      <SidebarProvider>
+        <Sidebar>
+          <SidebarHeader>Acme</SidebarHeader>
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton isActive>Inbox</SidebarMenuButton>
+                  <SidebarMenuBadge>4</SidebarMenuBadge>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroup>
+          </SidebarContent>
+          <SidebarFooter>Settings</SidebarFooter>
+        </Sidebar>
+        <SidebarInset>
+          <SidebarTrigger />
+        </SidebarInset>
+      </SidebarProvider>
+    ),
+    slots: [
+      "sidebar-wrapper",
+      "sidebar",
+      "sidebar-inner",
+      "sidebar-header",
+      "sidebar-content",
+      "sidebar-group",
+      "sidebar-group-label",
+      "sidebar-menu",
+      "sidebar-menu-item",
+      "sidebar-menu-button",
+      "sidebar-menu-badge",
+      "sidebar-footer",
+      "sidebar-inset",
+      "sidebar-trigger",
+    ],
   },
 ];
 

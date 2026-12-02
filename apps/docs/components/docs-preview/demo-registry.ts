@@ -342,6 +342,10 @@ import { CommandPreview } from "./demos/command/preview";
 import { CommandUsage } from "./demos/command/usage";
 import { CommandInline } from "./demos/command/inline";
 import { CommandGroups } from "./demos/command/groups";
+import { SidebarPreview } from "./demos/sidebar/preview";
+import { SidebarUsage } from "./demos/sidebar/usage";
+import { SidebarIcon } from "./demos/sidebar/icon";
+import { SidebarSubmenu } from "./demos/sidebar/submenu";
 
 export enum DemoName {
   GroupPreview = "group/preview",
@@ -686,6 +690,10 @@ export enum DemoName {
   CommandUsage = "command/usage",
   CommandInline = "command/inline",
   CommandGroups = "command/groups",
+  SidebarPreview = "sidebar/preview",
+  SidebarUsage = "sidebar/usage",
+  SidebarIcon = "sidebar/icon",
+  SidebarSubmenu = "sidebar/submenu",
 }
 
 export const demos: Record<DemoName, ComponentType> = {
@@ -1031,4 +1039,8 @@ export const demos: Record<DemoName, ComponentType> = {
   [DemoName.CommandUsage]: CommandUsage,
   [DemoName.CommandInline]: CommandInline,
   [DemoName.CommandGroups]: CommandGroups,
+  [DemoName.SidebarPreview]: SidebarPreview,
+  [DemoName.SidebarUsage]: SidebarUsage,
+  [DemoName.SidebarIcon]: SidebarIcon,
+  [DemoName.SidebarSubmenu]: SidebarSubmenu,
 };

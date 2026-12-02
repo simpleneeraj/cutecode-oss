@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-media-query",
+  "description": "A hook that tracks a CSS media query, false on the server.",
+  "files": [
+    {
+      "path": "lib/use-media-query.ts",
+      "content": "import { useCallback, useSyncExternalStore } from \"react\";\n\nfunction readServerSnapshot() {\n  return false;\n}\n\nexport function useMediaQuery(query: string) {\n  const subscribe = useCallback(\n    (onChange: () => void) => {\n      const list = window.matchMedia(query);\n      list.addEventListener(\"change\", onChange);\n      return () => list.removeEventListener(\"change\", onChange);\n    },\n    [query],\n  );\n  const readSnapshot = useCallback(() => window.matchMedia(query).matches, [query]);\n\n  return useSyncExternalStore(subscribe, readSnapshot, readServerSnapshot);\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

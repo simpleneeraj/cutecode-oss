@@ -1,0 +1,137 @@
+---
+title: Sidebar
+seoTitle: React Sidebar Component on Base UI
+description: A React app sidebar that collapses to icons or off screen on desktop and opens as a left drawer on phones, with its state kept in a cookie.
+---
+
+Sidebar is the main navigation column of an app shell. Use it when your app has a handful of top-level sections the user moves between all day.
+
+For a one-off panel of details, use [Sheet](/docs/components/sheet). For a short task on a phone, use [Drawer](/docs/components/drawer).
+
+<ComponentDemo name="sidebar/preview" />
+
+## Installation
+
+<ComponentInstall item="sidebar" from="@cutecode/ui/components/sidebar" names={["SidebarProvider", "Sidebar", "SidebarHeader", "SidebarContent", "SidebarGroup", "SidebarGroupLabel", "SidebarMenu", "SidebarMenuItem", "SidebarMenuButton", "SidebarFooter", "SidebarInset", "SidebarTrigger"]} />
+
+## Usage
+
+<ComponentSource name="sidebar/usage" />
+
+`SidebarProvider` holds the open state and lays out the sidebar and `SidebarInset` side by side. On screens 48rem (768 points) and wider, the sidebar is a sticky column that stays in place while the page scrolls. Below that, it is hidden and `SidebarTrigger` opens it as a left [Drawer](/docs/components/drawer).
+
+### Keep the state across visits
+
+Every change writes the open state to the `sidebar_state` cookie for 7 days. Read it on the server and pass it as `defaultOpen`, so the first render already matches:
+
+```tsx
+import { cookies } from "next/headers";
+import { SidebarProvider } from "@cutecode/ui/components/sidebar";
+import { readSidebarOpen, sidebarCookie } from "@cutecode/ui/lib/sidebar-cookie";
+
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const cookieStore = await cookies();
+  const defaultOpen = readSidebarOpen(cookieStore.get(sidebarCookie.name)?.value);
+  return <SidebarProvider defaultOpen={defaultOpen}>{children}</SidebarProvider>;
+}
+```
+
+## Examples
+
+### Collapse to icons
+
+`collapsible={SidebarCollapsible.Icon}` keeps a narrow column of icons when the sidebar closes. Give each `SidebarMenuButton` a `tooltip`, which shows only while the sidebar is collapsed. `SidebarRail` adds a thin edge the user can select to open or close it.
+
+<ComponentDemo name="sidebar/icon" />
+
+### Sub menus and loading rows
+
+`SidebarMenuSub` nests a list under a menu item. `SidebarMenuSkeleton` stands in for rows that are still loading.
+
+<ComponentDemo name="sidebar/submenu" />
+
+## API reference
+
+### SidebarProvider
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `defaultOpen` | `boolean` | `true` | The open state on first render, usually read from the cookie. |
+| `open` | `boolean` | | Controls the open state on desktop. |
+| `onOpenChange` | `(open: boolean) => void` | | Runs when the desktop state changes. |
+| `className` | `string` | | Merged after the base classes. The wrapper is at least the screen height. |
+
+### Sidebar
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `collapsible` | `SidebarCollapsible` | `Offcanvas` | `Offcanvas` slides the sidebar fully away. `Icon` leaves the icons showing. |
+| `className` | `string` | | Merged after the base classes, on desktop and in the phone drawer. |
+
+On desktop it renders an `aside` with `data-state` set to `expanded` or `collapsed`. The sidebar sits on the start edge only.
+
+### SidebarMenuButton
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `isActive` | `boolean` | `false` | Marks the current item with a soft fill and `aria-current="page"`. |
+| `tooltip` | `ReactNode` | | A label shown beside the button while the sidebar is collapsed to icons. |
+| `render` | `ReactElement` | | Swaps the `button` for another element, such as a Next.js `Link`. |
+
+### SidebarMenuSubButton
+
+An `a` element by default, with `isActive` and `render` like `SidebarMenuButton`.
+
+### SidebarMenuSkeleton
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `showIcon` | `boolean` | `false` | Adds an icon placeholder before the text bar. |
+
+### Other parts
+
+- `SidebarHeader`, `SidebarFooter`, `SidebarGroup`, `SidebarGroupLabel` and `SidebarGroupContent` are layout blocks that take `render`. The footer sits at the bottom of the column.
+- `SidebarContent` scrolls when the menu is taller than the screen.
+- `SidebarGroupAction` and `SidebarMenuAction` are small icon buttons at the end of a group label or a menu item. Give them an `aria-label`.
+- `SidebarMenuBadge` shows a count at the end of a menu item.
+- `SidebarInput`, `SidebarSeparator`, `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuSub` and `SidebarMenuSubItem` wrap `Input`, `Separator`, `ul` and `li`.
+- `SidebarInset` is the `main` element beside the sidebar.
+- `SidebarTrigger` is a ghost icon button that opens or closes the sidebar. `SidebarRail` does the same from the sidebar edge.
+
+### useSidebar
+
+Returns `state`, `open`, `setOpen`, `openMobile`, `setOpenMobile`, `isMobile` and `toggleSidebar`. Call `setOpenMobile(false)` after the user picks a page on a phone, so the drawer closes.
+
+## Accessibility
+
+### Keyboard
+
+| Key | Action |
+|---|---|
+| <KbdGroup><Kbd>Cmd or Ctrl</Kbd><Kbd>B</Kbd></KbdGroup> | Opens or closes the sidebar. |
+| <Kbd>Tab</Kbd> | Moves focus through the menu buttons. |
+| <Kbd>Enter</Kbd> | Opens the focused item. |
+| <Kbd>Esc</Kbd> | Closes the sidebar drawer on a phone. |
+
+### Screen reader
+
+`SidebarTrigger` is named “Toggle sidebar” and reports `aria-expanded`. The phone drawer is titled “Navigation”. Icon-only actions need their own `aria-label`.
+
+### Reduce Motion and Reduce Transparency
+
+The sidebar animates its width over 200 milliseconds, and the phone drawer slides in. With Reduce Motion on, both changes happen at once. Sidebar has no blur, so Reduce Transparency changes nothing.
+
+### Base UI
+
+Sidebar uses `useRender` and `mergeProps` from Base UI for its layout parts, the Base UI `Drawer` on phones and `Tooltip` for collapsed labels.
+
+## Related
+
+- [Drawer](/docs/components/drawer) for the phone panel.
+- [Tooltip](/docs/components/tooltip) for the collapsed labels.
+- [Scroll area](/docs/components/scroll-area) for long menus.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

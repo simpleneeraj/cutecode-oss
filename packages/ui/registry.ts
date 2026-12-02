@@ -78,6 +78,18 @@ const baseItems: RegistryItem[] = [
     files: [{ path: "src/lib/cn.ts", type: "registry:lib" }],
   },
   {
+    name: "use-media-query",
+    type: "registry:lib",
+    description: "A hook that tracks a CSS media query, false on the server.",
+    files: [{ path: "src/lib/use-media-query.ts", type: "registry:lib" }],
+  },
+  {
+    name: "sidebar-cookie",
+    type: "registry:lib",
+    description: "Reads and writes the sidebar open state cookie.",
+    files: [{ path: "src/lib/sidebar-cookie.ts", type: "registry:lib" }],
+  },
+  {
     name: "motion-tokens",
     type: "registry:lib",
     description: "Shared spring and fade transitions for motion.",
@@ -327,6 +339,23 @@ const componentItems: RegistryItem[] = [
     description: "A dialog that slides in from a side of the screen.",
     dependencies: [baseUi, solarIcons],
     registryDependencies: ["button", "scroll-area"],
+  }),
+  component({
+    name: "sidebar",
+    description: "A collapsible app sidebar that becomes a left drawer on phones.",
+    dependencies: [baseUi, solarIcons],
+    registryDependencies: [
+      "button",
+      "drawer",
+      "input",
+      "scroll-area",
+      "separator",
+      "sidebar-cookie",
+      "skeleton",
+      "state-classes",
+      "tooltip",
+      "use-media-query",
+    ],
   }),
   component({ name: "skeleton", description: "A placeholder shape shown while content loads." }),
   component({

@@ -397,6 +397,13 @@ export const catalog: CatalogEntry[] = [
     thumbnail: loadThumbnail(() => import("./demos/pagination/thumbnail").then((module) => module.PaginationThumbnail)),
   },
   {
+    name: "Sidebar",
+    slug: "sidebar",
+    group: ComponentGroup.Navigation,
+    description: "An app sidebar that collapses on desktop and opens as a drawer on phones.",
+    thumbnail: loadThumbnail(() => import("./demos/sidebar/thumbnail").then((module) => module.SidebarThumbnail)),
+  },
+  {
     name: "Tabs",
     slug: "tabs",
     group: ComponentGroup.Navigation,

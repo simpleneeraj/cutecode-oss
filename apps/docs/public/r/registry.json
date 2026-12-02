@@ -237,6 +237,28 @@
       "type": "registry:lib"
     },
     {
+      "name": "use-media-query",
+      "description": "A hook that tracks a CSS media query, false on the server.",
+      "files": [
+        {
+          "path": "lib/use-media-query.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
+      "name": "sidebar-cookie",
+      "description": "Reads and writes the sidebar open state cookie.",
+      "files": [
+        {
+          "path": "lib/sidebar-cookie.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
       "name": "motion-tokens",
       "description": "Shared spring and fade transitions for motion.",
       "dependencies": [
@@ -1123,6 +1145,35 @@
       "files": [
         {
           "path": "components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "sidebar",
+      "description": "A collapsible app sidebar that becomes a left drawer on phones.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/button",
+        "@cutecode/drawer",
+        "@cutecode/input",
+        "@cutecode/scroll-area",
+        "@cutecode/separator",
+        "@cutecode/sidebar-cookie",
+        "@cutecode/skeleton",
+        "@cutecode/state-classes",
+        "@cutecode/tooltip",
+        "@cutecode/use-media-query"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sidebar.tsx",
           "type": "registry:ui"
         }
       ],
