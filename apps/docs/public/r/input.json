@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "description": "A single line text field.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils",
+    "@cutecode/state-classes"
+  ],
+  "files": [
+    {
+      "path": "components/ui/input.tsx",
+      "content": "\"use client\";\n\nimport { Input as InputPrimitive } from \"@base-ui/react/input\";\nimport type * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { stateClassNames } from \"@/components/ui/state-classes\";\n\ntype InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputElement>, \"size\"> & {\n  size?: \"sm\" | \"default\" | \"lg\" | number;\n  unstyled?: boolean;\n  nativeInput?: boolean;\n};\n\nconst inputControlClassName = `relative inline-flex w-full rounded-density-field edge bg-card text-density-body text-foreground inset-ring inset-ring-input transition-shadow in-data-[slot=toolbar]:rounded-control has-focus-visible:shadow-focus has-autofill:bg-foreground/4 ${stateClassNames.invalidWithin} ${stateClassNames.disabledWithin}`;\n\nfunction Input({ className, size = \"default\", unstyled = false, nativeInput = false, style, ...props }: InputProps) {\n  const inputClassName = cn(\n    \"h-control-medium w-full min-w-0 rounded-inherit bg-transparent px-control-inset-medium outline-none autofill-steady placeholder:text-muted-foreground/72\",\n    size === \"sm\" && \"h-7.5 px-control-inset-small sm:h-6.5\",\n    size === \"lg\" && \"h-9.5 sm:h-8.5\",\n    props.type === \"search\" &&\n      \"[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none\",\n    props.type === \"file\" &&\n      \"text-muted-foreground file:me-3 file:bg-transparent file:text-density-subheadline file:font-medium file:text-foreground\",\n  );\n\n  return (\n    <span\n      className={\n        cn(\n          !unstyled && inputControlClassName,\n          !unstyled && props.type === \"search\" && \"rounded-control bg-muted inset-ring-0\",\n          className,\n        ) || undefined\n      }\n      data-size={size}\n      data-slot=\"input-control\"\n    >\n      {nativeInput ? (\n        <input\n          className={inputClassName}\n          data-slot=\"input\"\n          size={typeof size === \"number\" ? size : undefined}\n          style={typeof style === \"function\" ? undefined : style}\n          {...(props as React.InputHTMLAttributes<HTMLInputElement>)}\n        />\n      ) : (\n        <InputPrimitive\n          className={inputClassName}\n          data-slot=\"input\"\n          size={typeof size === \"number\" ? size : undefined}\n          style={style}\n          {...props}\n        />\n      )}\n    </span>\n  );\n}\n\nexport { Input, type InputProps, InputPrimitive };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

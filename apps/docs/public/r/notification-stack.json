@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notification-stack",
+  "description": "Notifications stacked with depth.",
+  "dependencies": [
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/notification"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/notification-stack/index.tsx",
+      "content": "import { Notification, type NotificationProps } from \"@/components/tactile/notification\";\nimport { maxPlates, notificationStackStyles, plateDepths } from \"./style\";\n\ntype StackedNotification = NotificationProps & {\n  id: string;\n};\n\ntype NotificationStackProps = {\n  notifications: StackedNotification[];\n};\n\nfunction NotificationStack({ notifications }: NotificationStackProps) {\n  const front = notifications.at(-1);\n  if (!front) {\n    return null;\n  }\n\n  const { id, ...notification } = front;\n  const plateCount = Math.min(notifications.length - 1, maxPlates);\n  const depths = plateDepths.slice(plateDepths.length - plateCount);\n  const styles = notificationStackStyles();\n\n  return (\n    <div\n      aria-label={`${notifications.length} notifications`}\n      className={styles.root()}\n      data-slot=\"notification-stack\"\n      role=\"group\"\n    >\n      {depths.map((depth) => (\n        <div aria-hidden=\"true\" className={notificationStackStyles({ depth }).plate()} key={depth} />\n      ))}\n      <ol className={styles.front()}>\n        <li className={styles.item()} key={id}>\n          <Notification {...notification} />\n        </li>\n      </ol>\n    </div>\n  );\n}\n\nexport { NotificationStack };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/notification-stack/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nenum PlateDepth {\n  Middle = \"middle\",\n  Back = \"back\",\n}\n\nexport const maxPlates = 2;\n\nexport const plateDepths = [PlateDepth.Back, PlateDepth.Middle];\n\nexport const notificationStackStyles = tv(\n  {\n    slots: {\n      root: \"relative grid justify-items-center pb-4\",\n      front: \"relative z-10 col-start-1 row-start-1 flex w-full justify-center\",\n      item: \"contents\",\n      plate:\n        \"pointer-events-none col-start-1 row-start-1 w-90 max-w-full origin-bottom rounded-surface edge glass shadow-glass squircle\",\n    },\n    variants: {\n      depth: {\n        [PlateDepth.Middle]: { plate: \"translate-y-2 scale-94 opacity-70\" },\n        [PlateDepth.Back]: { plate: \"translate-y-4 scale-88 opacity-40\" },\n      },\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

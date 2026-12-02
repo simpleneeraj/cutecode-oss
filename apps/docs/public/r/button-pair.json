@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-pair",
+  "description": "Two side by side actions, primary and secondary.",
+  "dependencies": [
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/button-pair/index.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { buttonPairStyles } from \"./style\";\n\ntype ButtonPairProps = {\n  label: string;\n  primary: ReactNode;\n  secondary: ReactNode;\n  onPrimaryClick: () => void;\n  onSecondaryClick: () => void;\n};\n\nfunction ButtonPair({ label, primary, secondary, onPrimaryClick, onSecondaryClick }: ButtonPairProps) {\n  const styles = buttonPairStyles();\n\n  return (\n    <div aria-label={label} className={styles.root()} data-slot=\"button-pair\" role=\"group\">\n      <button className={styles.button({ class: styles.primary() })} onClick={onPrimaryClick} type=\"button\">\n        {primary}\n      </button>\n      <button className={styles.button({ class: styles.secondary() })} onClick={onSecondaryClick} type=\"button\">\n        {secondary}\n      </button>\n    </div>\n  );\n}\n\nexport { ButtonPair };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/button-pair/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nexport const buttonPairStyles = tv(\n  {\n    slots: {\n      root: \"inline-flex items-center gap-2\",\n      button:\n        \"relative inline-flex h-control-large shrink-0 press items-center gap-2 rounded-control px-control-inset-large text-density-body font-medium whitespace-nowrap outline-none focus-visible:shadow-focus\",\n      primary: \"bg-primary text-primary-foreground hover:bg-primary/90\",\n      secondary: \"bg-secondary text-secondary-foreground hover:bg-secondary/80\",\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

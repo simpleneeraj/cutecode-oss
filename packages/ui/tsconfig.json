@@ -11,5 +11,5 @@
       "@cutecode/ui/*": ["./src/*"]
     }
   },
-  "include": ["src", "scripts"]
+  "include": ["src", "scripts", "registry.ts"]
 }

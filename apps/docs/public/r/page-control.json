@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-control",
+  "description": "Dots that show and change the current page.",
+  "dependencies": [
+    "motion",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/motion-tokens"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/page-control/index.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\n\nimport { pageControlMotion, pageControlStyles } from \"./style\";\n\ntype PageControlProps = {\n  count: number;\n  current: number;\n};\n\nconst styles = pageControlStyles();\n\nfunction PageControl({ count, current }: PageControlProps) {\n  const isReducedMotion = useReducedMotion();\n  const pages = Array.from({ length: count }, (_, index) => index);\n  const transition = isReducedMotion ? pageControlMotion.instant : pageControlMotion.move;\n\n  return (\n    <div aria-label={`Page ${current + 1} of ${count}`} className={styles.root()} data-slot=\"page-control\" role=\"img\">\n      {pages.map((page) => {\n        const isCurrent = page === current;\n        const width = isCurrent ? pageControlMotion.dotWidth.current : pageControlMotion.dotWidth.rest;\n        return (\n          <motion.span\n            animate={{ width }}\n            className={styles.dot()}\n            data-current={isCurrent ? \"\" : undefined}\n            initial={false}\n            key={page}\n            transition={transition}\n          />\n        );\n      })}\n    </div>\n  );\n}\n\nexport { PageControl };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/page-control/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nimport { motion } from \"@/lib/motion-tokens\";\n\nexport const pageControlMotion = {\n  dotWidth: { rest: 8, current: 22 },\n  move: motion.springSnappy,\n  instant: { duration: 0 },\n};\n\nexport const pageControlStyles = tv(\n  {\n    slots: {\n      root: \"inline-flex h-6 items-center gap-2 rounded-full edge glass px-3 shadow-glass\",\n      dot: \"h-2 rounded-full bg-foreground/24 transition-colors duration-fade data-current:bg-foreground/80\",\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

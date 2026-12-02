@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "orbit",
+  "description": "App icons circling a center on rings.",
+  "dependencies": [
+    "@solar-icons/react",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/app-icon",
+    "@cutecode/tone"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/orbit/index.tsx",
+      "content": "import type { Icon } from \"@solar-icons/react/lib/types\";\nimport type { ReactNode } from \"react\";\n\nimport { AppIcon } from \"@/components/tactile/app-icon\";\nimport { AppIconSize } from \"@/components/tactile/app-icon/style\";\nimport type { Tone } from \"@/components/tactile/tone\";\nimport { type OrbitRing, orbitRings, orbitStyles, ringRatios } from \"./style\";\n\ntype OrbitItem = {\n  id: string;\n  icon: Icon;\n  ring: OrbitRing;\n  angle: number;\n  tone?: Tone;\n  size?: AppIconSize;\n};\n\ntype OrbitProps = {\n  items: OrbitItem[];\n  children?: ReactNode;\n};\n\nfunction placeOnRing(ring: OrbitRing, angle: number) {\n  const radians = (angle * Math.PI) / 180;\n  const radius = ringRatios[ring] * 50;\n  return { left: `${50 + Math.cos(radians) * radius}%`, top: `${50 + Math.sin(radians) * radius}%` };\n}\n\nfunction Orbit({ items, children }: OrbitProps) {\n  const styles = orbitStyles();\n\n  return (\n    <div className={styles.root()} data-slot=\"orbit\">\n      {orbitRings.map((ring) => (\n        <span aria-hidden=\"true\" className={orbitStyles({ ring }).ring()} key={ring} />\n      ))}\n      {items.map((item) => (\n        <span aria-hidden=\"true\" className={styles.item()} key={item.id} style={placeOnRing(item.ring, item.angle)}>\n          <AppIcon icon={item.icon} size={item.size ?? AppIconSize.Small} tone={item.tone} />\n        </span>\n      ))}\n      <div className={styles.center()}>{children}</div>\n    </div>\n  );\n}\n\nexport { Orbit, type OrbitItem };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/orbit/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nexport enum OrbitRing {\n  Inner = \"inner\",\n  Middle = \"middle\",\n  Outer = \"outer\",\n}\n\nexport const orbitRings = [OrbitRing.Inner, OrbitRing.Middle, OrbitRing.Outer];\n\nexport const ringRatios = {\n  [OrbitRing.Inner]: 0.4,\n  [OrbitRing.Middle]: 0.64,\n  [OrbitRing.Outer]: 0.88,\n};\n\nexport const orbitStyles = tv(\n  {\n    slots: {\n      root: \"relative grid aspect-square w-full place-items-center overflow-hidden\",\n      ring: \"absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-orbit-line\",\n      item: \"absolute -translate-1/2 place-self-start\",\n      center: \"relative z-10\",\n    },\n    variants: {\n      ring: {\n        [OrbitRing.Inner]: { ring: \"size-2/5\" },\n        [OrbitRing.Middle]: { ring: \"size-16/25\" },\n        [OrbitRing.Outer]: { ring: \"size-22/25\" },\n      },\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

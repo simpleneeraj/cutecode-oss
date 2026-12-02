@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-badge",
+  "description": "A badge that shows a status with an icon.",
+  "dependencies": [
+    "@solar-icons/react",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/tone"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/status-badge/index.tsx",
+      "content": "import { CheckCircleIcon } from \"@solar-icons/react/linear/check-circle\";\nimport type { Icon } from \"@solar-icons/react/lib/types\";\nimport type { ReactNode } from \"react\";\n\nimport type { Tone } from \"@/components/tactile/tone\";\nimport { statusBadgeGlyphStyles, statusBadgeStyles } from \"./style\";\n\ntype StatusBadgeProps = {\n  tone?: Tone;\n  icon?: Icon;\n  children: ReactNode;\n};\n\nfunction StatusBadge({ tone, icon: Glyph = CheckCircleIcon, children }: StatusBadgeProps) {\n  const styles = statusBadgeStyles();\n\n  return (\n    <span className={styles.root()} data-slot=\"status-badge\">\n      <span className={statusBadgeGlyphStyles({ look: tone })}>\n        <Glyph aria-hidden=\"true\" className={styles.icon()} />\n      </span>\n      {children}\n    </span>\n  );\n}\n\nexport { StatusBadge };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/status-badge/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nimport { Tone } from \"@/components/tactile/tone\";\n\nconst neutralGlyph = \"bg-secondary text-foreground\";\n\nexport const statusBadgeStyles = tv(\n  {\n    slots: {\n      root: \"inline-flex h-control-medium shrink-0 items-center gap-2 rounded-control edge bg-card ps-1.5 pe-control-inset-medium text-density-footnote font-medium whitespace-nowrap text-foreground shadow-rest\",\n      icon: \"size-3.5\",\n    },\n  },\n  { twMerge: false },\n);\n\nexport const statusBadgeGlyphStyles = tv(\n  {\n    base: \"grid size-5 shrink-0 place-items-center rounded-full\",\n    variants: {\n      look: {\n        [Tone.Neutral]: neutralGlyph,\n        [Tone.Gray]: neutralGlyph,\n        [Tone.Accent]: \"bg-brand text-on-fill\",\n      },\n    },\n    defaultVariants: {\n      look: Tone.Neutral,\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

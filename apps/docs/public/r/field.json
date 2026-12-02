@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "description": "Label, control, description and error wired together.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/field.tsx",
+      "content": "\"use client\";\n\nimport { Field as FieldPrimitive } from \"@base-ui/react/field\";\n\nimport { cn } from \"@/lib/utils\";\n\nfunction Field({ className, ...props }: FieldPrimitive.Root.Props) {\n  return (\n    <FieldPrimitive.Root className={cn(\"flex flex-col items-start gap-2\", className)} data-slot=\"field\" {...props} />\n  );\n}\n\nfunction FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {\n  return (\n    <FieldPrimitive.Label\n      className={cn(\n        \"inline-flex items-center gap-2 text-density-body leading-4.5 font-medium text-foreground data-disabled:opacity-64 sm:leading-4\",\n        className,\n      )}\n      data-slot=\"field-label\"\n      {...props}\n    />\n  );\n}\n\nfunction FieldItem({ className, ...props }: FieldPrimitive.Item.Props) {\n  return <FieldPrimitive.Item className={cn(\"flex\", className)} data-slot=\"field-item\" {...props} />;\n}\n\nfunction FieldDescription({ className, ...props }: FieldPrimitive.Description.Props) {\n  return (\n    <FieldPrimitive.Description\n      className={cn(\"text-density-footnote text-muted-foreground\", className)}\n      data-slot=\"field-description\"\n      {...props}\n    />\n  );\n}\n\nfunction FieldError({ className, ...props }: FieldPrimitive.Error.Props) {\n  return (\n    <FieldPrimitive.Error\n      className={cn(\"text-density-footnote text-destructive-foreground\", className)}\n      data-slot=\"field-error\"\n      {...props}\n    />\n  );\n}\n\nconst FieldControl: typeof FieldPrimitive.Control = FieldPrimitive.Control;\nconst FieldValidity: typeof FieldPrimitive.Validity = FieldPrimitive.Validity;\n\nexport { Field, FieldLabel, FieldDescription, FieldError, FieldControl, FieldItem, FieldValidity, FieldPrimitive };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

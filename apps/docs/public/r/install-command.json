@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "install-command",
+  "description": "A package manager switcher with a copyable install command.",
+  "dependencies": [
+    "motion",
+    "@solar-icons/react",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/button",
+    "@cutecode/toggle-group"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/install-command/constants.ts",
+      "content": "import { CheckCircleIcon } from \"@solar-icons/react/linear/check-circle\";\nimport { CopyIcon } from \"@solar-icons/react/linear/copy\";\n\nexport enum PackageManager {\n  Npm = \"npm\",\n  Pnpm = \"pnpm\",\n  Bun = \"bun\",\n}\n\nexport enum CopyState {\n  Idle = \"idle\",\n  Copied = \"copied\",\n  Failed = \"failed\",\n}\n\nexport const installCommand = {\n  runners: {\n    [PackageManager.Npm]: \"npx shadcn@latest add\",\n    [PackageManager.Pnpm]: \"pnpm dlx shadcn@latest add\",\n    [PackageManager.Bun]: \"bunx --bun shadcn@latest add\",\n  },\n  copyLabels: {\n    [CopyState.Idle]: \"Copy\",\n    [CopyState.Copied]: \"Copied\",\n    [CopyState.Failed]: \"Copy Failed\",\n  },\n  copyIcons: {\n    [CopyState.Idle]: CopyIcon,\n    [CopyState.Copied]: CheckCircleIcon,\n    [CopyState.Failed]: CopyIcon,\n  },\n  copyVariants: {\n    [CopyState.Idle]: \"filled\",\n    [CopyState.Copied]: \"tinted\",\n    [CopyState.Failed]: \"gray\",\n  } as const,\n  resetDelay: 2000,\n};\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/install-command/index.tsx",
+      "content": "\"use client\";\n\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { useRef, useState } from \"react\";\n\nimport { Button } from \"@/components/ui/button\";\nimport { ToggleGroup, ToggleGroupItem } from \"@/components/ui/toggle-group\";\nimport { CopyState, installCommand, PackageManager } from \"./constants\";\nimport { installCommandStyles } from \"./style\";\n\ntype InstallCommandProps = {\n  item: string;\n};\n\ntype CopyCommandButtonProps = {\n  command: string;\n};\n\nconst styles = installCommandStyles();\nconst packageManagers = Object.values(PackageManager);\n\nfunction CopyCommandButton({ command }: CopyCommandButtonProps) {\n  const [copyState, setCopyState] = useState<CopyState>(CopyState.Idle);\n  const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined);\n  const CopyIcon = installCommand.copyIcons[copyState];\n\n  async function copyCommand() {\n    clearTimeout(resetTimer.current);\n    const nextState = await Promise.resolve()\n      .then(() => navigator.clipboard.writeText(command))\n      .then(\n        () => CopyState.Copied,\n        () => CopyState.Failed,\n      );\n    setCopyState(nextState);\n    resetTimer.current = setTimeout(() => setCopyState(CopyState.Idle), installCommand.resetDelay);\n  }\n\n  return (\n    <Button aria-live=\"polite\" onClick={copyCommand} size=\"sm\" variant={installCommand.copyVariants[copyState]}>\n      <AnimatePresence initial={false} mode=\"wait\">\n        <motion.span\n          animate={{ opacity: 1 }}\n          className={styles.copyLabel()}\n          exit={{ opacity: 0 }}\n          initial={{ opacity: 0 }}\n          key={copyState}\n          transition={{ duration: 0.12 }}\n        >\n          <CopyIcon aria-hidden=\"true\" className={styles.copyIcon()} />\n          {installCommand.copyLabels[copyState]}\n        </motion.span>\n      </AnimatePresence>\n    </Button>\n  );\n}\n\nfunction InstallCommand({ item }: InstallCommandProps) {\n  const [packageManager, setPackageManager] = useState<PackageManager>(PackageManager.Npm);\n  const runner = installCommand.runners[packageManager];\n  const command = `${runner} ${item}`;\n\n  function selectPackageManager(values: string[]) {\n    const selected = packageManagers.find((manager) => values.includes(manager));\n    if (selected) {\n      setPackageManager(selected);\n    }\n  }\n\n  return (\n    <div className={styles.root()} data-slot=\"install-command\">\n      <div className={styles.top()}>\n        <ToggleGroup\n          aria-label=\"Package manager\"\n          onValueChange={selectPackageManager}\n          size=\"sm\"\n          value={[packageManager]}\n        >\n          {packageManagers.map((manager) => (\n            <ToggleGroupItem key={manager} value={manager}>\n              {manager}\n            </ToggleGroupItem>\n          ))}\n        </ToggleGroup>\n        <CopyCommandButton command={command} key={command} />\n      </div>\n      <p className={styles.line()}>\n        <span aria-hidden=\"true\" className={styles.prompt()}>\n          $\n        </span>\n        <code className={styles.command()}>\n          {runner} <span className={styles.item()}>{item}</span>\n        </code>\n      </p>\n    </div>\n  );\n}\n\nexport { InstallCommand };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/install-command/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nexport const installCommandStyles = tv(\n  {\n    slots: {\n      root: \"flex w-full flex-col gap-2.5 rounded-surface edge bg-card p-2.5 text-card-foreground shadow-rest squircle\",\n      top: \"flex items-center justify-between gap-2\",\n      line: \"flex gap-2 px-3 pt-2.5 pb-3 font-mono text-density-footnote\",\n      prompt: \"shrink-0 text-muted-foreground select-none\",\n      command: \"min-w-0 flex-1 wrap-anywhere\",\n      item: \"text-brand-ink\",\n      copyLabel: \"inline-flex items-center gap-1\",\n      copyIcon: \"size-4.5 sm:size-4\",\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

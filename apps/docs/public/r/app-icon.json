@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-icon",
+  "description": "A rounded app icon tile with a glyph and tone.",
+  "dependencies": [
+    "@solar-icons/react",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/tone"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/app-icon/index.tsx",
+      "content": "import type { Icon } from \"@solar-icons/react/lib/types\";\n\nimport type { Tone } from \"@/components/tactile/tone\";\nimport { type AppIconSize, appIconStyles } from \"./style\";\n\ntype AppIconProps = {\n  icon: Icon;\n  tone?: Tone;\n  size?: AppIconSize;\n  label?: string;\n};\n\nfunction AppIcon({ icon: Glyph, tone, size, label }: AppIconProps) {\n  const styles = appIconStyles({ size, look: tone });\n  const isDecorative = label === undefined;\n\n  return (\n    <span\n      aria-hidden={isDecorative || undefined}\n      aria-label={label}\n      className={styles.tile()}\n      data-slot=\"app-icon\"\n      role={isDecorative ? undefined : \"img\"}\n    >\n      <Glyph className={styles.glyph()} />\n    </span>\n  );\n}\n\nexport { AppIcon };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/app-icon/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nimport { Tone } from \"@/components/tactile/tone\";\n\nconst whiteTile = \"from-icon-top to-icon-bottom text-foreground\";\n\nexport enum AppIconSize {\n  ExtraSmall = \"extra-small\",\n  Small = \"small\",\n  Medium = \"medium\",\n  Large = \"large\",\n  ExtraLarge = \"extra-large\",\n}\n\nexport const appIconStyles = tv(\n  {\n    slots: {\n      tile: \"grid shrink-0 place-items-center rounded-icon bg-linear-to-b shadow-icon squircle\",\n      glyph: \"shrink-0\",\n    },\n    variants: {\n      look: {\n        [Tone.Neutral]: { tile: whiteTile },\n        [Tone.Gray]: { tile: whiteTile },\n        [Tone.Accent]: { tile: \"bg-brand from-on-fill/22 to-transparent text-on-fill\" },\n      },\n      size: {\n        [AppIconSize.ExtraSmall]: { tile: \"size-6\", glyph: \"size-3.5\" },\n        [AppIconSize.Small]: { tile: \"size-10\", glyph: \"size-5.5\" },\n        [AppIconSize.Medium]: { tile: \"size-16\", glyph: \"size-8.5\" },\n        [AppIconSize.Large]: { tile: \"size-22\", glyph: \"size-11.5\" },\n        [AppIconSize.ExtraLarge]: { tile: \"size-30\", glyph: \"size-15.5\" },\n      },\n    },\n    defaultVariants: {\n      look: Tone.Neutral,\n      size: AppIconSize.Medium,\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

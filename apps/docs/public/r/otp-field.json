@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-field",
+  "description": "Separate boxes for typing a one-time code.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils",
+    "@cutecode/separator",
+    "@cutecode/state-classes"
+  ],
+  "files": [
+    {
+      "path": "components/ui/otp-field.tsx",
+      "content": "\"use client\";\n\nimport { cn } from \"@/lib/utils\";\nimport type * as React from \"react\";\nimport { Separator } from \"@/components/ui/separator\";\nimport { stateClassNames } from \"@/components/ui/state-classes\";\nimport { OTPField as OTPFieldPrimitive } from \"@base-ui/react/otp-field\";\n\nexport function OTPField({\n  className,\n  size = \"default\",\n  ...props\n}: React.ComponentProps<typeof OTPFieldPrimitive.Root> & {\n  size?: \"default\" | \"lg\";\n}): React.ReactElement {\n  return (\n    <OTPFieldPrimitive.Root\n      className={cn(\"flex items-center gap-2\", stateClassNames.disabledWithin, className)}\n      data-size={size}\n      data-slot=\"otp-field\"\n      {...props}\n    />\n  );\n}\n\nexport function OTPFieldInput({\n  className,\n  ...props\n}: React.ComponentProps<typeof OTPFieldPrimitive.Input>): React.ReactElement {\n  return (\n    <OTPFieldPrimitive.Input\n      className={cn(\n        \"relative size-control-medium min-w-0 rounded-density-field edge bg-card text-center text-density-body text-foreground inset-ring inset-ring-input transition-shadow outline-none focus-visible:z-10 focus-visible:shadow-focus in-[[data-slot=otp-field][data-size=lg]]:size-control-large in-[[data-slot=otp-field][data-size=lg]]:text-lg sm:in-[[data-slot=otp-field][data-size=lg]]:text-base\",\n        stateClassNames.invalid,\n        className,\n      )}\n      data-slot=\"otp-field-input\"\n      spellCheck={false}\n      {...props}\n    />\n  );\n}\n\nexport function OTPFieldSeparator({ className, ...props }: React.ComponentProps<typeof Separator>): React.ReactElement {\n  return (\n    <OTPFieldPrimitive.Separator\n      render={\n        <Separator\n          className={cn(\n            \"rounded-full bg-input data-[orientation=horizontal]:h-0.5 data-[orientation=horizontal]:w-3\",\n            className,\n          )}\n          orientation=\"horizontal\"\n          {...props}\n        />\n      }\n    />\n  );\n}\n\nexport { OTPFieldPrimitive };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

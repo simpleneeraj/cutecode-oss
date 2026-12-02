@@ -1,0 +1,1637 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "cutecode",
+  "homepage": "https://cuteui.dev",
+  "items": [
+    {
+      "name": "style",
+      "description": "CuteCode tokens, theme, utilities and base styles for Tailwind CSS v4.",
+      "files": [
+        {
+          "path": "styles/cutecode.css",
+          "type": "registry:file",
+          "target": "app/cutecode.css"
+        }
+      ],
+      "css": {
+        "@import \"./cutecode.css\"": {},
+        ":root": {
+          "--background": "#f5f5f5",
+          "--foreground": "#1d1d1f",
+          "--card": "#ffffff",
+          "--card-foreground": "var(--foreground)",
+          "--popover": "#ffffff",
+          "--popover-foreground": "var(--foreground)",
+          "--secondary": "#ebebeb",
+          "--secondary-foreground": "var(--foreground)",
+          "--muted": "#e5e5e5",
+          "--muted-foreground": "#636367",
+          "--accent": "#f0f0f0",
+          "--accent-foreground": "var(--foreground)",
+          "--border": "#dedede",
+          "--input": "#8a8a8e",
+          "--segment-thumb": "#ffffff",
+          "--control-fill": "var(--card)",
+          "--on-fill": "#ffffff",
+          "--scrim": "rgba(0, 0, 0, 0.28)",
+          "--orange": "#ffeed6",
+          "--orange-ink": "#c93400",
+          "--purple": "#f2e3fa",
+          "--purple-ink": "#8944ab",
+          "--yellow": "#fff7d6",
+          "--yellow-ink": "#b25000",
+          "--green": "#dff6e4",
+          "--green-ink": "#1d7334",
+          "--pink": "#ffdde4",
+          "--pink-ink": "#b80c3c",
+          "--teal": "#def2f6",
+          "--teal-ink": "#0071a4",
+          "--indigo": "#e4e4f8",
+          "--indigo-ink": "#3634a3",
+          "--blue": "#d6eaff",
+          "--blue-ink": "#0040dd",
+          "--gray-fill": "#8e8e93",
+          "--orange-fill": "#ce7800",
+          "--purple-fill": "#af52de",
+          "--yellow-fill": "#ab8900",
+          "--green-fill": "#2aa248",
+          "--pink-fill": "#ff2d55",
+          "--teal-fill": "#2a9aae",
+          "--indigo-fill": "#5856d6",
+          "--blue-fill": "#007aff",
+          "--success": "#34c759",
+          "--success-foreground": "#1d7334",
+          "--warning": "#ff9500",
+          "--warning-foreground": "#c93400",
+          "--destructive": "#ff3b30",
+          "--destructive-foreground": "#c40013",
+          "--destructive-soft": "#fdebe9",
+          "--destructive-soft-hover": "color-mix(in oklab, var(--destructive-soft) 80%, transparent)",
+          "--info": "var(--brand)",
+          "--info-foreground": "var(--brand-ink)",
+          "--glass": "rgba(255, 255, 255, 0.6)",
+          "--glass-edge": "rgba(255, 255, 255, 0.9)",
+          "--glass-solid": "#fafafa",
+          "--glass-sheen": "linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%)",
+          "--icon-top": "#ffffff",
+          "--icon-bottom": "#ededed",
+          "--wallpaper-top": "#f7f7f7",
+          "--wallpaper-bottom": "#ebebeb",
+          "--orbit-line": "rgba(60, 60, 67, 0.12)",
+          "--note": "#fdf8ec",
+          "--note-ink": "#1d1d1f",
+          "--island": "#1d1d1f",
+          "--island-ink": "#f5f5f7",
+          "--tone-ink": "color-mix(in srgb, var(--foreground) 12%, var(--card))",
+          "--tone-grey": "color-mix(in srgb, var(--foreground) 7%, var(--card))",
+          "--window-light": "#dcdad5",
+          "--traffic-red": "#ff5f57",
+          "--traffic-yellow": "#febc2e",
+          "--traffic-green": "#28c840",
+          "--syntax-type": "#3c3c43",
+          "--syntax-string": "#6e6259",
+          "--syntax-comment": "#636367",
+          "--brand": "#262626",
+          "--brand-ink": "#171717",
+          "--brand-soft": "#f0f0f0",
+          "--brand-soft-hover": "color-mix(in oklab, var(--brand-soft) 80%, transparent)",
+          "--primary": "#262626",
+          "--primary-foreground": "#fafafa",
+          "--ring": "#737373",
+          "--tone-accent": "var(--primary)",
+          "--tone-accent-ink": "var(--primary-foreground)",
+          "--tone-accent-bar": "var(--primary)",
+          "--radius-chip": "6px",
+          "--radius-control": "10px",
+          "--radius-surface": "24px",
+          "--radius-overlay": "32px",
+          "--radius-sheet": "36px",
+          "--radius-field": "10px",
+          "--radius-icon": "22.37%",
+          "--edge-width": "0px",
+          "--edge-color": "rgba(0, 0, 0, 0.04)",
+          "--edge-highlight": "rgba(255, 255, 255, 0.9)",
+          "--elevation-rest": "0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.06)",
+          "--elevation-raised": "0 1px 3px rgba(0, 0, 0, 0.06), 0 10px 24px -8px rgba(0, 0, 0, 0.14)",
+          "--elevation-press": "0 1px 2px rgba(0, 0, 0, 0.04)",
+          "--elevation-icon": "inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.10), 0 8px 16px -8px rgba(0, 0, 0, 0.28)",
+          "--elevation-thumb": "0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06), 0 0 0 0.5px rgba(0, 0, 0, 0.04)",
+          "--elevation-glass": "inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6), 0 8px 30px -8px rgba(0, 0, 0, 0.18)",
+          "--focus-ring": "0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent)",
+          "--focus-ring-invalid": "0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent)",
+          "--focus-ring-offset": "0 0 0 1px var(--background), 0 0 0 3px var(--ring)",
+          "--surface-blur": "30px",
+          "--surface-saturate": "180%",
+          "--press-scale": "0.97",
+          "--press-shift-x": "0px",
+          "--press-shift-y": "0px",
+          "--heading-weight": "600",
+          "--heading-tracking": "-0.01em",
+          "--font-heading": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro Text\", \"Inter\", \"Segoe UI\", system-ui, sans-serif",
+          "--font-sans": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", \"Inter\", \"Segoe UI\", system-ui, sans-serif",
+          "--font-serif": "\"New York\", ui-serif, \"Instrument Serif\", Georgia, serif",
+          "--font-mono": "ui-monospace, \"SF Mono\", \"Geist Mono\", Menlo, monospace"
+        },
+        ".dark": {
+          "--background": "#111111",
+          "--foreground": "#f5f5f7",
+          "--card": "#1c1c1e",
+          "--popover": "#1f1f21",
+          "--secondary": "#2c2c2e",
+          "--muted": "#2e2e30",
+          "--muted-foreground": "#98989d",
+          "--accent": "#232325",
+          "--border": "#2f2f31",
+          "--input": "#7c7c80",
+          "--segment-thumb": "#48484a",
+          "--control-fill": "color-mix(in srgb, var(--input) 32%, transparent)",
+          "--scrim": "rgba(0, 0, 0, 0.56)",
+          "--orange": "#49361a",
+          "--orange-ink": "#ffb340",
+          "--purple": "#3d2848",
+          "--purple-ink": "#da8fff",
+          "--yellow": "#49411a",
+          "--yellow-ink": "#ffd426",
+          "--green": "#20402a",
+          "--green-ink": "#30db5b",
+          "--pink": "#49212b",
+          "--pink-ink": "#ff6482",
+          "--teal": "#233e45",
+          "--teal-ink": "#5de6ff",
+          "--indigo": "#292946",
+          "--indigo-ink": "#9796ff",
+          "--blue": "#18314b",
+          "--blue-ink": "#409cff",
+          "--orange-fill": "#d17f00",
+          "--purple-fill": "#bf5af2",
+          "--yellow-fill": "#ad9000",
+          "--green-fill": "#25a846",
+          "--pink-fill": "#ff375f",
+          "--teal-fill": "#1ea0b7",
+          "--indigo-fill": "#5e5ce6",
+          "--blue-fill": "#0a84ff",
+          "--success": "#30d158",
+          "--success-foreground": "#30db5b",
+          "--warning": "#ff9f0a",
+          "--warning-foreground": "#ffb340",
+          "--destructive": "#ff453a",
+          "--destructive-foreground": "#ff6961",
+          "--destructive-soft": "rgba(255, 105, 97, 0.08)",
+          "--destructive-soft-hover": "rgba(255, 105, 97, 0.1)",
+          "--glass": "rgba(40, 40, 42, 0.56)",
+          "--glass-edge": "rgba(255, 255, 255, 0.12)",
+          "--glass-solid": "#262628",
+          "--glass-sheen": "linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 42%)",
+          "--icon-top": "#3a3a3c",
+          "--icon-bottom": "#262628",
+          "--wallpaper-top": "#1a1a1a",
+          "--wallpaper-bottom": "#0e0e0e",
+          "--orbit-line": "rgba(235, 235, 245, 0.10)",
+          "--note": "#2c2a25",
+          "--note-ink": "#f2efe8",
+          "--island": "#000000",
+          "--tone-ink": "color-mix(in srgb, var(--foreground) 16%, var(--card))",
+          "--tone-grey": "color-mix(in srgb, var(--foreground) 10%, var(--card))",
+          "--window-light": "#48484a",
+          "--syntax-type": "#d1d1d6",
+          "--syntax-string": "#c9bfb4",
+          "--syntax-comment": "#98989d",
+          "--brand": "#636366",
+          "--brand-ink": "#e5e5e5",
+          "--brand-soft": "rgba(229, 229, 229, 0.08)",
+          "--brand-soft-hover": "rgba(229, 229, 229, 0.1)",
+          "--primary": "#f5f5f5",
+          "--primary-foreground": "#262626",
+          "--ring": "#a3a3a3",
+          "--tone-accent": "var(--primary)",
+          "--tone-accent-ink": "var(--primary-foreground)",
+          "--tone-accent-bar": "var(--primary)",
+          "--edge-color": "rgba(255, 255, 255, 0.06)",
+          "--edge-highlight": "rgba(255, 255, 255, 0.14)",
+          "--elevation-rest": "0 0 0 1px rgba(255, 255, 255, 0.06)",
+          "--elevation-raised": "0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 24px -8px rgba(0, 0, 0, 0.55)",
+          "--elevation-press": "0 0 0 1px rgba(255, 255, 255, 0.06)",
+          "--elevation-icon": "inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 5px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.6), 0 8px 16px -8px rgba(0, 0, 0, 0.9)",
+          "--elevation-thumb": "0 3px 8px rgba(0, 0, 0, 0.5), 0 3px 1px rgba(0, 0, 0, 0.2)",
+          "--elevation-glass": "inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10), 0 8px 30px -8px rgba(0, 0, 0, 0.7)",
+          "--focus-ring": "0 0 0 1px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 24%, transparent)",
+          "--focus-ring-invalid": "0 0 0 1px var(--destructive), 0 0 0 4px color-mix(in srgb, var(--destructive) 24%, transparent)",
+          "--focus-ring-offset": "0 0 0 1px var(--background), 0 0 0 3px var(--ring)"
+        }
+      },
+      "type": "registry:theme"
+    },
+    {
+      "name": "utils",
+      "description": "The cn helper with tailwind-merge tuned for CuteCode tokens.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
+      "name": "motion-tokens",
+      "description": "Shared spring and fade transitions for motion.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "lib/motion-tokens.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
+      "name": "state-classes",
+      "description": "Shared focus, invalid and disabled state classes for controls.",
+      "files": [
+        {
+          "path": "components/ui/state-classes.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "popup-classes",
+      "description": "Shared surface and motion classes for popups and menus.",
+      "files": [
+        {
+          "path": "components/ui/popup-classes.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "segment-sizes",
+      "description": "Size classes shared by segmented tabs and toggle groups.",
+      "files": [
+        {
+          "path": "components/ui/segment-sizes.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "accordion",
+      "description": "Stacked panels that expand and collapse one section at a time.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "alert-dialog",
+      "description": "A modal dialog that asks the user to confirm an action.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "alert",
+      "description": "A callout for important messages with tone variants.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "autocomplete",
+      "description": "A text input that suggests matching options as you type.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/input",
+        "@cutecode/popup-classes",
+        "@cutecode/scroll-area",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "avatar",
+      "description": "A user image with a fallback for initials.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "badge",
+      "description": "A small label for status, counts or tags.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "brand-icon",
+      "description": "Logos for popular brands as inline SVG icons.",
+      "registryDependencies": [
+        "@cutecode/style"
+      ],
+      "files": [
+        {
+          "path": "components/ui/brand-icon.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "button",
+      "description": "A button with variants, sizes and a loading state.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/spinner",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "card",
+      "description": "A surface that groups related content and actions.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "checkbox",
+      "description": "A box the user ticks to turn an option on or off.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "combobox",
+      "description": "A searchable select that filters options as you type.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/input",
+        "@cutecode/popup-classes",
+        "@cutecode/scroll-area",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "dialog",
+      "description": "A modal window for focused tasks over the page.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/button",
+        "@cutecode/scroll-area"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "drawer",
+      "description": "A panel that slides in from the screen edge, built for phones.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/button",
+        "@cutecode/scroll-area"
+      ],
+      "files": [
+        {
+          "path": "components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "empty",
+      "description": "A placeholder for screens with no content yet.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "field",
+      "description": "Label, control, description and error wired together.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "form",
+      "description": "A form that shows field errors from validation.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "group",
+      "description": "Joins buttons and inputs into one connected control.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/separator"
+      ],
+      "files": [
+        {
+          "path": "components/ui/group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "input",
+      "description": "A single line text field.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "kbd",
+      "description": "Shows a keyboard key or shortcut.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "label",
+      "description": "A text label for a form control.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "menu",
+      "description": "A dropdown list of actions opened from a trigger.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/popup-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "meter",
+      "description": "A bar that shows a value within a known range.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "otp-field",
+      "description": "Separate boxes for typing a one-time code.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/separator",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/otp-field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "popover",
+      "description": "A floating panel anchored to a trigger.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/popup-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "radio-group",
+      "description": "A set of options where only one can be picked.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "scroll-area",
+      "description": "A scroll container with styled scrollbars.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "select",
+      "description": "A dropdown for picking one value from a list.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/popup-classes",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "separator",
+      "description": "A thin line that divides content.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "sheet",
+      "description": "A dialog that slides in from a side of the screen.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/button",
+        "@cutecode/scroll-area"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "skeleton",
+      "description": "A placeholder shape shown while content loads.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "spinner",
+      "description": "A spinning loader icon for pending work.",
+      "dependencies": [
+        "@solar-icons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@cutecode/style"
+      ],
+      "files": [
+        {
+          "path": "components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "switch",
+      "description": "A toggle that turns a setting on or off.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "table",
+      "description": "Rows and columns for structured data.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tabs",
+      "description": "Switch between panels of related content.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/segment-sizes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "textarea",
+      "description": "A multi-line text field.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "toast",
+      "description": "Short messages that stack in a corner and fade away.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/button",
+        "@cutecode/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "toggle-group",
+      "description": "A segmented set of toggles with a sliding indicator.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/motion-tokens",
+        "@cutecode/segment-sizes",
+        "@cutecode/separator",
+        "@cutecode/toggle"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "toggle",
+      "description": "A button that stays pressed or unpressed.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "toolbar",
+      "description": "A row of buttons and controls with arrow key focus.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tooltip",
+      "description": "A short hint shown on hover or focus.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "tone",
+      "description": "The Tone enum shared by tactile parts.",
+      "files": [
+        {
+          "path": "components/tactile/tone/index.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "app-icon",
+      "description": "A rounded app icon tile with a glyph and tone.",
+      "dependencies": [
+        "@solar-icons/react",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/tone"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/app-icon/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/app-icon/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "avatar-stack",
+      "description": "Overlapping avatars with an overflow count.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/avatar",
+        "@cutecode/tone"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/avatar-stack/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/avatar-stack/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "button-pair",
+      "description": "Two side by side actions, primary and secondary.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/button-pair/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/button-pair/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "card-stack",
+      "description": "Pocket cards fanned in a stack you can cycle through.",
+      "dependencies": [
+        "motion",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/motion-tokens",
+        "@cutecode/pocket-card"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/card-stack/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/card-stack/order.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/card-stack/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "chip",
+      "description": "A small pill with an icon and label.",
+      "dependencies": [
+        "@solar-icons/react",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/tone"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/chip/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/chip/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "code-block",
+      "description": "A framed block for showing code.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/code-block/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/code-block/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "folder",
+      "description": "A folder that opens to peek at the items inside.",
+      "dependencies": [
+        "motion",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/motion-tokens",
+        "@cutecode/tone"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/folder/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/folder/peek.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/folder/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "folder-badge",
+      "description": "An animated count badge for folders.",
+      "dependencies": [
+        "motion",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/motion-tokens"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/folder-badge/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/folder-badge/style.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/folder-badge/tally.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "folder-items",
+      "description": "Items that rise out of an open folder.",
+      "dependencies": [
+        "motion",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/folder",
+        "@cutecode/motion-tokens"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/folder-items/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/folder-items/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "folder-sticker",
+      "description": "A sticker that clips onto a folder.",
+      "dependencies": [
+        "motion",
+        "@solar-icons/react",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/app-icon",
+        "@cutecode/folder",
+        "@cutecode/motion-tokens",
+        "@cutecode/tone"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/folder-sticker/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/folder-sticker/sticker-motion.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/folder-sticker/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "install-command",
+      "description": "A package manager switcher with a copyable install command.",
+      "dependencies": [
+        "motion",
+        "@solar-icons/react",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/button",
+        "@cutecode/toggle-group"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/install-command/constants.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/install-command/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/install-command/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "list-group",
+      "description": "Grouped rows with titles, values and chevrons, like iOS settings.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/tone"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/list-group/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/list-group/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "notification",
+      "description": "A notification card with app icon, title and time.",
+      "dependencies": [
+        "@solar-icons/react",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/app-icon",
+        "@cutecode/tone"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/notification/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/notification/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "notification-stack",
+      "description": "Notifications stacked with depth.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/notification"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/notification-stack/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/notification-stack/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "orbit",
+      "description": "App icons circling a center on rings.",
+      "dependencies": [
+        "@solar-icons/react",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/app-icon",
+        "@cutecode/tone"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/orbit/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/orbit/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "page-control",
+      "description": "Dots that show and change the current page.",
+      "dependencies": [
+        "motion",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/motion-tokens"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/page-control/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/page-control/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "pocket-card",
+      "description": "A wallet style card with a chip and label.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/chip",
+        "@cutecode/tone"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/pocket-card/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/pocket-card/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "price-card",
+      "description": "A pricing plan card with amount, features and action.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/button",
+        "@cutecode/chip",
+        "@cutecode/tone"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/price-card/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/price-card/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "status-badge",
+      "description": "A badge that shows a status with an icon.",
+      "dependencies": [
+        "@solar-icons/react",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/tone"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/status-badge/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/status-badge/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "sticky-note",
+      "description": "A paper sticky note for short text.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/sticky-note/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/sticky-note/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "tab-bar",
+      "description": "A bottom tab bar for phone layouts.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/tab-bar/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/tab-bar/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "ticket",
+      "description": "A ticket shaped card with a perforated edge.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/tone"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/ticket/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/ticket/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "site-toolbar",
+      "description": "A floating glass toolbar for site navigation.",
+      "dependencies": [
+        "@base-ui/react",
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/toolbar/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/toolbar/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    },
+    {
+      "name": "window",
+      "description": "A desktop app window frame with traffic lights.",
+      "dependencies": [
+        "tailwind-variants"
+      ],
+      "registryDependencies": [
+        "@cutecode/style"
+      ],
+      "files": [
+        {
+          "path": "components/tactile/window/index.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/tactile/window/style.ts",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:component"
+    }
+  ]
+}

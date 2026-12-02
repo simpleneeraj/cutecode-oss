@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "window",
+  "description": "A desktop app window frame with traffic lights.",
+  "dependencies": [
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/window/index.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { windowLights, windowStyles } from \"./style\";\n\ntype WindowProps = {\n  title: string;\n  children: ReactNode;\n};\n\nfunction Window({ title, children }: WindowProps) {\n  const styles = windowStyles();\n\n  return (\n    <div className={styles.root()} data-slot=\"window\">\n      <div className={styles.bar()}>\n        <span aria-hidden=\"true\" className={styles.lights()}>\n          {windowLights.map((light) => (\n            <span className={styles.light()} key={light} />\n          ))}\n        </span>\n        <span className={styles.title()}>{title}</span>\n      </div>\n      <div className={styles.body()}>{children}</div>\n    </div>\n  );\n}\n\nexport { Window };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/window/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nexport const windowLights = [\"close\", \"minimize\", \"zoom\"];\n\nexport const windowStyles = tv(\n  {\n    slots: {\n      root: \"flex w-full flex-col overflow-hidden rounded-surface edge bg-card text-card-foreground shadow-raised squircle\",\n      bar: \"relative flex h-12 shrink-0 items-center px-4.5\",\n      lights: \"flex items-center gap-2\",\n      light: \"size-3 rounded-full bg-window-light inset-ring inset-ring-foreground/10\",\n      title: \"absolute inset-x-20 truncate text-center text-density-footnote font-medium text-muted-foreground\",\n      body: \"px-6 pt-2 pb-6\",\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

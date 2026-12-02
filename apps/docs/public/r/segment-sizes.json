@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segment-sizes",
+  "description": "Size classes shared by segmented tabs and toggle groups.",
+  "files": [
+    {
+      "path": "components/ui/segment-sizes.ts",
+      "content": "export enum SegmentSize {\n  Small = \"sm\",\n  Default = \"default\",\n  Large = \"lg\",\n}\n\nexport type SegmentSizeValue = `${SegmentSize}`;\n\nexport const segmentSizeClassNames = {\n  [SegmentSize.Small]: \"h-segment-small min-w-segment-small px-2\",\n  [SegmentSize.Default]: \"h-segment-medium min-w-segment-medium px-2.5\",\n  [SegmentSize.Large]: \"h-segment-large min-w-segment-large px-3\",\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

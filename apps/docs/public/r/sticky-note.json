@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sticky-note",
+  "description": "A paper sticky note for short text.",
+  "dependencies": [
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/sticky-note/index.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { stickyNoteStyles } from \"./style\";\n\ntype StickyNoteProps = {\n  children: ReactNode;\n};\n\nfunction StickyNote({ children }: StickyNoteProps) {\n  const styles = stickyNoteStyles();\n\n  return (\n    <div className={styles.root()} data-slot=\"sticky-note\">\n      <span aria-hidden=\"true\" className={styles.tape()} />\n      {children}\n    </div>\n  );\n}\n\nexport { StickyNote };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/sticky-note/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nexport const stickyNoteStyles = tv(\n  {\n    slots: {\n      root: \"relative w-49 max-w-full -rotate-4 rounded-field rounded-br-surface edge bg-note px-4.5 pt-5 pb-5.5 text-density-subheadline font-medium text-note-ink shadow-raised\",\n      tape: \"absolute -top-2.5 left-1/2 h-5 w-18 -translate-x-1/2 rotate-3 glass shadow-press\",\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tone",
+  "description": "The Tone enum shared by tactile parts.",
+  "files": [
+    {
+      "path": "components/tactile/tone/index.ts",
+      "content": "export enum Tone {\n  Neutral = \"neutral\",\n  Gray = \"gray\",\n  Accent = \"accent\",\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

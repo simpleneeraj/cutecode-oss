@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "description": "A short hint shown on hover or focus.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/tooltip.tsx",
+      "content": "\"use client\";\n\nimport { Tooltip as TooltipPrimitive } from \"@base-ui/react/tooltip\";\n\nimport { cn } from \"@/lib/utils\";\n\nconst TooltipCreateHandle: typeof TooltipPrimitive.createHandle = TooltipPrimitive.createHandle;\n\nconst TooltipProvider: typeof TooltipPrimitive.Provider = TooltipPrimitive.Provider;\n\nconst Tooltip: typeof TooltipPrimitive.Root = TooltipPrimitive.Root;\n\nfunction TooltipTrigger(props: TooltipPrimitive.Trigger.Props) {\n  return <TooltipPrimitive.Trigger data-slot=\"tooltip-trigger\" {...props} />;\n}\n\nfunction TooltipPopup({\n  className,\n  align = \"center\",\n  sideOffset = 4,\n  side = \"top\",\n  anchor,\n  portalProps,\n  children,\n  ...props\n}: TooltipPrimitive.Popup.Props & {\n  align?: TooltipPrimitive.Positioner.Props[\"align\"];\n  side?: TooltipPrimitive.Positioner.Props[\"side\"];\n  sideOffset?: TooltipPrimitive.Positioner.Props[\"sideOffset\"];\n  anchor?: TooltipPrimitive.Positioner.Props[\"anchor\"];\n  portalProps?: TooltipPrimitive.Portal.Props;\n}) {\n  return (\n    <TooltipPrimitive.Portal {...portalProps}>\n      <TooltipPrimitive.Positioner\n        align={align}\n        anchor={anchor}\n        className=\"z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-position data-instant:transition-none\"\n        data-slot=\"tooltip-positioner\"\n        side={side}\n        sideOffset={sideOffset}\n      >\n        <TooltipPrimitive.Popup\n          className={cn(\n            \"relative flex h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) rounded-density-control edge glass text-density-footnote text-balance text-foreground shadow-raised transition-popup data-ending-style:scale-98 data-ending-style:opacity-0 data-instant:duration-0 data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none\",\n            className,\n          )}\n          data-slot=\"tooltip-popup\"\n          {...props}\n        >\n          <TooltipPrimitive.Viewport\n            className=\"relative size-full viewport-inset-2 overflow-clip py-1 **:data-current:opacity-100 **:data-current:transition-opacity **:data-current:data-ending-style:opacity-0 data-instant:transition-none **:data-previous:truncate **:data-previous:opacity-100 **:data-previous:transition-opacity **:data-previous:data-ending-style:opacity-0 **:data-current:data-starting-style:opacity-0 **:data-previous:data-starting-style:opacity-0\"\n            data-slot=\"tooltip-viewport\"\n          >\n            {children}\n          </TooltipPrimitive.Viewport>\n        </TooltipPrimitive.Popup>\n      </TooltipPrimitive.Positioner>\n    </TooltipPrimitive.Portal>\n  );\n}\n\nexport {\n  TooltipCreateHandle,\n  TooltipProvider,\n  Tooltip,\n  TooltipTrigger,\n  TooltipPopup,\n  TooltipPopup as TooltipContent,\n  TooltipPrimitive,\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

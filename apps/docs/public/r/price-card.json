@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "price-card",
+  "description": "A pricing plan card with amount, features and action.",
+  "dependencies": [
+    "@base-ui/react",
+    "@solar-icons/react",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/button",
+    "@cutecode/chip",
+    "@cutecode/tone"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/price-card/index.tsx",
+      "content": "import type { useRender } from \"@base-ui/react/use-render\";\nimport { CheckCircleIcon } from \"@solar-icons/react/linear/check-circle\";\nimport type { ReactNode } from \"react\";\n\nimport { Button } from \"@/components/ui/button\";\nimport { Chip } from \"@/components/tactile/chip\";\nimport { Tone } from \"@/components/tactile/tone\";\nimport { priceCardStyles } from \"./style\";\n\ntype PriceCardProps = {\n  isFeatured?: boolean;\n  children: ReactNode;\n};\n\ntype PriceCardHeaderProps = {\n  name: string;\n  badge?: string;\n};\n\ntype PriceCardAmountProps = {\n  price: string;\n  period: string;\n};\n\ntype PriceCardNoteProps = {\n  children: ReactNode;\n};\n\ntype PriceCardActionProps = {\n  isFeatured?: boolean;\n  render?: useRender.RenderProp;\n  children: ReactNode;\n};\n\ntype PriceCardFeaturesProps = {\n  features: string[];\n};\n\nconst styles = priceCardStyles();\n\nfunction PriceCard({ isFeatured, children }: PriceCardProps) {\n  return (\n    <article className={priceCardStyles({ isFeatured }).root()} data-slot=\"price-card\">\n      {children}\n    </article>\n  );\n}\n\nfunction PriceCardHeader({ name, badge }: PriceCardHeaderProps) {\n  return (\n    <div className={styles.header()} data-slot=\"price-card-header\">\n      <h3 className={styles.name()}>{name}</h3>\n      {badge ? <Chip tone={Tone.Accent}>{badge}</Chip> : null}\n    </div>\n  );\n}\n\nfunction PriceCardAmount({ price, period }: PriceCardAmountProps) {\n  return (\n    <p className={styles.amount()} data-slot=\"price-card-amount\">\n      <span className={styles.price()}>{price}</span>\n      <span className={styles.period()}>{period}</span>\n    </p>\n  );\n}\n\nfunction PriceCardNote({ children }: PriceCardNoteProps) {\n  return (\n    <p className={styles.note()} data-slot=\"price-card-note\">\n      {children}\n    </p>\n  );\n}\n\nfunction PriceCardAction({ isFeatured, render, children }: PriceCardActionProps) {\n  return (\n    <Button render={render} size=\"lg\" variant={isFeatured ? \"filled\" : \"gray\"}>\n      {children}\n    </Button>\n  );\n}\n\nfunction PriceCardFeatures({ features }: PriceCardFeaturesProps) {\n  return (\n    <ul className={styles.features()} data-slot=\"price-card-features\">\n      {features.map((feature) => (\n        <li className={styles.feature()} key={feature}>\n          <CheckCircleIcon aria-hidden=\"true\" className={styles.featureIcon()} />\n          {feature}\n        </li>\n      ))}\n    </ul>\n  );\n}\n\nexport { PriceCard, PriceCardAction, PriceCardAmount, PriceCardFeatures, PriceCardHeader, PriceCardNote };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/price-card/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nexport const priceCardStyles = tv(\n  {\n    slots: {\n      root: \"flex w-full flex-col gap-4 rounded-overlay edge bg-card p-5.5 text-card-foreground squircle md:p-7\",\n      header: \"flex items-center justify-between gap-2\",\n      name: \"text-lg leading-none font-semibold\",\n      amount: \"flex flex-wrap items-baseline gap-2\",\n      price: \"text-price font-semibold tabular-nums\",\n      period: \"text-density-subheadline text-muted-foreground\",\n      note: \"text-density-footnote text-muted-foreground\",\n      features: \"flex flex-col gap-2.5 text-density-subheadline\",\n      feature: \"flex items-start gap-2.5\",\n      featureIcon: \"size-4.5 shrink-0 text-foreground sm:size-4\",\n    },\n    variants: {\n      isFeatured: {\n        true: { root: \"shadow-raised inset-ring-2 inset-ring-brand\" },\n        false: { root: \"shadow-rest\" },\n      },\n    },\n    defaultVariants: {\n      isFeatured: false,\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

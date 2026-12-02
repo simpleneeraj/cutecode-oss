@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pocket-card",
+  "description": "A wallet style card with a chip and label.",
+  "dependencies": [
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/chip",
+    "@cutecode/tone"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/pocket-card/index.tsx",
+      "content": "import { Chip } from \"@/components/tactile/chip\";\nimport { Tone } from \"@/components/tactile/tone\";\nimport { pocketCardStyles, pocketChipTones } from \"./style\";\n\ntype PocketCardProps = {\n  title: string;\n  meta: string;\n  caption: string;\n  tone?: Tone;\n  chips?: string[];\n};\n\nfunction PocketCard({ title, meta, caption, tone = Tone.Neutral, chips = [] }: PocketCardProps) {\n  const styles = pocketCardStyles({ look: tone });\n\n  return (\n    <article className={styles.root()} data-slot=\"pocket-card\">\n      <div className={styles.face()}>\n        <p className={styles.title()}>{title}</p>\n        <p className={styles.meta()}>{meta}</p>\n        <div className={styles.chips()}>\n          {chips.map((chip) => (\n            <Chip key={chip} tone={pocketChipTones[tone]}>\n              {chip}\n            </Chip>\n          ))}\n        </div>\n      </div>\n      <span className={styles.caption()}>{caption}</span>\n    </article>\n  );\n}\n\nexport { PocketCard, type PocketCardProps };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/pocket-card/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nimport { Tone } from \"@/components/tactile/tone\";\n\nexport const pocketChipTones = {\n  [Tone.Neutral]: Tone.Gray,\n  [Tone.Gray]: Tone.Gray,\n  [Tone.Accent]: Tone.Accent,\n};\n\nexport const pocketCardStyles = tv(\n  {\n    slots: {\n      root: \"relative flex w-65 max-w-full flex-col rounded-surface edge pb-8.5 shadow-rest squircle\",\n      face: \"flex flex-col gap-2 rounded-surface edge bg-card px-4 pt-4 pb-3.5 text-card-foreground shadow-rest squircle\",\n      title: \"text-title3 font-semibold\",\n      meta: \"text-subheadline text-muted-foreground\",\n      chips: \"flex flex-wrap gap-1.5 pt-0.5\",\n      caption: \"absolute inset-x-0 bottom-2 truncate px-4 text-center text-caption1 font-semibold\",\n    },\n    variants: {\n      look: {\n        [Tone.Neutral]: { root: \"bg-secondary text-foreground\" },\n        [Tone.Gray]: { root: \"bg-secondary text-foreground\" },\n        [Tone.Accent]: { root: \"bg-brand bg-linear-to-b from-on-fill/22 to-transparent text-on-fill\" },\n      },\n    },\n    defaultVariants: {\n      look: Tone.Neutral,\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

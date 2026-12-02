@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tab-bar",
+  "description": "A bottom tab bar for phone layouts.",
+  "dependencies": [
+    "@base-ui/react",
+    "@solar-icons/react",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/tab-bar/index.tsx",
+      "content": "\"use client\";\n\nimport { useRender } from \"@base-ui/react/use-render\";\nimport type { Icon } from \"@solar-icons/react/lib/types\";\nimport { Fragment, type ReactNode } from \"react\";\n\nimport { tabBarStyles } from \"./style\";\n\ntype TabBarProps = {\n  label: string;\n  children: ReactNode;\n};\n\ntype TabBarTabProps = {\n  href?: string;\n  icon: Icon;\n  isCurrent?: boolean;\n  render?: useRender.RenderProp;\n  children: ReactNode;\n};\n\nconst styles = tabBarStyles();\n\nfunction TabBar({ label, children }: TabBarProps) {\n  return (\n    <nav aria-label={label} className={styles.root()} data-slot=\"tab-bar\">\n      {children}\n    </nav>\n  );\n}\n\nfunction currentValueOf(isCurrent: boolean | undefined, href: string | undefined) {\n  if (!isCurrent) {\n    return undefined;\n  }\n  const isLink = href !== undefined;\n  if (isLink) {\n    return \"page\";\n  }\n  return \"true\";\n}\n\nfunction TabBarTab({ href, icon: Glyph, isCurrent, render, children }: TabBarTabProps) {\n  return useRender({\n    defaultTagName: \"a\",\n    render,\n    props: {\n      \"aria-current\": currentValueOf(isCurrent, href),\n      className: styles.tab(),\n      \"data-current\": isCurrent ? \"\" : undefined,\n      \"data-slot\": \"tab-bar-tab\",\n      href,\n      children: (\n        <Fragment>\n          <Glyph aria-hidden=\"true\" className={styles.icon()} />\n          <span className={styles.label()}>{children}</span>\n        </Fragment>\n      ),\n    },\n  });\n}\n\nexport { TabBar, TabBarTab };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/tab-bar/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nexport const tabBarStyles = tv(\n  {\n    slots: {\n      root: \"inline-flex max-w-full items-center gap-0.5 rounded-control edge glass p-1 text-foreground shadow-glass\",\n      tab: \"relative flex h-12 min-w-16 flex-auto press flex-col items-center justify-center gap-0.5 rounded-control px-2 text-density-caption font-medium text-muted-foreground transition-colors duration-fade outline-none hover:text-foreground focus-visible:shadow-focus data-current:bg-foreground/10 data-current:font-semibold data-current:text-foreground sm:h-10\",\n      icon: \"size-5.5 shrink-0 sm:size-5\",\n      label: \"max-w-full truncate\",\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

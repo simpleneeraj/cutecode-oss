@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "description": "A box the user ticks to turn an option on or off.",
+  "dependencies": [
+    "@base-ui/react",
+    "@solar-icons/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils",
+    "@cutecode/state-classes"
+  ],
+  "files": [
+    {
+      "path": "components/ui/checkbox.tsx",
+      "content": "\"use client\";\n\nimport { Checkbox as CheckboxPrimitive } from \"@base-ui/react/checkbox\";\nimport { CheckIcon } from \"@solar-icons/react/linear/check\";\nimport { MinusIcon } from \"@solar-icons/react/linear/minus\";\n\nimport { cn } from \"@/lib/utils\";\nimport { stateClassNames } from \"@/components/ui/state-classes\";\n\nfunction Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {\n  return (\n    <CheckboxPrimitive.Root\n      className={cn(\n        \"hit-area relative inline-flex size-4.5 shrink-0 items-center justify-center rounded-chip-half bg-control-fill inset-ring inset-ring-input transition-colors outline-none focus-visible:shadow-focus-offset data-checked:bg-brand data-checked:inset-ring-0 data-indeterminate:bg-brand data-indeterminate:inset-ring-0 sm:size-4\",\n        stateClassNames.invalid,\n        stateClassNames.disabled,\n        className,\n      )}\n      data-slot=\"checkbox\"\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator\n        className=\"absolute inset-0 flex items-center justify-center rounded-inherit text-on-fill data-unchecked:hidden\"\n        data-slot=\"checkbox-indicator\"\n        render={(props, state) => (\n          <span {...props}>\n            {state.indeterminate ? (\n              <MinusIcon aria-hidden=\"true\" className=\"size-3.5 sm:size-3\" strokeWidth={3} />\n            ) : (\n              <CheckIcon aria-hidden=\"true\" className=\"size-3.5 sm:size-3\" strokeWidth={3} />\n            )}\n          </span>\n        )}\n      />\n    </CheckboxPrimitive.Root>\n  );\n}\n\nexport { Checkbox, CheckboxPrimitive };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list-group",
+  "description": "Grouped rows with titles, values and chevrons, like iOS settings.",
+  "dependencies": [
+    "@base-ui/react",
+    "@solar-icons/react",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/tone"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/list-group/index.tsx",
+      "content": "\"use client\";\n\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { AltArrowRightIcon } from \"@solar-icons/react/linear/alt-arrow-right\";\nimport type { Icon } from \"@solar-icons/react/lib/types\";\nimport { Fragment, type ReactNode } from \"react\";\n\nimport type { Tone } from \"@/components/tactile/tone\";\nimport { listGroupGlyphStyles, listGroupStyles } from \"./style\";\n\ntype ListGroupProps = {\n  children: ReactNode;\n};\n\ntype ListGroupRowProps = {\n  icon?: Icon;\n  tone?: Tone;\n  render?: useRender.RenderProp;\n  children: ReactNode;\n};\n\ntype ListGroupTitleProps = {\n  subtitle?: ReactNode;\n  children: ReactNode;\n};\n\nconst styles = listGroupStyles();\n\nfunction ListGroup({ children }: ListGroupProps) {\n  return (\n    <div className={styles.root()} data-slot=\"list-group\">\n      {children}\n    </div>\n  );\n}\n\nfunction ListGroupHeader({ children }: ListGroupProps) {\n  return (\n    <div className={styles.header()} data-slot=\"list-group-header\">\n      {children}\n    </div>\n  );\n}\n\nfunction ListGroupRows({ children }: ListGroupProps) {\n  return (\n    <div className={styles.rows()} data-slot=\"list-group-rows\">\n      {children}\n    </div>\n  );\n}\n\nfunction ListGroupRow({ icon: Glyph, tone, render, children }: ListGroupRowProps) {\n  const glyph = Glyph ? (\n    <span className={listGroupGlyphStyles({ look: tone })}>\n      <Glyph aria-hidden=\"true\" className={styles.glyphIcon()} />\n    </span>\n  ) : null;\n\n  return useRender({\n    defaultTagName: \"div\",\n    render,\n    props: {\n      className: styles.row(),\n      \"data-interactive\": render ? \"\" : undefined,\n      \"data-slot\": \"list-group-row\",\n      children: (\n        <Fragment>\n          {glyph}\n          <span className={styles.content()}>{children}</span>\n        </Fragment>\n      ),\n    },\n  });\n}\n\nfunction ListGroupTitle({ subtitle, children }: ListGroupTitleProps) {\n  return (\n    <span className={styles.title()} data-slot=\"list-group-title\">\n      {children}\n      {subtitle ? <span className={styles.subtitle()}>{subtitle}</span> : null}\n    </span>\n  );\n}\n\nfunction ListGroupValue({ children }: ListGroupProps) {\n  return (\n    <span className={styles.value()} data-slot=\"list-group-value\">\n      {children}\n    </span>\n  );\n}\n\nfunction ListGroupChevron() {\n  return <AltArrowRightIcon aria-hidden=\"true\" className={styles.chevron()} data-slot=\"list-group-chevron\" />;\n}\n\nfunction ListGroupFooter({ children }: ListGroupProps) {\n  return (\n    <div className={styles.footer()} data-slot=\"list-group-footer\">\n      {children}\n    </div>\n  );\n}\n\nexport {\n  ListGroup,\n  ListGroupChevron,\n  ListGroupFooter,\n  ListGroupHeader,\n  ListGroupRow,\n  ListGroupRows,\n  ListGroupTitle,\n  ListGroupValue,\n};\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/list-group/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nimport { Tone } from \"@/components/tactile/tone\";\n\nconst neutralTile = \"bg-secondary text-foreground\";\n\nexport const listGroupStyles = tv(\n  {\n    slots: {\n      root: \"flex w-full flex-col\",\n      header: \"px-3 pb-1.5 text-density-footnote text-muted-foreground\",\n      rows: \"flex flex-col overflow-hidden rounded-surface edge bg-card text-card-foreground shadow-rest squircle\",\n      row: \"group/row relative flex items-center gap-3 ps-3 text-density-body text-foreground outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring data-interactive:hover:bg-accent data-interactive:active:bg-muted\",\n      content:\n        \"flex min-h-11 min-w-0 flex-1 items-center gap-3 border-t border-border py-1.5 pe-3 group-first/row:border-t-0\",\n      glyphIcon: \"size-4.5 sm:size-4\",\n      title: \"flex min-w-0 flex-1 flex-col\",\n      subtitle: \"text-density-subheadline text-muted-foreground\",\n      value: \"shrink-0 text-muted-foreground\",\n      chevron: \"size-4 shrink-0 text-muted-foreground\",\n      footer: \"px-3 pt-1.5 text-density-footnote text-muted-foreground\",\n    },\n  },\n  { twMerge: false },\n);\n\nexport const listGroupGlyphStyles = tv(\n  {\n    base: \"grid size-7 shrink-0 place-items-center rounded-icon squircle\",\n    variants: {\n      look: {\n        [Tone.Neutral]: neutralTile,\n        [Tone.Gray]: neutralTile,\n        [Tone.Accent]: \"bg-brand text-on-fill\",\n      },\n    },\n    defaultVariants: {\n      look: Tone.Neutral,\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -20,6 +20,7 @@
     "hooks": "@cutecode/ui/hooks"
   },
   "registries": {
+    "@cutecode": "https://cuteui.dev/r/{name}.json",
     "@coss": "https://coss.com/ui/r/{name}.json",
     "@kokonutui": "https://kokonutui.com/r/{name}.json",
     "@aceternity": "https://ui.aceternity.com/registry/{name}.json"

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-tokens",
+  "description": "Shared spring and fade transitions for motion.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "lib/motion-tokens.ts",
+      "content": "import type { Transition } from \"motion/react\";\n\nexport const motion = {\n  springSnappy: { type: \"spring\", stiffness: 420, damping: 32 } satisfies Transition,\n  springGentle: { type: \"spring\", stiffness: 260, damping: 30 } satisfies Transition,\n  fade: { duration: 0.15, ease: \"easeOut\" } satisfies Transition,\n};\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

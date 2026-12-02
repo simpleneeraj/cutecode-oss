@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "folder-items",
+  "description": "Items that rise out of an open folder.",
+  "dependencies": [
+    "motion",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/folder",
+    "@cutecode/motion-tokens"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/folder-items/index.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\n\nimport { type FolderItem, folderItemPositions, folderItemsStyles, paperLineIds, readFolderItemVariants } from \"./style\";\n\ntype FolderItemsProps = {\n  items: FolderItem[];\n};\n\nfunction FolderItems({ items }: FolderItemsProps) {\n  const isReducedMotion = useReducedMotion();\n  const placedItems = folderItemPositions\n    .slice(0, items.length)\n    .map((position, index) => ({ position, index, item: items[index] }));\n\n  return (\n    <span aria-hidden=\"true\" className={folderItemsStyles().root()} data-slot=\"folder-items\">\n      {placedItems.map(({ position, index, item }) => {\n        const styles = folderItemsStyles({ item, position });\n        return (\n          <motion.span\n            className={styles.item()}\n            key={position}\n            variants={isReducedMotion ? undefined : readFolderItemVariants(position, index)}\n          >\n            <span className={styles.photo()}>\n              <span className={styles.firstBlob()} />\n              <span className={styles.secondBlob()} />\n            </span>\n            <span className={styles.lines()}>\n              {paperLineIds.map((lineId) => (\n                <span className={styles.line()} key={lineId} />\n              ))}\n            </span>\n          </motion.span>\n        );\n      })}\n    </span>\n  );\n}\n\nexport { FolderItems };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/folder-items/style.ts",
+      "content": "import type { Variants } from \"motion/react\";\nimport { tv } from \"tailwind-variants\";\n\nimport { motion } from \"@/lib/motion-tokens\";\nimport { FolderPose } from \"@/components/tactile/folder/style\";\n\nexport enum FolderItem {\n  Paper = \"paper\",\n  Photo = \"photo\",\n  AccentPhoto = \"accent-photo\",\n  Sunset = \"sunset\",\n  Bloom = \"bloom\",\n  Meadow = \"meadow\",\n}\n\nenum FolderItemPosition {\n  Left = \"left\",\n  Center = \"center\",\n  Right = \"right\",\n}\n\nexport const folderItemPositions = [FolderItemPosition.Left, FolderItemPosition.Center, FolderItemPosition.Right];\n\nexport const paperLineIds = [\"first\", \"second\", \"third\", \"fourth\", \"fifth\", \"sixth\"];\n\nconst staggerStep = 0.03;\n\nconst openLifts = {\n  [FolderItemPosition.Left]: { x: \"-6%\", y: \"-20%\", rotate: -3 },\n  [FolderItemPosition.Center]: { x: \"0%\", y: \"-14%\", rotate: 0 },\n  [FolderItemPosition.Right]: { x: \"6%\", y: \"-8%\", rotate: 3 },\n};\n\nexport function readFolderItemVariants(position: FolderItemPosition, index: number): Variants {\n  const transition = { ...motion.springSnappy, delay: index * staggerStep };\n  return {\n    [FolderPose.Closed]: { x: \"0%\", y: \"0%\", rotate: 0, transition },\n    [FolderPose.Open]: { ...openLifts[position], transition },\n  };\n}\n\nconst neutralPhoto = {\n  lines: \"hidden\",\n  photo: \"bg-secondary\",\n  firstBlob: \"bg-foreground/16\",\n  secondBlob: \"bg-card\",\n};\n\nexport const folderItemsStyles = tv(\n  {\n    slots: {\n      root: \"absolute inset-x-1/8 top-0 isolate h-3/5\",\n      item: \"absolute top-0 h-full w-5/12 overflow-hidden rounded-field bg-card shadow-icon\",\n      photo: \"absolute inset-1 overflow-hidden rounded-field opacity-90\",\n      firstBlob: \"absolute -bottom-1/8 -left-1/8 size-3/4 rounded-full blur-lg\",\n      secondBlob: \"absolute -top-1/8 -right-1/8 size-3/4 rounded-full blur-lg\",\n      lines: \"absolute inset-x-3 inset-y-3.5 flex flex-col gap-2.5\",\n      line: \"h-px shrink-0 bg-border\",\n    },\n    variants: {\n      item: {\n        [FolderItem.Paper]: { photo: \"hidden\" },\n        [FolderItem.Photo]: neutralPhoto,\n        [FolderItem.AccentPhoto]: {\n          lines: \"hidden\",\n          photo: \"bg-brand-soft\",\n          firstBlob: \"bg-brand\",\n          secondBlob: \"bg-brand/35\",\n        },\n        [FolderItem.Sunset]: neutralPhoto,\n        [FolderItem.Bloom]: neutralPhoto,\n        [FolderItem.Meadow]: neutralPhoto,\n      },\n      position: {\n        [FolderItemPosition.Left]: { item: \"left-0 -rotate-9\" },\n        [FolderItemPosition.Center]: { item: \"-top-2 left-7/24 z-10 rotate-2\" },\n        [FolderItemPosition.Right]: { item: \"right-0 rotate-10\" },\n      },\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

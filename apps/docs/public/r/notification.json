@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notification",
+  "description": "A notification card with app icon, title and time.",
+  "dependencies": [
+    "@solar-icons/react",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/app-icon",
+    "@cutecode/tone"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/notification/index.tsx",
+      "content": "import type { Icon } from \"@solar-icons/react/lib/types\";\n\nimport { AppIcon } from \"@/components/tactile/app-icon\";\nimport { AppIconSize } from \"@/components/tactile/app-icon/style\";\nimport type { Tone } from \"@/components/tactile/tone\";\nimport { notificationStyles } from \"./style\";\n\ntype NotificationProps = {\n  icon: Icon;\n  tone?: Tone;\n  title: string;\n  time: string;\n  body: string;\n};\n\nfunction Notification({ icon, tone, title, time, body }: NotificationProps) {\n  const styles = notificationStyles();\n\n  return (\n    <div className={styles.root()} data-slot=\"notification\">\n      <AppIcon icon={icon} size={AppIconSize.Small} tone={tone} />\n      <div className={styles.text()}>\n        <div className={styles.head()}>\n          <span className={styles.title()}>{title}</span>\n          <span className={styles.time()}>{time}</span>\n        </div>\n        <span className={styles.body()}>{body}</span>\n      </div>\n    </div>\n  );\n}\n\nexport { Notification, type NotificationProps };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/notification/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nexport const notificationStyles = tv(\n  {\n    slots: {\n      root: \"flex w-90 max-w-full items-start gap-3 rounded-surface edge glass p-3.5 text-foreground shadow-glass squircle\",\n      text: \"flex min-w-0 flex-1 flex-col text-density-subheadline\",\n      head: \"flex items-baseline justify-between gap-2\",\n      title: \"truncate font-medium\",\n      time: \"shrink-0 text-density-footnote text-muted-foreground\",\n      body: \"line-clamp-2 wrap-anywhere\",\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chip",
+  "description": "A small pill with an icon and label.",
+  "dependencies": [
+    "@solar-icons/react",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/tone"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/chip/index.tsx",
+      "content": "import type { Icon } from \"@solar-icons/react/lib/types\";\nimport type { ReactNode } from \"react\";\n\nimport type { Tone } from \"@/components/tactile/tone\";\nimport { chipStyles } from \"./style\";\n\ntype ChipProps = {\n  tone?: Tone;\n  icon?: Icon;\n  children: ReactNode;\n};\n\nfunction Chip({ tone, icon: Glyph, children }: ChipProps) {\n  const styles = chipStyles({ look: tone });\n\n  return (\n    <span className={styles.base()} data-slot=\"chip\">\n      {Glyph ? <Glyph aria-hidden=\"true\" className={styles.icon()} /> : null}\n      {children}\n    </span>\n  );\n}\n\nexport { Chip };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/chip/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nimport { Tone } from \"@/components/tactile/tone\";\n\nexport const chipStyles = tv(\n  {\n    slots: {\n      base: \"inline-flex h-control-small shrink-0 items-center gap-1.5 rounded-control px-control-inset-small text-density-footnote font-medium whitespace-nowrap\",\n      icon: \"size-4 shrink-0 sm:size-3.5\",\n    },\n    variants: {\n      look: {\n        [Tone.Neutral]: { base: \"bg-card text-foreground shadow-rest\" },\n        [Tone.Gray]: { base: \"bg-secondary text-muted-foreground\" },\n        [Tone.Accent]: { base: \"bg-brand-soft text-brand-ink\" },\n      },\n    },\n    defaultVariants: {\n      look: Tone.Neutral,\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

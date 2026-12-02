@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "description": "Shows a keyboard key or shortcut.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/kbd.tsx",
+      "content": "import type * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nfunction Kbd({ className, ...props }: React.ComponentProps<\"kbd\">) {\n  return (\n    <kbd\n      className={cn(\n        \"pointer-events-none inline-flex h-5 min-w-5 items-center justify-center gap-1 rounded-chip-half bg-muted px-1 font-sans text-caption1 font-medium text-muted-foreground select-none [&_svg:not([class*='size-'])]:size-3\",\n        className,\n      )}\n      data-slot=\"kbd\"\n      {...props}\n    />\n  );\n}\n\nfunction KbdGroup({ className, ...props }: React.ComponentProps<\"kbd\">) {\n  return <kbd className={cn(\"inline-flex items-center gap-1\", className)} data-slot=\"kbd-group\" {...props} />;\n}\n\nfunction Shortcut({ children, keys }: { children: React.ReactNode; keys: string[] }) {\n  return (\n    <div className=\"flex items-center justify-between\">\n      <div className=\"text-density-footnote text-muted-foreground\">{children}</div>\n      <div className=\"flex items-end gap-1\">\n        {keys.map((key) => (\n          <Kbd key={key}>{key}</Kbd>\n        ))}\n      </div>\n    </div>\n  );\n}\n\nexport { Kbd, KbdGroup, Shortcut };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

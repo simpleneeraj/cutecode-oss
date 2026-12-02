@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty",
+  "description": "A placeholder for screens with no content yet.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/empty.tsx",
+      "content": "\"use client\";\n\nimport type * as React from \"react\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { Fragment } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nfunction Empty({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      className={cn(\n        \"flex min-w-0 flex-1 flex-col items-center justify-center gap-6 px-6 py-12 text-center text-balance md:py-20\",\n        className,\n      )}\n      data-slot=\"empty\"\n      {...props}\n    />\n  );\n}\n\nfunction EmptyHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      className={cn(\"flex max-w-sm flex-col items-center text-center\", className)}\n      data-slot=\"empty-header\"\n      {...props}\n    />\n  );\n}\n\nconst emptyMediaVariants = cva(\n  \"flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  {\n    defaultVariants: {\n      variant: \"default\",\n    },\n    variants: {\n      variant: {\n        default: \"bg-transparent\",\n        icon: \"relative flex size-9 shrink-0 items-center justify-center rounded-icon bg-linear-to-b from-icon-top to-icon-bottom text-foreground shadow-icon [&_svg:not([class*='size-'])]:size-4.5\",\n      },\n    },\n  },\n);\n\nfunction EmptyMedia({\n  className,\n  variant = \"default\",\n  ...props\n}: React.ComponentProps<\"div\"> & VariantProps<typeof emptyMediaVariants>) {\n  return (\n    <div className={cn(\"relative mb-6\", className)} data-slot=\"empty-media\" data-variant={variant} {...props}>\n      {variant === \"icon\" && (\n        <Fragment>\n          <div\n            aria-hidden=\"true\"\n            className={cn(\n              emptyMediaVariants({ className, variant }),\n              \"pointer-events-none absolute bottom-px origin-bottom-left -translate-x-0.5 scale-84 -rotate-10 shadow-none\",\n            )}\n          />\n          <div\n            aria-hidden=\"true\"\n            className={cn(\n              emptyMediaVariants({ className, variant }),\n              \"pointer-events-none absolute bottom-px origin-bottom-right translate-x-0.5 scale-84 rotate-10 shadow-none\",\n            )}\n          />\n        </Fragment>\n      )}\n      <div className={cn(emptyMediaVariants({ className, variant }))} {...props} />\n    </div>\n  );\n}\n\nfunction EmptyTitle({ className, render, ...props }: useRender.ComponentProps<\"div\">) {\n  const defaultProps = {\n    className: cn(\"font-heading text-xl font-bold\", className),\n    \"data-slot\": \"empty-title\",\n  };\n\n  return useRender({\n    defaultTagName: \"div\",\n    props: mergeProps<\"div\">(defaultProps, props),\n    render,\n  });\n}\n\nfunction EmptyDescription({ className, ...props }: React.ComponentProps<\"p\">) {\n  return (\n    <div\n      className={cn(\n        \"text-density-subheadline text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-brand-ink [[data-slot=empty-title]+&]:mt-1\",\n        className,\n      )}\n      data-slot=\"empty-description\"\n      {...props}\n    />\n  );\n}\n\nfunction EmptyContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      className={cn(\n        \"flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-density-subheadline text-balance\",\n        className,\n      )}\n      data-slot=\"empty-content\"\n      {...props}\n    />\n  );\n}\n\nexport { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, EmptyMedia };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

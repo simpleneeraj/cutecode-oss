@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popup-classes",
+  "description": "Shared surface and motion classes for popups and menus.",
+  "files": [
+    {
+      "path": "components/ui/popup-classes.ts",
+      "content": "export const popupClassNames = {\n  glass: \"glass squircle rounded-density-control edge text-foreground shadow-raised\",\n  anchored:\n    \"relative flex max-h-full min-w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden\",\n  inputButton:\n    \"hit-area absolute inset-y-0.5 end-0.5 inline-flex aspect-square shrink-0 items-center justify-center rounded-density-control-inner text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:shadow-focus [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n  inputStartAddon:\n    \"pointer-events-none absolute inset-y-0 start-0 z-10 flex items-center ps-row-inset text-muted-foreground [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4\",\n  inputShell: \"relative not-has-[>*.w-full]:w-fit w-full text-foreground has-disabled:opacity-64\",\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

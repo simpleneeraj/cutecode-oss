@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "folder-sticker",
+  "description": "A sticker that clips onto a folder.",
+  "dependencies": [
+    "motion",
+    "@solar-icons/react",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/app-icon",
+    "@cutecode/folder",
+    "@cutecode/motion-tokens",
+    "@cutecode/tone"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/folder-sticker/index.tsx",
+      "content": "import { PaperclipIcon } from \"@solar-icons/react/linear/paperclip\";\nimport type { Icon } from \"@solar-icons/react/lib/types\";\n\nimport { AppIcon } from \"@/components/tactile/app-icon\";\nimport { AppIconSize } from \"@/components/tactile/app-icon/style\";\nimport type { Tone } from \"@/components/tactile/tone\";\nimport { StickerMotion } from \"./sticker-motion\";\nimport { folderStickerStyles } from \"./style\";\n\ntype FolderStickerProps = {\n  icon: Icon;\n  tone?: Tone;\n};\n\nconst styles = folderStickerStyles();\n\nfunction FolderSticker({ icon, tone }: FolderStickerProps) {\n  return (\n    <StickerMotion>\n      <AppIcon icon={icon} size={AppIconSize.Small} tone={tone} />\n      <PaperclipIcon className={styles.clip()} />\n    </StickerMotion>\n  );\n}\n\nexport { FolderSticker };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/folder-sticker/sticker-motion.tsx",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\nimport type { ReactNode } from \"react\";\n\nimport { folderStickerStyles, folderStickerVariants } from \"./style\";\n\ntype StickerMotionProps = {\n  children: ReactNode;\n};\n\nexport function StickerMotion({ children }: StickerMotionProps) {\n  const isReducedMotion = useReducedMotion();\n  const styles = folderStickerStyles();\n\n  return (\n    <motion.span\n      aria-hidden=\"true\"\n      className={styles.root()}\n      data-slot=\"folder-sticker\"\n      variants={isReducedMotion ? undefined : folderStickerVariants}\n    >\n      {children}\n    </motion.span>\n  );\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/folder-sticker/style.ts",
+      "content": "import type { Variants } from \"motion/react\";\nimport { tv } from \"tailwind-variants\";\n\nimport { motion } from \"@/lib/motion-tokens\";\nimport { FolderPose } from \"@/components/tactile/folder/style\";\n\nexport const folderStickerVariants = {\n  [FolderPose.Closed]: { y: \"0%\", rotate: 0, transition: motion.springSnappy },\n  [FolderPose.Open]: { y: \"-10%\", rotate: 4, transition: motion.springSnappy },\n} satisfies Variants;\n\nexport const folderStickerStyles = tv(\n  {\n    slots: {\n      root: \"absolute top-1/3 right-1/12 z-20 rotate-8\",\n      clip: \"absolute -top-4 right-1 size-6.5 rotate-18 text-muted-foreground\",\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

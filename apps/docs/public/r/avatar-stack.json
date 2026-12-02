@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-stack",
+  "description": "Overlapping avatars with an overflow count.",
+  "dependencies": [
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/avatar",
+    "@cutecode/tone"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/avatar-stack/index.tsx",
+      "content": "import { Avatar, AvatarFallback } from \"@/components/ui/avatar\";\nimport type { Tone } from \"@/components/tactile/tone\";\nimport { avatarStackFallbackStyles, avatarStackStyles } from \"./style\";\n\ntype Person = {\n  id: string;\n  initials: string;\n  tone?: Tone;\n};\n\ntype AvatarStackProps = {\n  people: Person[];\n};\n\nconst styles = avatarStackStyles();\n\nfunction AvatarStack({ people }: AvatarStackProps) {\n  const noun = people.length === 1 ? \"person\" : \"people\";\n\n  return (\n    <span aria-label={`${people.length} ${noun}`} className={styles.root()} data-slot=\"avatar-stack\" role=\"img\">\n      {people.map((person) => (\n        <Avatar aria-hidden=\"true\" className={styles.avatar()} key={person.id}>\n          <AvatarFallback className={avatarStackFallbackStyles({ look: person.tone })}>\n            {person.initials}\n          </AvatarFallback>\n        </Avatar>\n      ))}\n    </span>\n  );\n}\n\nexport { AvatarStack };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/avatar-stack/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nimport { Tone } from \"@/components/tactile/tone\";\n\nconst neutralFace = \"bg-secondary text-foreground\";\n\nexport const avatarStackStyles = tv(\n  {\n    slots: {\n      root: \"inline-flex items-center\",\n      avatar: \"size-9 ring-2 ring-card not-first:-ms-1\",\n    },\n  },\n  { twMerge: false },\n);\n\nexport const avatarStackFallbackStyles = tv(\n  {\n    base: \"text-density-caption font-medium tracking-tight\",\n    variants: {\n      look: {\n        [Tone.Neutral]: neutralFace,\n        [Tone.Gray]: neutralFace,\n        [Tone.Accent]: \"bg-brand-soft text-brand-ink\",\n      },\n    },\n    defaultVariants: {\n      look: Tone.Neutral,\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

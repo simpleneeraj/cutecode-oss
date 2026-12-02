@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "state-classes",
+  "description": "Shared focus, invalid and disabled state classes for controls.",
+  "files": [
+    {
+      "path": "components/ui/state-classes.ts",
+      "content": "export const stateClassNames = {\n  disabled:\n    \"disabled:pointer-events-none disabled:opacity-64 disabled:shadow-none data-disabled:pointer-events-none data-disabled:opacity-64 data-disabled:shadow-none aria-disabled:pointer-events-none aria-disabled:opacity-64 aria-disabled:shadow-none\",\n  disabledWithin: \"has-disabled:pointer-events-none has-disabled:opacity-64 has-disabled:shadow-none\",\n  loading: \"data-loading:select-none data-loading:text-transparent\",\n  invalid:\n    \"aria-invalid:inset-ring-destructive/36 aria-invalid:focus-visible:inset-ring-destructive/64 aria-invalid:focus-visible:shadow-focus-invalid\",\n  invalidWithin:\n    \"has-aria-invalid:inset-ring-destructive/36 has-focus-visible:has-aria-invalid:inset-ring-destructive/64 has-focus-visible:has-aria-invalid:shadow-focus-invalid\",\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

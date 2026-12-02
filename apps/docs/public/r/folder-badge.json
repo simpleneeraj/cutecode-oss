@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "folder-badge",
+  "description": "An animated count badge for folders.",
+  "dependencies": [
+    "motion",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/motion-tokens"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/folder-badge/index.tsx",
+      "content": "\"use client\";\n\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { useState } from \"react\";\n\nimport { BadgePose, DigitPose, folderBadgeMotion, folderBadgeStyles } from \"./style\";\nimport { formatBadgeValue, RollDirection, readRollDirection } from \"./tally\";\n\ntype FolderBadgeProps = {\n  value: number;\n};\n\nconst styles = folderBadgeStyles();\n\nfunction useRollDirection(value: number) {\n  const [tally, setTally] = useState({ value, direction: RollDirection.Up });\n  const hasChanged = tally.value !== value;\n  if (hasChanged) {\n    setTally({ value, direction: readRollDirection(tally.value, value) });\n  }\n  return tally.direction;\n}\n\nfunction FolderBadge({ value }: FolderBadgeProps) {\n  const isReducedMotion = useReducedMotion();\n  const direction = useRollDirection(value);\n  const isShown = value > 0;\n  const badgeVariants = isReducedMotion ? folderBadgeMotion.badge.fading : folderBadgeMotion.badge.moving;\n  const digitVariants = isReducedMotion ? folderBadgeMotion.digit.fading : folderBadgeMotion.digit.moving;\n\n  return (\n    <AnimatePresence initial={false}>\n      {isShown ? (\n        <motion.span\n          animate={BadgePose.Shown}\n          className={styles.root()}\n          data-slot=\"folder-badge\"\n          exit={BadgePose.Hidden}\n          initial={BadgePose.Hidden}\n          key=\"badge\"\n          variants={badgeVariants}\n        >\n          <AnimatePresence custom={direction} initial={false} mode=\"popLayout\">\n            <motion.span\n              animate={DigitPose.Shown}\n              className={styles.digits()}\n              custom={direction}\n              exit={DigitPose.Exit}\n              initial={DigitPose.Enter}\n              key={value}\n              variants={digitVariants}\n            >\n              {formatBadgeValue(value)}\n            </motion.span>\n          </AnimatePresence>\n        </motion.span>\n      ) : null}\n    </AnimatePresence>\n  );\n}\n\nexport { FolderBadge };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/folder-badge/style.ts",
+      "content": "import type { Variants } from \"motion/react\";\nimport { tv } from \"tailwind-variants\";\n\nimport { motion } from \"@/lib/motion-tokens\";\nimport { RollDirection } from \"./tally\";\n\nexport enum DigitPose {\n  Enter = \"enter\",\n  Shown = \"shown\",\n  Exit = \"exit\",\n}\n\nexport enum BadgePose {\n  Hidden = \"hidden\",\n  Shown = \"shown\",\n}\n\nconst enterOffsets = {\n  [RollDirection.Up]: \"60%\",\n  [RollDirection.Down]: \"-60%\",\n};\n\nconst exitOffsets = {\n  [RollDirection.Up]: \"-60%\",\n  [RollDirection.Down]: \"60%\",\n};\n\nconst movingDigitVariants = {\n  [DigitPose.Enter]: (direction: RollDirection) => ({ y: enterOffsets[direction], opacity: 0 }),\n  [DigitPose.Shown]: { y: \"0%\", opacity: 1, transition: { y: motion.springSnappy, opacity: motion.fade } },\n  [DigitPose.Exit]: (direction: RollDirection) => ({\n    y: exitOffsets[direction],\n    opacity: 0,\n    transition: { y: motion.springSnappy, opacity: motion.fade },\n  }),\n} satisfies Variants;\n\nconst fadingDigitVariants = {\n  [DigitPose.Enter]: { opacity: 0 },\n  [DigitPose.Shown]: { opacity: 1, transition: motion.fade },\n  [DigitPose.Exit]: { opacity: 0, transition: motion.fade },\n} satisfies Variants;\n\nconst movingBadgeVariants = {\n  [BadgePose.Hidden]: { scale: 0.5, opacity: 0, transition: motion.springSnappy },\n  [BadgePose.Shown]: { scale: 1, opacity: 1, transition: { scale: motion.springSnappy, opacity: motion.fade } },\n} satisfies Variants;\n\nconst fadingBadgeVariants = {\n  [BadgePose.Hidden]: { opacity: 0, transition: motion.fade },\n  [BadgePose.Shown]: { opacity: 1, transition: motion.fade },\n} satisfies Variants;\n\nexport const folderBadgeMotion = {\n  digit: { moving: movingDigitVariants, fading: fadingDigitVariants },\n  badge: { moving: movingBadgeVariants, fading: fadingBadgeVariants },\n};\n\nexport const folderBadgeStyles = tv(\n  {\n    slots: {\n      root: \"absolute top-0 right-0 z-30 flex h-6 min-w-6 translate-x-1/4 items-center justify-center overflow-hidden rounded-full bg-foreground px-1.5 text-caption1 font-semibold text-background tabular-nums shadow-icon\",\n      digits: \"flex\",\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/folder-badge/tally.ts",
+      "content": "export enum RollDirection {\n  Up = \"up\",\n  Down = \"down\",\n}\n\nconst maximumShown = 99;\n\nexport function formatBadgeValue(value: number) {\n  return value > maximumShown ? `${maximumShown}+` : String(value);\n}\n\nexport function readRollDirection(previous: number, next: number) {\n  return next < previous ? RollDirection.Down : RollDirection.Up;\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

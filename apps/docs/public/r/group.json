@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "group",
+  "description": "Joins buttons and inputs into one connected control.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils",
+    "@cutecode/separator"
+  ],
+  "files": [
+    {
+      "path": "components/ui/group.tsx",
+      "content": "\"use client\";\n\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { useRender } from \"@base-ui/react/use-render\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport type * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { Separator } from \"@/components/ui/separator\";\n\nconst groupVariants = cva(\"flex w-fit *:focus-visible:z-1 *:has-focus-visible:z-1 has-[>[data-slot=group]]:gap-2\", {\n  defaultVariants: {\n    orientation: \"horizontal\",\n  },\n  variants: {\n    orientation: {\n      horizontal:\n        \"*:data-slot:has-[~[data-slot]]:rounded-e-none *:pointer-coarse:after:min-w-auto *:[[data-slot]~[data-slot]]:rounded-s-none\",\n      vertical:\n        \"flex-col *:data-slot:has-[~[data-slot]]:rounded-b-none *:pointer-coarse:after:min-h-auto *:[[data-slot]~[data-slot]]:rounded-t-none\",\n    },\n  },\n});\n\nfunction Group({\n  className,\n  orientation,\n  children,\n  ...props\n}: {\n  className?: string;\n  orientation?: VariantProps<typeof groupVariants>[\"orientation\"];\n  children: React.ReactNode;\n} & React.ComponentProps<\"div\">) {\n  return (\n    <div\n      className={cn(groupVariants({ orientation }), className)}\n      data-orientation={orientation}\n      data-slot=\"group\"\n      role=\"group\"\n      {...props}\n    >\n      {children}\n    </div>\n  );\n}\n\nfunction GroupText({ className, render, ...props }: useRender.ComponentProps<\"div\">) {\n  const defaultProps = {\n    className: cn(\n      \"relative inline-flex min-h-field items-center gap-2 rounded-density-field bg-muted px-control-inset-medium text-density-body whitespace-nowrap text-muted-foreground outline-none [&_svg]:-mx-0.5 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4\",\n      className,\n    ),\n    \"data-slot\": \"group-text\",\n  };\n  return useRender({\n    defaultTagName: \"div\",\n    props: mergeProps(defaultProps, props),\n    render,\n  });\n}\n\nfunction GroupSeparator({\n  className,\n  orientation = \"vertical\",\n  ...props\n}: {\n  className?: string;\n} & React.ComponentProps<typeof Separator>) {\n  return (\n    <Separator\n      className={cn(\"pointer-events-none relative z-2 bg-border\", className)}\n      orientation={orientation}\n      {...props}\n    />\n  );\n}\n\nexport {\n  Group,\n  Group as ButtonGroup,\n  GroupText,\n  GroupText as ButtonGroupText,\n  GroupSeparator,\n  GroupSeparator as ButtonGroupSeparator,\n  groupVariants,\n};\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

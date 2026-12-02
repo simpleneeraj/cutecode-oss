@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter",
+  "description": "A bar that shows a value within a known range.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/meter.tsx",
+      "content": "\"use client\";\n\nimport { Meter as MeterPrimitive } from \"@base-ui/react/meter\";\n\nimport { cn } from \"@/lib/utils\";\n\nfunction Meter({ className, children, ...props }: MeterPrimitive.Root.Props) {\n  return (\n    <MeterPrimitive.Root className={cn(\"flex w-full flex-col gap-2\", className)} {...props}>\n      {children ? (\n        children\n      ) : (\n        <MeterTrack>\n          <MeterIndicator />\n        </MeterTrack>\n      )}\n    </MeterPrimitive.Root>\n  );\n}\n\nfunction MeterLabel({ className, ...props }: MeterPrimitive.Label.Props) {\n  return (\n    <MeterPrimitive.Label\n      className={cn(\"text-density-subheadline font-medium text-foreground\", className)}\n      data-slot=\"meter-label\"\n      {...props}\n    />\n  );\n}\n\nfunction MeterTrack({ className, ...props }: MeterPrimitive.Track.Props) {\n  return (\n    <MeterPrimitive.Track\n      className={cn(\"block h-2 w-full overflow-hidden rounded-full bg-muted\", className)}\n      data-slot=\"meter-track\"\n      {...props}\n    />\n  );\n}\n\nfunction MeterIndicator({ className, ...props }: MeterPrimitive.Indicator.Props) {\n  return (\n    <MeterPrimitive.Indicator\n      className={cn(\"rounded-full bg-brand transition-all duration-500 motion-reduce:transition-none\", className)}\n      data-slot=\"meter-indicator\"\n      {...props}\n    />\n  );\n}\n\nfunction MeterValue({ className, ...props }: MeterPrimitive.Value.Props) {\n  return (\n    <MeterPrimitive.Value\n      className={cn(\"text-density-subheadline text-foreground tabular-nums\", className)}\n      data-slot=\"meter-value\"\n      {...props}\n    />\n  );\n}\n\nexport { Meter, MeterLabel, MeterTrack, MeterIndicator, MeterValue, MeterPrimitive };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

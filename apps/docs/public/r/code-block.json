@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block",
+  "description": "A framed block for showing code.",
+  "dependencies": [
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/code-block/index.tsx",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { codeBlockStyles } from \"./style\";\n\ntype CodeBlockProps = {\n  lines?: ReactNode[];\n  highlightedLine?: number;\n  isSaved?: boolean;\n  children?: ReactNode;\n};\n\nfunction CodeBlock({ lines = [], highlightedLine, isSaved = false, children }: CodeBlockProps) {\n  const styles = codeBlockStyles();\n  const hasLines = lines.length > 0;\n\n  return (\n    <div className={styles.root()} data-slot=\"code-block\">\n      <span aria-hidden=\"true\" className={styles.backSheet()} />\n      <span aria-hidden=\"true\" className={styles.middleSheet()} />\n      <div className={styles.sheet()}>\n        <span aria-hidden=\"true\" className={styles.edge()} />\n        {isSaved ? <span aria-label=\"Saved\" className={styles.saved()} role=\"img\" /> : null}\n        <pre className={styles.code()}>\n          {hasLines ? (\n            lines.map((line, index) => {\n              const lineNumber = index + 1;\n              const isHighlighted = lineNumber === highlightedLine;\n              return (\n                <span\n                  className={codeBlockStyles({ isHighlighted }).line()}\n                  data-highlighted={isHighlighted || undefined}\n                  key={lineNumber}\n                >\n                  <span aria-hidden=\"true\" className={styles.number()}>\n                    {lineNumber}\n                  </span>\n                  <span>{line}</span>\n                </span>\n              );\n            })\n          ) : (\n            <span className={styles.children()}>{children}</span>\n          )}\n        </pre>\n      </div>\n    </div>\n  );\n}\n\nexport { CodeBlock };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/code-block/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nexport const codeBlockStyles = tv(\n  {\n    slots: {\n      root: \"relative w-full max-w-135 pt-7\",\n      backSheet:\n        \"absolute top-0 left-1/2 h-15 w-4/5 -translate-x-1/2 rounded-surface edge bg-card opacity-50 shadow-rest squircle\",\n      middleSheet:\n        \"absolute top-3.5 left-1/2 h-15 w-9/10 -translate-x-1/2 rounded-surface edge bg-card opacity-80 shadow-rest squircle\",\n      sheet:\n        \"relative overflow-hidden rounded-surface edge bg-card pt-5 pb-5.5 text-card-foreground shadow-raised squircle\",\n      edge: \"absolute top-0 left-0 h-1 w-3/5 bg-linear-to-r from-brand to-transparent opacity-60 blur-xs\",\n      saved: \"absolute top-5 right-5 size-2.5 rounded-full bg-success\",\n      code: \"flex flex-col overflow-x-auto font-mono text-density-footnote leading-7\",\n      children: \"px-6\",\n      line: \"flex gap-5 px-6\",\n      number: \"w-4.5 shrink-0 text-end text-syntax-comment select-none\",\n    },\n    variants: {\n      isHighlighted: {\n        true: { line: \"bg-brand-soft\" },\n      },\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

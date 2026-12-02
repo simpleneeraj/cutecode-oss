@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-toolbar",
+  "description": "A floating glass toolbar for site navigation.",
+  "dependencies": [
+    "@base-ui/react",
+    "tailwind-variants"
+  ],
+  "registryDependencies": [
+    "@cutecode/style"
+  ],
+  "files": [
+    {
+      "path": "components/tactile/toolbar/index.tsx",
+      "content": "\"use client\";\n\nimport { useRender } from \"@base-ui/react/use-render\";\nimport type { ReactNode } from \"react\";\n\nimport { toolbarStyles } from \"./style\";\n\ntype ToolbarProps = {\n  children: ReactNode;\n};\n\ntype ToolbarActionsProps = {\n  children: ReactNode;\n};\n\ntype ToolbarLinkProps = {\n  href: string;\n  isCurrent?: boolean;\n  render?: useRender.RenderProp;\n  children: ReactNode;\n};\n\ntype ToolbarBrandProps = {\n  href: string;\n  render?: useRender.RenderProp;\n  children: ReactNode;\n};\n\ntype ToolbarLinksProps = {\n  label: string;\n  children: ReactNode;\n};\n\nconst styles = toolbarStyles();\n\nfunction Toolbar({ children }: ToolbarProps) {\n  return (\n    <header className={styles.root()} data-slot=\"toolbar\">\n      {children}\n    </header>\n  );\n}\n\nfunction ToolbarBrand({ href, render, children }: ToolbarBrandProps) {\n  return useRender({\n    defaultTagName: \"a\",\n    render,\n    props: { className: styles.brand(), \"data-slot\": \"toolbar-brand\", href, children },\n  });\n}\n\nfunction ToolbarLinks({ label, children }: ToolbarLinksProps) {\n  return (\n    <nav aria-label={label} className={styles.links()} data-slot=\"toolbar-links\">\n      {children}\n    </nav>\n  );\n}\n\nfunction ToolbarLink({ href, isCurrent, render, children }: ToolbarLinkProps) {\n  return useRender({\n    defaultTagName: \"a\",\n    render,\n    props: {\n      \"aria-current\": isCurrent ? \"page\" : undefined,\n      className: styles.link(),\n      \"data-current\": isCurrent ? \"\" : undefined,\n      \"data-slot\": \"toolbar-link\",\n      href,\n      children,\n    },\n  });\n}\n\nfunction ToolbarActions({ children }: ToolbarActionsProps) {\n  return (\n    <div className={styles.actions()} data-slot=\"toolbar-actions\">\n      {children}\n    </div>\n  );\n}\n\nexport { Toolbar, ToolbarActions, ToolbarBrand, ToolbarLink, ToolbarLinks };\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "components/tactile/toolbar/style.ts",
+      "content": "import { tv } from \"tailwind-variants\";\n\nexport const toolbarStyles = tv(\n  {\n    slots: {\n      root: \"flex h-12 w-full items-center gap-3 rounded-density-surface edge glass ps-2.5 pe-2 text-foreground shadow-glass sm:h-11 md:gap-5 md:ps-3.5 md:pe-1.5\",\n      brand:\n        \"relative inline-flex h-control-medium shrink-0 press items-center gap-2 rounded-control text-density-body font-medium outline-none focus-visible:shadow-focus\",\n      links: \"mx-auto hidden items-center gap-1 md:flex\",\n      link: \"hit-area relative inline-flex h-control-medium press items-center gap-1.5 rounded-control px-control-inset-medium text-density-body font-medium text-muted-foreground outline-none hover:bg-foreground/6 hover:text-foreground focus-visible:shadow-focus data-current:bg-foreground/8 data-current:text-foreground\",\n      actions: \"ms-auto flex shrink-0 items-center gap-1.5 md:ms-0\",\n    },\n  },\n  { twMerge: false },\n);\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "description": "A set of options where only one can be picked.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils",
+    "@cutecode/state-classes"
+  ],
+  "files": [
+    {
+      "path": "components/ui/radio-group.tsx",
+      "content": "\"use client\";\n\nimport { Radio as RadioPrimitive } from \"@base-ui/react/radio\";\nimport { RadioGroup as RadioGroupPrimitive } from \"@base-ui/react/radio-group\";\n\nimport { cn } from \"@/lib/utils\";\nimport { stateClassNames } from \"@/components/ui/state-classes\";\n\nfunction RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {\n  return <RadioGroupPrimitive className={cn(\"flex flex-col gap-3\", className)} data-slot=\"radio-group\" {...props} />;\n}\n\nfunction Radio({ className, ...props }: RadioPrimitive.Root.Props) {\n  return (\n    <RadioPrimitive.Root\n      className={cn(\n        \"hit-area relative inline-flex size-4.5 shrink-0 items-center justify-center rounded-full bg-card inset-ring inset-ring-input transition-colors outline-none focus-visible:shadow-focus-offset data-checked:bg-brand data-checked:inset-ring-0 sm:size-4\",\n        stateClassNames.invalid,\n        stateClassNames.disabled,\n        className,\n      )}\n      data-slot=\"radio\"\n      {...props}\n    >\n      <RadioPrimitive.Indicator\n        className=\"absolute inset-0 flex items-center justify-center rounded-full before:size-2 before:rounded-full before:bg-on-fill data-unchecked:hidden sm:before:size-1.5\"\n        data-slot=\"radio-indicator\"\n      />\n    </RadioPrimitive.Root>\n  );\n}\n\nexport { RadioGroup, Radio, Radio as RadioGroupItem, RadioGroupPrimitive, RadioPrimitive };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
