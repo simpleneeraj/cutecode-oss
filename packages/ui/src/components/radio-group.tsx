@@ -14,7 +14,7 @@ function Radio({ className, ...props }: RadioPrimitive.Root.Props) {
   return (
     <RadioPrimitive.Root
       className={cn(
-        "hit-area relative inline-flex size-4.5 shrink-0 items-center justify-center rounded-full bg-card outline-none inset-ring inset-ring-input transition-colors focus-visible:shadow-focus-offset data-checked:bg-brand data-checked:inset-ring-0 sm:size-4",
+        "hit-area relative inline-flex size-4.5 shrink-0 items-center justify-center rounded-full bg-card inset-ring inset-ring-input transition-colors outline-none focus-visible:shadow-focus-offset data-checked:bg-brand data-checked:inset-ring-0 sm:size-4",
         stateClassNames.invalid,
         stateClassNames.disabled,
         className,

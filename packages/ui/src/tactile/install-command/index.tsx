@@ -70,7 +70,12 @@ function InstallCommand({ item }: InstallCommandProps) {
   return (
     <div className={styles.root()} data-slot="install-command">
       <div className={styles.top()}>
-        <ToggleGroup aria-label="Package manager" onValueChange={selectPackageManager} size="sm" value={[packageManager]}>
+        <ToggleGroup
+          aria-label="Package manager"
+          onValueChange={selectPackageManager}
+          size="sm"
+          value={[packageManager]}
+        >
           {packageManagers.map((manager) => (
             <ToggleGroupItem key={manager} value={manager}>
               {manager}

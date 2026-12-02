@@ -56,7 +56,10 @@ function ComboboxChipsInput({
   );
 }
 
-const comboboxInputButtonClassName = cn(popupClassNames.inputButton, "inset-y-0.5 end-0.5 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 has-[+[data-slot=combobox-clear]]:hidden");
+const comboboxInputButtonClassName = cn(
+  popupClassNames.inputButton,
+  "inset-y-0.5 end-0.5 has-[+[data-slot=combobox-clear]]:hidden [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
+);
 
 type ComboboxInputButtonsProps = {
   showTrigger: boolean;
@@ -104,7 +107,14 @@ function ComboboxInput({
   return (
     <div className={cn(popupClassNames.inputShell, stateClassNames.disabledWithin)}>
       {startAddon && (
-        <div aria-hidden="true" className={cn(popupClassNames.inputStartAddon, "ps-control-inset-medium [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:-mx-0.5")} data-slot="combobox-start-addon">
+        <div
+          aria-hidden="true"
+          className={cn(
+            popupClassNames.inputStartAddon,
+            "ps-control-inset-medium [&_svg]:-mx-0.5 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
+          )}
+          data-slot="combobox-start-addon"
+        >
           {startAddon}
         </div>
       )}
@@ -118,7 +128,12 @@ function ComboboxInput({
         render={<Input className="has-disabled:opacity-100" nativeInput size={size} />}
         {...props}
       />
-      <ComboboxInputButtons clearProps={clearProps} showClear={showClear} showTrigger={showTrigger} triggerProps={triggerProps} />
+      <ComboboxInputButtons
+        clearProps={clearProps}
+        showClear={showClear}
+        showTrigger={showTrigger}
+        triggerProps={triggerProps}
+      />
     </div>
   );
 }
@@ -163,7 +178,7 @@ function ComboboxPopup({
       >
         <span className={cn(popupClassNames.anchored, popupClassNames.glass, className)}>
           <ComboboxPrimitive.Popup
-            className="max-h-popup flex flex-1 flex-col text-foreground"
+            className="flex max-h-popup flex-1 flex-col text-foreground"
             data-slot="combobox-popup"
             {...props}
           >
@@ -179,7 +194,7 @@ function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.
   return (
     <ComboboxPrimitive.Item
       className={cn(
-        "grid min-h-row in-data-[side=none]:min-w-anchor-inset grid-cols-[1rem_minmax(0,1fr)] items-center gap-2 rounded-density-control py-1 ps-row-inset pe-4 text-density-body outline-none data-disabled:pointer-events-none data-highlighted:bg-foreground/7 data-disabled:opacity-64 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "grid min-h-row grid-cols-[1rem_minmax(0,1fr)] items-center gap-2 rounded-density-control py-1 ps-row-inset pe-4 text-density-body outline-none in-data-[side=none]:min-w-anchor-inset data-disabled:pointer-events-none data-disabled:opacity-64 data-highlighted:bg-foreground/7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       data-slot="combobox-item"
@@ -188,7 +203,7 @@ function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.
       <ComboboxPrimitive.ItemIndicator className="col-start-1 text-foreground">
         <CheckIcon aria-hidden="true" strokeWidth={2} />
       </ComboboxPrimitive.ItemIndicator>
-      <div className="wrap-anywhere col-start-2 min-w-0">{children}</div>
+      <div className="col-start-2 min-w-0 wrap-anywhere">{children}</div>
     </ComboboxPrimitive.Item>
   );
 }
@@ -216,7 +231,7 @@ function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
 function ComboboxGroupLabel({ className, ...props }: ComboboxPrimitive.GroupLabel.Props) {
   return (
     <ComboboxPrimitive.GroupLabel
-      className={cn("px-row-inset py-1.5 font-medium text-density-footnote text-muted-foreground", className)}
+      className={cn("px-row-inset py-1.5 text-density-footnote font-medium text-muted-foreground", className)}
       data-slot="combobox-group-label"
       {...props}
     />
@@ -226,7 +241,7 @@ function ComboboxGroupLabel({ className, ...props }: ComboboxPrimitive.GroupLabe
 function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
   return (
     <ComboboxPrimitive.Empty
-      className={cn("not-empty:p-2 text-center text-density-body text-muted-foreground", className)}
+      className={cn("text-center text-density-body text-muted-foreground not-empty:p-2", className)}
       data-slot="combobox-empty"
       {...props}
     />
@@ -260,7 +275,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
 function ComboboxStatus({ className, ...props }: ComboboxPrimitive.Status.Props) {
   return (
     <ComboboxPrimitive.Status
-      className={cn("px-3 py-2 font-medium text-density-footnote text-muted-foreground empty:m-0 empty:p-0", className)}
+      className={cn("px-3 py-2 text-density-footnote font-medium text-muted-foreground empty:m-0 empty:p-0", className)}
       data-slot="combobox-status"
       {...props}
     />
@@ -284,7 +299,7 @@ function ComboboxChips({
   return (
     <ComboboxPrimitive.Chips
       className={cn(
-        "relative inline-flex min-h-control-medium w-full flex-wrap gap-1 rounded-density-field edge bg-card p-1 text-density-body text-foreground outline-none inset-ring inset-ring-input transition-shadow *:min-h-7 focus-within:shadow-focus has-data-[size=lg]:min-h-control-large has-data-[size=sm]:min-h-control-small has-autofill:bg-foreground/4 has-data-[size=lg]:*:min-h-8 has-data-[size=sm]:*:min-h-6 sm:*:min-h-6 sm:has-data-[size=lg]:*:min-h-7 sm:has-data-[size=sm]:*:min-h-5",
+        "relative inline-flex min-h-control-medium w-full flex-wrap gap-1 rounded-density-field edge bg-card p-1 text-density-body text-foreground inset-ring inset-ring-input transition-shadow outline-none *:min-h-7 focus-within:shadow-focus has-autofill:bg-foreground/4 has-data-[size=lg]:min-h-control-large has-data-[size=lg]:*:min-h-8 has-data-[size=sm]:min-h-control-small has-data-[size=sm]:*:min-h-6 sm:*:min-h-6 sm:has-data-[size=lg]:*:min-h-7 sm:has-data-[size=sm]:*:min-h-5",
         stateClassNames.invalidWithin,
         stateClassNames.disabledWithin,
         className,
@@ -296,7 +311,7 @@ function ComboboxChips({
       {startAddon && (
         <div
           aria-hidden="true"
-          className="flex shrink-0 items-center ps-2 text-muted-foreground has-[~[data-size=sm]]:ps-1.5 has-[+[data-slot=combobox-chip]]:pe-2 has-[~[data-size=sm]]:has-[+[data-slot=combobox-chip]]:pe-1.5 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:-ms-0.5 [&_svg]:-me-1.5"
+          className="flex shrink-0 items-center ps-2 text-muted-foreground has-[+[data-slot=combobox-chip]]:pe-2 has-[~[data-size=sm]]:ps-1.5 has-[~[data-size=sm]]:has-[+[data-slot=combobox-chip]]:pe-1.5 [&_svg]:pointer-events-none [&_svg]:-ms-0.5 [&_svg]:-me-1.5 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4"
           data-slot="combobox-start-addon"
         >
           {startAddon}
@@ -316,7 +331,7 @@ function ComboboxChip({
 }) {
   return (
     <ComboboxPrimitive.Chip
-      className="flex items-center rounded-density-control bg-secondary ps-2 font-medium text-density-footnote text-secondary-foreground outline-none [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5"
+      className="flex items-center rounded-density-control bg-secondary ps-2 text-density-footnote font-medium text-secondary-foreground outline-none [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5"
       data-slot="combobox-chip"
       {...props}
     >

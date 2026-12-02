@@ -11,7 +11,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        "hit-area relative inline-flex size-4.5 shrink-0 items-center justify-center rounded-chip-half bg-control-fill outline-none inset-ring inset-ring-input transition-colors focus-visible:shadow-focus-offset data-checked:bg-brand data-checked:inset-ring-0 data-indeterminate:bg-brand data-indeterminate:inset-ring-0 sm:size-4",
+        "hit-area relative inline-flex size-4.5 shrink-0 items-center justify-center rounded-chip-half bg-control-fill inset-ring inset-ring-input transition-colors outline-none focus-visible:shadow-focus-offset data-checked:bg-brand data-checked:inset-ring-0 data-indeterminate:bg-brand data-indeterminate:inset-ring-0 sm:size-4",
         stateClassNames.invalid,
         stateClassNames.disabled,
         className,

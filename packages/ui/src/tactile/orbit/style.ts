@@ -19,7 +19,7 @@ export const orbitStyles = tv(
     slots: {
       root: "relative grid aspect-square w-full place-items-center overflow-hidden",
       ring: "absolute top-1/2 left-1/2 -translate-1/2 rounded-full border border-orbit-line",
-      item: "absolute place-self-start -translate-1/2",
+      item: "absolute -translate-1/2 place-self-start",
       center: "relative z-10",
     },
     variants: {

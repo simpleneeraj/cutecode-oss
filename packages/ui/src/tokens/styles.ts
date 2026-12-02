@@ -78,9 +78,9 @@ export const styles = {
   [Style.Tactile]: {
     radiusChip: "6px",
     radiusControl: "10px",
-    radiusSurface: "18px",
-    radiusOverlay: "24px",
-    radiusSheet: "28px",
+    radiusSurface: "24px",
+    radiusOverlay: "32px",
+    radiusSheet: "36px",
     radiusField: "10px",
     radiusIcon: "22.37%",
     edgeWidth: "0px",

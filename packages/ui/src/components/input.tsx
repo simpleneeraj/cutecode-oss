@@ -16,13 +16,13 @@ const inputControlClassName = `relative inline-flex w-full rounded-density-field
 
 function Input({ className, size = "default", unstyled = false, nativeInput = false, style, ...props }: InputProps) {
   const inputClassName = cn(
-    "autofill-steady h-control-medium w-full min-w-0 rounded-inherit bg-transparent px-control-inset-medium outline-none placeholder:text-muted-foreground/72",
+    "h-control-medium w-full min-w-0 rounded-inherit bg-transparent px-control-inset-medium outline-none autofill-steady placeholder:text-muted-foreground/72",
     size === "sm" && "h-7.5 px-control-inset-small sm:h-6.5",
     size === "lg" && "h-9.5 sm:h-8.5",
     props.type === "search" &&
       "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none",
     props.type === "file" &&
-      "text-muted-foreground file:me-3 file:bg-transparent file:font-medium file:text-foreground file:text-density-subheadline",
+      "text-muted-foreground file:me-3 file:bg-transparent file:text-density-subheadline file:font-medium file:text-foreground",
   );
 
   return (

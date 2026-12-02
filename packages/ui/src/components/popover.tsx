@@ -5,9 +5,9 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
 import { cn } from "../lib/cn";
 import { popupClassNames } from "./popup-classes";
 
-const PopoverCreateHandle = PopoverPrimitive.createHandle;
+const PopoverCreateHandle: typeof PopoverPrimitive.createHandle = PopoverPrimitive.createHandle;
 
-const Popover = PopoverPrimitive.Root;
+const Popover: typeof PopoverPrimitive.Root = PopoverPrimitive.Root;
 
 function PopoverTrigger({ className, children, ...props }: PopoverPrimitive.Trigger.Props) {
   return (
@@ -53,8 +53,8 @@ function PopoverPopup({
         <PopoverPrimitive.Popup
           className={cn(
             popupClassNames.glass,
-            "relative flex h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) outline-none transition-popup data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none",
-            tooltipStyle && "w-fit text-balance text-density-footnote",
+            "relative flex h-(--popup-height,auto) w-(--popup-width,auto) origin-(--transform-origin) transition-popup outline-none data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none",
+            tooltipStyle && "w-fit text-density-footnote text-balance",
             className,
           )}
           data-slot="popover-popup"
@@ -62,7 +62,7 @@ function PopoverPopup({
         >
           <PopoverPrimitive.Viewport
             className={cn(
-              "relative size-full max-h-(--available-height) overflow-clip data-instant:transition-none **:data-current:data-ending-style:opacity-0 **:data-current:data-starting-style:opacity-0 **:data-previous:data-ending-style:opacity-0 **:data-previous:data-starting-style:opacity-0 **:data-current:opacity-100 **:data-previous:opacity-100 **:data-current:transition-opacity **:data-previous:transition-opacity",
+              "relative size-full max-h-(--available-height) overflow-clip **:data-current:opacity-100 **:data-current:transition-opacity **:data-current:data-ending-style:opacity-0 data-instant:transition-none **:data-previous:opacity-100 **:data-previous:transition-opacity **:data-previous:data-ending-style:opacity-0 **:data-current:data-starting-style:opacity-0 **:data-previous:data-starting-style:opacity-0",
               tooltipStyle ? "viewport-inset-2 py-1" : "viewport-inset-4 py-4 not-data-transitioning:overflow-y-auto",
             )}
             data-slot="popover-viewport"
@@ -82,7 +82,7 @@ function PopoverClose({ ...props }: PopoverPrimitive.Close.Props) {
 function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
   return (
     <PopoverPrimitive.Title
-      className={cn("font-semibold text-lg leading-none", className)}
+      className={cn("text-lg leading-none font-semibold", className)}
       data-slot="popover-title"
       {...props}
     />
@@ -92,7 +92,7 @@ function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
 function PopoverDescription({ className, ...props }: PopoverPrimitive.Description.Props) {
   return (
     <PopoverPrimitive.Description
-      className={cn("text-muted-foreground text-density-subheadline", className)}
+      className={cn("text-density-subheadline text-muted-foreground", className)}
       data-slot="popover-description"
       {...props}
     />

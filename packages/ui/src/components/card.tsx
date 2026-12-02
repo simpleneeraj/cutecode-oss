@@ -8,7 +8,7 @@ import { cn } from "../lib/cn";
 function Card({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
     className: cn(
-      "squircle relative flex flex-col rounded-density-surface edge bg-card text-card-foreground shadow-rest",
+      "relative flex flex-col rounded-density-surface edge bg-card text-card-foreground shadow-rest squircle",
       className,
     ),
     "data-slot": "card",
@@ -24,7 +24,7 @@ function Card({ className, render, ...props }: useRender.ComponentProps<"div">) 
 function CardFrame({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
     className: cn(
-      "squircle relative flex flex-col overflow-clip rounded-density-surface edge bg-muted text-card-foreground shadow-rest *:data-[slot=card]:rounded-none *:data-[slot=card]:shadow-none *:data-[slot=card]:inset-ring *:data-[slot=card]:inset-ring-border *:not-first:data-[slot=card]:rounded-t-density-control *:not-last:data-[slot=card]:rounded-b-density-control",
+      "relative flex flex-col overflow-clip rounded-density-surface edge bg-muted text-card-foreground shadow-rest squircle *:data-[slot=card]:rounded-none *:data-[slot=card]:shadow-none *:data-[slot=card]:inset-ring *:data-[slot=card]:inset-ring-border *:not-first:data-[slot=card]:rounded-t-density-control *:not-last:data-[slot=card]:rounded-b-density-control",
       className,
     ),
     "data-slot": "card-frame",
@@ -55,7 +55,7 @@ function CardFrameHeader({ className, render, ...props }: useRender.ComponentPro
 
 function CardFrameTitle({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
-    className: cn("self-center font-semibold text-density-subheadline", className),
+    className: cn("self-center text-density-subheadline font-semibold", className),
     "data-slot": "card-frame-title",
   };
 
@@ -81,7 +81,7 @@ function CardFrameDescription({ className, render, ...props }: useRender.Compone
 
 function CardFrameAction({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
-    className: cn("col-start-2 nth-3:row-span-2 nth-3:row-start-1 inline-flex self-center justify-self-end", className),
+    className: cn("col-start-2 inline-flex self-center justify-self-end nth-3:row-span-2 nth-3:row-start-1", className),
     "data-slot": "card-frame-action",
   };
 
@@ -123,7 +123,7 @@ function CardHeader({ className, render, ...props }: useRender.ComponentProps<"d
 
 function CardTitle({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
-    className: cn("font-heading font-semibold text-lg leading-none", className),
+    className: cn("font-heading text-lg leading-none font-semibold", className),
     "data-slot": "card-title",
   };
 
@@ -163,7 +163,7 @@ function CardAction({ className, render, ...props }: useRender.ComponentProps<"d
 function CardPanel({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
     className: cn(
-      "flex-1 p-6 in-[[data-slot=card]:has(>[data-slot=card-header]:not(.border-b))]:pt-0 in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))]:pb-0",
+      "flex-1 p-6 in-[[data-slot=card]:has(>[data-slot=card-footer]:not(.border-t))]:pb-0 in-[[data-slot=card]:has(>[data-slot=card-header]:not(.border-b))]:pt-0",
       className,
     ),
     "data-slot": "card-panel",

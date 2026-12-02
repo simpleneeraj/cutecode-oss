@@ -1,5 +1,6 @@
 "use client";
 
+import type * as React from "react";
 import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomplete";
 import { CloseIcon } from "@solar-icons/react/linear/close";
 import { SortVerticalIcon } from "@solar-icons/react/linear/sort-vertical";
@@ -11,9 +12,12 @@ import { popupClassNames } from "./popup-classes";
 import { stateClassNames } from "./state-classes";
 import { ScrollArea } from "./scroll-area";
 
-const Autocomplete = AutocompletePrimitive.Root;
+const Autocomplete: typeof AutocompletePrimitive.Root = AutocompletePrimitive.Root;
 
-const autocompleteInputButtonClassName = cn(popupClassNames.inputButton, "inset-y-0.5 end-0.5 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 has-[+[data-slot=autocomplete-clear]]:hidden");
+const autocompleteInputButtonClassName = cn(
+  popupClassNames.inputButton,
+  "inset-y-0.5 end-0.5 has-[+[data-slot=autocomplete-clear]]:hidden [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
+);
 
 type AutocompleteInputButtonsProps = {
   showTrigger: boolean;
@@ -61,7 +65,14 @@ function AutocompleteInput({
   return (
     <div className={cn(popupClassNames.inputShell, stateClassNames.disabledWithin)}>
       {startAddon && (
-        <div aria-hidden="true" className={cn(popupClassNames.inputStartAddon, "ps-control-inset-medium [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:-mx-0.5")} data-slot="autocomplete-start-addon">
+        <div
+          aria-hidden="true"
+          className={cn(
+            popupClassNames.inputStartAddon,
+            "ps-control-inset-medium [&_svg]:-mx-0.5 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
+          )}
+          data-slot="autocomplete-start-addon"
+        >
           {startAddon}
         </div>
       )}
@@ -75,7 +86,12 @@ function AutocompleteInput({
         render={<Input className="has-disabled:opacity-100" nativeInput size={size} />}
         {...props}
       />
-      <AutocompleteInputButtons clearProps={clearProps} showClear={showClear} showTrigger={showTrigger} triggerProps={triggerProps} />
+      <AutocompleteInputButtons
+        clearProps={clearProps}
+        showClear={showClear}
+        showTrigger={showTrigger}
+        triggerProps={triggerProps}
+      />
     </div>
   );
 }
@@ -109,7 +125,7 @@ function AutocompletePopup({
       >
         <span className={cn(popupClassNames.anchored, popupClassNames.glass, className)}>
           <AutocompletePrimitive.Popup
-            className="max-h-popup flex flex-1 flex-col text-foreground"
+            className="flex max-h-popup flex-1 flex-col text-foreground"
             data-slot="autocomplete-popup"
             {...props}
           >
@@ -125,7 +141,7 @@ function AutocompleteItem({ className, children, ...props }: AutocompletePrimiti
   return (
     <AutocompletePrimitive.Item
       className={cn(
-        "flex min-h-row select-none items-center rounded-density-control px-row-inset py-1 text-density-body outline-none data-disabled:pointer-events-none data-highlighted:bg-foreground/7 data-disabled:opacity-64",
+        "flex min-h-row items-center rounded-density-control px-row-inset py-1 text-density-body outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 data-highlighted:bg-foreground/7",
         className,
       )}
       data-slot="autocomplete-item"
@@ -159,7 +175,7 @@ function AutocompleteGroup({ className, ...props }: AutocompletePrimitive.Group.
 function AutocompleteGroupLabel({ className, ...props }: AutocompletePrimitive.GroupLabel.Props) {
   return (
     <AutocompletePrimitive.GroupLabel
-      className={cn("px-row-inset py-1.5 font-medium text-density-footnote text-muted-foreground", className)}
+      className={cn("px-row-inset py-1.5 text-density-footnote font-medium text-muted-foreground", className)}
       data-slot="autocomplete-group-label"
       {...props}
     />
@@ -169,7 +185,7 @@ function AutocompleteGroupLabel({ className, ...props }: AutocompletePrimitive.G
 function AutocompleteEmpty({ className, ...props }: AutocompletePrimitive.Empty.Props) {
   return (
     <AutocompletePrimitive.Empty
-      className={cn("not-empty:p-2 text-center text-density-body text-muted-foreground", className)}
+      className={cn("text-center text-density-body text-muted-foreground not-empty:p-2", className)}
       data-slot="autocomplete-empty"
       {...props}
     />
@@ -211,7 +227,7 @@ function AutocompleteClear({ className, ...props }: AutocompletePrimitive.Clear.
 function AutocompleteStatus({ className, ...props }: AutocompletePrimitive.Status.Props) {
   return (
     <AutocompletePrimitive.Status
-      className={cn("px-3 py-2 font-medium text-density-footnote text-muted-foreground empty:m-0 empty:p-0", className)}
+      className={cn("px-3 py-2 text-density-footnote font-medium text-muted-foreground empty:m-0 empty:p-0", className)}
       data-slot="autocomplete-status"
       {...props}
     />

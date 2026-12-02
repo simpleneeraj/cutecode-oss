@@ -76,14 +76,19 @@ function renderThemedBlocks(selector: string, tokens: TokenSet) {
   return [lightBlock, renderBlock(`.dark${selector}, .dark ${selector}`, darkDeclarations)];
 }
 
-function renderSelectionBlocks(selection: ThemeSelection) {
+export function readSelectionDeclarations(selection: ThemeSelection = defaults) {
   const tokens = {
     ...neutrals,
     ...palettes[selection.palette],
     ...styles[selection.style],
     ...fontPairings[selection.font],
   };
-  return [renderBlock(":root", readLightDeclarations(tokens)), renderBlock(".dark", readDarkDeclarations(tokens))];
+  return { light: readLightDeclarations(tokens), dark: readDarkDeclarations(tokens) };
+}
+
+function renderSelectionBlocks(selection: ThemeSelection) {
+  const { light, dark } = readSelectionDeclarations(selection);
+  return [renderBlock(":root", light), renderBlock(".dark", dark)];
 }
 
 export function renderThemeCss(selection: ThemeSelection) {

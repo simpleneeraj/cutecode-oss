@@ -15,7 +15,7 @@ export enum AppIconSize {
 export const appIconStyles = tv(
   {
     slots: {
-      tile: "grid shrink-0 place-items-center rounded-icon squircle bg-linear-to-b shadow-icon",
+      tile: "grid shrink-0 place-items-center rounded-icon bg-linear-to-b shadow-icon squircle",
       glyph: "shrink-0",
     },
     variants: {

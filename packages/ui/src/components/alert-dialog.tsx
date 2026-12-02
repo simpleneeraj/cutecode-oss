@@ -1,14 +1,15 @@
 "use client";
 
+import type * as React from "react";
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
 
 import { cn } from "../lib/cn";
 
-const AlertDialogCreateHandle = AlertDialogPrimitive.createHandle;
+const AlertDialogCreateHandle: typeof AlertDialogPrimitive.createHandle = AlertDialogPrimitive.createHandle;
 
-const AlertDialog = AlertDialogPrimitive.Root;
+const AlertDialog: typeof AlertDialogPrimitive.Root = AlertDialogPrimitive.Root;
 
-const AlertDialogPortal = AlertDialogPrimitive.Portal;
+const AlertDialogPortal: typeof AlertDialogPrimitive.Portal = AlertDialogPrimitive.Portal;
 
 function AlertDialogTrigger(props: AlertDialogPrimitive.Trigger.Props) {
   return <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />;
@@ -30,7 +31,7 @@ function AlertDialogBackdrop({ className, ...props }: AlertDialogPrimitive.Backd
 function AlertDialogViewport({ className, ...props }: AlertDialogPrimitive.Viewport.Props) {
   return (
     <AlertDialogPrimitive.Viewport
-      className={cn("grid-rows-dialog fixed inset-0 z-50 grid justify-items-center p-4", className)}
+      className={cn("fixed inset-0 z-50 grid grid-rows-dialog justify-items-center p-4", className)}
       data-slot="alert-dialog-viewport"
       {...props}
     />
@@ -52,7 +53,7 @@ function AlertDialogPopup({
       <AlertDialogViewport className={cn(bottomStickOnMobile && "max-sm:grid-rows-end max-sm:p-0 max-sm:pt-12")}>
         <AlertDialogPrimitive.Popup
           className={cn(
-            "opacity-nested relative row-start-2 flex max-h-full min-h-0 w-full min-w-0 max-w-lg origin-center flex-col overflow-hidden squircle rounded-density-overlay edge bg-popover text-popover-foreground shadow-raised outline-none transition duration-200 ease-in-out will-change-transform data-ending-style:opacity-0 data-starting-style:opacity-0 sm:scale-nested sm:data-ending-style:scale-98 sm:data-starting-style:scale-98 motion-reduce:transition-none",
+            "relative row-start-2 flex max-h-full min-h-0 w-full max-w-lg min-w-0 origin-center flex-col overflow-hidden rounded-density-overlay edge bg-popover text-popover-foreground opacity-nested shadow-raised transition duration-200 ease-in-out will-change-transform outline-none squircle data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none sm:scale-nested sm:data-ending-style:scale-98 sm:data-starting-style:scale-98",
             bottomStickOnMobile &&
               "max-sm:max-w-none max-sm:origin-bottom max-sm:rounded-b-none max-sm:border-b-0 max-sm:data-ending-style:translate-y-4 max-sm:data-starting-style:translate-y-4",
             className,
@@ -68,7 +69,7 @@ function AlertDialogPopup({
 function AlertDialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("flex flex-col gap-2 p-6 text-center max-sm:pb-4 sm:text-left", className)}
+      className={cn("flex flex-col gap-2 p-6 text-center max-sm:pb-4 sm:text-start", className)}
       data-slot="alert-dialog-header"
       {...props}
     />
@@ -99,7 +100,7 @@ function AlertDialogFooter({
 function AlertDialogTitle({ className, ...props }: AlertDialogPrimitive.Title.Props) {
   return (
     <AlertDialogPrimitive.Title
-      className={cn("font-bold font-heading text-title3 leading-none", className)}
+      className={cn("font-heading text-title3 leading-none font-bold", className)}
       data-slot="alert-dialog-title"
       {...props}
     />

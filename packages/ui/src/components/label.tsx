@@ -7,7 +7,10 @@ import { cn } from "../lib/cn";
 
 function Label({ className, render, ...props }: useRender.ComponentProps<"label">) {
   const defaultProps = {
-    className: cn("inline-flex items-center gap-2 font-medium text-density-body leading-4.5 text-foreground sm:leading-4", className),
+    className: cn(
+      "inline-flex items-center gap-2 text-density-body leading-4.5 font-medium text-foreground sm:leading-4",
+      className,
+    ),
     "data-slot": "label",
   };
 

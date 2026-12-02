@@ -23,7 +23,7 @@ const buttonTones = {
 };
 
 const buttonVariants = cva(
-  `hit-area press relative inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-control font-medium text-density-body outline-none focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-64 aria-disabled:pointer-events-none aria-disabled:opacity-64 ${stateClassNames.loading} [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0`,
+  `hit-area relative inline-flex shrink-0 press items-center justify-center gap-2 rounded-control text-density-body font-medium whitespace-nowrap outline-none focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-64 aria-disabled:pointer-events-none aria-disabled:opacity-64 ${stateClassNames.loading} [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4`,
   {
     defaultVariants: {
       size: "default",
@@ -36,7 +36,8 @@ const buttonVariants = cva(
         "icon-lg": "size-control-large",
         "icon-sm": "size-control-small",
         "icon-xl": "size-11 sm:size-10 [&_svg:not([class*='size-'])]:size-5 sm:[&_svg:not([class*='size-'])]:size-4.5",
-        "icon-xs": "size-7 rounded-chip sm:size-6 [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5",
+        "icon-xs":
+          "size-7 rounded-chip sm:size-6 [&_svg:not([class*='size-'])]:size-4 sm:[&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-control-large px-control-inset-large",
         sm: "h-control-small gap-1.5 px-control-inset-small",
         xl: "h-11 px-4 text-lg sm:h-10 sm:text-base [&_svg:not([class*='size-'])]:size-5 sm:[&_svg:not([class*='size-'])]:size-4.5",
@@ -48,10 +49,11 @@ const buttonVariants = cva(
         secondary: buttonTones.gray,
         gray: buttonTones.gray,
         outline:
-          "bg-card edge text-foreground shadow-rest not-disabled:inset-shadow-depth hover:bg-accent data-pressed:bg-accent *:data-[slot=button-loading-indicator]:text-foreground",
+          "edge bg-card text-foreground shadow-rest not-disabled:inset-shadow-depth hover:bg-accent data-pressed:bg-accent *:data-[slot=button-loading-indicator]:text-foreground",
         tinted: buttonTones.tinted,
         plain: buttonTones.plain,
-        ghost: "text-foreground hover:bg-muted data-pressed:bg-muted *:data-[slot=button-loading-indicator]:text-foreground",
+        ghost:
+          "text-foreground hover:bg-muted data-pressed:bg-muted *:data-[slot=button-loading-indicator]:text-foreground",
         link: "text-brand-ink underline-offset-4 hover:underline data-pressed:underline *:data-[slot=button-loading-indicator]:text-brand-ink",
         glass: buttonTones.glass,
         destructive: buttonTones.destructive,

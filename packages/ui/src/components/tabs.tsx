@@ -45,7 +45,7 @@ function TabsList({
         "relative z-0 flex w-fit items-center justify-center gap-0.5 text-foreground data-[orientation=vertical]:flex-col",
         variant === "default"
           ? "rounded-density-control edge bg-secondary p-0.5"
-          : "data-[orientation=vertical]:px-1 data-[orientation=horizontal]:py-1 *:data-[slot=tabs-tab]:hover:bg-foreground/7",
+          : "data-[orientation=horizontal]:py-1 data-[orientation=vertical]:px-1 *:data-[slot=tabs-tab]:hover:bg-foreground/7",
         className,
       )}
       data-size={size}
@@ -57,8 +57,8 @@ function TabsList({
         className={cn(
           "absolute left-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) transition-indicator duration-snappy ease-snappy motion-reduce:transition-none",
           variant === "underline"
-            ? "data-[orientation=vertical]:-translate-x-px -translate-y-(--active-tab-bottom) bottom-0 z-10 bg-brand data-[orientation=horizontal]:h-0.5 data-[orientation=vertical]:w-0.5 data-[orientation=horizontal]:translate-y-px"
-            : "-z-1 top-0 translate-y-(--active-tab-top) rounded-density-control-inner bg-segment-thumb shadow-thumb",
+            ? "bottom-0 z-10 -translate-y-(--active-tab-bottom) bg-brand data-[orientation=horizontal]:h-0.5 data-[orientation=horizontal]:translate-y-px data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:-translate-x-px"
+            : "top-0 -z-1 translate-y-(--active-tab-top) rounded-density-control-inner bg-segment-thumb shadow-thumb",
         )}
         data-slot="tab-indicator"
       />
@@ -72,7 +72,7 @@ function TabsTab({ className, ...props }: TabsPrimitive.Tab.Props) {
   return (
     <TabsPrimitive.Tab
       className={cn(
-        "hit-area relative flex shrink-0 grow items-center justify-center gap-1.5 whitespace-nowrap rounded-density-control-inner font-medium text-density-body text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:shadow-focus data-disabled:pointer-events-none data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start data-active:text-foreground data-disabled:opacity-64 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0",
+        "hit-area relative flex shrink-0 grow items-center justify-center gap-1.5 rounded-density-control-inner text-density-body font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:shadow-focus data-active:text-foreground data-disabled:pointer-events-none data-disabled:opacity-64 data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
         sizeClassName,
         className,
       )}

@@ -28,11 +28,7 @@ function NotificationStack({ notifications }: NotificationStackProps) {
       role="group"
     >
       {depths.map((depth) => (
-        <div
-          aria-hidden="true"
-          className={notificationStackStyles({ depth }).plate()}
-          key={depth}
-        />
+        <div aria-hidden="true" className={notificationStackStyles({ depth }).plate()} key={depth} />
       ))}
       <ol className={styles.front()}>
         <li className={styles.item()} key={id}>

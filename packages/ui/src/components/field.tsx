@@ -13,7 +13,10 @@ function Field({ className, ...props }: FieldPrimitive.Root.Props) {
 function FieldLabel({ className, ...props }: FieldPrimitive.Label.Props) {
   return (
     <FieldPrimitive.Label
-      className={cn("inline-flex items-center gap-2 font-medium text-density-body leading-4.5 text-foreground data-disabled:opacity-64 sm:leading-4", className)}
+      className={cn(
+        "inline-flex items-center gap-2 text-density-body leading-4.5 font-medium text-foreground data-disabled:opacity-64 sm:leading-4",
+        className,
+      )}
       data-slot="field-label"
       {...props}
     />
@@ -44,7 +47,7 @@ function FieldError({ className, ...props }: FieldPrimitive.Error.Props) {
   );
 }
 
-const FieldControl = FieldPrimitive.Control;
-const FieldValidity = FieldPrimitive.Validity;
+const FieldControl: typeof FieldPrimitive.Control = FieldPrimitive.Control;
+const FieldValidity: typeof FieldPrimitive.Validity = FieldPrimitive.Validity;
 
 export { Field, FieldLabel, FieldDescription, FieldError, FieldControl, FieldItem, FieldValidity, FieldPrimitive };

@@ -1,14 +1,16 @@
 "use client";
 
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
 import { CloseIcon } from "@solar-icons/react/linear/close";
 import { cn } from "../lib/cn";
 import { Button } from "./button";
 import { ScrollArea } from "./scroll-area";
 
-const Sheet = SheetPrimitive.Root;
+const Sheet: typeof SheetPrimitive.Root = SheetPrimitive.Root;
 
-const SheetPortal = SheetPrimitive.Portal;
+const SheetPortal: typeof SheetPrimitive.Portal = SheetPrimitive.Portal;
 
 function SheetTrigger(props: SheetPrimitive.Trigger.Props) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
@@ -78,12 +80,12 @@ function SheetPopup({
       <SheetViewport side={side} variant={variant}>
         <SheetPrimitive.Popup
           className={cn(
-            "squircle relative flex max-h-full min-h-0 w-full min-w-0 flex-col overflow-hidden edge bg-popover text-popover-foreground shadow-raised outline-none transition duration-200 ease-in-out will-change-transform data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
+            "relative flex max-h-full min-h-0 w-full min-w-0 flex-col overflow-hidden edge bg-popover text-popover-foreground shadow-raised transition duration-200 ease-in-out will-change-transform outline-none squircle data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
             side === "bottom" &&
               "row-start-2 rounded-t-density-overlay data-ending-style:translate-y-8 data-starting-style:translate-y-8",
-            side === "top" && "rounded-b-density-overlay data-ending-style:-translate-y-8 data-starting-style:-translate-y-8",
-            side === "left" &&
-              "w-11/12 max-w-md data-ending-style:-translate-x-8 data-starting-style:-translate-x-8",
+            side === "top" &&
+              "rounded-b-density-overlay data-ending-style:-translate-y-8 data-starting-style:-translate-y-8",
+            side === "left" && "w-11/12 max-w-md data-ending-style:-translate-x-8 data-starting-style:-translate-x-8",
             side === "right" &&
               "col-start-2 w-11/12 max-w-md data-ending-style:translate-x-8 data-starting-style:translate-x-8",
             variant === "inset" && "sm:rounded-density-overlay",
@@ -116,44 +118,51 @@ function SheetPopup({
   );
 }
 
-function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      className={cn(
-        "flex flex-col gap-2 p-6 pe-12 in-[[data-slot=sheet-popup]:has([data-slot=sheet-panel])]:pb-3 max-sm:pb-4",
-        className,
-      )}
-      data-slot="sheet-header"
-      {...props}
-    />
-  );
+function SheetHeader({ className, render, ...props }: useRender.ComponentProps<"div">) {
+  const defaultProps = {
+    className: cn(
+      "flex flex-col gap-2 p-6 pe-12 in-[[data-slot=sheet-popup]:has([data-slot=sheet-panel])]:pb-3 max-sm:pb-4",
+      className,
+    ),
+    "data-slot": "sheet-header",
+  };
+
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(defaultProps, props),
+    render,
+  });
 }
 
 function SheetFooter({
   className,
+  render,
   variant = "default",
   ...props
-}: React.ComponentProps<"div"> & {
+}: useRender.ComponentProps<"div"> & {
   variant?: "default" | "bare";
 }) {
-  return (
-    <div
-      className={cn(
-        "flex flex-col-reverse gap-2 px-6 sm:flex-row sm:justify-end",
-        variant === "default" && "border-t bg-muted/72 py-4",
-        variant === "bare" && "in-[[data-slot=sheet-popup]:has([data-slot=sheet-panel])]:pt-3 pt-4 pb-6",
-        className,
-      )}
-      data-slot="sheet-footer"
-      {...props}
-    />
-  );
+  const defaultProps = {
+    className: cn(
+      "flex flex-col-reverse gap-2 px-6 sm:flex-row sm:justify-end",
+      variant === "default" && "border-t bg-muted/72 py-4",
+      variant === "bare" && "pt-4 pb-6 in-[[data-slot=sheet-popup]:has([data-slot=sheet-panel])]:pt-3",
+      className,
+    ),
+    "data-slot": "sheet-footer",
+  };
+
+  return useRender({
+    defaultTagName: "div",
+    props: mergeProps<"div">(defaultProps, props),
+    render,
+  });
 }
 
 function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
   return (
     <SheetPrimitive.Title
-      className={cn("font-bold font-heading text-title3 leading-none", className)}
+      className={cn("font-heading text-title3 leading-none font-bold", className)}
       data-slot="sheet-title"
       {...props}
     />
@@ -172,19 +181,25 @@ function SheetDescription({ className, ...props }: SheetPrimitive.Description.Pr
 
 function SheetPanel({
   className,
+  render,
   scrollFade = true,
   ...props
-}: React.ComponentProps<"div"> & { scrollFade?: boolean }) {
+}: useRender.ComponentProps<"div"> & { scrollFade?: boolean }) {
+  const defaultProps = {
+    className: cn(
+      "p-6 in-[[data-slot=sheet-popup]:has([data-slot=sheet-footer]:not(.border-t))]:pb-1 in-[[data-slot=sheet-popup]:has([data-slot=sheet-header])]:pt-1",
+      className,
+    ),
+    "data-slot": "sheet-panel",
+  };
+
   return (
     <ScrollArea scrollFade={scrollFade}>
-      <div
-        className={cn(
-          "p-6 in-[[data-slot=sheet-popup]:has([data-slot=sheet-header])]:pt-1 in-[[data-slot=sheet-popup]:has([data-slot=sheet-footer]:not(.border-t))]:pb-1",
-          className,
-        )}
-        data-slot="sheet-panel"
-        {...props}
-      />
+      {useRender({
+        defaultTagName: "div",
+        props: mergeProps<"div">(defaultProps, props),
+        render,
+      })}
     </ScrollArea>
   );
 }

@@ -30,7 +30,7 @@ function SegmentThumb({ thumbId }: { thumbId?: string }) {
   return (
     <motion.span
       aria-hidden="true"
-      className="-z-10 pointer-events-none absolute inset-0 rounded-density-control-inner bg-segment-thumb shadow-thumb"
+      className="pointer-events-none absolute inset-0 -z-10 rounded-density-control-inner bg-segment-thumb shadow-thumb"
       layoutId={thumbId}
       transition={transition}
     />

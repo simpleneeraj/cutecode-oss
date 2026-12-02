@@ -38,8 +38,8 @@ export const cycleKeys: Partial<Record<string, StackMove>> = {
 export const cardStackStyles = tv(
   {
     slots: {
-      root: "relative grid w-full select-none grid-cols-1 place-items-center py-6",
-      card: "col-start-1 row-start-1 w-7/12 max-w-65 rounded-surface outline-none transition-shadow focus-visible:shadow-focus",
+      root: "relative grid w-full grid-cols-1 place-items-center py-6 select-none",
+      card: "col-start-1 row-start-1 w-7/12 max-w-65 rounded-surface transition-shadow outline-none focus-visible:shadow-focus",
     },
     variants: {
       isDraggable: {

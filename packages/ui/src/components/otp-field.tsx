@@ -30,7 +30,7 @@ export function OTPFieldInput({
   return (
     <OTPFieldPrimitive.Input
       className={cn(
-        "relative size-control-medium min-w-0 rounded-density-field edge bg-card text-center text-density-body text-foreground outline-none inset-ring inset-ring-input transition-shadow in-[[data-slot=otp-field][data-size=lg]]:size-control-large in-[[data-slot=otp-field][data-size=lg]]:text-lg focus-visible:z-10 focus-visible:shadow-focus sm:in-[[data-slot=otp-field][data-size=lg]]:text-base",
+        "relative size-control-medium min-w-0 rounded-density-field edge bg-card text-center text-density-body text-foreground inset-ring inset-ring-input transition-shadow outline-none focus-visible:z-10 focus-visible:shadow-focus in-[[data-slot=otp-field][data-size=lg]]:size-control-large in-[[data-slot=otp-field][data-size=lg]]:text-lg sm:in-[[data-slot=otp-field][data-size=lg]]:text-base",
         stateClassNames.invalid,
         className,
       )}

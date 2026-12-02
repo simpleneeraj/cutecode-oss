@@ -4,7 +4,7 @@ import type * as React from "react";
 import { cn } from "../lib/cn";
 
 const alertVariants = cva(
-  "squircle relative grid w-full items-start gap-x-2 gap-y-0.5 rounded-density-control edge px-3.5 py-3 text-density-subheadline text-foreground has-[>svg]:has-data-[slot=alert-action]:grid-cols-icon-fill-auto has-[>svg]:grid-cols-icon-fill has-data-[slot=alert-action]:grid-cols-fill-auto [&>svg]:h-lh [&>svg]:w-4",
+  "relative grid w-full items-start gap-x-2 gap-y-0.5 rounded-density-control edge px-3.5 py-3 text-density-subheadline text-foreground squircle has-data-[slot=alert-action]:grid-cols-fill-auto has-[>svg]:grid-cols-icon-fill has-[>svg]:has-data-[slot=alert-action]:grid-cols-icon-fill-auto [&>svg]:h-lh [&>svg]:w-4",
   {
     defaultVariants: {
       variant: "default",

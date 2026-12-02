@@ -11,7 +11,7 @@ function Spinner(props: IconProps) {
   const rotation = isReducedMotion ? undefined : { rotate: 360 };
 
   return (
-    <motion.span animate={rotation} className="inline-flex shrink-0" transition={spinTransition}>
+    <motion.span animate={rotation} className="inline-flex shrink-0" data-slot="spinner" transition={spinTransition}>
       <LoaderIcon aria-label="Loading" role="status" {...props} />
     </motion.span>
   );

@@ -10,3 +10,7 @@
 ## Docs
 
 - Every docs page, title, description and code sample follows the kit `content-writing` skill plus `apps/docs/STYLE.md` (STYLE.md wins). Load both before writing docs, and give both to any agent that writes docs.
+
+## UI library
+
+- Before writing or changing anything in `packages/ui`, read `packages/ui/AGENTS.md`.

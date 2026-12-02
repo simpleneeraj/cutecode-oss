@@ -3,11 +3,11 @@ import { tv } from "tailwind-variants";
 export const priceCardStyles = tv(
   {
     slots: {
-      root: "flex w-full flex-col gap-4 rounded-overlay squircle edge bg-card p-5.5 text-card-foreground md:p-7",
+      root: "flex w-full flex-col gap-4 rounded-overlay edge bg-card p-5.5 text-card-foreground squircle md:p-7",
       header: "flex items-center justify-between gap-2",
-      name: "font-semibold text-lg leading-none",
+      name: "text-lg leading-none font-semibold",
       amount: "flex flex-wrap items-baseline gap-2",
-      price: "font-semibold text-price tabular-nums",
+      price: "text-price font-semibold tabular-nums",
       period: "text-density-subheadline text-muted-foreground",
       note: "text-density-footnote text-muted-foreground",
       features: "flex flex-col gap-2.5 text-density-subheadline",

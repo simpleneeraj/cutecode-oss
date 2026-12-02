@@ -59,7 +59,7 @@ export const folderBadgeMotion = {
 export const folderBadgeStyles = tv(
   {
     slots: {
-      root: "absolute top-0 right-0 z-30 flex h-6 min-w-6 translate-x-1/4 items-center justify-center overflow-hidden rounded-full bg-foreground px-1.5 font-semibold text-background text-caption1 tabular-nums shadow-icon",
+      root: "absolute top-0 right-0 z-30 flex h-6 min-w-6 translate-x-1/4 items-center justify-center overflow-hidden rounded-full bg-foreground px-1.5 text-caption1 font-semibold text-background tabular-nums shadow-icon",
       digits: "flex",
     },
   },

@@ -55,8 +55,7 @@ it("renders the default combination as the head of tokens.css", () => {
 describe("density", () => {
   const css = renderTokensCss();
   const regularRoot = ":root {\n  --control-height-small: 2rem;";
-  const compactFromSmallBreakpoint =
-    "@media (min-width: 40rem) {\n  :root {\n    --control-height-small: 1.75rem;";
+  const compactFromSmallBreakpoint = "@media (min-width: 40rem) {\n  :root {\n    --control-height-small: 1.75rem;";
   const regularOverride = '[data-density="regular"] {\n  --control-height-small: 2rem;';
   const compactOverride = '[data-density="compact"] {\n  --control-height-small: 1.75rem;';
 

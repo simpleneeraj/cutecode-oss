@@ -21,7 +21,7 @@ function Meter({ className, children, ...props }: MeterPrimitive.Root.Props) {
 function MeterLabel({ className, ...props }: MeterPrimitive.Label.Props) {
   return (
     <MeterPrimitive.Label
-      className={cn("font-medium text-density-subheadline text-foreground", className)}
+      className={cn("text-density-subheadline font-medium text-foreground", className)}
       data-slot="meter-label"
       {...props}
     />
@@ -51,7 +51,7 @@ function MeterIndicator({ className, ...props }: MeterPrimitive.Indicator.Props)
 function MeterValue({ className, ...props }: MeterPrimitive.Value.Props) {
   return (
     <MeterPrimitive.Value
-      className={cn("text-foreground text-density-subheadline tabular-nums", className)}
+      className={cn("text-density-subheadline text-foreground tabular-nums", className)}
       data-slot="meter-value"
       {...props}
     />

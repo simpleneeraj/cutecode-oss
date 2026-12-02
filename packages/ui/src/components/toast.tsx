@@ -81,20 +81,20 @@ function Toasts({ position = "bottom-right", portalProps }: ToastPortalProps & {
   return (
     <Toast.Portal data-slot="toast-portal" {...portalProps}>
       <Toast.Viewport
-        className="toast-viewport fixed z-50 mx-auto flex max-w-90 data-[position*=bottom]:bottom-(--toast-inset) data-[position*=left]:left-(--toast-inset) data-[position*=right]:right-(--toast-inset) data-[position*=top]:top-(--toast-inset) data-[position*=center]:left-1/2 data-[position*=center]:-translate-x-1/2"
+        className="fixed z-50 mx-auto flex toast-viewport max-w-90 data-[position*=bottom]:bottom-(--toast-inset) data-[position*=center]:left-1/2 data-[position*=center]:-translate-x-1/2 data-[position*=left]:left-(--toast-inset) data-[position*=right]:right-(--toast-inset) data-[position*=top]:top-(--toast-inset)"
         data-position={position}
         data-slot="toast-viewport"
       >
         {toasts.map((toast) => {
           return (
             <Toast.Root
-              className="toast-stack glass squircle rounded-density-control edge text-foreground shadow-glass"
+              className="toast-stack rounded-density-control edge glass text-foreground shadow-glass squircle"
               data-position={position}
               key={toast.id}
               swipeDirection={readSwipeDirections(position)}
               toast={toast}
             >
-              <Toast.Content className="pointer-events-auto flex items-center justify-between gap-1.5 overflow-hidden px-3.5 py-3 text-density-subheadline transition-opacity duration-250 data-behind:not-data-expanded:pointer-events-none data-behind:opacity-0 data-expanded:opacity-100">
+              <Toast.Content className="pointer-events-auto flex items-center justify-between gap-1.5 overflow-hidden px-3.5 py-3 text-density-subheadline transition-opacity duration-250 data-behind:opacity-0 data-behind:not-data-expanded:pointer-events-none data-expanded:opacity-100">
                 <div className="flex gap-2">
                   <ToastIcon type={toast.type} />
 
@@ -142,7 +142,7 @@ function AnchoredToasts({ portalProps }: ToastPortalProps) {
 
           return (
             <Toast.Positioner
-              className="max-w-anchored z-50"
+              className="z-50 max-w-anchored"
               data-slot="toast-positioner"
               key={toast.id}
               sideOffset={positionerProps.sideOffset ?? 4}
@@ -150,10 +150,10 @@ function AnchoredToasts({ portalProps }: ToastPortalProps) {
             >
               <Toast.Root
                 className={cn(
-                  "relative text-balance text-density-footnote transition-popup data-ending-style:scale-98 data-starting-style:scale-98 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
+                  "relative text-density-footnote text-balance transition-popup data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none",
                   tooltipStyle
-                    ? "glass rounded-density-control edge text-foreground shadow-raised"
-                    : "glass squircle rounded-density-control edge text-foreground shadow-glass",
+                    ? "rounded-density-control edge glass text-foreground shadow-raised"
+                    : "rounded-density-control edge glass text-foreground shadow-glass squircle",
                 )}
                 data-slot="toast-popup"
                 toast={toast}

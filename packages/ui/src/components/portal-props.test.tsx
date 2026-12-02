@@ -19,7 +19,10 @@ type ElementProps = {
   portalProps?: unknown;
 };
 
-function findElement(node: ReactNode, matches: (type: unknown, props: ElementProps) => boolean): ElementProps | undefined {
+function findElement(
+  node: ReactNode,
+  matches: (type: unknown, props: ElementProps) => boolean,
+): ElementProps | undefined {
   for (const child of Children.toArray(node)) {
     if (!isValidElement<ElementProps>(child)) {
       continue;

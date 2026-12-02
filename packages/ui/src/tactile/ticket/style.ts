@@ -13,10 +13,10 @@ export const barWidths = [BarWidth.Thin, BarWidth.Regular, BarWidth.Wide];
 export const ticketStyles = tv(
   {
     slots: {
-      root: "relative flex w-full max-w-80 flex-col overflow-hidden rounded-surface squircle edge text-foreground shadow-raised",
+      root: "relative flex w-full max-w-80 flex-col overflow-hidden rounded-surface edge text-foreground shadow-raised squircle",
       main: "flex flex-col gap-2 p-5 pb-6",
       join: "relative h-0",
-      perforation: "absolute inset-x-4 top-0 -translate-y-1/2 border-t-2 border-border border-dashed",
+      perforation: "absolute inset-x-4 top-0 -translate-y-1/2 border-t-2 border-dashed border-border",
       leftNotch: "absolute top-0 -left-2.5 size-5 -translate-y-1/2 rounded-full bg-background",
       rightNotch: "absolute top-0 -right-2.5 size-5 -translate-y-1/2 rounded-full bg-background",
       stub: "flex items-end justify-between gap-4 bg-card p-5 pt-6",

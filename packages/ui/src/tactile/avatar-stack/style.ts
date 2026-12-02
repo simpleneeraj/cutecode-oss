@@ -8,7 +8,7 @@ export const avatarStackStyles = tv(
   {
     slots: {
       root: "inline-flex items-center",
-      avatar: "size-9 not-first:-ml-1 ring-2 ring-card",
+      avatar: "size-9 ring-2 ring-card not-first:-ms-1",
     },
   },
   { twMerge: false },
@@ -16,7 +16,7 @@ export const avatarStackStyles = tv(
 
 export const avatarStackFallbackStyles = tv(
   {
-    base: "font-medium text-density-caption tracking-tight",
+    base: "text-density-caption font-medium tracking-tight",
     variants: {
       look: {
         [Tone.Neutral]: neutralFace,

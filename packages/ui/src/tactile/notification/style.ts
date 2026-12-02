@@ -3,7 +3,7 @@ import { tv } from "tailwind-variants";
 export const notificationStyles = tv(
   {
     slots: {
-      root: "glass flex w-90 max-w-full items-start gap-3 rounded-surface squircle edge p-3.5 text-foreground shadow-glass",
+      root: "flex w-90 max-w-full items-start gap-3 rounded-surface edge glass p-3.5 text-foreground shadow-glass squircle",
       text: "flex min-w-0 flex-1 flex-col text-density-subheadline",
       head: "flex items-baseline justify-between gap-2",
       title: "truncate font-medium",

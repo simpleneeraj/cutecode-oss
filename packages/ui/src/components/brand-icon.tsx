@@ -21,7 +21,7 @@ type BrandIconProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
 
 export function BrandIcon({ brand, ...props }: BrandIconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+    <svg aria-hidden="true" data-slot="brand-icon" fill="currentColor" viewBox="0 0 24 24" {...props}>
       <path d={brandPaths[brand]} />
     </svg>
   );

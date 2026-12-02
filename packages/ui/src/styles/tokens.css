@@ -88,9 +88,9 @@
   --tone-accent-bar: var(--primary);
   --radius-chip: 6px;
   --radius-control: 10px;
-  --radius-surface: 18px;
-  --radius-overlay: 24px;
-  --radius-sheet: 28px;
+  --radius-surface: 24px;
+  --radius-overlay: 32px;
+  --radius-sheet: 36px;
   --radius-field: 10px;
   --radius-icon: 22.37%;
   --edge-width: 0px;
@@ -426,9 +426,9 @@
 [data-style="tactile"] {
   --radius-chip: 6px;
   --radius-control: 10px;
-  --radius-surface: 18px;
-  --radius-overlay: 24px;
-  --radius-sheet: 28px;
+  --radius-surface: 24px;
+  --radius-overlay: 32px;
+  --radius-sheet: 36px;
   --radius-field: 10px;
   --radius-icon: 22.37%;
   --edge-width: 0px;

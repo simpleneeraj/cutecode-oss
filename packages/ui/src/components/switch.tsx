@@ -9,7 +9,7 @@ function Switch({ className, ...props }: SwitchPrimitive.Root.Props) {
   return (
     <SwitchPrimitive.Root
       className={cn(
-        "hit-area relative inline-flex h-5.5 w-9.5 shrink-0 items-center rounded-full bg-muted p-px outline-none transition-colors duration-color ease-out focus-visible:shadow-focus-offset data-checked:bg-brand sm:h-4.5 sm:w-7.5 motion-reduce:transition-none",
+        "hit-area relative inline-flex h-5.5 w-9.5 shrink-0 items-center rounded-full bg-muted p-px transition-colors duration-color ease-out outline-none focus-visible:shadow-focus-offset data-checked:bg-brand motion-reduce:transition-none sm:h-4.5 sm:w-7.5",
         stateClassNames.invalid,
         stateClassNames.disabled,
         className,

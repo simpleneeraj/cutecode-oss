@@ -152,7 +152,10 @@ function CardStack({ cards }: CardStackProps) {
     }
   }
 
-  const stack = useStackOrder(cards.map((card) => card.id), revealTop);
+  const stack = useStackOrder(
+    cards.map((card) => card.id),
+    revealTop,
+  );
   const noun = cards.length === 1 ? "card" : "cards";
 
   return (

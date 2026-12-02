@@ -9,10 +9,10 @@ export const listGroupStyles = tv(
     slots: {
       root: "flex w-full flex-col",
       header: "px-3 pb-1.5 text-density-footnote text-muted-foreground",
-      rows: "flex flex-col overflow-hidden rounded-surface squircle edge bg-card text-card-foreground shadow-rest",
-      row: "group/row relative flex items-center gap-3 pl-3 text-density-body text-foreground outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring data-interactive:hover:bg-accent data-interactive:active:bg-muted",
+      rows: "flex flex-col overflow-hidden rounded-surface edge bg-card text-card-foreground shadow-rest squircle",
+      row: "group/row relative flex items-center gap-3 ps-3 text-density-body text-foreground outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring data-interactive:hover:bg-accent data-interactive:active:bg-muted",
       content:
-        "flex min-h-11 min-w-0 flex-1 items-center gap-3 border-border border-t py-1.5 pr-3 group-first/row:border-t-0",
+        "flex min-h-11 min-w-0 flex-1 items-center gap-3 border-t border-border py-1.5 pe-3 group-first/row:border-t-0",
       glyphIcon: "size-4.5 sm:size-4",
       title: "flex min-w-0 flex-1 flex-col",
       subtitle: "text-density-subheadline text-muted-foreground",

@@ -8,22 +8,19 @@ import type * as React from "react";
 import { cn } from "../lib/cn";
 import { Separator } from "./separator";
 
-const groupVariants = cva(
-  "flex w-fit *:focus-visible:z-1 has-[>[data-slot=group]]:gap-2 *:has-focus-visible:z-1",
-  {
-    defaultVariants: {
-      orientation: "horizontal",
-    },
-    variants: {
-      orientation: {
-        horizontal:
-          "*:pointer-coarse:after:min-w-auto *:data-slot:has-[~[data-slot]]:rounded-e-none *:[[data-slot]~[data-slot]]:rounded-s-none",
-        vertical:
-          "flex-col *:pointer-coarse:after:min-h-auto *:data-slot:has-[~[data-slot]]:rounded-b-none *:[[data-slot]~[data-slot]]:rounded-t-none",
-      },
+const groupVariants = cva("flex w-fit *:focus-visible:z-1 *:has-focus-visible:z-1 has-[>[data-slot=group]]:gap-2", {
+  defaultVariants: {
+    orientation: "horizontal",
+  },
+  variants: {
+    orientation: {
+      horizontal:
+        "*:data-slot:has-[~[data-slot]]:rounded-e-none *:pointer-coarse:after:min-w-auto *:[[data-slot]~[data-slot]]:rounded-s-none",
+      vertical:
+        "flex-col *:data-slot:has-[~[data-slot]]:rounded-b-none *:pointer-coarse:after:min-h-auto *:[[data-slot]~[data-slot]]:rounded-t-none",
     },
   },
-);
+});
 
 function Group({
   className,
@@ -51,7 +48,7 @@ function Group({
 function GroupText({ className, render, ...props }: useRender.ComponentProps<"div">) {
   const defaultProps = {
     className: cn(
-      "relative inline-flex min-h-field items-center gap-2 whitespace-nowrap rounded-density-field bg-muted px-control-inset-medium text-density-body text-muted-foreground outline-none [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:-mx-0.5 [&_svg]:shrink-0",
+      "relative inline-flex min-h-field items-center gap-2 rounded-density-field bg-muted px-control-inset-medium text-density-body whitespace-nowrap text-muted-foreground outline-none [&_svg]:-mx-0.5 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
       className,
     ),
     "data-slot": "group-text",
