@@ -4,7 +4,7 @@ import type { Icon } from "@solar-icons/react/lib/types";
 import { GalleryWideIcon } from "@solar-icons/react/bold-duotone/gallery-wide";
 import { PenNewSquareIcon } from "@solar-icons/react/bold-duotone/pen-new-square";
 import { TabBar, TabBarTab } from "@cutecode/ui/tactile/tab-bar";
-import { ToolbarLink, ToolbarLinks } from "@cutecode/ui/tactile/toolbar";
+import { SiteToolbarLink, SiteToolbarLinks } from "@cutecode/ui/tactile/site-toolbar";
 import { Link } from "@/components/link";
 import siteConfig from "@/constants/site-config";
 
@@ -30,18 +30,18 @@ export function MainLinks({ pathname }: { pathname: string }) {
   const activeHref = readActiveTabHref(pathname);
 
   return (
-    <ToolbarLinks label="Main">
+    <SiteToolbarLinks label="Main">
       {siteConfig.tabs.map((tab) => (
-        <ToolbarLink
+        <SiteToolbarLink
           key={tab.value}
           href={tab.href}
           isCurrent={tab.href === activeHref}
           render={<Link href={tab.href} />}
         >
           {tab.label}
-        </ToolbarLink>
+        </SiteToolbarLink>
       ))}
-    </ToolbarLinks>
+    </SiteToolbarLinks>
   );
 }
 

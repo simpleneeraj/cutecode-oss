@@ -24,7 +24,7 @@ Alert renders a `div` with `role="alert"`. It is `default` unless you pass a `va
 
 ### Variants
 
-`variant` is `default`, `info`, `success`, `warning` or `error`. Each one tints the icon, and `error` also tints the box.
+`variant` is `default`, `info`, `success`, `warning` or `error`, and each status variant tints the icon and the border. `error` also tints the box.
 
 <ComponentDemo name="alert/variants" />
 
@@ -46,7 +46,7 @@ Alert renders a `div` with `role="alert"`. It is `default` unless you pass a `va
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `variant` | `"default" \| "error" \| "info" \| "success" \| "warning"` | `"default"` | Sets the icon and box color. |
+| `variant` | `"default" \| "error" \| "info" \| "success" \| "warning"` | `"default"` | Sets the icon, border and box color. `default` has no tint. |
 | `className` | `string` | | Merged after the variant classes. |
 
 Alert takes every native `div` attribute.

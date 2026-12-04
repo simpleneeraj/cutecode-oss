@@ -1,10 +1,10 @@
 ---
 title: Drawer
 seoTitle: React Drawer Component on Base UI
-description: A React bottom sheet on Base UI that closes with a downward drag, with a header, a scrolling panel, a footer and a grabber. See usage, props and examples.
+description: A React drawer on Base UI that slides in from any screen edge, with a header, a scrolling panel, a menu and a bar. See usage, props and examples.
 ---
 
-Drawer is a bottom sheet that slides up over the page and closes with a downward drag. Use it when a short task fits a phone better than a centered window.
+Drawer is a panel that slides in from a screen edge and closes with a drag back toward it. Use it when a short task fits a phone better than a centered window.
 
 On a desktop, prefer [Dialog](/docs/components/dialog). For a panel from any edge, use [Sheet](/docs/components/sheet).
 
@@ -12,17 +12,41 @@ On a desktop, prefer [Dialog](/docs/components/dialog). For a panel from any edg
 
 ## Installation
 
-<ComponentInstall item="drawer" from="@cutecode/ui/components/drawer" names={["Drawer", "DrawerPosition", "DrawerPopup", "DrawerHeader", "DrawerTitle", "DrawerDescription", "DrawerPanel", "DrawerFooter", "DrawerPrimitive"]} />
+<ComponentInstall item="drawer" from="@cutecode/ui/components/drawer" names={["Drawer", "DrawerPosition", "DrawerVariant", "DrawerPopup", "DrawerBar", "DrawerSwipeArea", "DrawerHeader", "DrawerTitle", "DrawerDescription", "DrawerPanel", "DrawerFooter", "DrawerMenu", "DrawerMenuItem", "DrawerPrimitive"]} />
 
 ## Usage
 
 <ComponentSource name="drawer/usage" />
 
-Open it with `DrawerPrimitive.Trigger`, or control it with `open` and `onOpenChange`. `DrawerPopup` adds the backdrop, the grabber and a close button, so you only write the content. `DrawerPrimitive.Close` closes it from a footer button.
+Open it with `DrawerPrimitive.Trigger`, or control it with `open` and `onOpenChange`. `DrawerPopup` adds the backdrop, the bar and a close button, so you only write the content. `DrawerPrimitive.Close` closes it from a footer button.
 
-`position={DrawerPosition.Left}` slides the drawer in from the start edge instead, closes with a drag toward that edge and drops the grabber. [Sidebar](/docs/components/sidebar) uses it on phones.
+The drawer opens from the bottom by default. `position` picks another edge, and [Sidebar](/docs/components/sidebar) uses `DrawerPosition.Left` on phones.
 
 ## Examples
+
+### Positions
+
+`position` sets the edge: `Bottom`, `Top`, `Left` (the start edge) or `Right` (the end edge). Left and Right swap sides in right-to-left text.
+
+<ComponentDemo name="drawer/positions" />
+
+### Variants
+
+`variant` on `DrawerPopup` picks the shape: `Default` rounds the inner edge, `Straight` keeps square corners and `Inset` floats the drawer away from the screen edges.
+
+<ComponentDemo name="drawer/variants" />
+
+### Swipe to open
+
+`DrawerSwipeArea` adds an invisible strip on the drawer's edge, so the user can drag the drawer open on a touch screen.
+
+<ComponentDemo name="drawer/swipe-area" />
+
+### Menu
+
+`DrawerMenu` and its items turn a drawer into a phone-friendly menu with plain buttons, switches and radio items.
+
+<ComponentDemo name="drawer/menu" />
 
 ### Scrolling panel
 
@@ -44,7 +68,7 @@ Put long content in `DrawerPanel`. It scrolls inside the drawer and fades at the
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `position` | `DrawerPosition` | `Bottom` | `Bottom` or `Left`. Sets the edge it slides from and the drag direction that closes it. |
+| `position` | `DrawerPosition` | `Bottom` | `Bottom`, `Top`, `Left` or `Right`. Sets the edge it slides from and the drag direction that closes it. |
 | `open` | `boolean` | | The controlled open state. |
 | `defaultOpen` | `boolean` | `false` | The initial open state. |
 | `onOpenChange` | `(open: boolean, details) => void` | | Runs when it opens or closes. |
@@ -59,7 +83,40 @@ Put long content in `DrawerPanel`. It scrolls inside the drawer and fades at the
 
 ### DrawerPopup
 
-Takes the props of the Base UI `Drawer.Popup` plus `className`. It renders the backdrop, a grabber, the content and a **Close** icon button.
+Takes the props of the Base UI `Drawer.Popup` plus `className`. It renders the backdrop, a bar on top and bottom drawers, the content and a **Close** icon button.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `DrawerVariant` | `Default` | `Default`, `Straight` or `Inset`. Sets the corners and the gap to the screen edges. |
+| `portalProps` | `Drawer.Portal.Props` | | Props for the Base UI portal, such as `container`. |
+
+### DrawerBar
+
+The bar on the drawer's edge, hidden from screen readers. `DrawerPopup` renders it on top and bottom drawers, so add it yourself only on a custom popup.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `position` | `DrawerPosition` | from `Drawer` | Draws a horizontal bar for `Top` and `Bottom` and a vertical one for `Left` and `Right`. |
+| `render` | `ReactElement` | | Swaps the `div` for another element. |
+
+### DrawerSwipeArea
+
+Wraps the Base UI `Drawer.SwipeArea`. Place it inside `Drawer`, outside `DrawerPopup`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `position` | `DrawerPosition` | from `Drawer` | The edge the strip sits on. |
+| `disabled` | `boolean` | `false` | Turns the swipe off. |
+
+### Drawer menu parts
+
+- `DrawerMenu` is a `nav` that lines up its items with the drawer padding.
+- `DrawerMenuItem` is a plain button with `variant` set to `default` or `destructive`.
+- `DrawerMenuTrigger` is a `Drawer` trigger styled as an item, with an arrow at the end. Use it to open a nested drawer.
+- `DrawerMenuCheckboxItem` wraps the Base UI `Checkbox`, with `variant` set to `default` (a check) or `switch`.
+- `DrawerMenuRadioGroup` and `DrawerMenuRadioItem` wrap the Base UI `RadioGroup` and `Radio`.
+- `DrawerMenuGroup`, `DrawerMenuGroupLabel` and `DrawerMenuSeparator` group and divide items.
+- `readDrawerPopupClassName(position, variant)` returns the popup classes, for a custom popup.
 
 ### Other parts
 
@@ -80,7 +137,7 @@ Takes the props of the Base UI `Drawer.Popup` plus `className`. It renders the b
 
 ### Screen reader
 
-Always render a `DrawerTitle`, since it names the drawer. Add a `DrawerDescription` when the drawer needs more context. The close button is named "Close" and the grabber is hidden from screen readers.
+Always render a `DrawerTitle`, since it names the drawer. Add a `DrawerDescription` when the drawer needs more context. The close button is named “Close” and the bar is hidden from screen readers. Drawer menu checkbox and radio items announce their checked state.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -88,7 +145,7 @@ With Reduce Motion on, the slide and the backdrop fade switch off. The drawer us
 
 ### Base UI
 
-Drawer is built on the Base UI `Drawer` part, with `Root`, `Portal`, `Backdrop`, `Viewport`, `Popup`, `Content`, `Close` and `VirtualKeyboardProvider`. The provider keeps the drawer clear of the on-screen keyboard.
+Drawer is built on the Base UI `Drawer` part, with `Root`, `Portal`, `Backdrop`, `Viewport`, `Popup`, `Content`, `Close`, `SwipeArea` and `VirtualKeyboardProvider`. The menu parts use the Base UI `Checkbox`, `RadioGroup` and `Radio`. The provider keeps the drawer clear of the on-screen keyboard.
 
 ## Related
 

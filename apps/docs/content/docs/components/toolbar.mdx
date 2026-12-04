@@ -18,9 +18,21 @@ For a site header with a brand and links, use Site toolbar from the gallery. For
 
 <ComponentSource name="toolbar/usage" />
 
-`ToolbarButton`, `ToolbarLink` and `ToolbarInput` add no styles of their own. Pass `render={<Button />}` to give a toolbar button the CuteCode look, and always give the toolbar an `aria-label`.
+`ToolbarButton` and `ToolbarLink` are ghost buttons at the control height, and `ToolbarInput` is a muted field, with corners that sit inside the bar's corners. Pass `render` to use a `Button` or `Toggle` with its own look instead. Always give the toolbar an `aria-label`.
 
 ## Examples
+
+### Editor
+
+Icon buttons, `Toggle` items for bold, italic and underline, and separators make a text editor toolbar.
+
+<ComponentDemo name="toolbar/editor" />
+
+### Sizes
+
+`size` on each item sets the height. Use the same size for every item in one toolbar.
+
+<ComponentDemo name="toolbar/sizes" />
 
 ### Input and link
 
@@ -40,7 +52,7 @@ For a site header with a brand and links, use Site toolbar from the gallery. For
 
 <ComponentDemo name="toolbar/disabled" />
 
-## Props
+## API reference
 
 ### Toolbar
 
@@ -56,17 +68,22 @@ For a site header with a brand and links, use Site toolbar from the gallery. For
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Sets the item height. Ignored when you pass `render`. |
 | `disabled` | `boolean` | `false` | Button and input only. Dims the item and ignores presses. |
 | `focusableWhenDisabled` | `boolean` | `true` | Button and input only. A disabled item stays in the arrow key order. |
-| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a CuteCode `Button`. |
-| `className` | `string` | | Merged after any classes you pass. `ToolbarLink` has no `disabled` or `focusableWhenDisabled`. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a `Button` or `Toggle`, with its own look. |
+| `className` | `string` | | Merged after the item classes. `ToolbarLink` has no `disabled` or `focusableWhenDisabled`. |
 
 ### ToolbarGroup and ToolbarSeparator
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `disabled` | `boolean` | `false` | Group only. Disables every item in the group. |
-| `className` | `string` | | Group adds `flex items-center gap-1`. Separator draws a thin line. |
+| `className` | `string` | | Group sets items in a row, or a column in a vertical toolbar. Separator draws a thin line. |
+
+### toolbarItemVariants and toolbarInputVariants
+
+`cva` helpers that return the item and input classes for a `size`, for parts that sit in a toolbar without wrapping them.
 
 The module also re-exports `ToolbarPrimitive`, the Base UI namespace.
 
@@ -104,3 +121,10 @@ Toolbar is built with the Base UI Toolbar primitive. `ToolbarButton`, `ToolbarLi
 - [Group](/docs/components/group) to join controls without arrow key navigation.
 - [Toggle group](/docs/components/toggle-group) for a segmented control.
 - [Menu](/docs/components/menu) for a list of actions behind one button.
+- [Toggle](/docs/components/toggle) for a button that stays pressed.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Add pressed states with [Toggle](/docs/components/toggle).

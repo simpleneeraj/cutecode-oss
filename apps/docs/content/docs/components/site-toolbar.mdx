@@ -12,13 +12,13 @@ For a row of controls that move with arrow keys, use [Toolbar](/docs/components/
 
 ## Installation
 
-<ComponentInstall item="site-toolbar" from="@cutecode/ui/tactile/toolbar" names={["Toolbar", "ToolbarBrand", "ToolbarLinks", "ToolbarLink", "ToolbarActions"]} />
+<ComponentInstall item="site-toolbar" from="@cutecode/ui/tactile/site-toolbar" names={["SiteToolbar", "SiteToolbarBrand", "SiteToolbarLinks", "SiteToolbarLink", "SiteToolbarActions"]} />
 
 ## Usage
 
 <ComponentSource name="site-toolbar/usage" />
 
-`Toolbar` renders a `header`. Place `ToolbarBrand`, `ToolbarLinks` and `ToolbarActions` inside it in that order, and each part is optional.
+`SiteToolbar` renders a `header`. Place `SiteToolbarBrand`, `SiteToolbarLinks` and `SiteToolbarActions` inside it in that order, and each part is optional.
 
 ## Examples
 
@@ -36,13 +36,13 @@ For a row of controls that move with arrow keys, use [Toolbar](/docs/components/
 
 ## Props
 
-### Toolbar
+### SiteToolbar
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `children` | `ReactNode` | | The brand, links and actions. Required. |
 
-### ToolbarBrand
+### SiteToolbarBrand
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -50,14 +50,14 @@ For a row of controls that move with arrow keys, use [Toolbar](/docs/components/
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a Next.js `Link`. |
 | `children` | `ReactNode` | | The brand name or logo. Required. |
 
-### ToolbarLinks
+### SiteToolbarLinks
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `label` | `string` | | The accessible name of the `nav`, such as "Main". Required. |
-| `children` | `ReactNode` | | The `ToolbarLink` items. Required. |
+| `children` | `ReactNode` | | The `SiteToolbarLink` items. Required. |
 
-### ToolbarLink
+### SiteToolbarLink
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -66,7 +66,7 @@ For a row of controls that move with arrow keys, use [Toolbar](/docs/components/
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a Next.js `Link`. |
 | `children` | `ReactNode` | | The link text. Required. |
 
-### ToolbarActions
+### SiteToolbarActions
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|

@@ -39,7 +39,10 @@ function BreadcrumbList({ className, render, ...props }: useRender.ComponentProp
 
 function BreadcrumbItem({ className, render, ...props }: useRender.ComponentProps<"li">) {
   const defaultProps = {
-    className: cn("inline-flex items-center gap-1.5", className),
+    className: cn(
+      "inline-flex items-center gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+      className,
+    ),
     "data-slot": "breadcrumb-item",
   };
 

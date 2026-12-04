@@ -1,20 +1,20 @@
-import { Toolbar, ToolbarBrand, ToolbarLink, ToolbarLinks } from "@cutecode/ui/tactile/toolbar";
+import { SiteToolbar, SiteToolbarBrand, SiteToolbarLink, SiteToolbarLinks } from "@cutecode/ui/tactile/site-toolbar";
 import Link from "next/link";
 
 export function SiteToolbarCurrent() {
   return (
-    <Toolbar>
-      <ToolbarBrand href="/" render={<Link href="/" />}>
+    <SiteToolbar>
+      <SiteToolbarBrand href="/" render={<Link href="/" />}>
         CuteCode
-      </ToolbarBrand>
-      <ToolbarLinks label="Main">
-        <ToolbarLink href="/docs" render={<Link href="/docs" />}>
+      </SiteToolbarBrand>
+      <SiteToolbarLinks label="Main">
+        <SiteToolbarLink href="/docs" render={<Link href="/docs" />}>
           Docs
-        </ToolbarLink>
-        <ToolbarLink href="/#pricing" isCurrent render={<Link href="/#pricing" />}>
+        </SiteToolbarLink>
+        <SiteToolbarLink href="/#pricing" isCurrent render={<Link href="/#pricing" />}>
           Pricing
-        </ToolbarLink>
-      </ToolbarLinks>
-    </Toolbar>
+        </SiteToolbarLink>
+      </SiteToolbarLinks>
+    </SiteToolbar>
   );
 }

@@ -1,8 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
+import { listenForSidebarShortcut } from "../hooks/use-sidebar-shortcut";
 import { readSidebarOpen } from "../lib/sidebar-cookie";
-import { listenForSidebarShortcut, Sidebar, SidebarProvider } from "./sidebar";
+import { Sidebar, SidebarProvider } from "./sidebar";
 
 type KeyListener = Parameters<Parameters<typeof listenForSidebarShortcut>[0]["addEventListener"]>[1];
 

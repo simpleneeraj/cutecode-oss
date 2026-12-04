@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-context",
+  "description": "The sidebar open state, context and useSidebar hook.",
+  "registryDependencies": [
+    "@cutecode/sidebar-cookie",
+    "@cutecode/use-media-query",
+    "@cutecode/use-sidebar-shortcut"
+  ],
+  "files": [
+    {
+      "path": "lib/sidebar-context.ts",
+      "content": "import * as React from \"react\";\n\nimport { useSidebarShortcut } from \"@/hooks/use-sidebar-shortcut\";\nimport { writeSidebarCookie } from \"@/lib/sidebar-cookie\";\nimport { useMediaQuery } from \"@/lib/use-media-query\";\n\nexport enum SidebarState {\n  Expanded = \"expanded\",\n  Collapsed = \"collapsed\",\n}\n\ntype SidebarContextValue = {\n  state: SidebarState;\n  open: boolean;\n  setOpen: (open: boolean) => void;\n  openMobile: boolean;\n  setOpenMobile: (open: boolean) => void;\n  isMobile: boolean;\n  toggleSidebar: () => void;\n};\n\nexport type SidebarStateOptions = {\n  defaultOpen: boolean;\n  open?: boolean;\n  onOpenChange?: (open: boolean) => void;\n};\n\nconst sidebarMobileQuery = \"(width < 48rem)\";\n\nexport const SidebarContext = React.createContext<SidebarContextValue | null>(null);\n\nexport function useSidebar() {\n  const context = React.useContext(SidebarContext);\n  if (!context) {\n    throw new Error(\"useSidebar must be used within a SidebarProvider.\");\n  }\n  return context;\n}\n\nexport function useSidebarState({\n  defaultOpen,\n  open: openProp,\n  onOpenChange,\n}: SidebarStateOptions): SidebarContextValue {\n  const isMobile = useMediaQuery(sidebarMobileQuery);\n  const [openMobile, setOpenMobile] = React.useState(false);\n  const [previousIsMobile, setPreviousIsMobile] = React.useState(isMobile);\n  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);\n  const open = openProp ?? uncontrolledOpen;\n\n  if (previousIsMobile !== isMobile) {\n    setPreviousIsMobile(isMobile);\n    setOpenMobile(false);\n  }\n\n  const setOpen = React.useCallback(\n    (nextOpen: boolean) => {\n      setUncontrolledOpen(nextOpen);\n      onOpenChange?.(nextOpen);\n      writeSidebarCookie(nextOpen);\n    },\n    [onOpenChange],\n  );\n\n  const toggleSidebar = React.useCallback(() => {\n    if (isMobile) {\n      setOpenMobile((current) => !current);\n      return;\n    }\n    setOpen(!open);\n  }, [isMobile, open, setOpen]);\n\n  useSidebarShortcut(toggleSidebar);\n\n  const state = open ? SidebarState.Expanded : SidebarState.Collapsed;\n  return { state, open, setOpen, openMobile, setOpenMobile, isMobile, toggleSidebar };\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

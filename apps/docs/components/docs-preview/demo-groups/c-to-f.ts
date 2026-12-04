@@ -1,0 +1,207 @@
+import type { ComponentType } from "react";
+
+import { CardStackChips } from "../demos/card-stack/chips";
+import { CardStackPreview } from "../demos/card-stack/preview";
+import { CardStackTones } from "../demos/card-stack/tones";
+import { CardStackUsage } from "../demos/card-stack/usage";
+import { CardActionExample } from "../demos/card/action";
+import { CardFrameExample } from "../demos/card/frame";
+import { CardPreview } from "../demos/card/preview";
+import { CardTableExample } from "../demos/card/table";
+import { CardUsage } from "../demos/card/usage";
+import { ChatDelivery } from "../demos/chat/delivery";
+import { ChatDirectMessage } from "../demos/chat/direct-message";
+import { ChatPreview } from "../demos/chat/preview";
+import { ChatStates } from "../demos/chat/states";
+import { ChatSupportPanel } from "../demos/chat/support-panel";
+import { ChatTeamDrawer } from "../demos/chat/team-drawer";
+import { ChatUsage } from "../demos/chat/usage";
+import { CheckboxGroupDisabled } from "../demos/checkbox-group/disabled";
+import { CheckboxGroupParent } from "../demos/checkbox-group/parent";
+import { CheckboxGroupPreview } from "../demos/checkbox-group/preview";
+import { CheckboxGroupUsage } from "../demos/checkbox-group/usage";
+import { CheckboxControlled } from "../demos/checkbox/controlled";
+import { CheckboxDisabled } from "../demos/checkbox/disabled";
+import { CheckboxError } from "../demos/checkbox/error";
+import { CheckboxPreview } from "../demos/checkbox/preview";
+import { CheckboxStates } from "../demos/checkbox/states";
+import { CheckboxUsage } from "../demos/checkbox/usage";
+import { ChipIcons } from "../demos/chip/icons";
+import { ChipPreview } from "../demos/chip/preview";
+import { ChipTones } from "../demos/chip/tones";
+import { ChipUsage } from "../demos/chip/usage";
+import { CodeBlockChildren } from "../demos/code-block/children";
+import { CodeBlockHighlighted } from "../demos/code-block/highlighted";
+import { CodeBlockPreview } from "../demos/code-block/preview";
+import { CodeBlockSaved } from "../demos/code-block/saved";
+import { CodeBlockUsage } from "../demos/code-block/usage";
+import { CollapsibleAdvanced } from "../demos/collapsible/advanced";
+import { CollapsibleOpen } from "../demos/collapsible/open";
+import { CollapsiblePreview } from "../demos/collapsible/preview";
+import { CollapsibleUsage } from "../demos/collapsible/usage";
+import { ComboboxClear } from "../demos/combobox/clear";
+import { ComboboxCreateItems } from "../demos/combobox/create-items";
+import { ComboboxCustomChip } from "../demos/combobox/custom-chip";
+import { ComboboxDisabled } from "../demos/combobox/disabled";
+import { ComboboxGroups } from "../demos/combobox/groups";
+import { ComboboxMultiple } from "../demos/combobox/multiple";
+import { ComboboxPreview } from "../demos/combobox/preview";
+import { ComboboxUsage } from "../demos/combobox/usage";
+import { CommandGroups } from "../demos/command/groups";
+import { CommandInline } from "../demos/command/inline";
+import { CommandPreview } from "../demos/command/preview";
+import { CommandUsage } from "../demos/command/usage";
+import { ComposerWithActions } from "../demos/composer/actions";
+import { ComposerDisabled } from "../demos/composer/disabled";
+import { ComposerPreview } from "../demos/composer/preview";
+import { ComposerUsage } from "../demos/composer/usage";
+import { ContextMenuOptions } from "../demos/context-menu/options";
+import { ContextMenuPreview } from "../demos/context-menu/preview";
+import { ContextMenuSubmenu } from "../demos/context-menu/submenu";
+import { ContextMenuUsage } from "../demos/context-menu/usage";
+import { DialogBareFooter } from "../demos/dialog/bare-footer";
+import { DialogControlled } from "../demos/dialog/controlled";
+import { DialogNoCloseButton } from "../demos/dialog/no-close-button";
+import { DialogPreview } from "../demos/dialog/preview";
+import { DialogScrolling } from "../demos/dialog/scrolling";
+import { DialogUsage } from "../demos/dialog/usage";
+import { DrawerMenuExample } from "../demos/drawer/menu";
+import { DrawerPanelExample } from "../demos/drawer/panel";
+import { DrawerPinned } from "../demos/drawer/pinned";
+import { DrawerPositions } from "../demos/drawer/positions";
+import { DrawerPreview } from "../demos/drawer/preview";
+import { DrawerSwipeAreaExample } from "../demos/drawer/swipe-area";
+import { DrawerUsage } from "../demos/drawer/usage";
+import { DrawerVariants } from "../demos/drawer/variants";
+import { EmptyAction } from "../demos/empty/action";
+import { EmptyMediaVariants } from "../demos/empty/media";
+import { EmptyPreview } from "../demos/empty/preview";
+import { EmptyUsage } from "../demos/empty/usage";
+import { FieldDisabled } from "../demos/field/disabled";
+import { FieldErrorExample } from "../demos/field/error";
+import { FieldItemExample } from "../demos/field/item";
+import { FieldPreview } from "../demos/field/preview";
+import { FieldUsage } from "../demos/field/usage";
+import { FieldValidate } from "../demos/field/validate";
+import { FieldValidityExample } from "../demos/field/validity";
+import { FieldsetCheckboxes } from "../demos/fieldset/checkboxes";
+import { FieldsetPreview } from "../demos/fieldset/preview";
+import { FieldsetRadios } from "../demos/fieldset/radios";
+import { FieldsetUsage } from "../demos/fieldset/usage";
+import { FolderBadgeDemo } from "../demos/folder/badge";
+import { FolderItemsDemo } from "../demos/folder/items";
+import { FolderPreview } from "../demos/folder/preview";
+import { FolderStickerDemo } from "../demos/folder/sticker";
+import { FolderTones } from "../demos/folder/tones";
+import { FolderUsage } from "../demos/folder/usage";
+import { FormErrors } from "../demos/form/errors";
+import { FormPreview } from "../demos/form/preview";
+import { FormUsage } from "../demos/form/usage";
+import { FrameForm } from "../demos/frame/form";
+import { FramePanels } from "../demos/frame/panels";
+import { FramePreview } from "../demos/frame/preview";
+import { FrameUsage } from "../demos/frame/usage";
+
+export const demosCToF = {
+  "card-stack/chips": CardStackChips,
+  "card-stack/preview": CardStackPreview,
+  "card-stack/tones": CardStackTones,
+  "card-stack/usage": CardStackUsage,
+  "card/action": CardActionExample,
+  "card/frame": CardFrameExample,
+  "card/preview": CardPreview,
+  "card/table": CardTableExample,
+  "card/usage": CardUsage,
+  "chat/delivery": ChatDelivery,
+  "chat/direct-message": ChatDirectMessage,
+  "chat/preview": ChatPreview,
+  "chat/states": ChatStates,
+  "chat/support-panel": ChatSupportPanel,
+  "chat/team-drawer": ChatTeamDrawer,
+  "chat/usage": ChatUsage,
+  "checkbox-group/disabled": CheckboxGroupDisabled,
+  "checkbox-group/parent": CheckboxGroupParent,
+  "checkbox-group/preview": CheckboxGroupPreview,
+  "checkbox-group/usage": CheckboxGroupUsage,
+  "checkbox/controlled": CheckboxControlled,
+  "checkbox/disabled": CheckboxDisabled,
+  "checkbox/error": CheckboxError,
+  "checkbox/preview": CheckboxPreview,
+  "checkbox/states": CheckboxStates,
+  "checkbox/usage": CheckboxUsage,
+  "chip/icons": ChipIcons,
+  "chip/preview": ChipPreview,
+  "chip/tones": ChipTones,
+  "chip/usage": ChipUsage,
+  "code-block/children": CodeBlockChildren,
+  "code-block/highlighted": CodeBlockHighlighted,
+  "code-block/preview": CodeBlockPreview,
+  "code-block/saved": CodeBlockSaved,
+  "code-block/usage": CodeBlockUsage,
+  "collapsible/advanced": CollapsibleAdvanced,
+  "collapsible/open": CollapsibleOpen,
+  "collapsible/preview": CollapsiblePreview,
+  "collapsible/usage": CollapsibleUsage,
+  "combobox/clear": ComboboxClear,
+  "combobox/create-items": ComboboxCreateItems,
+  "combobox/custom-chip": ComboboxCustomChip,
+  "combobox/disabled": ComboboxDisabled,
+  "combobox/groups": ComboboxGroups,
+  "combobox/multiple": ComboboxMultiple,
+  "combobox/preview": ComboboxPreview,
+  "combobox/usage": ComboboxUsage,
+  "command/groups": CommandGroups,
+  "command/inline": CommandInline,
+  "command/preview": CommandPreview,
+  "command/usage": CommandUsage,
+  "composer/actions": ComposerWithActions,
+  "composer/disabled": ComposerDisabled,
+  "composer/preview": ComposerPreview,
+  "composer/usage": ComposerUsage,
+  "context-menu/options": ContextMenuOptions,
+  "context-menu/preview": ContextMenuPreview,
+  "context-menu/submenu": ContextMenuSubmenu,
+  "context-menu/usage": ContextMenuUsage,
+  "dialog/bare-footer": DialogBareFooter,
+  "dialog/controlled": DialogControlled,
+  "dialog/no-close-button": DialogNoCloseButton,
+  "dialog/preview": DialogPreview,
+  "dialog/scrolling": DialogScrolling,
+  "dialog/usage": DialogUsage,
+  "drawer/menu": DrawerMenuExample,
+  "drawer/panel": DrawerPanelExample,
+  "drawer/pinned": DrawerPinned,
+  "drawer/positions": DrawerPositions,
+  "drawer/preview": DrawerPreview,
+  "drawer/swipe-area": DrawerSwipeAreaExample,
+  "drawer/usage": DrawerUsage,
+  "drawer/variants": DrawerVariants,
+  "empty/action": EmptyAction,
+  "empty/media": EmptyMediaVariants,
+  "empty/preview": EmptyPreview,
+  "empty/usage": EmptyUsage,
+  "field/disabled": FieldDisabled,
+  "field/error": FieldErrorExample,
+  "field/item": FieldItemExample,
+  "field/preview": FieldPreview,
+  "field/usage": FieldUsage,
+  "field/validate": FieldValidate,
+  "field/validity": FieldValidityExample,
+  "fieldset/checkboxes": FieldsetCheckboxes,
+  "fieldset/preview": FieldsetPreview,
+  "fieldset/radios": FieldsetRadios,
+  "fieldset/usage": FieldsetUsage,
+  "folder/badge": FolderBadgeDemo,
+  "folder/items": FolderItemsDemo,
+  "folder/preview": FolderPreview,
+  "folder/sticker": FolderStickerDemo,
+  "folder/tones": FolderTones,
+  "folder/usage": FolderUsage,
+  "form/errors": FormErrors,
+  "form/preview": FormPreview,
+  "form/usage": FormUsage,
+  "frame/form": FrameForm,
+  "frame/panels": FramePanels,
+  "frame/preview": FramePreview,
+  "frame/usage": FrameUsage,
+} satisfies Record<string, ComponentType>;

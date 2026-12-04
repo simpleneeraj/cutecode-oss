@@ -1,6 +1,6 @@
 "use client";
 
-import { ToastProvider, toastManager, type ToastPosition } from "@cutecode/ui/components/toast";
+import { ToastProvider, toastManager, type ToastPositionValue } from "@cutecode/ui/components/toast";
 
 const DEFAULT_TIMEOUT = 2000;
 
@@ -52,7 +52,7 @@ export const toast = {
 };
 
 type ToasterProps = {
-  position?: ToastPosition;
+  position?: ToastPositionValue;
 };
 
 function Toaster({ position = "top-center" }: ToasterProps) {

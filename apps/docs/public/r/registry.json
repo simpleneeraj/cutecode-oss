@@ -259,6 +259,33 @@
       "type": "registry:lib"
     },
     {
+      "name": "use-sidebar-shortcut",
+      "description": "A hook that toggles the sidebar on Cmd or Ctrl plus B.",
+      "files": [
+        {
+          "path": "hooks/use-sidebar-shortcut.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "type": "registry:hook"
+    },
+    {
+      "name": "sidebar-context",
+      "description": "The sidebar open state, context and useSidebar hook.",
+      "registryDependencies": [
+        "@cutecode/sidebar-cookie",
+        "@cutecode/use-media-query",
+        "@cutecode/use-sidebar-shortcut"
+      ],
+      "files": [
+        {
+          "path": "lib/sidebar-context.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
       "name": "chat-scroll",
       "description": "A hook that keeps a chat log pinned to the newest message.",
       "files": [
@@ -336,6 +363,66 @@
       "files": [
         {
           "path": "components/ui/popup-classes.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "combobox-classes",
+      "description": "Item, chip and popup classes for Combobox.",
+      "files": [
+        {
+          "path": "components/ui/combobox-classes.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "combobox-chips",
+      "description": "Chips, chip and chips input parts for a multiple Combobox.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/combobox-classes",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/combobox-chips.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "menu-classes",
+      "description": "Item, popup and switch classes shared by Menu, Context Menu and Drawer.",
+      "files": [
+        {
+          "path": "components/ui/menu-classes.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "drawer-classes",
+      "description": "Position, variant, part and menu classes for Drawer.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/drawer-classes.ts",
           "type": "registry:ui"
         }
       ],
@@ -666,11 +753,12 @@
       "registryDependencies": [
         "@cutecode/style",
         "@cutecode/utils",
+        "@cutecode/combobox-chips",
+        "@cutecode/combobox-classes",
         "@cutecode/input",
         "@cutecode/input-group",
         "@cutecode/popup-classes",
-        "@cutecode/scroll-area",
-        "@cutecode/state-classes"
+        "@cutecode/scroll-area"
       ],
       "files": [
         {
@@ -777,11 +865,35 @@
         "@cutecode/style",
         "@cutecode/utils",
         "@cutecode/button",
+        "@cutecode/drawer-classes",
+        "@cutecode/drawer-menu",
         "@cutecode/scroll-area"
       ],
       "files": [
         {
           "path": "components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "drawer-menu",
+      "description": "Menu rows, checkboxes and radios sized for a phone drawer.",
+      "dependencies": [
+        "@base-ui/react",
+        "@solar-icons/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/drawer-classes",
+        "@cutecode/menu-classes",
+        "@cutecode/state-classes"
+      ],
+      "files": [
+        {
+          "path": "components/ui/drawer-menu.tsx",
           "type": "registry:ui"
         }
       ],
@@ -903,7 +1015,8 @@
       "name": "input",
       "description": "A single line text field.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@cutecode/style",
@@ -976,6 +1089,41 @@
       "type": "registry:ui"
     },
     {
+      "name": "loader-ring",
+      "description": "The ring shared by Loader and Spinner.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils"
+      ],
+      "files": [
+        {
+          "path": "components/ui/loader-ring.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "loader-settings",
+      "description": "The variants, sizes and motion loops behind Loader.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@cutecode/loader-ring"
+      ],
+      "files": [
+        {
+          "path": "components/ui/loader-settings.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "loader",
       "description": "Twelve loading animations that hold still under Reduce Motion.",
       "dependencies": [
@@ -984,7 +1132,9 @@
       ],
       "registryDependencies": [
         "@cutecode/style",
-        "@cutecode/utils"
+        "@cutecode/utils",
+        "@cutecode/loader-ring",
+        "@cutecode/loader-settings"
       ],
       "files": [
         {
@@ -1004,6 +1154,7 @@
       "registryDependencies": [
         "@cutecode/style",
         "@cutecode/utils",
+        "@cutecode/menu-classes",
         "@cutecode/popup-classes"
       ],
       "files": [
@@ -1285,15 +1436,34 @@
         "@cutecode/input",
         "@cutecode/scroll-area",
         "@cutecode/separator",
-        "@cutecode/sidebar-cookie",
-        "@cutecode/skeleton",
-        "@cutecode/state-classes",
-        "@cutecode/tooltip",
-        "@cutecode/use-media-query"
+        "@cutecode/sidebar-context",
+        "@cutecode/sidebar-menu"
       ],
       "files": [
         {
           "path": "components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "sidebar-menu",
+      "description": "Groups, menus, actions and badges for the sidebar.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/sidebar-context",
+        "@cutecode/skeleton",
+        "@cutecode/state-classes",
+        "@cutecode/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sidebar-menu.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1335,13 +1505,14 @@
     },
     {
       "name": "spinner",
-      "description": "A spinning loader icon for pending work.",
+      "description": "The Loader ring in the text color, for pending work.",
       "dependencies": [
-        "@solar-icons/react",
         "motion"
       ],
       "registryDependencies": [
-        "@cutecode/style"
+        "@cutecode/style",
+        "@cutecode/utils",
+        "@cutecode/loader-ring"
       ],
       "files": [
         {
@@ -1355,7 +1526,8 @@
       "name": "switch",
       "description": "A toggle that turns a setting on or off.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@cutecode/style",
@@ -1373,7 +1545,9 @@
     {
       "name": "table",
       "description": "Rows and columns for structured data.",
-      "dependencies": [],
+      "dependencies": [
+        "@base-ui/react"
+      ],
       "registryDependencies": [
         "@cutecode/style",
         "@cutecode/utils"
@@ -1390,7 +1564,8 @@
       "name": "tabs",
       "description": "Switch between panels of related content.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@cutecode/style",
@@ -1491,11 +1666,13 @@
       "name": "toolbar",
       "description": "A row of buttons and controls with arrow key focus.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "@cutecode/style",
-        "@cutecode/utils"
+        "@cutecode/utils",
+        "@cutecode/state-classes"
       ],
       "files": [
         {
@@ -2097,11 +2274,11 @@
       ],
       "files": [
         {
-          "path": "components/tactile/toolbar/index.tsx",
+          "path": "components/tactile/site-toolbar/index.tsx",
           "type": "registry:component"
         },
         {
-          "path": "components/tactile/toolbar/style.ts",
+          "path": "components/tactile/site-toolbar/style.ts",
           "type": "registry:component"
         }
       ],

@@ -6,7 +6,11 @@ import type { ReactNode } from "react";
 
 import { CodeLanguage, highlightCode } from "@/components/docs-mdx/highlight-code";
 
-import { type DemoName, demos } from "./demo-registry";
+import { demosAToB } from "./demo-groups/a-to-b";
+import { demosCToF } from "./demo-groups/c-to-f";
+import { demosGToO } from "./demo-groups/g-to-o";
+import { demosPToS } from "./demo-groups/p-to-s";
+import { demosTToZ } from "./demo-groups/t-to-z";
 import { StageFit } from "./stage-fit";
 import { previewStyles } from "./style";
 
@@ -14,6 +18,10 @@ enum PreviewTab {
   Preview = "preview",
   Code = "code",
 }
+
+const demos = { ...demosAToB, ...demosCToF, ...demosGToO, ...demosPToS, ...demosTToZ };
+
+type DemoName = keyof typeof demos;
 
 type DemoProps = {
   name: DemoName;

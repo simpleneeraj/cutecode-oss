@@ -12,7 +12,7 @@ For a message that must be answered, use [Alert dialog](/docs/components/alert-d
 
 ## Installation
 
-<ComponentInstall item="toast" from="@cutecode/ui/components/toast" names={["ToastProvider", "toastManager"]} />
+<ComponentInstall item="toast" from="@cutecode/ui/components/toast" names={["ToastProvider", "toastManager", "ToastData"]} />
 
 ## Usage
 
@@ -46,6 +46,18 @@ Mount one `ToastProvider` near the root of your app. Then call `toastManager.add
 
 <ComponentDemo name="toast/timeout" />
 
+### Stacking
+
+New toasts stack on top of older ones, and hovering or focusing the stack spreads it out. Top toasts leave upward and bottom toasts leave downward. With Reduce Motion on, they fade in place.
+
+<ComponentDemo name="toast/stacking" />
+
+### Root props
+
+`data.rootProps` passes props to the toast root, such as `aria-label` or `onMouseEnter`. `className`, `swipeDirection` and `toast` stay with the provider.
+
+<ComponentDemo name="toast/root-props" />
+
 ## Props
 
 ### ToastProvider
@@ -67,9 +79,19 @@ Mount one `ToastProvider` near the root of your app. Then call `toastManager.add
 | `timeout` | `number` | Provider `timeout` | `0` stops the auto close. |
 | `priority` | `"low" \| "high"` | `"low"` | `low` is announced politely, `high` urgently. |
 | `actionProps` | `ComponentProps<"button">` | | Adds an action button. `children` is its label. |
+| `data` | `ToastData` | | Extra settings for the toast. See below. |
 | `onClose` | `() => void` | | Called when the toast closes. |
 
 `toastManager` also has `update`, `close` and `promise`, which come from Base UI, and `add` returns the toast id.
+
+### ToastData
+
+Both managers type `data` as `ToastData`.
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| `rootProps` | `Omit<Toast.Root.Props, "children" \| "className" \| "swipeDirection" \| "toast">` | | Props for the toast root. The provider's own props win. |
+| `tooltipStyle` | `boolean` | `false` | Anchored toasts only. Shows a compact bubble with the title. |
 
 ### Anchored toasts
 
@@ -92,7 +114,7 @@ Each toast is announced when it appears. Base UI sets how urgently from `priorit
 
 ### Reduce Motion and Reduce Transparency
 
-Toasts slide in, stack and fade. With Reduce Motion on, the transitions are dropped and the loading spinner stays still.
+Toasts slide in, stack and fade. With Reduce Motion on, they fade in and out in place, and the loading spinner stays still. A toast that the user drags away still follows the drag.
 
 With Reduce Transparency on, the glass fill turns solid and drops the blur.
 

@@ -12,7 +12,7 @@ type NumberFieldProps = NumberFieldPrimitive.Root.Props & {
 };
 
 const stepperClassName =
-  "hit-area relative flex aspect-square h-full shrink-0 items-center justify-center rounded-density-control-inner text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:shadow-focus data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg]:size-4.5 sm:[&_svg]:size-4";
+  "hit-area relative flex aspect-square h-full shrink-0 items-center justify-center rounded-density-control-inner text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:shadow-focus data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4";
 
 function NumberField({ className, size = "default", ...props }: NumberFieldProps) {
   return (

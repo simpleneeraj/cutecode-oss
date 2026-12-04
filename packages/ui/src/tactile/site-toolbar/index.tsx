@@ -3,37 +3,37 @@
 import { useRender } from "@base-ui/react/use-render";
 import type { ReactNode } from "react";
 
-import { toolbarStyles } from "./style";
+import { siteToolbarStyles } from "./style";
 
-type ToolbarProps = {
+type SiteToolbarProps = {
   children: ReactNode;
 };
 
-type ToolbarActionsProps = {
+type SiteToolbarActionsProps = {
   children: ReactNode;
 };
 
-type ToolbarLinkProps = {
+type SiteToolbarLinkProps = {
   href: string;
   isCurrent?: boolean;
   render?: useRender.RenderProp;
   children: ReactNode;
 };
 
-type ToolbarBrandProps = {
+type SiteToolbarBrandProps = {
   href: string;
   render?: useRender.RenderProp;
   children: ReactNode;
 };
 
-type ToolbarLinksProps = {
+type SiteToolbarLinksProps = {
   label: string;
   children: ReactNode;
 };
 
-const styles = toolbarStyles();
+const styles = siteToolbarStyles();
 
-function Toolbar({ children }: ToolbarProps) {
+function SiteToolbar({ children }: SiteToolbarProps) {
   return (
     <header className={styles.root()} data-slot="toolbar">
       {children}
@@ -41,7 +41,7 @@ function Toolbar({ children }: ToolbarProps) {
   );
 }
 
-function ToolbarBrand({ href, render, children }: ToolbarBrandProps) {
+function SiteToolbarBrand({ href, render, children }: SiteToolbarBrandProps) {
   return useRender({
     defaultTagName: "a",
     render,
@@ -49,7 +49,7 @@ function ToolbarBrand({ href, render, children }: ToolbarBrandProps) {
   });
 }
 
-function ToolbarLinks({ label, children }: ToolbarLinksProps) {
+function SiteToolbarLinks({ label, children }: SiteToolbarLinksProps) {
   return (
     <nav aria-label={label} className={styles.links()} data-slot="toolbar-links">
       {children}
@@ -57,13 +57,14 @@ function ToolbarLinks({ label, children }: ToolbarLinksProps) {
   );
 }
 
-function ToolbarLink({ href, isCurrent, render, children }: ToolbarLinkProps) {
+function SiteToolbarLink({ href, isCurrent, render, children }: SiteToolbarLinkProps) {
+  const className = styles.link();
   return useRender({
     defaultTagName: "a",
     render,
     props: {
       "aria-current": isCurrent ? "page" : undefined,
-      className: styles.link(),
+      className,
       "data-current": isCurrent ? "" : undefined,
       "data-slot": "toolbar-link",
       href,
@@ -72,7 +73,7 @@ function ToolbarLink({ href, isCurrent, render, children }: ToolbarLinkProps) {
   });
 }
 
-function ToolbarActions({ children }: ToolbarActionsProps) {
+function SiteToolbarActions({ children }: SiteToolbarActionsProps) {
   return (
     <div className={styles.actions()} data-slot="toolbar-actions">
       {children}
@@ -80,4 +81,4 @@ function ToolbarActions({ children }: ToolbarActionsProps) {
   );
 }
 
-export { Toolbar, ToolbarActions, ToolbarBrand, ToolbarLink, ToolbarLinks };
+export { SiteToolbar, SiteToolbarActions, SiteToolbarBrand, SiteToolbarLink, SiteToolbarLinks };

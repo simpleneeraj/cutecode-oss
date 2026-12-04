@@ -34,13 +34,22 @@ Pass `checked` and `onCheckedChange` to keep the value in your own state.
 
 <ComponentDemo name="switch/controlled" />
 
-## Props
+### Sizes
+
+Set `size` to `sm`, `default` or `lg`. The track and the slide follow the thumb.
+
+<ComponentDemo name="switch/sizes" />
+
+## API reference
+
+### Switch
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `checked` | `boolean` | | Controlled value. |
 | `defaultChecked` | `boolean` | `false` | Initial value when uncontrolled. |
 | `onCheckedChange` | `(checked: boolean, eventDetails) => void` | | Runs when the value changes. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Thumb size. The track and the slide follow it. |
 | `disabled` | `boolean` | `false` | Dims the switch and ignores input. |
 | `readOnly` | `boolean` | `false` | Keeps the value and ignores input. |
 | `required` | `boolean` | `false` | Marks the switch as required in a form. |
@@ -67,11 +76,11 @@ The module also exports `SwitchPrimitive`, the Base UI `Switch` namespace.
 
 ### Screen reader
 
-The switch has the `switch` role and reports whether it is on or off. It needs a name from a label or `aria-label`. The touch target grows to at least 44 by 44 points.
+The switch has the `switch` role and reports whether it is on or off. It needs a name from a label or `aria-label`. The touch target grows to at least 44 by 44 points. In right-to-left text, the thumb slides the other way.
 
 ### Reduce Motion and Reduce Transparency
 
-The thumb slides and the track changes color. With Reduce Motion on, both transitions are dropped. The switch has no glass surface, so Reduce Transparency changes nothing.
+The thumb slides and the track changes color. While the user presses the switch or its label, the thumb stretches a little toward the side it moves to, and a disabled switch stays still. With Reduce Motion on, the slide, the stretch and the color change happen at once, with no transition. The switch has no glass surface, so Reduce Transparency changes nothing.
 
 ### Base UI
 
@@ -83,3 +92,9 @@ Switch is built on the Base UI `Switch` primitive, with `Switch.Root` and `Switc
 - [Checkbox](/docs/components/checkbox) for a choice confirmed on submit.
 - [Toggle](/docs/components/toggle) for a button that stays pressed.
 - [List group](/docs/components/list-group) for a settings list with switches.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a settings list with [List group](/docs/components/list-group).

@@ -1,6 +1,6 @@
 import { tv } from "tailwind-variants";
 
-export const toolbarStyles = tv(
+export const siteToolbarStyles = tv(
   {
     slots: {
       root: "flex h-12 w-full items-center gap-3 rounded-density-surface edge glass ps-2.5 pe-2 text-foreground shadow-glass sm:h-11 md:gap-5 md:ps-3.5 md:pe-1.5",

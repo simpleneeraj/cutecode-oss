@@ -34,6 +34,24 @@ The box needs a set height or width from its parent, because it fills the space 
 
 <ComponentDemo name="scroll-area/gutter" />
 
+### Fill
+
+`fill` makes the content box as tall and wide as the viewport, so a child with `h-full` or `flex-1` can stretch to the full height.
+
+<ComponentDemo name="scroll-area/fill" />
+
+### Wide content
+
+`clampContentMinWidth={false}` lets the content grow to its natural width, so a wide row scrolls sideways instead of shrinking.
+
+<ComponentDemo name="scroll-area/wide" />
+
+### Scroll chaining
+
+`overscrollContain={false}` passes the scroll on to the page or parent box once the scroll area reaches its end.
+
+<ComponentDemo name="scroll-area/chaining" />
+
 ## Props
 
 ### ScrollArea
@@ -42,10 +60,15 @@ The box needs a set height or width from its parent, because it fills the space 
 |---|---|---|---|
 | `scrollFade` | `boolean` | `false` | Fades the viewport edges that have more content. |
 | `scrollbarGutter` | `boolean` | `false` | Adds end and bottom padding while the content overflows. |
-| `children` | `ReactNode` | | Rendered inside the scrolling viewport. |
+| `fill` | `boolean` | `false` | Gives the content box `size-full`, for children that use `h-full` or `flex-1`. |
+| `clampContentMinWidth` | `boolean` | `true` | Sets the content `min-width` to `0`, so it wraps to the viewport width. Set `false` for wide content that scrolls sideways. |
+| `overscrollContain` | `boolean` | `true` | Stops the scroll from passing to the parent at the end. Set `false` to let it chain. |
+| `children` | `ReactNode` | | Rendered inside the content box in the scrolling viewport. |
 | `className` | `string` | | Merged after `size-full min-h-0`. |
 
 `ScrollArea` also takes the Base UI `ScrollArea.Root` props, such as `render`.
+
+The children sit in a content box with `data-slot="scroll-area-content"` inside the `scroll-area-viewport` slot. Style the box through that slot, or use `fill` when it only needs the full size.
 
 ### ScrollBar
 
@@ -77,7 +100,7 @@ The scroll bars fade in and out with a short opacity transition. The component h
 
 ### Base UI
 
-Scroll area is built on the Base UI `ScrollArea` primitive: `Root`, `Viewport`, `Scrollbar`, `Thumb` and `Corner`.
+Scroll area is built on the Base UI `ScrollArea` primitive: `Root`, `Viewport`, `Content`, `Scrollbar`, `Thumb` and `Corner`.
 
 ## Related
 

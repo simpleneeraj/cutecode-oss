@@ -12,7 +12,7 @@ For a long list that needs typing to filter, use [Combobox](/docs/components/com
 
 ## Installation
 
-<ComponentInstall item="select" from="@cutecode/ui/components/select" names={["Select", "SelectTrigger", "SelectValue", "SelectPopup", "SelectItem"]} />
+<ComponentInstall item="select" from="@cutecode/ui/components/select" names={["Select", "SelectLabel", "SelectTrigger", "SelectValue", "SelectPopup", "SelectItem"]} />
 
 ## Usage
 
@@ -40,6 +40,18 @@ Pass `items` to `Select` so the trigger can show the label of the chosen value. 
 
 <ComponentDemo name="select/disabled" />
 
+### Label
+
+`SelectLabel` inside `Select` names the trigger for screen readers and adds space below itself when it sits outside a `Field`.
+
+<ComponentDemo name="select/label" />
+
+### Invalid
+
+Inside a `Field` with `invalid`, the trigger gets `aria-invalid` and a destructive ring, and `FieldError` shows the message below it.
+
+<ComponentDemo name="select/invalid" />
+
 ## Props
 
 ### Select
@@ -55,6 +67,16 @@ Pass `items` to `Select` so the trigger can show the label of the chosen value. 
 | `multiple` | `boolean` | `false` | Allows more than one value. |
 | `disabled` | `boolean` | `false` | Disables the whole select. |
 | `name` | `string` | | Name for form submission. |
+
+### SelectLabel
+
+A visible label tied to the trigger. Place it inside `Select`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `ReactNode` | | The label text. |
+| `render` | `ReactElement` | | Swaps the `div` for another element. |
+| `className` | `string` | | Merged after the label classes. |
 
 ### SelectTrigger
 
@@ -108,7 +130,7 @@ Typing a letter jumps to the next item that starts with it.
 
 ### Screen reader
 
-The trigger has a combobox role with `aria-expanded`. The list uses the listbox role, and the picked item is announced as selected. Label the trigger with a [Label](/docs/components/label) or `aria-label`.
+The trigger has a combobox role with `aria-expanded`. The list uses the listbox role, and the picked item is announced as selected. Label the trigger with `SelectLabel`, a `FieldLabel` inside [Field](/docs/components/field), or `aria-label`. Inside an invalid `Field`, the trigger has `aria-invalid`.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -116,7 +138,7 @@ The press has no scale, and the list has no custom motion beyond Base UI default
 
 ### Base UI
 
-Select is built on the Base UI `Select` primitive, with `Root`, `Trigger`, `Value`, `Portal`, `Positioner`, `Popup`, `List`, `Item` and `Group`. `SelectButton` uses `useRender` and `mergeProps`.
+Select is built on the Base UI `Select` primitive, with `Root`, `Label`, `Trigger`, `Value`, `Portal`, `Positioner`, `Popup`, `List`, `Item` and `Group`. `SelectButton` uses `useRender` and `mergeProps`.
 
 ## Related
 

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-chips",
+  "description": "Chips, chip and chips input parts for a multiple Combobox.",
+  "dependencies": [
+    "@base-ui/react",
+    "@solar-icons/react"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils",
+    "@cutecode/combobox-classes",
+    "@cutecode/state-classes"
+  ],
+  "files": [
+    {
+      "path": "components/ui/combobox-chips.tsx",
+      "content": "\"use client\";\n\nimport { Combobox as ComboboxPrimitive } from \"@base-ui/react/combobox\";\nimport { CloseIcon } from \"@solar-icons/react/linear/close\";\nimport * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\nimport { comboboxClassNames } from \"@/components/ui/combobox-classes\";\nimport { stateClassNames } from \"@/components/ui/state-classes\";\n\nconst ComboboxContext = React.createContext<{\n  chipsElement: HTMLDivElement | null;\n  setChipsElement: (element: HTMLDivElement | null) => void;\n}>({\n  chipsElement: null,\n  setChipsElement: () => {},\n});\n\nfunction ComboboxChipsInput({\n  className,\n  size,\n  ...props\n}: Omit<ComboboxPrimitive.Input.Props, \"size\"> & {\n  size?: \"sm\" | \"default\" | \"lg\" | number;\n  ref?: React.Ref<HTMLInputElement>;\n}) {\n  const sizeValue = size ?? \"default\";\n\n  return (\n    <ComboboxPrimitive.Input\n      className={cn(\n        comboboxClassNames.chipsInput,\n        sizeValue === \"sm\" ? comboboxClassNames.chipsInputSmall : comboboxClassNames.chipsInputDefault,\n        className,\n      )}\n      data-size={typeof sizeValue === \"string\" ? sizeValue : undefined}\n      data-slot=\"combobox-chips-input\"\n      size={typeof sizeValue === \"number\" ? sizeValue : undefined}\n      {...props}\n    />\n  );\n}\n\nfunction ComboboxChips({\n  className,\n  children,\n  startAddon,\n  ...props\n}: ComboboxPrimitive.Chips.Props & {\n  startAddon?: React.ReactNode;\n}) {\n  const { setChipsElement } = React.useContext(ComboboxContext);\n\n  return (\n    <ComboboxPrimitive.Chips\n      className={cn(comboboxClassNames.chips, stateClassNames.invalidWithin, stateClassNames.disabledWithin, className)}\n      data-slot=\"combobox-chips\"\n      ref={setChipsElement}\n      {...props}\n    >\n      {startAddon && (\n        <div aria-hidden=\"true\" className={comboboxClassNames.chipsStartAddon} data-slot=\"combobox-start-addon\">\n          {startAddon}\n        </div>\n      )}\n      {children}\n    </ComboboxPrimitive.Chips>\n  );\n}\n\nfunction ComboboxChip({\n  children,\n  removeProps,\n  ...props\n}: ComboboxPrimitive.Chip.Props & {\n  removeProps?: ComboboxPrimitive.ChipRemove.Props;\n}) {\n  const labelId = React.useId();\n  const generatedRemoveId = React.useId();\n  const removeId = removeProps?.id ?? generatedRemoveId;\n\n  return (\n    <ComboboxPrimitive.Chip className={comboboxClassNames.chip} data-slot=\"combobox-chip\" {...props}>\n      <span id={labelId}>{children}</span>\n      <ComboboxChipRemove aria-labelledby={`${removeId} ${labelId}`} {...removeProps} id={removeId} />\n    </ComboboxPrimitive.Chip>\n  );\n}\n\nfunction ComboboxChipRemove(props: ComboboxPrimitive.ChipRemove.Props) {\n  return (\n    <ComboboxPrimitive.ChipRemove\n      aria-label=\"Remove\"\n      className={comboboxClassNames.chipRemove}\n      data-slot=\"combobox-chip-remove\"\n      {...props}\n    >\n      <CloseIcon aria-hidden=\"true\" />\n    </ComboboxPrimitive.ChipRemove>\n  );\n}\n\nexport { ComboboxContext, ComboboxChipsInput, ComboboxChips, ComboboxChip, ComboboxChipRemove };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

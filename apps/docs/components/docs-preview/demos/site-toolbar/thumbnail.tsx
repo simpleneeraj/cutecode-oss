@@ -1,19 +1,19 @@
 import { Button } from "@cutecode/ui/components/button";
-import { Toolbar, ToolbarActions, ToolbarBrand, ToolbarLink, ToolbarLinks } from "@cutecode/ui/tactile/toolbar";
+import { SiteToolbar, SiteToolbarActions, SiteToolbarBrand, SiteToolbarLink, SiteToolbarLinks } from "@cutecode/ui/tactile/site-toolbar";
 
 export function SiteToolbarThumbnail() {
   return (
-    <Toolbar>
-      <ToolbarBrand href="/">CuteCode</ToolbarBrand>
-      <ToolbarLinks label="Main">
-        <ToolbarLink href="/docs" isCurrent>
+    <SiteToolbar>
+      <SiteToolbarBrand href="/">CuteCode</SiteToolbarBrand>
+      <SiteToolbarLinks label="Main">
+        <SiteToolbarLink href="/docs" isCurrent>
           Docs
-        </ToolbarLink>
-        <ToolbarLink href="/docs/components">Components</ToolbarLink>
-      </ToolbarLinks>
-      <ToolbarActions>
+        </SiteToolbarLink>
+        <SiteToolbarLink href="/docs/components">Components</SiteToolbarLink>
+      </SiteToolbarLinks>
+      <SiteToolbarActions>
         <Button size="sm">Get started</Button>
-      </ToolbarActions>
-    </Toolbar>
+      </SiteToolbarActions>
+    </SiteToolbar>
   );
 }

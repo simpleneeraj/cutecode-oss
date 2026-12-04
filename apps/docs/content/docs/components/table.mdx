@@ -12,7 +12,7 @@ For a short list of settings with icons, use [List group](/docs/components/list-
 
 ## Installation
 
-<ComponentInstall item="table" from="@cutecode/ui/components/table" names={["Table", "TableHeader", "TableBody", "TableFooter", "TableRow", "TableHead", "TableCell", "TableCaption"]} />
+<ComponentInstall item="table" from="@cutecode/ui/components/table" names={["Table", "TableHeader", "TableBody", "TableFooter", "TableRow", "TableHead", "TableCell", "TableCaption", "TableVariant"]} />
 
 ## Usage
 
@@ -34,9 +34,33 @@ Set `data-state="selected"` on a `TableRow` to give it the brand tint. Table doe
 
 <ComponentDemo name="table/selected" />
 
-## Props
+### Card variant
 
-Every part takes the native attributes of its element and a `className` merged after the base classes. None adds a prop of its own.
+Set `variant={TableVariant.Card}` to give the table its own rounded surface, so it stands alone on a page without a `Frame` or `Card`.
+
+<ComponentDemo name="table/card-variant" />
+
+### Inside a card frame
+
+Place the table as a direct child of `CardFrame` and it runs edge to edge, with lines above and below and the corners clipped by the frame.
+
+<ComponentDemo name="table/card-frame" />
+
+## API reference
+
+Every part takes the native attributes of its element, a `className` merged after the base classes, and `render` to swap the element.
+
+### Table
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `TableVariant` | `TableVariant.Default` | `Card` gives the scroll container a rounded surface with an edge and a shadow. Inside a `Frame` it has no effect, and inside a `Card` or `CardFrame` the table runs edge to edge. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the scroll container `div`. Other props go to the `table`. |
+| `className` | `string` | | Merged on the `table`. |
+
+`TableVariant` is a string enum with `Default` (`"default"`) and `Card` (`"card"`). The container carries the value as `data-variant`.
+
+### Parts
 
 | Part | Element | Notes |
 |---|---|---|
@@ -73,10 +97,17 @@ The row tint fades with a short color transition. Table has no scale or shift mo
 
 ### Base UI
 
-Table uses no Base UI part. It is the native table elements with styles.
+Every part is built with the Base UI `useRender` and `mergeProps` helpers. That is why `render` can swap the element and your props merge with the defaults.
 
 ## Related
 
 - [Scroll area](/docs/components/scroll-area) for slim scroll bars around wide content.
 - [List group](/docs/components/list-group) for a short grouped list.
 - [Badge](/docs/components/badge) for a status inside a cell.
+- [Card](/docs/components/card) for a table under a title.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Put a table in a titled surface with [Card](/docs/components/card).

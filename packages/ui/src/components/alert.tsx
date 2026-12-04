@@ -12,10 +12,10 @@ const alertVariants = cva(
     variants: {
       variant: {
         default: "bg-card shadow-rest [&>svg]:text-muted-foreground",
-        error: "bg-destructive-soft [&>svg]:text-destructive-foreground",
-        info: "bg-card shadow-rest [&>svg]:text-brand-ink",
-        success: "bg-card shadow-rest [&>svg]:text-success-foreground",
-        warning: "bg-card shadow-rest [&>svg]:text-warning-foreground",
+        error: "bg-destructive-soft inset-ring inset-ring-destructive/32 [&>svg]:text-destructive-foreground",
+        info: "bg-card shadow-rest inset-ring inset-ring-info/32 [&>svg]:text-brand-ink",
+        success: "bg-card shadow-rest inset-ring inset-ring-success/32 [&>svg]:text-success-foreground",
+        warning: "bg-card shadow-rest inset-ring inset-ring-warning/32 [&>svg]:text-warning-foreground",
       },
     },
   },

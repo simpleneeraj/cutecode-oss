@@ -15,6 +15,26 @@ import { cn } from "../lib/cn";
 import { popupClassNames } from "./popup-classes";
 import { stateClassNames } from "./state-classes";
 
+const selectClassNames = {
+  label:
+    "inline-flex cursor-default items-center gap-2 text-density-subheadline font-medium text-foreground not-in-data-[slot=field]:mb-2",
+  triggerIcon: "-me-1 size-4.5 text-muted-foreground sm:size-4",
+  buttonValue: "flex-1 truncate in-data-placeholder:text-muted-foreground",
+  value: "flex-1 truncate data-placeholder:text-muted-foreground",
+  scrollUpArrow: "top-0 z-50 flex h-6 w-full cursor-default items-center justify-center",
+  scrollDownArrow: "bottom-0 z-50 flex h-6 w-full cursor-default items-center justify-center",
+  scrollArrowIcon: "relative size-4.5 sm:size-4",
+  positioner: "z-50 select-none",
+  popup: "group/select-popup origin-(--transform-origin) text-foreground outline-none",
+  surface: "relative h-full min-w-(--anchor-width) overflow-hidden",
+  list: "max-h-(--available-height) overflow-y-auto p-1 scroll-arrow-fade group-has-data-[slot=select-scroll-down-arrow]/select-popup:mask-b-from-(--arrow-fade) group-has-data-[slot=select-scroll-up-arrow]/select-popup:mask-t-from-(--arrow-fade)",
+  item: "grid min-h-row grid-cols-[1rem_minmax(0,1fr)] items-center gap-2 rounded-density-control py-1 ps-row-inset pe-4 text-density-body outline-none in-data-[side=none]:min-w-anchor-inset data-disabled:pointer-events-none data-disabled:opacity-64 data-highlighted:bg-foreground/7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
+  itemIndicator: "col-start-1 text-foreground",
+  itemText: "col-start-2 min-w-0 wrap-anywhere",
+  separator: "mx-row-inset my-1 h-px bg-border",
+  groupLabel: "px-row-inset py-1.5 text-density-footnote font-medium text-muted-foreground",
+};
+
 const Select: typeof SelectPrimitive.Root = SelectPrimitive.Root;
 
 const selectTriggerVariants = cva(
@@ -33,7 +53,11 @@ const selectTriggerVariants = cva(
   },
 );
 
-const selectTriggerIconClassName = "-me-1 size-4.5 text-muted-foreground sm:size-4";
+function SelectLabel({ className, ...props }: SelectPrimitive.Label.Props) {
+  return (
+    <SelectPrimitive.Label className={cn(selectClassNames.label, className)} data-slot="select-label" {...props} />
+  );
+}
 
 type SelectButtonProps = useRender.ComponentProps<"button"> & {
   size?: VariantProps<typeof selectTriggerVariants>["size"];
@@ -45,8 +69,8 @@ function SelectButton({ className, size, render, children, ...props }: SelectBut
   const defaultProps = {
     children: (
       <Fragment>
-        <span className="flex-1 truncate in-data-placeholder:text-muted-foreground">{children}</span>
-        <SortVerticalIcon aria-hidden="true" className={selectTriggerIconClassName} />
+        <span className={selectClassNames.buttonValue}>{children}</span>
+        <SortVerticalIcon aria-hidden="true" className={selectClassNames.triggerIcon} />
       </Fragment>
     ),
     className: cn(selectTriggerVariants({ size }), "min-w-0", className),
@@ -75,7 +99,7 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon data-slot="select-icon">
-        <SortVerticalIcon aria-hidden="true" className={selectTriggerIconClassName} />
+        <SortVerticalIcon aria-hidden="true" className={selectClassNames.triggerIcon} />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -83,32 +107,22 @@ function SelectTrigger({
 
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props) {
   return (
-    <SelectPrimitive.Value
-      className={cn("flex-1 truncate data-placeholder:text-muted-foreground", className)}
-      data-slot="select-value"
-      {...props}
-    />
+    <SelectPrimitive.Value className={cn(selectClassNames.value, className)} data-slot="select-value" {...props} />
   );
 }
 
 function SelectScrollUpArrow() {
   return (
-    <SelectPrimitive.ScrollUpArrow
-      className="top-0 z-50 flex h-6 w-full cursor-default items-center justify-center"
-      data-slot="select-scroll-up-arrow"
-    >
-      <AltArrowUpIcon aria-hidden="true" className="relative size-4.5 sm:size-4" />
+    <SelectPrimitive.ScrollUpArrow className={selectClassNames.scrollUpArrow} data-slot="select-scroll-up-arrow">
+      <AltArrowUpIcon aria-hidden="true" className={selectClassNames.scrollArrowIcon} />
     </SelectPrimitive.ScrollUpArrow>
   );
 }
 
 function SelectScrollDownArrow() {
   return (
-    <SelectPrimitive.ScrollDownArrow
-      className="bottom-0 z-50 flex h-6 w-full cursor-default items-center justify-center"
-      data-slot="select-scroll-down-arrow"
-    >
-      <AltArrowDownIcon aria-hidden="true" className="relative size-4.5 sm:size-4" />
+    <SelectPrimitive.ScrollDownArrow className={selectClassNames.scrollDownArrow} data-slot="select-scroll-down-arrow">
+      <AltArrowDownIcon aria-hidden="true" className={selectClassNames.scrollArrowIcon} />
     </SelectPrimitive.ScrollDownArrow>
   );
 }
@@ -121,47 +135,44 @@ type SelectPopupProps = SelectPrimitive.Popup.Props &
     portalProps?: SelectPrimitive.Portal.Props;
   };
 
-function SelectPopup({
-  className,
-  children,
+function splitPositionerProps({
   side = "bottom",
   sideOffset = 4,
   align = "start",
   alignOffset = 0,
   alignItemWithTrigger = true,
   anchor,
-  portalProps,
-  ...props
-}: SelectPopupProps) {
+  ...popupProps
+}: Omit<SelectPopupProps, "className" | "children" | "portalProps">) {
+  return {
+    positionerProps: { align, alignItemWithTrigger, alignOffset, anchor, side, sideOffset },
+    popupProps,
+  };
+}
+
+function SelectList({ className, children }: Pick<SelectPopupProps, "className" | "children">) {
+  return (
+    <div className={cn(selectClassNames.surface, popupClassNames.glass)}>
+      <SelectPrimitive.List className={cn(selectClassNames.list, className)} data-slot="select-list">
+        {children}
+      </SelectPrimitive.List>
+    </div>
+  );
+}
+
+function SelectPopup({ className, children, portalProps, ...props }: SelectPopupProps) {
+  const { positionerProps, popupProps } = splitPositionerProps(props);
+
   return (
     <SelectPrimitive.Portal {...portalProps}>
       <SelectPrimitive.Positioner
-        align={align}
-        alignItemWithTrigger={alignItemWithTrigger}
-        alignOffset={alignOffset}
-        anchor={anchor}
-        className="z-50 select-none"
+        className={selectClassNames.positioner}
         data-slot="select-positioner"
-        side={side}
-        sideOffset={sideOffset}
+        {...positionerProps}
       >
-        <SelectPrimitive.Popup
-          className="group/select-popup origin-(--transform-origin) text-foreground outline-none"
-          data-slot="select-popup"
-          {...props}
-        >
+        <SelectPrimitive.Popup className={selectClassNames.popup} data-slot="select-popup" {...popupProps}>
           <SelectScrollUpArrow />
-          <div className={cn("relative h-full min-w-(--anchor-width) overflow-hidden", popupClassNames.glass)}>
-            <SelectPrimitive.List
-              className={cn(
-                "max-h-(--available-height) overflow-y-auto p-1 scroll-arrow-fade group-has-data-[slot=select-scroll-down-arrow]/select-popup:mask-b-from-(--arrow-fade) group-has-data-[slot=select-scroll-up-arrow]/select-popup:mask-t-from-(--arrow-fade)",
-                className,
-              )}
-              data-slot="select-list"
-            >
-              {children}
-            </SelectPrimitive.List>
-          </div>
+          <SelectList className={className}>{children}</SelectList>
           <SelectScrollDownArrow />
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
@@ -171,18 +182,11 @@ function SelectPopup({
 
 function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Props) {
   return (
-    <SelectPrimitive.Item
-      className={cn(
-        "grid min-h-row grid-cols-[1rem_minmax(0,1fr)] items-center gap-2 rounded-density-control py-1 ps-row-inset pe-4 text-density-body outline-none in-data-[side=none]:min-w-anchor-inset data-disabled:pointer-events-none data-disabled:opacity-64 data-highlighted:bg-foreground/7 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4",
-        className,
-      )}
-      data-slot="select-item"
-      {...props}
-    >
-      <SelectPrimitive.ItemIndicator className="col-start-1 text-foreground">
+    <SelectPrimitive.Item className={cn(selectClassNames.item, className)} data-slot="select-item" {...props}>
+      <SelectPrimitive.ItemIndicator className={selectClassNames.itemIndicator}>
         <CheckIcon aria-hidden="true" strokeWidth={2} />
       </SelectPrimitive.ItemIndicator>
-      <SelectPrimitive.ItemText className="col-start-2 min-w-0 wrap-anywhere">{children}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemText className={selectClassNames.itemText}>{children}</SelectPrimitive.ItemText>
     </SelectPrimitive.Item>
   );
 }
@@ -190,7 +194,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
 function SelectSeparator({ className, ...props }: SelectPrimitive.Separator.Props) {
   return (
     <SelectPrimitive.Separator
-      className={cn("mx-row-inset my-1 h-px bg-border", className)}
+      className={cn(selectClassNames.separator, className)}
       data-slot="select-separator"
       {...props}
     />
@@ -203,16 +207,13 @@ function SelectGroup(props: SelectPrimitive.Group.Props) {
 
 function SelectGroupLabel(props: SelectPrimitive.GroupLabel.Props) {
   return (
-    <SelectPrimitive.GroupLabel
-      className="px-row-inset py-1.5 text-density-footnote font-medium text-muted-foreground"
-      data-slot="select-group-label"
-      {...props}
-    />
+    <SelectPrimitive.GroupLabel className={selectClassNames.groupLabel} data-slot="select-group-label" {...props} />
   );
 }
 
 export {
   Select,
+  SelectLabel,
   SelectTrigger,
   SelectButton,
   selectTriggerVariants,

@@ -34,7 +34,13 @@ Put a `CardAction` inside the header to place a control at the top right, next t
 
 <ComponentDemo name="card/frame" />
 
-## Props
+### Table in a card
+
+Place a `Table` as a direct child of `Card` and it runs edge to edge, lined up with the header text, while the card clips its corners.
+
+<ComponentDemo name="card/table" />
+
+## API reference
 
 Every part takes the same two props, plus every native `div` attribute.
 
@@ -48,6 +54,10 @@ The parts are `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`
 ### CardFrame
 
 `CardFrame` is the outer tray, and its header, title, description, action and footer parts match the card parts with tighter spacing. The header lays out in two columns when it holds a `CardFrameAction`.
+
+### Tables
+
+A `Table` that is a direct child of `Card` or `CardFrame` drops its radius, edge and shadow. The card clips it, draws a line between it and the parts around it, and indents the first and last columns to match the header.
 
 ## Accessibility
 
@@ -78,3 +88,9 @@ Every part is built with the Base UI `useRender` and `mergeProps` helpers. That 
 - [Pocket card](/docs/components/pocket-card) for a card face with chips and a caption.
 - [Price card](/docs/components/price-card) for a pricing plan.
 - [Button](/docs/components/button) for the actions in a footer.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show rows of data inside a card with [Table](/docs/components/table).

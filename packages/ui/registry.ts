@@ -90,6 +90,19 @@ const baseItems: RegistryItem[] = [
     files: [{ path: "src/lib/sidebar-cookie.ts", type: "registry:lib" }],
   },
   {
+    name: "use-sidebar-shortcut",
+    type: "registry:hook",
+    description: "A hook that toggles the sidebar on Cmd or Ctrl plus B.",
+    files: [{ path: "src/hooks/use-sidebar-shortcut.ts", type: "registry:hook" }],
+  },
+  {
+    name: "sidebar-context",
+    type: "registry:lib",
+    description: "The sidebar open state, context and useSidebar hook.",
+    registryDependencies: toRegistryNames(["sidebar-cookie", "use-media-query", "use-sidebar-shortcut"]),
+    files: [{ path: "src/lib/sidebar-context.ts", type: "registry:lib" }],
+  },
+  {
     name: "chat-scroll",
     type: "registry:lib",
     description: "A hook that keeps a chat log pinned to the newest message.",
@@ -132,6 +145,34 @@ const baseItems: RegistryItem[] = [
     type: "registry:ui",
     description: "Shared surface and motion classes for popups and menus.",
     files: [{ path: "src/components/popup-classes.ts", type: "registry:ui" }],
+  },
+  {
+    name: "combobox-classes",
+    type: "registry:ui",
+    description: "Item, chip and popup classes for Combobox.",
+    files: [{ path: "src/components/combobox-classes.ts", type: "registry:ui" }],
+  },
+  {
+    name: "combobox-chips",
+    type: "registry:ui",
+    description: "Chips, chip and chips input parts for a multiple Combobox.",
+    dependencies: [baseUi, solarIcons],
+    registryDependencies: toRegistryNames(["style", "utils", "combobox-classes", "state-classes"]),
+    files: [{ path: "src/components/combobox-chips.tsx", type: "registry:ui" }],
+  },
+  {
+    name: "menu-classes",
+    type: "registry:ui",
+    description: "Item, popup and switch classes shared by Menu, Context Menu and Drawer.",
+    files: [{ path: "src/components/menu-classes.ts", type: "registry:ui" }],
+  },
+  {
+    name: "drawer-classes",
+    type: "registry:ui",
+    description: "Position, variant, part and menu classes for Drawer.",
+    dependencies: [baseUi],
+    registryDependencies: toRegistryNames(["utils"]),
+    files: [{ path: "src/components/drawer-classes.ts", type: "registry:ui" }],
   },
   {
     name: "frame-classes",
@@ -250,7 +291,14 @@ const componentItems: RegistryItem[] = [
     name: "combobox",
     description: "A searchable select that filters options as you type.",
     dependencies: [baseUi, solarIcons],
-    registryDependencies: ["input", "input-group", "popup-classes", "scroll-area", "state-classes"],
+    registryDependencies: [
+      "combobox-chips",
+      "combobox-classes",
+      "input",
+      "input-group",
+      "popup-classes",
+      "scroll-area",
+    ],
   }),
   component({
     name: "command",
@@ -280,7 +328,13 @@ const componentItems: RegistryItem[] = [
     name: "drawer",
     description: "A panel that slides in from the screen edge, built for phones.",
     dependencies: [baseUi, solarIcons],
-    registryDependencies: ["button", "scroll-area"],
+    registryDependencies: ["button", "drawer-classes", "drawer-menu", "scroll-area"],
+  }),
+  component({
+    name: "drawer-menu",
+    description: "Menu rows, checkboxes and radios sized for a phone drawer.",
+    dependencies: [baseUi, solarIcons],
+    registryDependencies: ["drawer-classes", "menu-classes", "state-classes"],
   }),
   component({
     name: "empty",
@@ -313,7 +367,7 @@ const componentItems: RegistryItem[] = [
   component({
     name: "input",
     description: "A single line text field.",
-    dependencies: [baseUi],
+    dependencies: [baseUi, classVariance],
     registryDependencies: ["state-classes"],
   }),
   component({
@@ -325,15 +379,29 @@ const componentItems: RegistryItem[] = [
   component({ name: "kbd", description: "Shows a keyboard key or shortcut." }),
   component({ name: "label", description: "A text label for a form control.", dependencies: [baseUi] }),
   component({
+    name: "loader-ring",
+    description: "The ring shared by Loader and Spinner.",
+    dependencies: [motion],
+  }),
+  {
+    name: "loader-settings",
+    type: "registry:ui",
+    description: "The variants, sizes and motion loops behind Loader.",
+    dependencies: [motion],
+    registryDependencies: toRegistryNames(["loader-ring"]),
+    files: [{ path: "src/components/loader-settings.ts", type: "registry:ui" }],
+  },
+  component({
     name: "loader",
     description: "Twelve loading animations that hold still under Reduce Motion.",
     dependencies: [solarIcons, motion],
+    registryDependencies: ["loader-ring", "loader-settings"],
   }),
   component({
     name: "menu",
     description: "A dropdown list of actions opened from a trigger.",
     dependencies: [baseUi, solarIcons],
-    registryDependencies: ["popup-classes"],
+    registryDependencies: ["menu-classes", "popup-classes"],
   }),
   component({ name: "meter", description: "A bar that shows a value within a known range.", dependencies: [baseUi] }),
   component({
@@ -402,18 +470,13 @@ const componentItems: RegistryItem[] = [
     name: "sidebar",
     description: "A collapsible app sidebar that becomes a left drawer on phones.",
     dependencies: [baseUi, solarIcons],
-    registryDependencies: [
-      "button",
-      "drawer",
-      "input",
-      "scroll-area",
-      "separator",
-      "sidebar-cookie",
-      "skeleton",
-      "state-classes",
-      "tooltip",
-      "use-media-query",
-    ],
+    registryDependencies: ["button", "drawer", "input", "scroll-area", "separator", "sidebar-context", "sidebar-menu"],
+  }),
+  component({
+    name: "sidebar-menu",
+    description: "Groups, menus, actions and badges for the sidebar.",
+    dependencies: [baseUi],
+    registryDependencies: ["sidebar-context", "skeleton", "state-classes", "tooltip"],
   }),
   component({ name: "skeleton", description: "A placeholder shape shown while content loads." }),
   component({
@@ -421,25 +484,27 @@ const componentItems: RegistryItem[] = [
     description: "A track and thumb for picking a value or a range.",
     dependencies: [baseUi],
   }),
-  {
+  component({
     name: "spinner",
-    type: "registry:ui",
-    description: "A spinning loader icon for pending work.",
-    dependencies: [solarIcons, motion],
-    registryDependencies: toRegistryNames(["style"]),
-    files: [{ path: "src/components/spinner.tsx", type: "registry:ui" }],
-  },
+    description: "The Loader ring in the text color, for pending work.",
+    dependencies: [motion],
+    registryDependencies: ["loader-ring"],
+  }),
   component({
     name: "switch",
     description: "A toggle that turns a setting on or off.",
-    dependencies: [baseUi],
+    dependencies: [baseUi, classVariance],
     registryDependencies: ["state-classes"],
   }),
-  component({ name: "table", description: "Rows and columns for structured data." }),
+  component({
+    name: "table",
+    description: "Rows and columns for structured data.",
+    dependencies: [baseUi],
+  }),
   component({
     name: "tabs",
     description: "Switch between panels of related content.",
-    dependencies: [baseUi],
+    dependencies: [baseUi, classVariance],
     registryDependencies: ["segment-sizes"],
   }),
   component({
@@ -468,7 +533,8 @@ const componentItems: RegistryItem[] = [
   component({
     name: "toolbar",
     description: "A row of buttons and controls with arrow key focus.",
-    dependencies: [baseUi],
+    dependencies: [baseUi, classVariance],
+    registryDependencies: ["state-classes"],
   }),
   component({ name: "tooltip", description: "A short hint shown on hover or focus.", dependencies: [baseUi] }),
 ];
@@ -642,7 +708,6 @@ const tactileItems: RegistryItem[] = [
   }),
   tactile({
     name: "site-toolbar",
-    folder: "toolbar",
     files: tactileFiles,
     description: "A floating glass toolbar for site navigation.",
     dependencies: [baseUi, tailwindVariants],

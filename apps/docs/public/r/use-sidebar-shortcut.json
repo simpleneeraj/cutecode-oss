@@ -1,0 +1,13 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-sidebar-shortcut",
+  "description": "A hook that toggles the sidebar on Cmd or Ctrl plus B.",
+  "files": [
+    {
+      "path": "hooks/use-sidebar-shortcut.ts",
+      "content": "import { useEffect } from \"react\";\n\ntype ShortcutEvent = Pick<\n  KeyboardEvent,\n  \"key\" | \"metaKey\" | \"ctrlKey\" | \"shiftKey\" | \"altKey\" | \"defaultPrevented\" | \"target\" | \"preventDefault\"\n>;\n\ntype ShortcutTarget = {\n  addEventListener: (type: \"keydown\", listener: (event: ShortcutEvent) => void) => void;\n  removeEventListener: (type: \"keydown\", listener: (event: ShortcutEvent) => void) => void;\n};\n\nconst sidebarShortcut = {\n  key: \"b\",\n};\n\nfunction isEditableTarget(target: EventTarget | null) {\n  const isElement = typeof HTMLElement !== \"undefined\" && target instanceof HTMLElement;\n  if (!isElement) {\n    return false;\n  }\n  return target.isContentEditable || target.matches(\"input, textarea, select\");\n}\n\nexport function listenForSidebarShortcut(target: ShortcutTarget, toggle: () => void) {\n  function handleKeyDown(event: ShortcutEvent) {\n    const hasOnlyModifier = (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey;\n    const isShortcut = event.key.toLowerCase() === sidebarShortcut.key && hasOnlyModifier;\n    const isHandled = event.defaultPrevented || isEditableTarget(event.target);\n    if (!isShortcut || isHandled) {\n      return;\n    }\n    event.preventDefault();\n    toggle();\n  }\n\n  target.addEventListener(\"keydown\", handleKeyDown);\n  return () => target.removeEventListener(\"keydown\", handleKeyDown);\n}\n\nexport function useSidebarShortcut(toggle: () => void) {\n  useEffect(() => listenForSidebarShortcut(window, toggle), [toggle]);\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

@@ -1,18 +1,19 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spinner",
-  "description": "A spinning loader icon for pending work.",
+  "description": "The Loader ring in the text color, for pending work.",
   "dependencies": [
-    "@solar-icons/react",
     "motion"
   ],
   "registryDependencies": [
-    "@cutecode/style"
+    "@cutecode/style",
+    "@cutecode/utils",
+    "@cutecode/loader-ring"
   ],
   "files": [
     {
       "path": "components/ui/spinner.tsx",
-      "content": "\"use client\";\n\nimport { LoaderIcon } from \"@solar-icons/react/linear/loader\";\nimport type { IconProps } from \"@solar-icons/react/lib/types\";\nimport { motion, type Transition, useReducedMotion } from \"motion/react\";\n\nconst spinTransition = { duration: 0.8, ease: \"linear\", repeat: Infinity } satisfies Transition;\n\nfunction Spinner(props: IconProps) {\n  const isReducedMotion = useReducedMotion();\n  const rotation = isReducedMotion ? undefined : { rotate: 360 };\n\n  return (\n    <motion.span animate={rotation} className=\"inline-flex shrink-0\" data-slot=\"spinner\" transition={spinTransition}>\n      <LoaderIcon aria-label=\"Loading\" role=\"status\" {...props} />\n    </motion.span>\n  );\n}\n\nexport { Spinner };\n",
+      "content": "\"use client\";\n\nimport { motion, useReducedMotion } from \"motion/react\";\nimport type { ComponentProps } from \"react\";\n\nimport { LoaderRing, LoaderRingTone, readLoopMotion, ringLoop } from \"@/components/ui/loader-ring\";\n\nconst spinnerClassNames = {\n  root: \"inline-flex shrink-0\",\n};\n\ntype SpinnerProps = ComponentProps<\"svg\">;\n\nfunction Spinner(props: SpinnerProps) {\n  const isReducedMotion = useReducedMotion() ?? false;\n\n  return (\n    <motion.span\n      className={spinnerClassNames.root}\n      data-slot=\"spinner\"\n      data-still={isReducedMotion ? \"\" : undefined}\n      {...readLoopMotion(ringLoop, isReducedMotion)}\n    >\n      <LoaderRing\n        aria-label=\"Loading\"\n        height=\"24\"\n        role=\"status\"\n        tone={LoaderRingTone.Current}\n        width=\"24\"\n        {...props}\n      />\n    </motion.span>\n  );\n}\n\nexport { Spinner, type SpinnerProps };\n",
       "type": "registry:ui"
     }
   ],

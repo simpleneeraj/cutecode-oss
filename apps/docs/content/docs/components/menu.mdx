@@ -12,7 +12,7 @@ For content that is not a list of actions, use [Popover](/docs/components/popove
 
 ## Installation
 
-<ComponentInstall item="menu" from="@cutecode/ui/components/menu" names={["Menu", "MenuTrigger", "MenuPopup", "MenuItem"]} />
+<ComponentInstall item="menu" from="@cutecode/ui/components/menu" names={["Menu", "MenuTrigger", "MenuPopup", "MenuItem", "MenuLinkItem"]} />
 
 ## Usage
 
@@ -52,6 +52,12 @@ For content that is not a list of actions, use [Popover](/docs/components/popove
 
 <ComponentDemo name="menu/disabled" />
 
+### Links
+
+`MenuLinkItem` renders an `a` element, so an item can go to another page.
+
+<ComponentDemo name="menu/links" />
+
 ## Props
 
 ### MenuPopup
@@ -78,6 +84,18 @@ Also exported as `DropdownMenuItem`.
 | `disabled` | `boolean` | `false` | Dims the item and skips it. |
 | `onClick` | `(event) => void` | | Runs when the item is chosen. |
 | `closeOnClick` | `boolean` | `true` | Whether choosing the item closes the menu. |
+
+### MenuLinkItem
+
+Also exported as `DropdownMenuLinkItem`. It takes the anchor attributes, such as `href` and `target`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `href` | `string` | | Where the link goes. |
+| `variant` | `"default" \| "destructive"` | `"default"` | `destructive` uses the destructive text color. |
+| `inset` | `boolean` | | Adds start padding to line up with items that have a check. |
+| `closeOnClick` | `boolean` | `true` | Whether choosing the link closes the menu. |
+| `render` | `ReactElement` | | Swaps the `a` for a router link. |
 
 ### MenuCheckboxItem
 
@@ -133,7 +151,7 @@ The popup has the menu role and items have the menuitem, menuitemcheckbox or men
 
 ### Reduce Motion and Reduce Transparency
 
-The popup fades and scales in from 98 percent, and the transition is removed when Reduce Motion is on. The popup uses the glass look, so with Reduce Transparency on it shows a solid fill instead of a blur.
+The popup fades and scales in from 98 percent, and the switch thumb stretches a little while an item is pressed. Reduce Motion removes both transitions. The popup uses the glass look, so with Reduce Transparency on it shows a solid fill instead of a blur.
 
 ### Base UI
 

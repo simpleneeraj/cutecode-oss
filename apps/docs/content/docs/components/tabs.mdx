@@ -63,6 +63,7 @@ Pass `value` and `onValueChange` to keep the active tab in your own state.
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `variant` | `"default" \| "underline"` | `"default"` | `default` is a raised thumb on a tray. |
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Sets the tab height and padding. |
 | `activateOnFocus` | `boolean` | `false` | Opens a tab as soon as arrow keys focus it. |
 | `loopFocus` | `boolean` | `true` | Wraps focus from the last tab to the first. |
 | `className` | `string` | | Merged after the list classes. |
@@ -82,6 +83,10 @@ Pass `value` and `onValueChange` to keep the active tab in your own state.
 | `value` | `string \| number` | | Required. Matches a `TabsTab`. |
 | `keepMounted` | `boolean` | `false` | Keeps the hidden panel in the DOM. |
 | `className` | `string` | | Merged after the panel classes. |
+
+### tabsListVariants
+
+A `cva` helper that returns the list classes for a `variant`, for a custom list that should match `TabsList`.
 
 The module also exports the aliases `TabsTrigger` and `TabsContent`, and `TabsPrimitive`.
 

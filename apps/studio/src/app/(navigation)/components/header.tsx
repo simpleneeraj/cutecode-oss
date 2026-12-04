@@ -3,7 +3,7 @@
 import { Fragment } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, Transition } from "motion/react";
-import { Toolbar, ToolbarActions, ToolbarBrand } from "@cutecode/ui/tactile/toolbar";
+import { SiteToolbar, SiteToolbarActions, SiteToolbarBrand } from "@cutecode/ui/tactile/site-toolbar";
 import { Link } from "@/components/link";
 import { BrandMark } from "@/components/brand-mark";
 import siteConfig from "@/constants/site-config";
@@ -18,12 +18,12 @@ const styles = headerStyles();
 function Brand({ activeLabel }: { activeLabel?: string }) {
   return (
     <Fragment>
-      <ToolbarBrand href="/" render={<Link href="/" />}>
+      <SiteToolbarBrand href="/" render={<Link href="/" />}>
         <motion.span className={styles.brandMark()} whileHover={{ rotate: -6, scale: 1.04 }} whileTap={{ scale: 0.94 }}>
           <BrandMark preload />
         </motion.span>
         <span className={styles.brandName()}>{siteConfig.name}</span>
-      </ToolbarBrand>
+      </SiteToolbarBrand>
       <AnimatePresence mode="wait" initial={false}>
         {activeLabel && (
           <motion.span
@@ -57,14 +57,14 @@ export function Header({ title, actions }: HeaderProps) {
   return (
     <Fragment>
       <div className={styles.root()}>
-        <Toolbar>
+        <SiteToolbar>
           <Brand activeLabel={title ?? activeTab?.label} />
           <MainLinks pathname={pathname} />
-          <ToolbarActions>
+          <SiteToolbarActions>
             {actions}
             <AuthControls />
-          </ToolbarActions>
-        </Toolbar>
+          </SiteToolbarActions>
+        </SiteToolbar>
       </div>
       <div className={styles.tabBar()}>
         <span className={styles.tabBarInset()}>

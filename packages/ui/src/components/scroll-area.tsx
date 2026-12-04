@@ -4,28 +4,39 @@ import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 
 import { cn } from "../lib/cn";
 
-function ScrollArea({
-  className,
-  children,
-  scrollFade = false,
-  scrollbarGutter = false,
-  ...props
-}: ScrollAreaPrimitive.Root.Props & {
+const scrollAreaClassNames = {
+  thumb: "relative flex-1 rounded-full bg-foreground/20",
+};
+
+type ScrollAreaProps = ScrollAreaPrimitive.Root.Props & {
   scrollFade?: boolean;
   scrollbarGutter?: boolean;
-}) {
+  overscrollContain?: boolean;
+  fill?: boolean;
+  clampContentMinWidth?: boolean;
+};
+
+function ScrollArea({ className, children, fill = false, clampContentMinWidth = true, ...props }: ScrollAreaProps) {
+  const { scrollFade = false, scrollbarGutter = false, overscrollContain = true, ...rootProps } = props;
   return (
-    <ScrollAreaPrimitive.Root className={cn("size-full min-h-0", className)} {...props}>
+    <ScrollAreaPrimitive.Root className={cn("size-full min-h-0", className)} {...rootProps}>
       <ScrollAreaPrimitive.Viewport
         className={cn(
-          "h-full rounded-inherit transition-shadow outline-none focus-visible:shadow-focus data-has-overflow-x:overscroll-x-contain data-has-overflow-y:overscroll-y-contain",
+          "h-full rounded-inherit transition-shadow outline-none focus-visible:shadow-focus",
           scrollFade &&
             "mask-t-from-(--fade-top) mask-r-from-(--fade-right) mask-b-from-(--fade-bottom) mask-l-from-(--fade-left) scroll-fade",
           scrollbarGutter && "data-has-overflow-x:pb-2.5 data-has-overflow-y:pe-2.5",
+          overscrollContain && "data-has-overflow-x:overscroll-x-contain data-has-overflow-y:overscroll-y-contain",
         )}
         data-slot="scroll-area-viewport"
       >
-        {children}
+        <ScrollAreaPrimitive.Content
+          className={cn(fill && "size-full")}
+          data-slot="scroll-area-content"
+          style={clampContentMinWidth ? { minWidth: 0 } : undefined}
+        >
+          {children}
+        </ScrollAreaPrimitive.Content>
       </ScrollAreaPrimitive.Viewport>
       <ScrollBar orientation="vertical" />
       <ScrollBar orientation="horizontal" />
@@ -46,7 +57,7 @@ function ScrollBar({ className, orientation = "vertical", ...props }: ScrollArea
       {...props}
     >
       <ScrollAreaPrimitive.Thumb
-        className="relative flex-1 rounded-full bg-foreground/20"
+        className={scrollAreaClassNames.thumb}
         data-slot="scroll-area-thumb"
       />
     </ScrollAreaPrimitive.Scrollbar>

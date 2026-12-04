@@ -17,6 +17,7 @@ const publishedFolders = [
   { source: "src/blocks/", published: "components/" },
   { source: "src/lib/cn.ts", published: "lib/utils.ts" },
   { source: "src/lib/", published: "lib/" },
+  { source: "src/hooks/", published: "hooks/" },
   { source: "src/tokens/motion.ts", published: "lib/motion-tokens.ts" },
   { source: "src/styles/globals.css", published: "styles/cutecode.css" },
 ];

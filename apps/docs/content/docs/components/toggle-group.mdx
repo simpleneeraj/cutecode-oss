@@ -40,6 +40,12 @@ The value is always an array of item values, even when only one item can be pres
 
 <ComponentDemo name="toggle-group/vertical" />
 
+### Outline
+
+`variant="outline"` joins the items into one bordered row or column with a line between each, and fills the pressed item instead of sliding a thumb.
+
+<ComponentDemo name="toggle-group/outline" />
+
 ### Disabled
 
 `disabled` on the group turns off every item. `disabled` on an item turns off only that one.
@@ -48,7 +54,7 @@ The value is always an array of item values, even when only one item can be pres
 
 ### Separator
 
-`ToggleGroupSeparator` draws a thin line between two sets of items. It is vertical by default and takes the props of `Separator`.
+`ToggleGroupSeparator` draws a thin line between two sets of items. It is vertical by default and takes the props of `Separator`. The outline look already draws a line between items, so a separator there only replaces that line.
 
 <ComponentDemo name="toggle-group/separator" />
 
@@ -63,7 +69,7 @@ The value is always an array of item values, even when only one item can be pres
 | `onValueChange` | `(value: string[], eventDetails) => void` | | Called when the pressed set changes. |
 | `multiple` | `boolean` | `false` | Allows more than one pressed item. Each pressed item shows its own thumb. |
 | `size` | `"default" \| "sm" \| "lg"` | `"default"` | Applies to every item and wins over the item `size`. |
-| `variant` | `"default" \| "outline"` | `"default"` | Applies to every item and wins over the item `variant`. |
+| `variant` | `"default" \| "outline"` | `"default"` | `"default"` is a tray with a sliding thumb. `"outline"` joins the items with shared borders and no thumb. Also exported as the `ToggleGroupVariant` enum. Wins over the item `variant`. |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Also sets the arrow keys that move focus. |
 | `disabled` | `boolean` | `false` | Turns off every item. |
 | `loopFocus` | `boolean` | `true` | Wraps focus from the last item to the first. |
@@ -106,7 +112,7 @@ Each item is a button with `aria-pressed`, so its state is announced. Give the g
 
 ### Reduce Motion and Reduce Transparency
 
-In single mode the thumb slides with a spring. With Reduce Motion on, it jumps with no animation, and the press scale on the items is dropped. The group has no blur, so Reduce Transparency changes nothing.
+In single mode the default look slides its thumb with a spring. The outline look has no thumb. With Reduce Motion on, it jumps with no animation, and the press scale on the items is dropped. The group has no blur, so Reduce Transparency changes nothing.
 
 ### Base UI
 

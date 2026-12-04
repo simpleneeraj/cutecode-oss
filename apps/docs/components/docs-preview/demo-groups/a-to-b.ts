@@ -1,0 +1,129 @@
+import type { ComponentType } from "react";
+
+import { AccordionDisabled } from "../demos/accordion/disabled";
+import { AccordionMultiple } from "../demos/accordion/multiple";
+import { AccordionPreview } from "../demos/accordion/preview";
+import { AccordionUsage } from "../demos/accordion/usage";
+import { AlertDialogBare } from "../demos/alert-dialog/bare";
+import { AlertDialogControlled } from "../demos/alert-dialog/controlled";
+import { AlertDialogPreview } from "../demos/alert-dialog/preview";
+import { AlertDialogUsage } from "../demos/alert-dialog/usage";
+import { AlertActionExample } from "../demos/alert/action";
+import { AlertPreview } from "../demos/alert/preview";
+import { AlertTitleOnly } from "../demos/alert/title-only";
+import { AlertUsage } from "../demos/alert/usage";
+import { AlertVariants } from "../demos/alert/variants";
+import { AppIconLabel } from "../demos/app-icon/label";
+import { AppIconPreview } from "../demos/app-icon/preview";
+import { AppIconSizes } from "../demos/app-icon/sizes";
+import { AppIconTones } from "../demos/app-icon/tones";
+import { AppIconUsage } from "../demos/app-icon/usage";
+import { AutocompleteButtons } from "../demos/autocomplete/buttons";
+import { AutocompleteDisabled } from "../demos/autocomplete/disabled";
+import { AutocompleteGroups } from "../demos/autocomplete/groups";
+import { AutocompletePreview } from "../demos/autocomplete/preview";
+import { AutocompleteSizes } from "../demos/autocomplete/sizes";
+import { AutocompleteUsage } from "../demos/autocomplete/usage";
+import { AvatarStackPreview } from "../demos/avatar-stack/preview";
+import { AvatarStackSingle } from "../demos/avatar-stack/single";
+import { AvatarStackTones } from "../demos/avatar-stack/tones";
+import { AvatarStackUsage } from "../demos/avatar-stack/usage";
+import { AvatarDelay } from "../demos/avatar/delay";
+import { AvatarFallbackDemo } from "../demos/avatar/fallback";
+import { AvatarGroupDemo } from "../demos/avatar/group";
+import { AvatarPreview } from "../demos/avatar/preview";
+import { AvatarUsage } from "../demos/avatar/usage";
+import { BadgeIcons } from "../demos/badge/icons";
+import { BadgeLink } from "../demos/badge/link";
+import { BadgePreview } from "../demos/badge/preview";
+import { BadgeSizes } from "../demos/badge/sizes";
+import { BadgeUsage } from "../demos/badge/usage";
+import { BadgeVariants } from "../demos/badge/variants";
+import { BrandIconBrands } from "../demos/brand-icon/brands";
+import { BrandIconPreview } from "../demos/brand-icon/preview";
+import { BrandIconSizes } from "../demos/brand-icon/sizes";
+import { BrandIconUsage } from "../demos/brand-icon/usage";
+import { BreadcrumbCollapsed } from "../demos/breadcrumb/collapsed";
+import { BreadcrumbNextLink } from "../demos/breadcrumb/link";
+import { BreadcrumbPreview } from "../demos/breadcrumb/preview";
+import { BreadcrumbUsage } from "../demos/breadcrumb/usage";
+import { ButtonPairIcons } from "../demos/button-pair/icons";
+import { ButtonPairPreview } from "../demos/button-pair/preview";
+import { ButtonPairUsage } from "../demos/button-pair/usage";
+import { ButtonDestructiveConfirm } from "../demos/button/destructive-confirm";
+import { ButtonDisabled } from "../demos/button/disabled";
+import { ButtonIcons } from "../demos/button/icons";
+import { ButtonLink } from "../demos/button/link";
+import { ButtonLoading } from "../demos/button/loading";
+import { ButtonPreview } from "../demos/button/preview";
+import { ButtonSignIn } from "../demos/button/sign-in";
+import { ButtonSizes } from "../demos/button/sizes";
+import { ButtonSplit } from "../demos/button/split";
+import { ButtonToolbar } from "../demos/button/toolbar";
+import { ButtonUsage } from "../demos/button/usage";
+import { ButtonVariants } from "../demos/button/variants";
+
+export const demosAToB = {
+  "accordion/disabled": AccordionDisabled,
+  "accordion/multiple": AccordionMultiple,
+  "accordion/preview": AccordionPreview,
+  "accordion/usage": AccordionUsage,
+  "alert-dialog/bare": AlertDialogBare,
+  "alert-dialog/controlled": AlertDialogControlled,
+  "alert-dialog/preview": AlertDialogPreview,
+  "alert-dialog/usage": AlertDialogUsage,
+  "alert/action": AlertActionExample,
+  "alert/preview": AlertPreview,
+  "alert/title-only": AlertTitleOnly,
+  "alert/usage": AlertUsage,
+  "alert/variants": AlertVariants,
+  "app-icon/label": AppIconLabel,
+  "app-icon/preview": AppIconPreview,
+  "app-icon/sizes": AppIconSizes,
+  "app-icon/tones": AppIconTones,
+  "app-icon/usage": AppIconUsage,
+  "autocomplete/buttons": AutocompleteButtons,
+  "autocomplete/disabled": AutocompleteDisabled,
+  "autocomplete/groups": AutocompleteGroups,
+  "autocomplete/preview": AutocompletePreview,
+  "autocomplete/sizes": AutocompleteSizes,
+  "autocomplete/usage": AutocompleteUsage,
+  "avatar-stack/preview": AvatarStackPreview,
+  "avatar-stack/single": AvatarStackSingle,
+  "avatar-stack/tones": AvatarStackTones,
+  "avatar-stack/usage": AvatarStackUsage,
+  "avatar/delay": AvatarDelay,
+  "avatar/fallback": AvatarFallbackDemo,
+  "avatar/group": AvatarGroupDemo,
+  "avatar/preview": AvatarPreview,
+  "avatar/usage": AvatarUsage,
+  "badge/icons": BadgeIcons,
+  "badge/link": BadgeLink,
+  "badge/preview": BadgePreview,
+  "badge/sizes": BadgeSizes,
+  "badge/usage": BadgeUsage,
+  "badge/variants": BadgeVariants,
+  "brand-icon/brands": BrandIconBrands,
+  "brand-icon/preview": BrandIconPreview,
+  "brand-icon/sizes": BrandIconSizes,
+  "brand-icon/usage": BrandIconUsage,
+  "breadcrumb/collapsed": BreadcrumbCollapsed,
+  "breadcrumb/link": BreadcrumbNextLink,
+  "breadcrumb/preview": BreadcrumbPreview,
+  "breadcrumb/usage": BreadcrumbUsage,
+  "button-pair/icons": ButtonPairIcons,
+  "button-pair/preview": ButtonPairPreview,
+  "button-pair/usage": ButtonPairUsage,
+  "button/destructive-confirm": ButtonDestructiveConfirm,
+  "button/disabled": ButtonDisabled,
+  "button/icons": ButtonIcons,
+  "button/link": ButtonLink,
+  "button/loading": ButtonLoading,
+  "button/preview": ButtonPreview,
+  "button/sign-in": ButtonSignIn,
+  "button/sizes": ButtonSizes,
+  "button/split": ButtonSplit,
+  "button/toolbar": ButtonToolbar,
+  "button/usage": ButtonUsage,
+  "button/variants": ButtonVariants,
+} satisfies Record<string, ComponentType>;

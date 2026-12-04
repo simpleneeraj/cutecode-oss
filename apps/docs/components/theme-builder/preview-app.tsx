@@ -1,7 +1,7 @@
 import { Button } from "@cutecode/ui/components/button";
 import type { StyleSettings } from "@cutecode/ui/provider";
 import { NotificationStack } from "@cutecode/ui/tactile/notification-stack";
-import { Toolbar, ToolbarActions, ToolbarBrand, ToolbarLink, ToolbarLinks } from "@cutecode/ui/tactile/toolbar";
+import { SiteToolbar, SiteToolbarActions, SiteToolbarBrand, SiteToolbarLink, SiteToolbarLinks } from "@cutecode/ui/tactile/site-toolbar";
 
 import { previewLinks, previewNotifications, themeBuilder } from "./constants";
 import { PreviewCode } from "./preview-code";
@@ -30,19 +30,19 @@ export function PreviewApp({ settings }: PreviewAppProps) {
       id={themeBuilder.previewId}
       role="region"
     >
-      <Toolbar>
-        <ToolbarBrand href={previewHref}>Acme</ToolbarBrand>
-        <ToolbarLinks label="Preview">
+      <SiteToolbar>
+        <SiteToolbarBrand href={previewHref}>Acme</SiteToolbarBrand>
+        <SiteToolbarLinks label="Preview">
           {previewLinks.map((link) => (
-            <ToolbarLink href={previewHref} isCurrent={link.isCurrent} key={link.id}>
+            <SiteToolbarLink href={previewHref} isCurrent={link.isCurrent} key={link.id}>
               {link.label}
-            </ToolbarLink>
+            </SiteToolbarLink>
           ))}
-        </ToolbarLinks>
-        <ToolbarActions>
+        </SiteToolbarLinks>
+        <SiteToolbarActions>
           <Button size="sm">New project</Button>
-        </ToolbarActions>
-      </Toolbar>
+        </SiteToolbarActions>
+      </SiteToolbar>
       <PreviewStats />
       <div className={styles.previewGrid()}>
         <div className={styles.column()}>

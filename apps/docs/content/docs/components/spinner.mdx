@@ -1,12 +1,12 @@
 ---
 title: Spinner
-seoTitle: React Spinner Component with Solar Icons
-description: A React loading spinner that turns a Solar icon and stays still under Reduce Motion. See usage, sizes, the pending button example and accessibility.
+seoTitle: React Spinner Component for Pending Work
+description: A React loading spinner that draws the Loader ring in the text color and stays still under Reduce Motion. See usage, sizes, a pending button and props.
 ---
 
-Spinner is a small spinning loader. Use it when work is running and the result is not ready, such as a saving button.
+Spinner is a small spinning ring. Use it when work is running and the result is not ready, such as a saving button.
 
-For a placeholder in the shape of the content, use [Skeleton](/docs/components/skeleton).
+Spinner draws the same ring as the [Loader](/docs/components/loader) ring, in the current text color. For a placeholder in the shape of the content, use [Skeleton](/docs/components/skeleton).
 
 <ComponentDemo name="spinner/preview" />
 
@@ -18,13 +18,13 @@ For a placeholder in the shape of the content, use [Skeleton](/docs/components/s
 
 <ComponentSource name="spinner/usage" />
 
-The spinner uses the current text color and turns once every 0.8 seconds. Set `size` to change its width and height.
+The ring uses the current text color, with a faint track behind the arc. It turns once every 0.8 seconds and is 24 pixels wide by default.
 
 ## Examples
 
 ### Sizes
 
-`size` takes a number of pixels or a CSS length.
+Set the size with a `size-*` class. Inside a Button or another part that sizes its icons, the spinner takes that size.
 
 <ComponentDemo name="spinner/sizes" />
 
@@ -34,15 +34,20 @@ Put a spinner in a disabled button while work runs.
 
 <ComponentDemo name="spinner/pending" />
 
-## Props
+For a button that keeps its width while it waits, use `loading` on [Button](/docs/components/button). It centers the same ring over the hidden label.
+
+## API reference
+
+### Spinner
+
+A `span` that turns, holding the ring `svg`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `size` | `number \| string` | Solar icon default | Width and height of the icon. |
-| `color` | `string` | `currentColor` | Icon color. |
-| `strokeWidth` | `number \| string` | | Stroke width of the linear icon. |
+| `aria-label` | `string` | `"Loading"` | Read by screen readers. |
+| `className` | `string` | | Goes on the `svg`. Set the size with a `size-*` class and the color with a `text-*` class. |
 
-Spinner passes every other Solar icon and `svg` prop to the icon, so `className` and `aria-label` work. The default `aria-label` is `"Loading"`.
+Spinner passes every other `svg` prop to the ring, so `role`, `color` and `aria-hidden` work.
 
 ## Accessibility
 
@@ -54,17 +59,23 @@ Spinner passes every other Solar icon and `svg` prop to the icon, so `className`
 
 ### Screen reader
 
-The icon has `role="status"` and `aria-label="Loading"`, so a screen reader announces it. Pass your own `aria-label` to describe the work, such as "Saving". Set `aria-busy="true"` on the region that is loading.
+The ring has `role="status"` and `aria-label="Loading"`, so a screen reader announces it. Pass your own `aria-label` to describe the work, such as "Saving". Set `aria-hidden="true"` when text next to it already says what is happening.
 
 ### Reduce Motion and Reduce Transparency
 
-With Reduce Motion on, the spinner does not turn and shows still. The check uses `useReducedMotion` from `motion/react`. Spinner has no glass, so Reduce Transparency changes nothing.
+With Reduce Motion on, the ring does not turn and the spinner gets `data-still`. The check uses `useReducedMotion` from `motion/react`. Spinner has no glass, so Reduce Transparency changes nothing.
 
 ### Base UI
 
-Spinner does not use a Base UI primitive. It animates a Solar `LoaderIcon` with `motion`.
+Spinner does not use a Base UI primitive. It turns the Loader ring with `motion`.
 
 ## Related
 
+- [Loader](/docs/components/loader) for the ring with a label, and eleven more animations.
 - [Button](/docs/components/button) for the pending state.
 - [Skeleton](/docs/components/skeleton) for content placeholders.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).

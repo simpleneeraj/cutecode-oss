@@ -1,20 +1,36 @@
 "use client";
 
-import { LoaderIcon } from "@solar-icons/react/linear/loader";
-import type { IconProps } from "@solar-icons/react/lib/types";
-import { motion, type Transition, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import type { ComponentProps } from "react";
 
-const spinTransition = { duration: 0.8, ease: "linear", repeat: Infinity } satisfies Transition;
+import { LoaderRing, LoaderRingTone, readLoopMotion, ringLoop } from "./loader-ring";
 
-function Spinner(props: IconProps) {
-  const isReducedMotion = useReducedMotion();
-  const rotation = isReducedMotion ? undefined : { rotate: 360 };
+const spinnerClassNames = {
+  root: "inline-flex shrink-0",
+};
+
+type SpinnerProps = ComponentProps<"svg">;
+
+function Spinner(props: SpinnerProps) {
+  const isReducedMotion = useReducedMotion() ?? false;
 
   return (
-    <motion.span animate={rotation} className="inline-flex shrink-0" data-slot="spinner" transition={spinTransition}>
-      <LoaderIcon aria-label="Loading" role="status" {...props} />
+    <motion.span
+      className={spinnerClassNames.root}
+      data-slot="spinner"
+      data-still={isReducedMotion ? "" : undefined}
+      {...readLoopMotion(ringLoop, isReducedMotion)}
+    >
+      <LoaderRing
+        aria-label="Loading"
+        height="24"
+        role="status"
+        tone={LoaderRingTone.Current}
+        width="24"
+        {...props}
+      />
     </motion.span>
   );
 }
 
-export { Spinner };
+export { Spinner, type SpinnerProps };

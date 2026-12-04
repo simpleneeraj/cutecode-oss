@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loader-ring",
+  "description": "The ring shared by Loader and Spinner.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@cutecode/style",
+    "@cutecode/utils"
+  ],
+  "files": [
+    {
+      "path": "components/ui/loader-ring.tsx",
+      "content": "import type { TargetAndTransition, Transition } from \"motion/react\";\nimport type { ComponentProps } from \"react\";\n\nenum LoaderRingTone {\n  Brand = \"brand\",\n  Current = \"current\",\n}\n\ntype LoaderLoop = {\n  animate: TargetAndTransition;\n  transition: Transition;\n};\n\nconst ringLoop = {\n  animate: { rotate: 360 },\n  transition: { duration: 0.8, ease: \"linear\", repeat: Infinity },\n} satisfies LoaderLoop;\n\nconst ringToneClassNames = {\n  [LoaderRingTone.Brand]: { track: \"stroke-muted\", arc: \"stroke-brand\" },\n  [LoaderRingTone.Current]: { track: \"stroke-current opacity-24\", arc: \"stroke-current\" },\n};\n\nfunction readLoopMotion(loop: LoaderLoop, isReducedMotion: boolean, delay = 0) {\n  if (isReducedMotion) {\n    return {};\n  }\n  return { animate: loop.animate, transition: { ...loop.transition, delay } };\n}\n\ntype LoaderRingProps = ComponentProps<\"svg\"> & {\n  tone?: LoaderRingTone;\n};\n\nfunction LoaderRing({ tone = LoaderRingTone.Brand, ...props }: LoaderRingProps) {\n  const toneClassNames = ringToneClassNames[tone];\n\n  return (\n    <svg data-slot=\"loader-ring\" viewBox=\"0 0 36 36\" {...props}>\n      <circle className={toneClassNames.track} cx=\"18\" cy=\"18\" fill=\"none\" r=\"14\" strokeWidth=\"4\" />\n      <circle\n        className={toneClassNames.arc}\n        cx=\"18\"\n        cy=\"18\"\n        fill=\"none\"\n        r=\"14\"\n        strokeDasharray=\"24 64\"\n        strokeLinecap=\"round\"\n        strokeWidth=\"4\"\n      />\n    </svg>\n  );\n}\n\nexport { LoaderRing, LoaderRingTone, readLoopMotion, ringLoop, type LoaderLoop, type LoaderRingProps };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

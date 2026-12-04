@@ -59,3 +59,13 @@ describe("Button loading", () => {
     expect(markup).toContain('data-slot="button-loading-indicator"');
   });
 });
+
+describe("Button type", () => {
+  it("defaults to a plain button so it never submits a form by accident", () => {
+    expect(renderToStaticMarkup(<Button>Save</Button>)).toMatch(/<button[^>]*\stype="button"/);
+  });
+
+  it("leaves type to the rendered element", () => {
+    expect(renderToStaticMarkup(<Button render={<a href="/docs" />}>Docs</Button>)).not.toContain('type="button"');
+  });
+});

@@ -1,32 +1,32 @@
 import { Button } from "@cutecode/ui/components/button";
-import { Toolbar, ToolbarActions, ToolbarBrand, ToolbarLink, ToolbarLinks } from "@cutecode/ui/tactile/toolbar";
+import { SiteToolbar, SiteToolbarActions, SiteToolbarBrand, SiteToolbarLink, SiteToolbarLinks } from "@cutecode/ui/tactile/site-toolbar";
 import Link from "next/link";
 
 export function SiteToolbarPreview() {
   return (
-    <Toolbar>
-      <ToolbarBrand href="/" render={<Link href="/" />}>
+    <SiteToolbar>
+      <SiteToolbarBrand href="/" render={<Link href="/" />}>
         CuteCode
-      </ToolbarBrand>
-      <ToolbarLinks label="Main">
-        <ToolbarLink href="/docs/components" isCurrent render={<Link href="/docs/components" />}>
+      </SiteToolbarBrand>
+      <SiteToolbarLinks label="Main">
+        <SiteToolbarLink href="/docs/components" isCurrent render={<Link href="/docs/components" />}>
           Components
-        </ToolbarLink>
-        <ToolbarLink href="/themes" render={<Link href="/themes" />}>
+        </SiteToolbarLink>
+        <SiteToolbarLink href="/themes" render={<Link href="/themes" />}>
           Themes
-        </ToolbarLink>
-        <ToolbarLink href="/docs" render={<Link href="/docs" />}>
+        </SiteToolbarLink>
+        <SiteToolbarLink href="/docs" render={<Link href="/docs" />}>
           Docs
-        </ToolbarLink>
-        <ToolbarLink href="/#pricing" render={<Link href="/#pricing" />}>
+        </SiteToolbarLink>
+        <SiteToolbarLink href="/#pricing" render={<Link href="/#pricing" />}>
           Pricing
-        </ToolbarLink>
-      </ToolbarLinks>
-      <ToolbarActions>
+        </SiteToolbarLink>
+      </SiteToolbarLinks>
+      <SiteToolbarActions>
         <Button render={<Link href="/docs/installation" />} size="sm">
           Get started
         </Button>
-      </ToolbarActions>
-    </Toolbar>
+      </SiteToolbarActions>
+    </SiteToolbar>
   );
 }

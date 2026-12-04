@@ -11,42 +11,70 @@ import { SegmentThumb } from "./segment-thumb";
 import { Separator } from "./separator";
 import { Toggle as ToggleComponent, type toggleVariants } from "./toggle";
 
-type ToggleGroupContextValue = VariantProps<typeof toggleVariants> & {
+enum ToggleGroupVariant {
+  Default = "default",
+  Outline = "outline",
+}
+
+type ToggleGroupVariantValue = `${ToggleGroupVariant}`;
+
+type ToggleSize = VariantProps<typeof toggleVariants>["size"];
+
+type ToggleGroupContextValue = {
+  size?: ToggleSize;
+  variant?: ToggleGroupVariantValue;
   thumbId?: string;
 };
 
+type ToggleGroupOrientation = NonNullable<ToggleGroupPrimitive.Props["orientation"]>;
+
 const ToggleGroupContext = React.createContext<ToggleGroupContextValue>({
   size: "default",
-  variant: "default",
+  variant: ToggleGroupVariant.Default,
 });
+
+const toggleGroupVariantClassNames = {
+  [ToggleGroupVariant.Default]: "gap-0.5 rounded-density-control edge bg-secondary p-0.5",
+  [ToggleGroupVariant.Outline]: "rounded-density-control edge bg-card shadow-rest *:focus-visible:z-1 *:border-border",
+};
+
+const outlineJoinClassNames: Record<ToggleGroupOrientation, string> = {
+  horizontal:
+    "*:not-first:rounded-s-none *:not-last:rounded-e-none *:pointer-coarse:after:min-w-auto *:[[data-slot=toggle]+[data-slot=toggle]]:border-s *:data-[slot=separator]:m-0",
+  vertical:
+    "items-stretch *:not-first:rounded-t-none *:not-last:rounded-b-none *:pointer-coarse:after:min-h-auto *:[[data-slot=toggle]+[data-slot=toggle]]:border-t *:data-[slot=separator]:m-0",
+};
+
+const outlineItemClassName =
+  "in-data-[slot=toggle-group]:rounded-density-control in-data-[slot=toggle-group]:hover:bg-muted in-data-[slot=toggle-group]:data-pressed:bg-accent";
 
 function ToggleGroup({
   className,
-  variant = "default",
+  variant = ToggleGroupVariant.Default,
   size = "default",
   orientation = "horizontal",
-  multiple,
-  children,
   ...props
-}: ToggleGroupPrimitive.Props & VariantProps<typeof toggleVariants>) {
+}: ToggleGroupPrimitive.Props & { size?: ToggleSize; variant?: ToggleGroupVariantValue }) {
   const groupId = React.useId();
-  const thumbId = multiple ? undefined : `${groupId}-thumb`;
+  const thumbId = props.multiple ? undefined : `${groupId}-thumb`;
+  const isOutline = variant === ToggleGroupVariant.Outline;
 
   return (
     <ToggleGroupPrimitive
       className={cn(
-        "isolate flex w-fit items-center gap-0.5 rounded-density-control edge bg-secondary p-0.5",
+        "isolate flex w-fit items-center",
+        toggleGroupVariantClassNames[variant],
         orientation === "vertical" && "flex-col",
+        isOutline && outlineJoinClassNames[orientation],
         className,
       )}
       data-size={size}
       data-slot="toggle-group"
       data-variant={variant}
-      multiple={multiple}
       orientation={orientation}
       {...props}
     >
-      <ToggleGroupContext.Provider value={{ size, variant, thumbId }}>{children}</ToggleGroupContext.Provider>
+      <ToggleGroupContext.Provider value={{ size, variant, thumbId }}>{props.children}</ToggleGroupContext.Provider>
     </ToggleGroupPrimitive>
   );
 }
@@ -62,15 +90,17 @@ function Toggle({
 
   const resolvedVariant = context.variant || variant;
   const resolvedSize = context.size || size || SegmentSize.Default;
+  const isOutline = resolvedVariant === ToggleGroupVariant.Outline;
+  const itemClassName = isOutline ? outlineItemClassName : segmentSizeClassNames[resolvedSize];
 
   return (
     <ToggleComponent
-      className={cn(segmentSizeClassNames[resolvedSize], className)}
+      className={cn(itemClassName, className)}
       data-size={resolvedSize}
       data-variant={resolvedVariant}
       render={(buttonProps, state) => (
         <button {...buttonProps} type="button">
-          {state.pressed ? <SegmentThumb thumbId={context.thumbId} /> : null}
+          {state.pressed && !isOutline ? <SegmentThumb thumbId={context.thumbId} /> : null}
           {buttonProps.children}
         </button>
       )}
@@ -99,4 +129,11 @@ function ToggleGroupSeparator({
   );
 }
 
-export { ToggleGroup, Toggle, Toggle as ToggleGroupItem, ToggleGroupSeparator, ToggleGroupPrimitive };
+export {
+  ToggleGroup,
+  Toggle,
+  Toggle as ToggleGroupItem,
+  ToggleGroupSeparator,
+  ToggleGroupVariant,
+  ToggleGroupPrimitive,
+};

@@ -46,6 +46,18 @@ Pass items that hold their own `items` array, then wrap them in `ComboboxGroup` 
 
 <ComponentDemo name="combobox/disabled" />
 
+### Items from data
+
+`createComboboxItems` turns your own records into items, with `getValue` for the stored value and `getLabel` for the text shown and matched.
+
+<ComponentDemo name="combobox/create-items" />
+
+### Custom chips
+
+Build your own chips row with `ComboboxPrimitive.Chips`, pass `setChipsElement` from `ComboboxContext` as its `ref` so the list anchors to it, and add `ComboboxChipRemove` to each chip.
+
+<ComponentDemo name="combobox/custom-chip" />
+
 ## Props
 
 ### Combobox
@@ -97,6 +109,34 @@ Pass items that hold their own `items` array, then wrap them in `ComboboxGroup` 
 `ComboboxList`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxSeparator`, `ComboboxRow`, `ComboboxCollection`, `ComboboxValue`, `ComboboxTrigger` and `ComboboxClear` pass through to the Base UI parts.
 
 `useComboboxFilter` is the Base UI `useFilter` hook. Use it to build a custom filter for `Combobox`.
+
+### createComboboxItems
+
+The Base UI `Combobox.createItems` helper. It returns a collection to pass as `items`. Create it at module scope, or in `useMemo` when the data changes.
+
+| Argument | Type | Default | Notes |
+|---|---|---|---|
+| `data` | `Item[] \| { items: Item[] }[] \| undefined` | | Flat items or groups. Items cannot have their own `items` array. |
+| `options.getValue` | `(item: Item) => Value` | | The unique value stored when the item is picked. |
+| `options.getLabel` | `(item: Item) => string` | | The text shown in the input and matched while typing. |
+
+### ComboboxContext
+
+A React context that `Combobox` provides. `ComboboxPopup` anchors to the chips row it holds.
+
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| `chipsElement` | `HTMLDivElement \| null` | `null` | The chips row the list anchors to. |
+| `setChipsElement` | `(element: HTMLDivElement \| null) => void` | | Pass it as the `ref` of a custom chips row. |
+
+### ComboboxChipRemove
+
+The remove button inside a chip, with the label `Remove` and a Solar close icon. `ComboboxChip` already renders one and adds the chip text to its name, so screen readers hear "Remove Design". On a custom chip, pass `aria-label` with the chip text yourself.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `aria-label` | `string` | `"Remove"` | The name read by screen readers. Name the chip, as in `Remove Design`. |
+| `className` | `string` | | Replaces the button classes. |
 
 ## Accessibility
 

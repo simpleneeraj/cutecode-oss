@@ -4,9 +4,9 @@ import { Fragment } from "react";
 export function SpinnerSizes() {
   return (
     <Fragment>
-      <Spinner size={16} />
-      <Spinner size={24} />
-      <Spinner size={40} />
+      <Spinner className="size-4" />
+      <Spinner className="size-6" />
+      <Spinner className="size-10" />
     </Fragment>
   );
 }

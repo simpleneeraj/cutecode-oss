@@ -104,7 +104,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SWRProvider>
             <TooltipProvider>
               <div className="isolate relative flex flex-col">{children}</div>
-              <Toaster position="top-center" />
+              <Toaster />
               <RumMonitor />
             </TooltipProvider>
           </SWRProvider>
