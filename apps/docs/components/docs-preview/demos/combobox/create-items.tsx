@@ -10,28 +10,30 @@ import {
   createComboboxItems,
 } from "@cutecode/ui/components/combobox";
 
-type Country = { code: string; name: string };
+type Currency = { code: string; name: string };
 
-const countries = createComboboxItems<Country, string>(
+const currencies = createComboboxItems<Currency, string>(
   [
-    { code: "in", name: "India" },
-    { code: "jp", name: "Japan" },
-    { code: "nl", name: "Netherlands" },
-    { code: "us", name: "United States" },
+    { code: "AUD", name: "Australian dollar" },
+    { code: "EUR", name: "Euro" },
+    { code: "GBP", name: "British pound" },
+    { code: "INR", name: "Indian rupee" },
+    { code: "JPY", name: "Japanese yen" },
+    { code: "USD", name: "US dollar" },
   ],
-  { getValue: (country) => country.code, getLabel: (country) => country.name },
+  { getValue: (currency) => currency.code, getLabel: (currency) => currency.name },
 );
 
 export function ComboboxCreateItems() {
   return (
-    <Combobox items={countries}>
-      <ComboboxInput aria-label="Country" placeholder="Netherlands" />
+    <Combobox items={currencies}>
+      <ComboboxInput aria-label="Billing currency" placeholder="Euro" />
       <ComboboxPopup>
-        <ComboboxEmpty>No countries found.</ComboboxEmpty>
+        <ComboboxEmpty>No currencies match that.</ComboboxEmpty>
         <ComboboxList>
-          {(country: Country) => (
-            <ComboboxItem key={country.code} value={country.code}>
-              {country.name}
+          {(currency: Currency) => (
+            <ComboboxItem key={currency.code} value={currency.code}>
+              {currency.name}
             </ComboboxItem>
           )}
         </ComboboxList>

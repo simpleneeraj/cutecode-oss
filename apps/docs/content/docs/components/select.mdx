@@ -4,7 +4,7 @@ seoTitle: React Select Component on Base UI
 description: A React select on Base UI with a button trigger, a glass list, groups, three sizes and full keyboard use. See usage, props and examples.
 ---
 
-Select is a button that opens a list so a person can pick one value. Use it when there are a handful of fixed options and no need to search.
+Select is a button that opens a list so the user can pick a value. Use it when there are a handful of fixed options and no need to search.
 
 For a long list that needs typing to filter, use [Combobox](/docs/components/combobox).
 
@@ -36,7 +36,7 @@ Pass `items` to `Select` so the trigger can show the label of the chosen value. 
 
 ### Disabled
 
-`disabled` on `Select` dims the trigger and ignores presses. `disabled` on a `SelectItem` makes just that option unavailable.
+`disabled` on `Select` dims the trigger and ignores presses. `disabled` on a `SelectItem` makes only that option unavailable.
 
 <ComponentDemo name="select/disabled" />
 
@@ -52,7 +52,37 @@ Inside a `Field` with `invalid`, the trigger gets `aria-invalid` and a destructi
 
 <ComponentDemo name="select/invalid" />
 
-## Props
+### Time zone
+
+Group long lists by region with `SelectGroup` and `SelectGroupLabel`, and name the field with `SelectLabel`.
+
+<ComponentDemo name="select/timezone" />
+
+### Assignee with avatars
+
+Pass a function to `SelectValue` to show an [Avatar](/docs/components/avatar) and name in the trigger, and let `null` stand for **Unassigned**.
+
+<ComponentDemo name="select/assignee" />
+
+### Plan with descriptions
+
+Put a short description under each item name, and set `label` on `SelectItem` so typing a letter still finds it.
+
+<ComponentDemo name="select/plan" />
+
+### Sort by in a toolbar
+
+Render a small `SelectTrigger` through `ToolbarButton` so arrow keys move between it and the other [Toolbar](/docs/components/toolbar) items.
+
+<ComponentDemo name="select/sort-by" />
+
+### Multiple
+
+`multiple` keeps the list open while the user picks several items, and a `SelectValue` function sums them up in the trigger.
+
+<ComponentDemo name="select/multiple" />
+
+## API reference
 
 ### Select
 
@@ -64,9 +94,10 @@ Inside a `Field` with `invalid`, the trigger gets `aria-invalid` and a destructi
 | `value` | `Value` | | Controlled value. |
 | `defaultValue` | `Value` | | Initial value when uncontrolled. |
 | `onValueChange` | `(value: Value, details) => void` | | Called when the value changes. |
-| `multiple` | `boolean` | `false` | Allows more than one value. |
+| `multiple` | `boolean` | `false` | Allows more than one value. The value becomes an array. |
 | `disabled` | `boolean` | `false` | Disables the whole select. |
 | `name` | `string` | | Name for form submission. |
+| `itemToStringLabel` | `(value: Value) => string` | | Text label for object values. |
 
 ### SelectLabel
 
@@ -87,7 +118,20 @@ A visible label tied to the trigger. Place it inside `Select`.
 
 ### SelectButton
 
-`SelectButton` gives any element the trigger look without the Base UI trigger behavior. It takes `size`, `render` and the native `button` attributes, and defaults to `type="button"`. The module also exports `selectTriggerVariants` for the same classes.
+`SelectButton` gives any element the trigger look without the Base UI trigger behavior.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Same sizes as `SelectTrigger`. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `button` for another element. |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` | Left unset when `render` is passed. |
+| `className` | `string` | | Merged after the trigger classes. |
+
+### selectTriggerVariants
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Returns the trigger classes for that size. |
 
 ### SelectValue
 
@@ -108,10 +152,24 @@ A visible label tied to the trigger. Place it inside `Select`.
 | `alignOffset` | `number` | `0` | Shift along the alignment edge. |
 | `alignItemWithTrigger` | `boolean` | `true` | Lines the selected item up with the trigger. |
 | `anchor` | `Element \| RefObject \| null` | | Anchors to another element. |
+| `portalProps` | `SelectPrimitive.Portal.Props` | | Props for the portal, such as `container`. |
 
-### SelectItem, SelectGroup, SelectGroupLabel and SelectSeparator
+### SelectItem
 
-`SelectItem` takes a `value` and `disabled`. The others take `className`, `render` and the native attributes of their element. Long item text wraps instead of overflowing.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `Value` | `null` | The value this item picks. |
+| `label` | `string` | | Text used for typeahead when the children are not plain text. |
+| `disabled` | `boolean` | `false` | Makes only this item unavailable. |
+| `children` | `ReactNode` | | The item content. Long text wraps instead of overflowing. |
+
+### SelectGroup, SelectGroupLabel and SelectSeparator
+
+These take `className`, `render` and the native attributes of their element. `SelectGroupLabel` names the group for screen readers.
+
+### SelectPrimitive
+
+The Base UI `Select` namespace, for parts this module does not wrap.
 
 ## Accessibility
 
@@ -146,3 +204,9 @@ Select is built on the Base UI `Select` primitive, with `Root`, `Label`, `Trigge
 - [Menu](/docs/components/menu) for a list of actions.
 - [Field](/docs/components/field) to add a label and an error.
 - [Radio group](/docs/components/radio-group) for few options shown in full.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- Add a label, hint and error with [Field](/docs/components/field).
+- See every part in [All components](/docs/components).

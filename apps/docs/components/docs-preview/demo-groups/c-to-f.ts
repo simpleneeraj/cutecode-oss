@@ -40,11 +40,15 @@ import { CollapsibleOpen } from "../demos/collapsible/open";
 import { CollapsiblePreview } from "../demos/collapsible/preview";
 import { CollapsibleUsage } from "../demos/collapsible/usage";
 import { ComboboxClear } from "../demos/combobox/clear";
+import { ComboboxCountry } from "../demos/combobox/country";
 import { ComboboxCreateItems } from "../demos/combobox/create-items";
+import { ComboboxCreateTag } from "../demos/combobox/create-tag";
 import { ComboboxCustomChip } from "../demos/combobox/custom-chip";
 import { ComboboxDisabled } from "../demos/combobox/disabled";
 import { ComboboxGroups } from "../demos/combobox/groups";
 import { ComboboxMultiple } from "../demos/combobox/multiple";
+import { ComboboxNoResults } from "../demos/combobox/no-results";
+import { ComboboxPeople } from "../demos/combobox/people";
 import { ComboboxPreview } from "../demos/combobox/preview";
 import { ComboboxUsage } from "../demos/combobox/usage";
 import { CommandGroups } from "../demos/command/groups";
@@ -143,11 +147,15 @@ export const demosCToF = {
   "collapsible/preview": CollapsiblePreview,
   "collapsible/usage": CollapsibleUsage,
   "combobox/clear": ComboboxClear,
+  "combobox/country": ComboboxCountry,
   "combobox/create-items": ComboboxCreateItems,
+  "combobox/create-tag": ComboboxCreateTag,
   "combobox/custom-chip": ComboboxCustomChip,
   "combobox/disabled": ComboboxDisabled,
   "combobox/groups": ComboboxGroups,
   "combobox/multiple": ComboboxMultiple,
+  "combobox/no-results": ComboboxNoResults,
+  "combobox/people": ComboboxPeople,
   "combobox/preview": ComboboxPreview,
   "combobox/usage": ComboboxUsage,
   "command/groups": CommandGroups,

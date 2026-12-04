@@ -8,13 +8,13 @@ const reviewers = [
 
 export function AvatarGroupDemo() {
   return (
-    <AvatarGroup aria-label="5 reviewers" role="img">
+    <AvatarGroup aria-label="6 reviewers" role="img">
       {reviewers.map((reviewer) => (
         <Avatar aria-hidden="true" key={reviewer.id}>
           <AvatarFallback>{reviewer.initials}</AvatarFallback>
         </Avatar>
       ))}
-      <AvatarGroupCount aria-hidden="true">+2</AvatarGroupCount>
+      <AvatarGroupCount aria-hidden="true">+3</AvatarGroupCount>
     </AvatarGroup>
   );
 }

@@ -12,7 +12,7 @@ For several people in one overlapping row, use `AvatarGroup` below, or the tacti
 
 ## Installation
 
-<ComponentInstall item="avatar" from="@cutecode/ui/components/avatar" names={["Avatar", "AvatarImage", "AvatarFallback", "AvatarGroup", "AvatarGroupCount"]} />
+<ComponentInstall item="avatar" from="@cutecode/ui/components/avatar" names={["Avatar", "AvatarImage", "AvatarFallback", "AvatarGroup", "AvatarGroupCount", "AvatarGroupTopmost"]} />
 
 ## Usage
 
@@ -40,14 +40,38 @@ For several people in one overlapping row, use `AvatarGroup` below, or the tacti
 
 <ComponentDemo name="avatar/group" />
 
-## Props
+### Image falling back to initials
+
+`onLoadingStatusChange` on `AvatarImage` reports each load step, so a member list can say when a photo is missing and initials show instead.
+
+<ComponentDemo name="avatar/image-fallback" />
+
+### Sizes
+
+Set a `size-*` class on `Avatar` with a matching text size to make it smaller or larger than the 32 pixel default.
+
+<ComponentDemo name="avatar/sizes" />
+
+### Online status
+
+Wrap `Avatar` in a relative `span` and place a dot beside it, so the round crop does not cut the dot off. Put the status in text too, since a color alone is not read out.
+
+<ComponentDemo name="avatar/status" />
+
+### Comment header
+
+Put a hidden avatar next to the author name and a `time` element to start each comment in a thread.
+
+<ComponentDemo name="avatar/comment" />
+
+## API reference
 
 ### Avatar
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the avatar props merged in. |
-| `className` | `string \| (state) => string` | | Merged after the base classes. The base size is `size-8`. |
+| `className` | `string \| (state) => string` | | Merged after the base classes. The base size is `size-avatar`, which is 32 pixels unless `--avatar-size` is set. |
 
 ### AvatarImage
 
@@ -67,9 +91,13 @@ For several people in one overlapping row, use `AvatarGroup` below, or the tacti
 
 A `div` that lays out its children in an overlapping row. It takes `render`, `className` and the native attributes of a `div`.
 
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `topmost` | `AvatarGroupTopmost` (`"first" \| "last"`) | `AvatarGroupTopmost.First` | Sets which end of the row sits on top. |
+
 ### AvatarGroupCount
 
-A round avatar with muted text for the overflow, such as “+2”. It takes the same props as `Avatar`, and its children show as the fallback.
+A round avatar with muted text for the overflow, such as “+3”. It takes the same props as `Avatar`, and its children show as the fallback.
 
 Each part also takes `className`, `render` and the native attributes of its element.
 
@@ -83,7 +111,7 @@ Each part also takes `className`, `render` and the native attributes of its elem
 
 ### Screen reader
 
-`AvatarImage` renders a native `img`, so `alt` is its accessible name. Fallback text such as initials is read as plain text, so add a visible or hidden name nearby. For a group, give `AvatarGroup` an `aria-label` such as “5 reviewers” with `role="img"`, and hide the avatars inside with `aria-hidden`.
+`AvatarImage` renders a native `img`, so `alt` is its accessible name. Fallback text such as initials is read as plain text, so add a visible or hidden name nearby. For a group, give `AvatarGroup` an `aria-label` such as “6 reviewers” with `role="img"`, and hide the avatars inside with `aria-hidden`.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -98,3 +126,10 @@ Avatar is built on the Base UI `Avatar` primitive, with `Root`, `Image` and `Fal
 - [Avatar stack](/docs/components/avatar-stack) for overlapping initials.
 - [Badge](/docs/components/badge) for a status next to a person.
 - [Card](/docs/components/card) to place an avatar in a profile.
+- [Chat](/docs/components/chat) for messages with avatars.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show a person in a picker with [Select](/docs/components/select).

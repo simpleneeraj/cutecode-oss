@@ -28,10 +28,14 @@ import { AvatarStackPreview } from "../demos/avatar-stack/preview";
 import { AvatarStackSingle } from "../demos/avatar-stack/single";
 import { AvatarStackTones } from "../demos/avatar-stack/tones";
 import { AvatarStackUsage } from "../demos/avatar-stack/usage";
+import { AvatarComment } from "../demos/avatar/comment";
 import { AvatarDelay } from "../demos/avatar/delay";
 import { AvatarFallbackDemo } from "../demos/avatar/fallback";
 import { AvatarGroupDemo } from "../demos/avatar/group";
+import { AvatarImageFallback } from "../demos/avatar/image-fallback";
 import { AvatarPreview } from "../demos/avatar/preview";
+import { AvatarSizes } from "../demos/avatar/sizes";
+import { AvatarStatus } from "../demos/avatar/status";
 import { AvatarUsage } from "../demos/avatar/usage";
 import { BadgeIcons } from "../demos/badge/icons";
 import { BadgeLink } from "../demos/badge/link";
@@ -92,10 +96,14 @@ export const demosAToB = {
   "avatar-stack/single": AvatarStackSingle,
   "avatar-stack/tones": AvatarStackTones,
   "avatar-stack/usage": AvatarStackUsage,
+  "avatar/comment": AvatarComment,
   "avatar/delay": AvatarDelay,
   "avatar/fallback": AvatarFallbackDemo,
   "avatar/group": AvatarGroupDemo,
+  "avatar/image-fallback": AvatarImageFallback,
   "avatar/preview": AvatarPreview,
+  "avatar/sizes": AvatarSizes,
+  "avatar/status": AvatarStatus,
   "avatar/usage": AvatarUsage,
   "badge/icons": BadgeIcons,
   "badge/link": BadgeLink,

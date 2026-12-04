@@ -3,11 +3,15 @@ import type { ComponentType } from "react";
 import { TabBarLink } from "../demos/tab-bar/link";
 import { TabBarPreview } from "../demos/tab-bar/preview";
 import { TabBarUsage } from "../demos/tab-bar/usage";
+import { TableBulkActions } from "../demos/table/bulk-actions";
 import { TableCardFrame } from "../demos/table/card-frame";
 import { TableCardVariant } from "../demos/table/card-variant";
 import { TableFooterExample } from "../demos/table/footer";
+import { TableLoadingEmpty } from "../demos/table/loading-empty";
 import { TablePreview } from "../demos/table/preview";
 import { TableSelected } from "../demos/table/selected";
+import { TableSortableOrders } from "../demos/table/sortable-orders";
+import { TableTeamMembers } from "../demos/table/team-members";
 import { TableUsage } from "../demos/table/usage";
 import { TabsControlled } from "../demos/tabs/controlled";
 import { TabsDisabled } from "../demos/tabs/disabled";
@@ -64,11 +68,15 @@ export const demosTToZ = {
   "tab-bar/link": TabBarLink,
   "tab-bar/preview": TabBarPreview,
   "tab-bar/usage": TabBarUsage,
+  "table/bulk-actions": TableBulkActions,
   "table/card-frame": TableCardFrame,
   "table/card-variant": TableCardVariant,
   "table/footer": TableFooterExample,
+  "table/loading-empty": TableLoadingEmpty,
   "table/preview": TablePreview,
   "table/selected": TableSelected,
+  "table/sortable-orders": TableSortableOrders,
+  "table/team-members": TableTeamMembers,
   "table/usage": TableUsage,
   "tabs/controlled": TabsControlled,
   "tabs/disabled": TabsDisabled,

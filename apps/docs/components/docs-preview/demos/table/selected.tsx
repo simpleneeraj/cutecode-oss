@@ -11,16 +11,16 @@ export function TableSelected() {
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell>Ada</TableCell>
-          <TableCell>Engineer</TableCell>
+          <TableCell>Maya Chen</TableCell>
+          <TableCell>Owner</TableCell>
         </TableRow>
         <TableRow data-state="selected">
-          <TableCell>Grace</TableCell>
-          <TableCell>Admiral</TableCell>
+          <TableCell>Omar Haddad</TableCell>
+          <TableCell>Admin</TableCell>
         </TableRow>
         <TableRow>
-          <TableCell>Linus</TableCell>
-          <TableCell>Maintainer</TableCell>
+          <TableCell>Lena Fischer</TableCell>
+          <TableCell>Member</TableCell>
         </TableRow>
       </TableBody>
     </Table>

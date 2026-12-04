@@ -1,7 +1,7 @@
 ---
 title: Combobox
 seoTitle: React Combobox Component on Base UI
-description: A React combobox on Base UI with a filtering input, a glass list, groups, chips for many values and a clear button. See usage and props.
+description: A React combobox on Base UI with a filtering input, a glass list, groups, chips for many values and a clear button. See usage and examples.
 ---
 
 Combobox is an input with a list that filters as you type. Use it when there are many options and the person knows part of the name.
@@ -24,13 +24,13 @@ Pass the options as `items`. `ComboboxList` takes a function child that renders 
 
 ### Clear button and start icon
 
-`showClear` adds a button that empties the input, and `showTrigger={false}` hides the arrow. `startAddon` puts a decorative icon before the text.
+`showClear` adds a button that empties the input, `showTrigger={false}` hides the arrow and `startAddon` puts a decorative icon before the text.
 
 <ComponentDemo name="combobox/clear" />
 
 ### Multiple
 
-`multiple` allows many values. Use `ComboboxChips` with `ComboboxChipsInput` instead of `ComboboxInput`, and render each pick as a `ComboboxChip`.
+`multiple` allows many values, so use `ComboboxChips` with `ComboboxChipsInput` in place of `ComboboxInput` and render each pick as a `ComboboxChip`.
 
 <ComponentDemo name="combobox/multiple" />
 
@@ -46,19 +46,43 @@ Pass items that hold their own `items` array, then wrap them in `ComboboxGroup` 
 
 <ComponentDemo name="combobox/disabled" />
 
-### Items from data
+### Billing currency from data
 
 `createComboboxItems` turns your own records into items, with `getValue` for the stored value and `getLabel` for the text shown and matched.
 
 <ComponentDemo name="combobox/create-items" />
 
-### Custom chips
+### Issue tags with custom chips
 
 Build your own chips row with `ComboboxPrimitive.Chips`, pass `setChipsElement` from `ComboboxContext` as its `ref` so the list anchors to it, and add `ComboboxChipRemove` to each chip.
 
 <ComponentDemo name="combobox/custom-chip" />
 
-## Props
+### Shipping country by region
+
+Group countries by region with `ComboboxGroup`, and give `ComboboxEmpty` a line that says why nothing matched.
+
+<ComponentDemo name="combobox/country" />
+
+### Assign a teammate
+
+Items can be objects with a `label`, so each row shows an [Avatar](/docs/components/avatar) and a role while the input shows the name.
+
+<ComponentDemo name="combobox/people" />
+
+### Create a tag
+
+Control `inputValue`, add a “Create” item when nothing matches the text exactly, and save the new tag in `onValueChange`.
+
+<ComponentDemo name="combobox/create-tag" />
+
+### No results
+
+A custom `filter` matches the project or the client name, and `ComboboxEmpty` repeats the search and suggests what to try next.
+
+<ComponentDemo name="combobox/no-results" />
+
+## API reference
 
 ### Combobox
 
@@ -73,6 +97,9 @@ Build your own chips row with `ComboboxPrimitive.Chips`, pass `setChipsElement` 
 | `multiple` | `boolean` | `false` | Allows more than one value. |
 | `inputValue` | `string` | | Controlled text in the input. |
 | `onInputValueChange` | `(value: string, details) => void` | | Called as the person types. |
+| `filter` | `((item, query, itemToString) => boolean) \| null` | | Custom match test. `null` turns filtering off. |
+| `isItemEqualToValue` | `(item: Value, value: Value) => boolean` | `Object.is` | Compares object values by a field such as `value`. |
+| `itemToStringLabel` | `(item: Value) => string` | | Text for an object value. Objects with a `label` field need none. |
 | `autoHighlight` | `boolean` | | Highlights the first match while typing. |
 | `disabled` | `boolean` | `false` | Disables the whole combobox. |
 
@@ -97,18 +124,43 @@ Build your own chips row with `ComboboxPrimitive.Chips`, pass `setChipsElement` 
 | `sideOffset` | `number` | `4` | Gap from the input in pixels. |
 | `alignOffset` | `number` | | Shift along the alignment edge. |
 | `anchor` | `Element \| RefObject \| null` | chips row | Anchors to another element. |
+| `portalProps` | `ComboboxPrimitive.Portal.Props` | | Props for the portal, such as `container`. |
 
-### ComboboxChips and ComboboxChipsInput
+### ComboboxChips
 
-`ComboboxChips` takes `startAddon` and wraps the chips and the input in one field. `ComboboxChipsInput` takes the same `size` as `ComboboxInput`. `ComboboxChip` takes `removeProps` for its remove button, which has the label `Remove`.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `startAddon` | `ReactNode` | | A decorative element before the chips. |
+| `className` | `string` | | Merged after the field classes. |
 
-### Other parts
+### ComboboxChipsInput
 
-`ComboboxItem` takes a `value`. `ComboboxEmpty` shows its children only when no item matches. `ComboboxStatus` is a live region for messages such as a result count.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"sm" \| "default" \| "lg" \| number` | `"default"` | Sets the field height. A number sets the native `size` attribute. |
 
-`ComboboxList`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxSeparator`, `ComboboxRow`, `ComboboxCollection`, `ComboboxValue`, `ComboboxTrigger` and `ComboboxClear` pass through to the Base UI parts.
+### ComboboxChip
 
-`useComboboxFilter` is the Base UI `useFilter` hook. Use it to build a custom filter for `Combobox`.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `removeProps` | `ComboboxPrimitive.ChipRemove.Props` | | Props for the remove button, named `Remove` plus the chip text. |
+
+### ComboboxChipRemove
+
+The remove button inside a chip, with the label `Remove` and a Solar close icon. `ComboboxChip` already renders one and adds the chip text to its name, so screen readers hear "Remove Design". On a custom chip, pass `aria-label` with the chip text yourself.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `aria-label` | `string` | `"Remove"` | The name read by screen readers. Name the chip, as in `Remove Design`. |
+| `className` | `string` | | Replaces the button classes. |
+
+### ComboboxItem
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `Value` | | The value stored when the item is picked. |
+| `disabled` | `boolean` | `false` | Dims the item and skips it. |
+| `className` | `string` | | Merged after the row classes. |
 
 ### createComboboxItems
 
@@ -129,14 +181,13 @@ A React context that `Combobox` provides. `ComboboxPopup` anchors to the chips r
 | `chipsElement` | `HTMLDivElement \| null` | `null` | The chips row the list anchors to. |
 | `setChipsElement` | `(element: HTMLDivElement \| null) => void` | | Pass it as the `ref` of a custom chips row. |
 
-### ComboboxChipRemove
+### Other parts
 
-The remove button inside a chip, with the label `Remove` and a Solar close icon. `ComboboxChip` already renders one and adds the chip text to its name, so screen readers hear "Remove Design". On a custom chip, pass `aria-label` with the chip text yourself.
+`ComboboxEmpty` shows its children only when no item matches. `ComboboxStatus` is a live region for messages such as a result count.
 
-| Prop | Type | Default | Notes |
-|---|---|---|---|
-| `aria-label` | `string` | `"Remove"` | The name read by screen readers. Name the chip, as in `Remove Design`. |
-| `className` | `string` | | Replaces the button classes. |
+`ComboboxList`, `ComboboxGroup`, `ComboboxGroupLabel`, `ComboboxSeparator`, `ComboboxRow`, `ComboboxCollection`, `ComboboxValue`, `ComboboxTrigger` and `ComboboxClear` pass through to the Base UI parts.
+
+`useComboboxFilter` is the Base UI `useFilter` hook. Use it to build a custom filter for `Combobox`.
 
 ## Accessibility
 
@@ -169,3 +220,10 @@ Combobox is built on the Base UI `Combobox` primitive. It uses `Root`, `Input`, 
 - [Autocomplete](/docs/components/autocomplete) for free text with suggestions.
 - [Input](/docs/components/input) for plain text.
 - [Field](/docs/components/field) to add a label and an error.
+- [Avatar](/docs/components/avatar) for people in a list.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Add a label and an error with [Field](/docs/components/field).

@@ -45,12 +45,17 @@ import { SegmentedControlPreview } from "../demos/segmented-control/preview";
 import { SegmentedControlSizes } from "../demos/segmented-control/sizes";
 import { SegmentedControlUsage } from "../demos/segmented-control/usage";
 import { SegmentedControlView } from "../demos/segmented-control/view";
+import { SelectAssignee } from "../demos/select/assignee";
 import { SelectDisabled } from "../demos/select/disabled";
 import { SelectGroups } from "../demos/select/groups";
 import { SelectInvalid } from "../demos/select/invalid";
 import { SelectLabelExample } from "../demos/select/label";
+import { SelectMultiple } from "../demos/select/multiple";
+import { SelectPlan } from "../demos/select/plan";
 import { SelectPreview } from "../demos/select/preview";
 import { SelectSizes } from "../demos/select/sizes";
+import { SelectSortBy } from "../demos/select/sort-by";
+import { SelectTimezone } from "../demos/select/timezone";
 import { SelectUsage } from "../demos/select/usage";
 import { SeparatorPreview } from "../demos/separator/preview";
 import { SeparatorUsage } from "../demos/separator/usage";
@@ -138,12 +143,17 @@ export const demosPToS = {
   "segmented-control/sizes": SegmentedControlSizes,
   "segmented-control/usage": SegmentedControlUsage,
   "segmented-control/view": SegmentedControlView,
+  "select/assignee": SelectAssignee,
   "select/disabled": SelectDisabled,
   "select/groups": SelectGroups,
   "select/invalid": SelectInvalid,
   "select/label": SelectLabelExample,
+  "select/multiple": SelectMultiple,
+  "select/plan": SelectPlan,
   "select/preview": SelectPreview,
   "select/sizes": SelectSizes,
+  "select/sort-by": SelectSortBy,
+  "select/timezone": SelectTimezone,
   "select/usage": SelectUsage,
   "separator/preview": SeparatorPreview,
   "separator/usage": SeparatorUsage,

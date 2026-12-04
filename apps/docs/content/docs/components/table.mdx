@@ -46,6 +46,30 @@ Place the table as a direct child of `CardFrame` and it runs edge to edge, with 
 
 <ComponentDemo name="table/card-frame" />
 
+### Team members
+
+Put an [Avatar](/docs/components/avatar), a role [Badge](/docs/components/badge) and a row [Menu](/docs/components/menu) in the cells. Choose **Remove member** to drop a row.
+
+<ComponentDemo name="table/team-members" />
+
+### Bulk actions
+
+Put a [Checkbox](/docs/components/checkbox) in the first column and run actions on the selected rows from a bar above the table. The header checkbox shows a dash when some rows are selected.
+
+<ComponentDemo name="table/bulk-actions" />
+
+### Sortable and paginated
+
+Put a ghost `Button` in a `TableHead` to sort the column, set `aria-sort` on that head, and page through rows with [Pagination](/docs/components/pagination). Table holds no sort or page state, so your code slices the rows.
+
+<ComponentDemo name="table/sortable-orders" />
+
+### Loading and empty
+
+Show [Skeleton](/docs/components/skeleton) bars in the cells while rows load, and an [Empty](/docs/components/empty) state in one cell that spans every column when there are none.
+
+<ComponentDemo name="table/loading-empty" />
+
 ## API reference
 
 Every part takes the native attributes of its element, a `className` merged after the base classes, and `render` to swap the element.
@@ -56,22 +80,60 @@ Every part takes the native attributes of its element, a `className` merged afte
 |---|---|---|---|
 | `variant` | `TableVariant` | `TableVariant.Default` | `Card` gives the scroll container a rounded surface with an edge and a shadow. Inside a `Frame` it has no effect, and inside a `Card` or `CardFrame` the table runs edge to edge. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the scroll container `div`. Other props go to the `table`. |
-| `className` | `string` | | Merged on the `table`. |
+| `className` | `string` | | Merged on the `table`, not on the container. |
 
-`TableVariant` is a string enum with `Default` (`"default"`) and `Card` (`"card"`). The container carries the value as `data-variant`.
+The `table` sits in a `div` that scrolls sideways, and the caption sits below the rows. `TableVariant` is a string enum with `Default` (`"default"`) and `Card` (`"card"`). The container carries the value as `data-variant`.
 
-### Parts
+### TableHeader
 
-| Part | Element | Notes |
-|---|---|---|
-| `Table` | `table` | Wrapped in a `div` that scrolls horizontally. The caption sits below the rows. |
-| `TableHeader` | `thead` | Draws a line under its rows. |
-| `TableBody` | `tbody` | The last row has no bottom line. |
-| `TableFooter` | `tfoot` | Muted fill and medium weight. |
-| `TableRow` | `tr` | Hover tint. `data-state="selected"` gives the brand tint. |
-| `TableHead` | `th` | 40 point height, muted text, no wrapping. |
-| `TableCell` | `td` | Padded, no wrapping. |
-| `TableCaption` | `caption` | Muted text below the table. |
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `thead`. |
+| `className` | `string` | | Merged after the line drawn under its rows. |
+
+### TableBody
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `tbody`. |
+| `className` | `string` | | Merged after the base classes. The last row has no bottom line. |
+
+### TableFooter
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `tfoot`. |
+| `className` | `string` | | Merged after the muted fill and medium weight. |
+
+### TableRow
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `data-state` | `"selected"` | | Gives the row the brand tint. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `tr`. |
+| `className` | `string` | | Merged after the line and hover tint. |
+
+### TableHead
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `th`. |
+| `className` | `string` | | Merged after the 40 point height, muted text and no wrapping. |
+
+### TableCell
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `colSpan` | `number` | | Native. Spans an empty state across every column. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `td`. |
+| `className` | `string` | | Merged after the padding and no wrapping. Add `whitespace-normal` for text that should wrap. |
+
+### TableCaption
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `caption`. |
+| `className` | `string` | | Merged after the muted text. |
 
 A checkbox placed in a `TableHead` or `TableCell` shrinks the column to the width of the checkbox.
 
@@ -89,7 +151,7 @@ A table is not interactive and takes no focus. Interactive content in a cell, su
 
 ### Screen reader
 
-The native table elements give screen readers the row and column structure. Use `TableHead` for column titles and add `TableCaption` to name the table. Selection by `data-state` is visual only, so also set `aria-selected` or a checkbox when selection matters.
+The native table elements give screen readers the row and column structure. Use `TableHead` for column titles and add `TableCaption` to name the table. Selection by `data-state` is visual only, so give each row a labeled checkbox when selection matters. On a sortable column, set `aria-sort` on the `TableHead`.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -105,9 +167,12 @@ Every part is built with the Base UI `useRender` and `mergeProps` helpers. That 
 - [List group](/docs/components/list-group) for a short grouped list.
 - [Badge](/docs/components/badge) for a status inside a cell.
 - [Card](/docs/components/card) for a table under a title.
+- [Pagination](/docs/components/pagination) for pages of rows.
+- [Empty](/docs/components/empty) for a table with no rows.
 
 ## Next steps
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
 - Put a table in a titled surface with [Card](/docs/components/card).
+- Add row actions with [Menu](/docs/components/menu).
