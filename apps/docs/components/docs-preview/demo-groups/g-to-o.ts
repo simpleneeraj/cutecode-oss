@@ -11,6 +11,7 @@ import { InputGroupPreview } from "../demos/input-group/preview";
 import { InputGroupTextAddon } from "../demos/input-group/text";
 import { InputGroupTextareaFooter } from "../demos/input-group/textarea";
 import { InputGroupUsage } from "../demos/input-group/usage";
+import { InputAmount } from "../demos/input/amount";
 import { InputDisabled } from "../demos/input/disabled";
 import { InputInvalid } from "../demos/input/invalid";
 import { InputPreview } from "../demos/input/preview";
@@ -93,6 +94,7 @@ export const demosGToO = {
   "input-group/text": InputGroupTextAddon,
   "input-group/textarea": InputGroupTextareaFooter,
   "input-group/usage": InputGroupUsage,
+  "input/amount": InputAmount,
   "input/disabled": InputDisabled,
   "input/invalid": InputInvalid,
   "input/preview": InputPreview,

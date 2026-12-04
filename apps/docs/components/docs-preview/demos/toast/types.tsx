@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@cutecode/ui/components/button";
-import { ToastProvider, toastManager } from "@cutecode/ui/components/toast";
+import { toastManager } from "@cutecode/ui/components/toast";
 import { Fragment } from "react";
 
 function showInfo() {
@@ -26,24 +26,22 @@ function showLoading() {
 
 export function ToastTypes() {
   return (
-    <ToastProvider>
-      <Fragment>
-        <Button onClick={showInfo} variant="outline">
-          Info
-        </Button>
-        <Button onClick={showSuccess} variant="outline">
-          Success
-        </Button>
-        <Button onClick={showWarning} variant="outline">
-          Warning
-        </Button>
-        <Button onClick={showError} variant="outline">
-          Error
-        </Button>
-        <Button onClick={showLoading} variant="outline">
-          Loading
-        </Button>
-      </Fragment>
-    </ToastProvider>
+    <Fragment>
+      <Button onClick={showInfo} variant="outline">
+        Info
+      </Button>
+      <Button onClick={showSuccess} variant="outline">
+        Success
+      </Button>
+      <Button onClick={showWarning} variant="outline">
+        Warning
+      </Button>
+      <Button onClick={showError} variant="outline">
+        Error
+      </Button>
+      <Button onClick={showLoading} variant="outline">
+        Loading
+      </Button>
+    </Fragment>
   );
 }

@@ -46,7 +46,21 @@ Set `aria-invalid` to show a red ring. Inside a [Field](/docs/components/field),
 
 <ComponentDemo name="input/invalid" />
 
-## Props
+### Icons, buttons and text
+
+Add a search icon, a clear button, a reveal toggle or a fixed "https://" part with [Input group](/docs/components/input-group), which has an example for each.
+
+<ComponentDemo name="input-group/search-clear" />
+
+### Amount with a currency
+
+For money, use [Number field](/docs/components/number-field) with a currency `format`, which formats the total when the field loses focus.
+
+<ComponentDemo name="input/amount" />
+
+## API reference
+
+### Input
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -61,6 +75,15 @@ Set `aria-invalid` to show a red ring. Inside a [Field](/docs/components/field),
 | `className` | `string` | | Applied to the shell `span`, not the `input`. |
 
 Input also takes every native `input` attribute, such as `placeholder`, `name`, `required` and `autoComplete`.
+
+### inputVariants
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Same sizes as Input, without the number form. |
+| `className` | `string` | | Added after the size classes. |
+
+Call `inputVariants({ size })` to give another field the same height and padding. The file also exports `InputPrimitive`, the Base UI `Input`, for full control.
 
 ## Accessibility
 
@@ -82,6 +105,8 @@ Tie a visible [Label](/docs/components/label) to the field, or pass `aria-label`
 
 Input has no motion beyond a short shadow change on focus, and no blur. Reduce Motion and Reduce Transparency change nothing.
 
+The clear button in the Input group example scales in. With Reduce Motion on, it shows without the scale.
+
 ### Base UI
 
 Input is built on the Base UI `Input`, which connects to Base UI `Field` for labels, errors and validation.
@@ -93,3 +118,11 @@ Input is built on the Base UI `Input`, which connects to Base UI `Field` for lab
 - [Textarea](/docs/components/textarea) for several lines.
 - [Group](/docs/components/group) to join an input and a button.
 - [Autocomplete](/docs/components/autocomplete) for suggestions as you type.
+- [Number field](/docs/components/number-field) for amounts, counts and steppers.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- Add icons, text and buttons around a field with [Input group](/docs/components/input-group).
+- Add a label, a hint and an error with [Field](/docs/components/field).
+- See every part in [All components](/docs/components).

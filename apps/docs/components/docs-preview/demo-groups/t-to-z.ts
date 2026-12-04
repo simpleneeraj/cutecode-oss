@@ -28,12 +28,15 @@ import { TicketPreview } from "../demos/ticket/preview";
 import { TicketTones } from "../demos/ticket/tones";
 import { TicketUsage } from "../demos/ticket/usage";
 import { ToastAction } from "../demos/toast/action";
+import { ToastAnchoredCopy } from "../demos/toast/anchored-copy";
+import { ToastDeduplicatedError } from "../demos/toast/deduplicated-error";
 import { ToastPosition } from "../demos/toast/position";
 import { ToastPreview } from "../demos/toast/preview";
 import { ToastRootProps } from "../demos/toast/root-props";
 import { ToastStacking } from "../demos/toast/stacking";
 import { ToastTimeout } from "../demos/toast/timeout";
 import { ToastTypes } from "../demos/toast/types";
+import { ToastUpload } from "../demos/toast/upload";
 import { ToastUsage } from "../demos/toast/usage";
 import { ToggleGroupDisabled } from "../demos/toggle-group/disabled";
 import { ToggleGroupMultiple } from "../demos/toggle-group/multiple";
@@ -93,12 +96,15 @@ export const demosTToZ = {
   "ticket/tones": TicketTones,
   "ticket/usage": TicketUsage,
   "toast/action": ToastAction,
+  "toast/anchored-copy": ToastAnchoredCopy,
+  "toast/deduplicated-error": ToastDeduplicatedError,
   "toast/position": ToastPosition,
   "toast/preview": ToastPreview,
   "toast/root-props": ToastRootProps,
   "toast/stacking": ToastStacking,
   "toast/timeout": ToastTimeout,
   "toast/types": ToastTypes,
+  "toast/upload": ToastUpload,
   "toast/usage": ToastUsage,
   "toggle-group/disabled": ToggleGroupDisabled,
   "toggle-group/multiple": ToggleGroupMultiple,

@@ -12,7 +12,7 @@ For a message that must be answered, use [Alert dialog](/docs/components/alert-d
 
 ## Installation
 
-<ComponentInstall item="toast" from="@cutecode/ui/components/toast" names={["ToastProvider", "toastManager", "ToastData"]} />
+<ComponentInstall item="toast" from="@cutecode/ui/components/toast" names={["ToastProvider", "toastManager", "AnchoredToastProvider", "anchoredToastManager", "ToastData"]} />
 
 ## Usage
 
@@ -28,61 +28,90 @@ Mount one `ToastProvider` near the root of your app. Then call `toastManager.add
 
 <ComponentDemo name="toast/types" />
 
-### Action
-
-`actionProps` adds a button on the toast. Its `children` is the label, and `onClick` runs when it is pressed.
-
-<ComponentDemo name="toast/action" />
-
 ### Position
 
-`position` on the provider sets which corner or edge the toasts use.
+`position` on the provider sets which corner or edge the toasts use. A second provider in another position needs its own manager from `ToastPrimitive.createToastManager`, so each toast shows in one place.
 
 <ComponentDemo name="toast/position" />
 
 ### Timeout
 
-`timeout` is the time in milliseconds before a toast closes. `0` keeps it until the person dismisses it.
+`timeout` is the time in milliseconds before a toast closes. `0` keeps it until the user dismisses it.
 
 <ComponentDemo name="toast/timeout" />
 
+### Undo
+
+`actionProps` adds a button to the toast, and its `onClick` can undo the change and call `toastManager.close` with the id that `add` returned.
+
+<ComponentDemo name="toast/action" />
+
+### Upload with cancel
+
+`toastManager.promise` shows a loading toast and turns it into a success or error toast when the promise settles, and a **Cancel** action can abort it.
+
+<ComponentDemo name="toast/upload" />
+
+### Copied next to the button
+
+`AnchoredToastProvider` and `anchoredToastManager` place a toast next to the element in `positionerProps.anchor`, and `data: { tooltipStyle: true }` makes it a small bubble with the title.
+
+<ComponentDemo name="toast/anchored-copy" />
+
+### Repeated error
+
+Pass the same `id` to `add` and a repeated failure updates the open toast and restarts its timer instead of stacking a new one.
+
+<ComponentDemo name="toast/deduplicated-error" />
+
 ### Stacking
 
-New toasts stack on top of older ones, and hovering or focusing the stack spreads it out. Top toasts leave upward and bottom toasts leave downward. With Reduce Motion on, they fade in place.
+New toasts stack on top of older ones at their own height, and hovering or focusing the stack spreads it out.
 
 <ComponentDemo name="toast/stacking" />
 
 ### Root props
 
-`data.rootProps` passes props to the toast root, such as `aria-label` or `onMouseEnter`. `className`, `swipeDirection` and `toast` stay with the provider.
+`data.rootProps` passes props to the toast root, such as `aria-label` or `onMouseEnter`, while `className`, `swipeDirection` and `toast` stay with the provider.
 
 <ComponentDemo name="toast/root-props" />
 
-## Props
+## API reference
 
 ### ToastProvider
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `position` | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"bottom-right"` | Also sets the directions that dismiss a toast. |
+| `position` | `"top-left" \| "top-center" \| "top-right" \| "bottom-left" \| "bottom-center" \| "bottom-right"` | `"bottom-right"` | Also sets the directions that dismiss a toast. `ToastPosition` holds the same values as an enum. |
 | `timeout` | `number` | `5000` | The default time in milliseconds before a toast closes. |
 | `limit` | `number` | `3` | The most toasts shown at once. Older toasts are marked limited. |
+| `portalProps` | `Toast.Portal.Props` | | Props for the portal, such as `container`. |
 | `children` | `ReactNode` | | Your app. |
 
-### toastManager.add
+### toastManager
+
+| Method | Type | Default | Notes |
+|---|---|---|---|
+| `add` | `(options) => string` | | Shows a toast and returns its id. |
+| `update` | `(id, options) => void` | | Changes an open toast. `options` can be a function of the current toast. |
+| `close` | `(id?) => void` | | Closes one toast, or all of them with no id. |
+| `promise` | `(promise, { loading, success, error }) => Promise` | | Shows `loading` until the promise settles, then `success` or `error`. Each takes a string or options, and `success` and `error` can be functions of the result. |
+
+### toastManager.add options
 
 | Option | Type | Default | Notes |
 |---|---|---|---|
 | `title` | `ReactNode` | | The main line. |
 | `description` | `ReactNode` | | A muted second line. |
-| `type` | `string` | | `info`, `success`, `warning`, `error` or `loading` show an icon. |
+| `type` | `string` | | `info`, `success`, `warning`, `error` or `loading` show an icon. A `loading` toast never closes on its own. |
+| `id` | `string` | | Adding a toast with an open toast's id updates it in place and restarts its timer. |
 | `timeout` | `number` | Provider `timeout` | `0` stops the auto close. |
 | `priority` | `"low" \| "high"` | `"low"` | `low` is announced politely, `high` urgently. |
-| `actionProps` | `ComponentProps<"button">` | | Adds an action button. `children` is its label. |
+| `actionProps` | `ComponentPropsWithoutRef<"button">` | | Adds an action button. `children` is its label. |
+| `positionerProps` | `ToastManagerPositionerProps` | | Anchored toasts only. `anchor` is the element to sit next to, plus `side`, `align` and `sideOffset`. |
 | `data` | `ToastData` | | Extra settings for the toast. See below. |
 | `onClose` | `() => void` | | Called when the toast closes. |
-
-`toastManager` also has `update`, `close` and `promise`, which come from Base UI, and `add` returns the toast id.
+| `onRemove` | `() => void` | | Called after the closing animation ends. |
 
 ### ToastData
 
@@ -93,9 +122,20 @@ Both managers type `data` as `ToastData`.
 | `rootProps` | `Omit<Toast.Root.Props, "children" \| "className" \| "swipeDirection" \| "toast">` | | Props for the toast root. The provider's own props win. |
 | `tooltipStyle` | `boolean` | `false` | Anchored toasts only. Shows a compact bubble with the title. |
 
-### Anchored toasts
+### AnchoredToastProvider
 
-`AnchoredToastProvider` and `anchoredToastManager` show a toast next to an element, like a tooltip. Pass `positionerProps` with an `anchor` element to `anchoredToastManager.add`. Set `data: { tooltipStyle: true }` for a compact bubble that shows only the title.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `timeout` | `number` | `5000` | The default time in milliseconds before a toast closes. |
+| `limit` | `number` | `3` | The most toasts shown at once. |
+| `portalProps` | `Toast.Portal.Props` | | Props for the portal. |
+| `children` | `ReactNode` | | Your app. |
+
+Call `anchoredToastManager` with the same methods as `toastManager`. A toast without `positionerProps.anchor` does not show.
+
+### ToastPrimitive
+
+`ToastPrimitive` is the Base UI `Toast` namespace, for building your own toast layout.
 
 ## Accessibility
 
@@ -127,4 +167,11 @@ Toast is built on the Base UI `Toast` parts and `createToastManager`. Base UI ow
 - [Alert](/docs/components/alert) for a message that stays in the page.
 - [Alert dialog](/docs/components/alert-dialog) for a message that needs an answer.
 - [Notification](/docs/components/notification) for a banner with an app icon.
+- [Tooltip](/docs/components/tooltip) for a label that shows on hover or focus.
 - [Spinner](/docs/components/spinner) for the loading icon.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a copy field for anchored toasts with [Input group](/docs/components/input-group).

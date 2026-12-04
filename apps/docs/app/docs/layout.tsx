@@ -1,3 +1,4 @@
+import { ToastProvider } from "@cutecode/ui/components/toast";
 import { Fragment, type ReactNode } from "react";
 import { Customizer } from "@/components/customizer";
 import { SiteHeader } from "@/components/site-header";
@@ -28,6 +29,7 @@ export default function DocsRootLayout({ children }: DocsRootLayoutProps) {
       tree={source.getPageTree()}
     >
       {children}
+      <ToastProvider />
     </DocsShell>
   );
 }

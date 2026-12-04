@@ -95,10 +95,15 @@ import { EmptyAction } from "../demos/empty/action";
 import { EmptyMediaVariants } from "../demos/empty/media";
 import { EmptyPreview } from "../demos/empty/preview";
 import { EmptyUsage } from "../demos/empty/usage";
+import { FieldCharacterCount } from "../demos/field/character-count";
 import { FieldDisabled } from "../demos/field/disabled";
 import { FieldErrorExample } from "../demos/field/error";
 import { FieldItemExample } from "../demos/field/item";
+import { FieldNotifications } from "../demos/field/notifications";
 import { FieldPreview } from "../demos/field/preview";
+import { FieldSettingsRow } from "../demos/field/settings-row";
+import { FieldShippingAddress } from "../demos/field/shipping-address";
+import { FieldSignUp } from "../demos/field/sign-up";
 import { FieldUsage } from "../demos/field/usage";
 import { FieldValidate } from "../demos/field/validate";
 import { FieldValidityExample } from "../demos/field/validity";
@@ -216,10 +221,15 @@ export const demosCToF = {
   "empty/media": EmptyMediaVariants,
   "empty/preview": EmptyPreview,
   "empty/usage": EmptyUsage,
+  "field/character-count": FieldCharacterCount,
   "field/disabled": FieldDisabled,
   "field/error": FieldErrorExample,
   "field/item": FieldItemExample,
+  "field/notifications": FieldNotifications,
   "field/preview": FieldPreview,
+  "field/settings-row": FieldSettingsRow,
+  "field/shipping-address": FieldShippingAddress,
+  "field/sign-up": FieldSignUp,
   "field/usage": FieldUsage,
   "field/validate": FieldValidate,
   "field/validity": FieldValidityExample,

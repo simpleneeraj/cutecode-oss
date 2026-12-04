@@ -28,23 +28,47 @@ For a whole form that handles server errors, use [Form](/docs/components/form). 
 
 <ComponentDemo name="field/error" />
 
-### Custom validation
-
-Pass `validate` to `Field` to return an error message. `validationMode` sets when it runs, and an empty `FieldError` shows the message that `validate` returned.
-
-<ComponentDemo name="field/validate" />
-
 ### Disabled
 
 `disabled` on `Field` dims the label and disables the control inside.
 
 <ComponentDemo name="field/disabled" />
 
-### FieldControl and FieldValidity
+### Custom validation
 
-`FieldControl` is the Base UI field input. `FieldValidity` takes a function child that receives the validity state, so you can show your own feedback.
+Pass `validate` to `Field` to return an error message. `validationMode` sets when it runs, and an empty `FieldError` shows the message that `validate` returned.
 
-<ComponentDemo name="field/validity" />
+<ComponentDemo name="field/validate" />
+
+### Sign-up form
+
+Each field checks its value as the user types, with `validationMode="onChange"` and a short `validationDebounceTime` on **Email**. Press **Create account** to check every field at once.
+
+<ComponentDemo name="field/sign-up" />
+
+### Shipping address
+
+Wrap related fields in a [Fieldset](/docs/components/fieldset) with a legend, and give each `FieldError` a `match` for the native check it explains.
+
+<ComponentDemo name="field/shipping-address" />
+
+### Email notifications
+
+Render the `Fieldset` as a [Checkbox group](/docs/components/checkbox-group) inside one `Field`, so the choices share a name and one description.
+
+<ComponentDemo name="field/notifications" />
+
+### Settings rows
+
+Put a [Switch](/docs/components/switch) inside `FieldLabel` and push it to the end, with the `FieldDescription` under the title.
+
+<ComponentDemo name="field/settings-row" />
+
+### Character count
+
+Keep the [Textarea](/docs/components/textarea) value in state to show a count next to the description, and set `maxLength` so the limit holds.
+
+<ComponentDemo name="field/character-count" />
 
 ### FieldItem
 
@@ -52,30 +76,48 @@ Pass `validate` to `Field` to return an error message. `validationMode` sets whe
 
 <ComponentDemo name="field/item" />
 
-## Props
+### FieldControl and FieldValidity
+
+`FieldControl` is the Base UI field input. `FieldValidity` takes a function child that receives the validity state, so you can show your own feedback.
+
+<ComponentDemo name="field/validity" />
+
+## API reference
 
 ### Field
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `name` | `string` | | Name of the field in the form values. |
+| `name` | `string` | | Name of the field in the form values. Wins over `name` on the control. |
 | `disabled` | `boolean` | `false` | Disables the control and dims the label. |
 | `invalid` | `boolean` | | Forces the invalid state. |
 | `dirty` | `boolean` | | Forces the dirty state. |
 | `touched` | `boolean` | | Forces the touched state. |
-| `validate` | `(value: unknown, formValues) => string \| string[] \| null \| void \| Promise<...>` | | Returns an error message or `null`. |
-| `validationMode` | `"onSubmit" \| "onBlur" \| "onChange"` | | When `validate` runs. Wins over the `Form` setting. |
-| `validationDebounceTime` | `number` | | Milliseconds to wait before `validate` runs in `onChange` mode. |
+| `validate` | `(value: unknown, formValues) => string \| string[] \| null \| void \| Promise<...>` | | Returns an error message, or `null` when the value is valid. |
+| `validationMode` | `"onSubmit" \| "onBlur" \| "onChange"` | `"onSubmit"` | When `validate` runs. Wins over the `Form` setting. |
+| `validationDebounceTime` | `number` | `0` | Milliseconds to wait before `validate` runs in `onChange` mode. |
+| `actionsRef` | `RefObject<{ validate: () => void } \| null>` | | Call `validate()` to check the field from your own code. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element. |
 | `className` | `string` | | Merged after the base classes. |
 
 ### FieldLabel
 
-Takes `render` and `className`, plus native `label` attributes. It dims when the field is disabled.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `nativeLabel` | `boolean` | `true` | Set to `false` when `render` swaps in an element that is not a `label`. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element. |
+| `className` | `string` | | Merged after the base classes. |
+
+It also takes the native `label` attributes, and dims when the field is disabled.
 
 ### FieldDescription
 
-Takes `render` and `className`, plus native `p` attributes. Muted footnote text.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element. |
+| `className` | `string` | | Merged after the base classes. |
+
+It also takes the native `p` attributes, and shows muted footnote text.
 
 ### FieldError
 
@@ -89,13 +131,19 @@ Without children, it shows the error message from the field.
 
 ### FieldControl
 
-The Base UI `Field.Control` input. It takes the native `input` attributes and `onValueChange`.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `onValueChange` | `(value: string, eventDetails) => void` | | Runs when the value changes. |
+| `defaultValue` | `string \| number \| readonly string[]` | | Starting value when uncontrolled. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element. |
+
+It is the Base UI `Field.Control` input and takes the native `input` attributes.
 
 ### FieldItem
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `disabled` | `boolean` | `false` | Disables the control inside this item only. |
+| `disabled` | `boolean` | `false` | Disables the control inside this item only. `disabled` on `Field` wins. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element. |
 | `className` | `string` | | Merged after the base classes. |
 
@@ -103,7 +151,11 @@ The Base UI `Field.Control` input. It takes the native `input` attributes and `o
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `children` | `(state: FieldValidityState) => ReactNode` | | Required. Gets `validity`, `value`, `errors`, `error` and the transition status. |
+| `children` | `(state: FieldValidityState) => ReactNode` | | Required. Gets `validity`, `value`, `initialValue`, `errors`, `error` and the transition status. |
+
+### FieldPrimitive
+
+The Base UI `Field` namespace, exported for parts the wrappers do not cover.
 
 ## Accessibility
 
@@ -113,11 +165,14 @@ The Base UI `Field.Control` input. It takes the native `input` attributes and `o
 |---|---|
 | <Kbd>Tab</Kbd> | Moves focus to the control. Field adds no tab stop of its own. |
 | <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
-| <Kbd>Enter</Kbd> | Submits the form from a text control. |
+| <Kbd>Enter</Kbd> | Submits the form from a text control. Focus moves to the first invalid field. |
+| <Kbd>Space</Kbd> | Toggles a checkbox or switch inside `FieldLabel`. |
 
 ### Screen reader
 
 The label is the accessible name of the control, and the description and error are linked to it. Selecting the label moves focus to the control. The error is exposed when the field is invalid.
+
+A count you draw yourself, as in the character count example, is hidden from screen readers. Put the limit in `FieldDescription` so it is read with the control.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -130,6 +185,14 @@ Field is built on the Base UI `Field` primitive. It uses `Field.Root`, `Field.La
 ## Related
 
 - [Input](/docs/components/input) for a single line text field.
+- [Textarea](/docs/components/textarea) for longer text.
+- [Fieldset](/docs/components/fieldset) to group related fields under a legend.
 - [Form](/docs/components/form) for submit and server errors.
 - [Label](/docs/components/label) for a plain label.
 - [Switch](/docs/components/switch) for an on and off setting.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- Handle submit and server errors with [Form](/docs/components/form).
+- See every part in [All components](/docs/components).

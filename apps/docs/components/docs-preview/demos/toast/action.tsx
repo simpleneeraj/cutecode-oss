@@ -1,21 +1,33 @@
 "use client";
 
 import { Button } from "@cutecode/ui/components/button";
-import { ToastProvider, toastManager } from "@cutecode/ui/components/toast";
-
-function showToast() {
-  toastManager.add({
-    title: "Snippet deleted",
-    actionProps: { children: "Undo" },
-  });
-}
+import { toastManager } from "@cutecode/ui/components/toast";
+import { ArchiveIcon } from "@solar-icons/react/linear/archive";
+import { useState } from "react";
 
 export function ToastAction() {
+  const [isArchived, setIsArchived] = useState(false);
+
+  function archiveProject() {
+    setIsArchived(true);
+    const toastId = toastManager.add({
+      title: "Project archived",
+      description: "Launch plan is hidden from your list.",
+      onRemove: () => setIsArchived(false),
+      actionProps: {
+        children: "Undo",
+        onClick: () => {
+          setIsArchived(false);
+          toastManager.close(toastId);
+        },
+      },
+    });
+  }
+
   return (
-    <ToastProvider>
-      <Button onClick={showToast} variant="outline">
-        Delete snippet
-      </Button>
-    </ToastProvider>
+    <Button disabled={isArchived} onClick={archiveProject} variant="outline">
+      <ArchiveIcon aria-hidden="true" />
+      {isArchived ? "Archived" : "Archive project"}
+    </Button>
   );
 }

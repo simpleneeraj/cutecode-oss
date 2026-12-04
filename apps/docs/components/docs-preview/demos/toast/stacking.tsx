@@ -1,20 +1,25 @@
 "use client";
 
 import { Button } from "@cutecode/ui/components/button";
-import { ToastProvider, toastManager } from "@cutecode/ui/components/toast";
+import { toastManager } from "@cutecode/ui/components/toast";
 
-const messages = ["Draft saved", "Image uploaded", "Link copied"];
+const messages = [
+  { title: "Invite sent" },
+  {
+    title: "Maya commented on Launch plan",
+    description: "“Can we move the review to Thursday? The design pass needs one more day.”",
+  },
+  { title: "Backup finished", description: "Your workspace is saved.", type: "success" },
+];
 
 function showToasts() {
-  messages.forEach((title) => toastManager.add({ title }));
+  messages.forEach((message) => toastManager.add(message));
 }
 
 export function ToastStacking() {
   return (
-    <ToastProvider>
-      <Button onClick={showToasts} variant="outline">
-        Show 3 toasts
-      </Button>
-    </ToastProvider>
+    <Button onClick={showToasts} variant="outline">
+      Show 3 toasts
+    </Button>
   );
 }

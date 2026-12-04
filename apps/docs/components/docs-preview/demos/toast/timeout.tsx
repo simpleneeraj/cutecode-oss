@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@cutecode/ui/components/button";
-import { ToastProvider, toastManager } from "@cutecode/ui/components/toast";
+import { toastManager } from "@cutecode/ui/components/toast";
 
 function showToast() {
   toastManager.add({ title: "This one stays until you dismiss it", timeout: 0 });
@@ -9,10 +9,8 @@ function showToast() {
 
 export function ToastTimeout() {
   return (
-    <ToastProvider>
-      <Button onClick={showToast} variant="outline">
-        Show sticky toast
-      </Button>
-    </ToastProvider>
+    <Button onClick={showToast} variant="outline">
+      Show sticky toast
+    </Button>
   );
 }
