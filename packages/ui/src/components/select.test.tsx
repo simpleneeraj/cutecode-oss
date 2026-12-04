@@ -33,4 +33,16 @@ describe("Select", () => {
     );
     expect(markup).toContain("aria-invalid:inset-ring-destructive/36");
   });
+
+  it("nests the trigger radius inside a toolbar", () => {
+    const markup = renderToStaticMarkup(
+      <Select>
+        <SelectTrigger>
+          <SelectValue />
+        </SelectTrigger>
+      </Select>,
+    );
+    expect(markup).toContain("in-data-[slot=toolbar]:rounded-density-surface-inner");
+    expect(markup).not.toContain("in-data-[slot=toolbar]:rounded-control");
+  });
 });

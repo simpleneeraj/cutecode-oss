@@ -62,6 +62,19 @@ describe("registry", () => {
     expect(registry.items.flatMap(readImportProblems)).toEqual([]);
   });
 
+  it("lists the utils item only where a file imports the cn helper", () => {
+    const unused = registry.items.filter(
+      (item) =>
+        (item.registryDependencies ?? []).includes("@cutecode/utils") &&
+        !readScriptFiles(item).some((filePath) =>
+          readImports(readSource(filePath)).some(
+            (specifier) => isRelative(specifier) && resolveRelativeImport(filePath, specifier) === "src/lib/cn.ts",
+          ),
+        ),
+    );
+    expect(unused.map((item) => item.name)).toEqual([]);
+  });
+
   it("publishes every component and tactile source file", () => {
     const missing = publishedFolders.flatMap(listSourceFiles).filter((file) => !findOwner(registry.items, file));
     expect(missing).toEqual([]);

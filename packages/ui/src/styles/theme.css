@@ -131,6 +131,10 @@
   --spacing-control-inset-medium: var(--control-inset-medium);
   --spacing-control-inset-large: var(--control-inset-large);
   --spacing-row-inset: var(--row-inset);
+  --spacing-avatar: var(--avatar-size, calc(var(--spacing) * 8));
+
+  --text-avatar: calc(var(--avatar-size, calc(var(--spacing) * 8)) * 0.375);
+  --text-avatar--line-height: 1;
 
   --radius-density-control: max(0px, calc(var(--radius-control) - var(--radius-step)));
   --radius-density-field: max(0px, calc(var(--radius-field) - var(--radius-step)));

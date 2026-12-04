@@ -16,6 +16,7 @@ const twMerge = extendTailwindMerge({
         "density-subheadline",
         "density-footnote",
         "density-caption",
+        "avatar",
       ],
       radius: [
         "control",
@@ -49,6 +50,7 @@ const twMerge = extendTailwindMerge({
         "control-inset-medium",
         "control-inset-large",
         "row-inset",
+        "avatar",
       ],
       shadow: ["rest", "raised", "press", "icon", "thumb", "glass", "focus", "focus-invalid", "focus-offset"],
     },

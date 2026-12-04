@@ -31,7 +31,7 @@ type InputProps = Omit<InputPrimitive.Props & React.RefAttributes<HTMLInputEleme
   nativeInput?: boolean;
 };
 
-const inputControlClassName = `relative inline-flex w-full rounded-density-field edge bg-card text-density-body text-foreground inset-ring inset-ring-input transition-shadow in-data-[slot=toolbar]:rounded-control has-focus-visible:shadow-focus has-autofill:bg-foreground/4 ${stateClassNames.invalidWithin} ${stateClassNames.disabledWithin}`;
+const inputControlClassName = `relative inline-flex w-full rounded-density-field edge bg-card text-density-body text-foreground inset-ring inset-ring-input transition-shadow in-data-[slot=toolbar]:rounded-density-surface-inner has-focus-visible:shadow-focus has-autofill:bg-foreground/4 ${stateClassNames.invalidWithin} ${stateClassNames.disabledWithin}`;
 
 function inputFieldClassName(size: InputProps["size"], type: InputProps["type"]) {
   return cn(

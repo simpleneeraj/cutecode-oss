@@ -23,7 +23,7 @@ const buttonTones = {
 };
 
 const buttonVariants = cva(
-  `hit-area relative inline-flex shrink-0 press items-center justify-center gap-2 rounded-control text-density-body font-medium whitespace-nowrap outline-none focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-64 aria-disabled:pointer-events-none aria-disabled:opacity-64 ${stateClassNames.loading} [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4`,
+  `hit-area relative inline-flex shrink-0 press items-center justify-center gap-2 rounded-control text-density-body font-medium whitespace-nowrap outline-none focus-visible:shadow-focus ${stateClassNames.disabled} ${stateClassNames.loading} [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4`,
   {
     defaultVariants: {
       size: "default",

@@ -6,8 +6,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "@cutecode/style",
-    "@cutecode/utils"
+    "@cutecode/style"
   ],
   "files": [
     {

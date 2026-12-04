@@ -4,10 +4,11 @@ import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "../lib/cn";
+import { Spinner } from "./spinner";
 import { stateClassNames } from "./state-classes";
 
 const toolbarItemVariants = cva(
-  `hit-area relative inline-flex shrink-0 press items-center justify-center gap-2 rounded-density-surface-inner text-density-body font-medium whitespace-nowrap text-foreground outline-none select-none hover:bg-muted focus-visible:shadow-focus data-pressed:bg-muted ${stateClassNames.disabled} [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4`,
+  `hit-area relative inline-flex shrink-0 press items-center justify-center gap-2 rounded-density-surface-inner text-density-body font-medium whitespace-nowrap text-foreground outline-none select-none hover:bg-muted focus-visible:shadow-focus data-pressed:bg-muted ${stateClassNames.disabled} ${stateClassNames.loading} [&_svg]:pointer-events-none [&_svg]:-mx-0.5 [&_svg]:shrink-0 [&_svg:not([class*='opacity-'])]:opacity-80 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4`,
   {
     defaultVariants: {
       size: "default",
@@ -55,15 +56,31 @@ function Toolbar({ className, ...props }: ToolbarPrimitive.Root.Props) {
   );
 }
 
-function ToolbarButton({ className, size, render, ...props }: ToolbarPrimitive.Button.Props & ToolbarItemSize) {
+type ToolbarButtonProps = ToolbarPrimitive.Button.Props & ToolbarItemSize & { loading?: boolean };
+
+function ToolbarButton({ className, size, render, loading = false, disabled, children, ...props }: ToolbarButtonProps) {
   const hasCustomLook = render !== undefined;
   return (
     <ToolbarPrimitive.Button
+      aria-busy={loading || undefined}
+      aria-disabled={loading || undefined}
       className={cn(hasCustomLook ? customLookClassName : toolbarItemVariants({ size }), className)}
+      data-loading={loading ? "" : undefined}
       data-slot="toolbar-button"
+      disabled={loading || disabled}
       render={render}
       {...props}
-    />
+    >
+      {children}
+      {loading && (
+        <span
+          className="pointer-events-none absolute inset-0 flex items-center justify-center text-foreground"
+          data-slot="button-loading-indicator"
+        >
+          <Spinner aria-hidden="true" />
+        </span>
+      )}
+    </ToolbarPrimitive.Button>
   );
 }
 

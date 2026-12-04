@@ -7,7 +7,6 @@
   ],
   "registryDependencies": [
     "@cutecode/style",
-    "@cutecode/utils",
     "@cutecode/loader-ring"
   ],
   "files": [

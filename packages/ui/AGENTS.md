@@ -1,10 +1,10 @@
 # CuteUI rules for coding agents
 
-`@cutecode/ui` is a fork of COSS UI (see `NOTICE.md`). These rules cover how to write, change and use its components. The guard tests in `src/components/conventions.test.ts` and `src/styles/radius.test.ts` enforce the rules marked "Checked".
+`@cutecode/ui` is a fork of COSS UI (see `NOTICE.md`). These rules cover how to write, change and use its components. The guard tests in `src/components/conventions.test.ts`, `src/components/icon-sizing.test.ts` and `src/styles/radius.test.ts` enforce the rules marked "Checked".
 
 ## Part shape
 
-- One file per component in `src/components`, one `export { ... }` block at the end.
+- One main file per component in `src/components`. Shared classes go in `<name>-classes.ts`, large sub-part sets in `<name>-<part>.tsx`, settings and helpers in `<name>-<part>.ts`, shared context in `src/lib`. Each file gets its own registry item. Component files end with one `export { ... }` block.
 - Start the file with `"use client";` when it uses hooks or context. Checked.
 - Base UI roots re-export with an explicit type: `const Dialog: typeof DialogPrimitive.Root = DialogPrimitive.Root;`. Checked.
 - Base UI parts wrap the primitive: `<DialogPrimitive.Title className={cn(base, className)} data-slot="dialog-title" {...props} />`.
@@ -60,8 +60,8 @@
 
 ## Tests
 
-- `yarn test:unit` runs vitest. Render tests use `renderToStaticMarkup`, as in `src/components/render.test.tsx`.
-- A new component gets a render case that checks its slots, plus a behaviour test when it adds behaviour.
+- `yarn test:unit` runs vitest. Render tests use `renderToStaticMarkup`.
+- A new component gets `src/components/<name>.test.tsx` with a render case that checks its slots through `slotsIn` and `classesOf` from `src/components/markup.test.helpers.ts`, plus a behaviour test when it adds behaviour.
 
 ## Registry
 

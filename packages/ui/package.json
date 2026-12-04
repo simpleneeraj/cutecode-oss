@@ -18,7 +18,9 @@
   "type": "module",
   "exports": {
     "./globals.css": "./src/styles/globals.css",
+    "./components/segment-sizes": "./src/components/segment-sizes.ts",
     "./components/*": "./src/components/*.tsx",
+    "./hooks/*": "./src/hooks/*.ts",
     "./blocks/*": "./src/blocks/*.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./provider": "./src/provider/index.ts",

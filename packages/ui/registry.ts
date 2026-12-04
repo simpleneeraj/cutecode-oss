@@ -227,6 +227,7 @@ const componentItems: RegistryItem[] = [
     name: "badge",
     description: "A small label for status, counts or tags.",
     dependencies: [baseUi, classVariance],
+    registryDependencies: ["state-classes"],
   }),
   {
     name: "brand-icon",
@@ -378,11 +379,14 @@ const componentItems: RegistryItem[] = [
   }),
   component({ name: "kbd", description: "Shows a keyboard key or shortcut." }),
   component({ name: "label", description: "A text label for a form control.", dependencies: [baseUi] }),
-  component({
+  {
     name: "loader-ring",
+    type: "registry:ui",
     description: "The ring shared by Loader and Spinner.",
     dependencies: [motion],
-  }),
+    registryDependencies: toRegistryNames(["style"]),
+    files: [{ path: "src/components/loader-ring.tsx", type: "registry:ui" }],
+  },
   {
     name: "loader-settings",
     type: "registry:ui",
@@ -484,12 +488,14 @@ const componentItems: RegistryItem[] = [
     description: "A track and thumb for picking a value or a range.",
     dependencies: [baseUi],
   }),
-  component({
+  {
     name: "spinner",
+    type: "registry:ui",
     description: "The Loader ring in the text color, for pending work.",
     dependencies: [motion],
-    registryDependencies: ["loader-ring"],
-  }),
+    registryDependencies: toRegistryNames(["style", "loader-ring"]),
+    files: [{ path: "src/components/spinner.tsx", type: "registry:ui" }],
+  },
   component({
     name: "switch",
     description: "A toggle that turns a setting on or off.",
@@ -529,12 +535,13 @@ const componentItems: RegistryItem[] = [
     name: "toggle",
     description: "A button that stays pressed or unpressed.",
     dependencies: [baseUi, classVariance],
+    registryDependencies: ["spinner", "state-classes"],
   }),
   component({
     name: "toolbar",
     description: "A row of buttons and controls with arrow key focus.",
     dependencies: [baseUi, classVariance],
-    registryDependencies: ["state-classes"],
+    registryDependencies: ["spinner", "state-classes"],
   }),
   component({ name: "tooltip", description: "A short hint shown on hover or focus.", dependencies: [baseUi] }),
 ];

@@ -35,4 +35,17 @@ describe("SegmentedControl", () => {
     expect(markup).toMatch(/<button[^>]*type="button"[^>]*role="radio"|<button[^>]*role="radio"[^>]*type="button"/);
     expect(markup).toContain('data-size="sm"');
   });
+
+  it("keeps the thumb and button type when the item has a custom render", () => {
+    const markup = renderToStaticMarkup(
+      <SegmentedControl aria-label="Billing period" defaultValue="yearly">
+        <SegmentedControlItem render={<button data-custom="" />} value="yearly">
+          Yearly
+        </SegmentedControlItem>
+      </SegmentedControl>,
+    );
+    expect(markup).toMatch(/<button[^>]*data-custom=""[^>]*>.*?segment-thumb.*?Yearly/);
+    expect(markup).toContain('type="button"');
+    expect(markup).toContain('data-slot="segmented-control-item"');
+  });
 });

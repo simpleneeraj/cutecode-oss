@@ -53,6 +53,12 @@ describe("Input", () => {
     );
   });
 
+  it("uses the nested toolbar radius inside a toolbar", () => {
+    const markup = renderToStaticMarkup(<Input />);
+    expect(markup).toContain("in-data-[slot=toolbar]:rounded-density-surface-inner");
+    expect(markup).not.toContain("in-data-[slot=toolbar]:rounded-control");
+  });
+
   it("exports the size variants", () => {
     expect(inputVariants({ size: "lg" })).toContain("h-9.5 sm:h-8.5");
     expect(inputVariants()).toBe(inputVariants({ size: "default" }));

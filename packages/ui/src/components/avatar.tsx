@@ -10,7 +10,7 @@ function Avatar({ className, ...props }: AvatarPrimitive.Root.Props) {
   return (
     <AvatarPrimitive.Root
       className={cn(
-        "inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary align-middle text-caption1 leading-none font-medium text-foreground select-none",
+        "relative isolate inline-flex size-avatar shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary align-middle text-avatar leading-none font-medium text-foreground select-none",
         className,
       )}
       data-slot="avatar"
@@ -22,7 +22,10 @@ function Avatar({ className, ...props }: AvatarPrimitive.Root.Props) {
 function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
   return (
     <AvatarPrimitive.Image
-      className={cn("size-full rounded-inherit object-cover", className)}
+      className={cn(
+        "absolute inset-0 z-10 size-full rounded-inherit object-cover data-error:invisible data-loading:invisible",
+        className,
+      )}
       data-slot="avatar-image"
       {...props}
     />
@@ -39,13 +42,20 @@ function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props)
   );
 }
 
-function AvatarGroup({ className, render, ...props }: useRender.ComponentProps<"div">) {
+enum AvatarGroupTopmost {
+  First = "first",
+  Last = "last",
+}
+
+type AvatarGroupProps = useRender.ComponentProps<"div"> & {
+  topmost?: AvatarGroupTopmost;
+};
+
+function AvatarGroup({ className, render, topmost = AvatarGroupTopmost.First, ...props }: AvatarGroupProps) {
   const defaultProps = {
-    className: cn(
-      "flex w-fit items-center *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-card *:not-first:-ms-2",
-      className,
-    ),
+    className: cn("flex w-fit items-center avatar-group-overlap", className),
     "data-slot": "avatar-group",
+    "data-topmost": topmost,
   };
 
   return useRender({
@@ -59,7 +69,7 @@ function AvatarGroupCount({ children, className, ...props }: AvatarPrimitive.Roo
   return (
     <AvatarPrimitive.Root
       className={cn(
-        "inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted align-middle text-caption1 leading-none font-medium text-muted-foreground tabular-nums ring-2 ring-card select-none",
+        "inline-flex size-avatar shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted align-middle text-avatar leading-none font-medium text-muted-foreground tabular-nums select-none",
         className,
       )}
       data-slot="avatar-group-count"
@@ -70,4 +80,4 @@ function AvatarGroupCount({ children, className, ...props }: AvatarPrimitive.Roo
   );
 }
 
-export { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarPrimitive };
+export { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarGroupTopmost, AvatarPrimitive };

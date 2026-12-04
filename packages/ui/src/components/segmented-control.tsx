@@ -1,7 +1,9 @@
 "use client";
 
+import { mergeProps } from "@base-ui/react/merge-props";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
+import { useRender } from "@base-ui/react/use-render";
 import * as React from "react";
 
 import { cn } from "../lib/cn";
@@ -42,7 +44,29 @@ function SegmentedControl<Value>({
   );
 }
 
-function SegmentedControlItem<Value>({ className, children, ...props }: RadioPrimitive.Root.Props<Value>) {
+type SegmentedControlButtonProps = {
+  buttonProps: useRender.ElementProps<"button">;
+  render: RadioPrimitive.Root.Props["render"];
+  state: RadioPrimitive.Root.State;
+  thumbId: string;
+};
+
+function SegmentedControlButton({ buttonProps, render, state, thumbId }: SegmentedControlButtonProps) {
+  const children = (
+    <>
+      {state.checked ? <SegmentThumb thumbId={thumbId} /> : null}
+      {buttonProps.children}
+    </>
+  );
+
+  return useRender({
+    defaultTagName: "button",
+    props: mergeProps<"button">(buttonProps, { children, type: "button" }),
+    render: typeof render === "function" ? (props) => render(props, state) : render,
+  });
+}
+
+function SegmentedControlItem<Value>({ className, children, render, ...props }: RadioPrimitive.Root.Props<Value>) {
   const { size, thumbId } = React.useContext(SegmentedControlContext);
 
   return (
@@ -57,10 +81,7 @@ function SegmentedControlItem<Value>({ className, children, ...props }: RadioPri
       data-slot="segmented-control-item"
       nativeButton
       render={(buttonProps, state) => (
-        <button {...buttonProps} type="button">
-          {state.checked ? <SegmentThumb thumbId={thumbId} /> : null}
-          {buttonProps.children}
-        </button>
+        <SegmentedControlButton buttonProps={buttonProps} render={render} state={state} thumbId={thumbId} />
       )}
       {...props}
     >

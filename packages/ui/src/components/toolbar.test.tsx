@@ -73,4 +73,19 @@ describe("Toolbar", () => {
     expect(buttonClass).toContain("rounded-density-surface-inner");
     expect(buttonClass).not.toContain("hover:bg-muted");
   });
+
+  it("marks a loading button busy and shows the spinner", () => {
+    const markup = renderToStaticMarkup(
+      <Toolbar aria-label="Formatting">
+        <ToolbarButton loading>Save</ToolbarButton>
+      </Toolbar>,
+    );
+    const tag = markup.match(/<[^>]*data-slot="toolbar-button"[^>]*>/)?.[0] ?? "";
+
+    expect(tag).toContain('aria-busy="true"');
+    expect(tag).toContain('aria-disabled="true"');
+    expect(tag).toContain('data-loading=""');
+    expect(readClassOf(markup, "toolbar-button")).toContain("data-loading:text-transparent");
+    expect(markup).toContain('data-slot="button-loading-indicator"');
+  });
 });

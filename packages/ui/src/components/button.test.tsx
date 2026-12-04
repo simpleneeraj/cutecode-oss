@@ -46,6 +46,17 @@ describe("Button loading", () => {
     expect(markup).not.toContain("aria-busy=");
   });
 
+  it("drops the shadow when disabled", () => {
+    const markup = renderToStaticMarkup(
+      <Button disabled variant="outline">
+        Save
+      </Button>,
+    );
+
+    expect(markup).toContain("disabled:shadow-none");
+    expect(markup).toContain("aria-disabled:shadow-none");
+  });
+
   it("keeps a rendered link enabled natively while loading", () => {
     const markup = renderToStaticMarkup(
       <Button loading render={<a href="/docs" />}>

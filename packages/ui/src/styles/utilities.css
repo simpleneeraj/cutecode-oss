@@ -407,3 +407,51 @@
     translate: calc(4px - var(--thumb-size)) 0;
   }
 }
+
+@utility avatar-group-overlap {
+  --avatar-group-size: var(--avatar-size, --spacing(8));
+  --avatar-group-gap: calc(var(--avatar-group-size) / 16);
+  --avatar-group-overlap: calc(var(--avatar-group-size) * 0.3);
+  --avatar-group-cut-radius: calc(var(--avatar-group-size) / 2 + var(--avatar-group-gap));
+  --avatar-group-cut-start: calc(var(--avatar-group-overlap) - var(--avatar-group-size) / 2);
+  --avatar-group-cut-end: calc(var(--avatar-group-size) * 1.5 - var(--avatar-group-overlap));
+  --avatar-group-cut-x: var(--avatar-group-cut-start);
+  --avatar-group-cut-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/svg%3E");
+
+  & > :not(:first-child) {
+    margin-inline-start: calc(var(--avatar-group-overlap) * -1);
+  }
+
+  &[data-topmost="last"] {
+    --avatar-group-cut-x: var(--avatar-group-cut-end);
+  }
+
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    --avatar-group-cut-x: var(--avatar-group-cut-end);
+  }
+
+  &[data-topmost="last"]:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    --avatar-group-cut-x: var(--avatar-group-cut-start);
+  }
+
+  @supports not (mask-composite: subtract) {
+    & > * {
+      box-shadow: 0 0 0 var(--avatar-group-gap) var(--color-card);
+    }
+  }
+
+  @supports (mask-composite: subtract) {
+    &[data-topmost="first"] > :not(:first-child),
+    &[data-topmost="last"] > :not(:last-child) {
+      mask-image: var(--avatar-group-cut-image), var(--avatar-group-cut-image);
+      mask-composite: subtract;
+      mask-repeat: no-repeat;
+      mask-position:
+        0 0,
+        calc(var(--avatar-group-cut-x) - var(--avatar-group-cut-radius)) 50%;
+      mask-size:
+        100% 100%,
+        calc(var(--avatar-group-cut-radius) * 2) calc(var(--avatar-group-cut-radius) * 2);
+    }
+  }
+}

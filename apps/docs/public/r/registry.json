@@ -572,7 +572,8 @@
       ],
       "registryDependencies": [
         "@cutecode/style",
-        "@cutecode/utils"
+        "@cutecode/utils",
+        "@cutecode/state-classes"
       ],
       "files": [
         {
@@ -1095,8 +1096,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "@cutecode/style",
-        "@cutecode/utils"
+        "@cutecode/style"
       ],
       "files": [
         {
@@ -1511,7 +1511,6 @@
       ],
       "registryDependencies": [
         "@cutecode/style",
-        "@cutecode/utils",
         "@cutecode/loader-ring"
       ],
       "files": [
@@ -1652,7 +1651,9 @@
       ],
       "registryDependencies": [
         "@cutecode/style",
-        "@cutecode/utils"
+        "@cutecode/utils",
+        "@cutecode/spinner",
+        "@cutecode/state-classes"
       ],
       "files": [
         {
@@ -1672,6 +1673,7 @@
       "registryDependencies": [
         "@cutecode/style",
         "@cutecode/utils",
+        "@cutecode/spinner",
         "@cutecode/state-classes"
       ],
       "files": [

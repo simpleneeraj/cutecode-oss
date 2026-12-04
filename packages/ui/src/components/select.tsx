@@ -38,7 +38,7 @@ const selectClassNames = {
 const Select: typeof SelectPrimitive.Root = SelectPrimitive.Root;
 
 const selectTriggerVariants = cva(
-  `hit-area relative inline-flex min-h-control-medium w-full min-w-36 items-center justify-between gap-2 rounded-density-field edge bg-card px-control-inset-medium text-start text-density-body text-foreground inset-ring inset-ring-input transition-shadow outline-none select-none not-disabled:inset-shadow-depth focus-visible:shadow-focus in-data-[slot=toolbar]:rounded-control ${stateClassNames.invalid} ${stateClassNames.disabled} [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4`,
+  `hit-area relative inline-flex min-h-control-medium w-full min-w-36 items-center justify-between gap-2 rounded-density-field edge bg-card px-control-inset-medium text-start text-density-body text-foreground inset-ring inset-ring-input transition-shadow outline-none select-none not-disabled:inset-shadow-depth focus-visible:shadow-focus in-data-[slot=toolbar]:rounded-density-surface-inner ${stateClassNames.invalid} ${stateClassNames.disabled} [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 sm:[&_svg:not([class*='size-'])]:size-4`,
   {
     defaultVariants: {
       size: "default",
