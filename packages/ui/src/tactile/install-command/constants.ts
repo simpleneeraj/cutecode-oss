@@ -22,7 +22,7 @@ export const installCommand = {
   copyLabels: {
     [CopyState.Idle]: "Copy",
     [CopyState.Copied]: "Copied",
-    [CopyState.Failed]: "Copy Failed",
+    [CopyState.Failed]: "Copy failed",
   },
   copyIcons: {
     [CopyState.Idle]: CopyIcon,
@@ -34,5 +34,4 @@ export const installCommand = {
     [CopyState.Copied]: "tinted",
     [CopyState.Failed]: "gray",
   } as const,
-  resetDelay: 2000,
 };

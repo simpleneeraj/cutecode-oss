@@ -16,7 +16,7 @@ export const notificationStackStyles = tv(
       front: "relative z-10 col-start-1 row-start-1 flex w-full justify-center",
       item: "contents",
       plate:
-        "pointer-events-none col-start-1 row-start-1 w-90 max-w-full origin-bottom rounded-surface edge glass shadow-glass squircle",
+        "pointer-events-none col-start-1 row-start-1 w-90 max-w-full origin-bottom rounded-surface bg-glass edge shadow-rest squircle",
     },
     variants: {
       depth: {

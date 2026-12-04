@@ -15,6 +15,7 @@ export const codeBlockStyles = tv(
       code: "flex flex-col overflow-x-auto font-mono text-density-footnote leading-7",
       children: "px-6",
       line: "flex gap-5 px-6",
+      marker: "sr-only select-none",
       number: "w-4.5 shrink-0 text-end text-syntax-comment select-none",
     },
     variants: {

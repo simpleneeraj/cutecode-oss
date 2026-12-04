@@ -28,4 +28,12 @@ describe("Slider", () => {
     expect(markup).toContain('aria-label="Thumb 1"');
     expect(markup).toContain('aria-label="Thumb 2"');
   });
+
+  it("passes value text to each thumb", () => {
+    const markup = renderToStaticMarkup(
+      <Slider defaultValue={[20, 60]} getAriaValueText={(formattedValue) => `${formattedValue} percent`} />,
+    );
+    expect(markup).toContain('aria-valuetext="20 percent"');
+    expect(markup).toContain('aria-valuetext="60 percent"');
+  });
 });

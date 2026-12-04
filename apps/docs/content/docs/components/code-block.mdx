@@ -1,7 +1,7 @@
 ---
 title: Code block
 seoTitle: React Code Block Component with Line Numbers
-description: A React code block drawn as a stacked paper sheet with line numbers, a highlighted line and a saved mark. See usage, props and examples.
+description: A React code block with line numbers and a highlighted line. Use it when a snippet is the main thing on screen, such as a guide or a build error.
 ---
 
 Code block is a stacked paper sheet that shows numbered lines of code. Use it when a snippet is the main thing on screen and should feel like an object.
@@ -65,7 +65,7 @@ Put one code block in each [Tabs](/docs/components/tabs) panel, and set `isSaved
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `lines` | `ReactNode[]` | `[]` | One item per row. When empty, `children` is shown instead. |
-| `highlightedLine` | `number` | | The row to mark, counting from 1. |
+| `highlightedLine` | `number` | | The row to mark, counting from 1. Screen readers hear “Highlighted line:” before it. |
 | `isSaved` | `boolean` | `false` | Shows the saved mark. |
 | `children` | `ReactNode` | | Shown as one block when `lines` is empty. |
 
@@ -83,7 +83,7 @@ The code block is not interactive, so it takes no focus and has no keys of its o
 
 ### Screen reader
 
-The code sits in a `pre`, so line breaks are kept. Line numbers and the sheet layers are hidden from assistive tech, so only the code is read. The saved mark is an image with the label "Saved".
+The code sits in a `pre`, so line breaks are kept. Line numbers and the sheet layers are hidden from assistive tech, so only the code is read. The saved mark is an image with the label “Saved”. The highlighted line starts with hidden text, “Highlighted line:”, so screen reader users also hear which line is marked.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -101,6 +101,6 @@ Code block is built from plain elements and does not use a Base UI primitive.
 
 ## Next steps
 
-- [Install CuteCode UI](/docs/installation) in your app.
+- [Install CuteUI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
 - Show a file per panel with [Tabs](/docs/components/tabs).

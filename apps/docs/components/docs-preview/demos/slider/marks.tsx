@@ -13,6 +13,10 @@ enum TextSize {
 
 const textSizes = Object.values(TextSize);
 
+function readTextSize(_formattedValue: string, value: number) {
+  return textSizes[value] ?? "";
+}
+
 function readFirstValue(value: number | readonly number[]) {
   return typeof value === "number" ? value : value[0];
 }
@@ -29,6 +33,7 @@ export function SliderMarks() {
       </div>
       <Slider
         aria-labelledby={labelId}
+        getAriaValueText={readTextSize}
         max={textSizes.length - 1}
         onValueChange={(value) => setSizeIndex(readFirstValue(value))}
         value={sizeIndex}

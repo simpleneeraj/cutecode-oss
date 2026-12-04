@@ -34,6 +34,7 @@ function CodeBlock({ lines = [], highlightedLine, isSaved = false, children }: C
                   <span aria-hidden="true" className={styles.number()}>
                     {lineNumber}
                   </span>
+                  {isHighlighted ? <span className={styles.marker()}>Highlighted line: </span> : null}
                   <span>{line}</span>
                 </span>
               );

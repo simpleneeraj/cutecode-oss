@@ -4,7 +4,7 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 
 import { cn } from "../lib/cn";
 
-type SliderProps = SliderPrimitive.Root.Props & Pick<SliderPrimitive.Thumb.Props, "getAriaLabel">;
+type SliderProps = SliderPrimitive.Root.Props & Pick<SliderPrimitive.Thumb.Props, "getAriaLabel" | "getAriaValueText">;
 
 function readThumbCount({ value, defaultValue }: Pick<SliderProps, "value" | "defaultValue">) {
   const current = value ?? defaultValue;
@@ -15,7 +15,7 @@ function labelThumb(index: number) {
   return `Thumb ${index + 1}`;
 }
 
-function Slider({ className, children, getAriaLabel, ...props }: SliderProps) {
+function Slider({ className, children, getAriaLabel, getAriaValueText, ...props }: SliderProps) {
   const thumbCount = readThumbCount(props);
   const thumbLabel = getAriaLabel ?? (thumbCount > 1 ? labelThumb : undefined);
 
@@ -41,6 +41,7 @@ function Slider({ className, children, getAriaLabel, ...props }: SliderProps) {
               className="block size-5 shrink-0 rounded-full bg-on-fill shadow-thumb outline-none select-none has-focus-visible:shadow-focus-offset sm:size-4"
               data-slot="slider-thumb"
               getAriaLabel={thumbLabel}
+              getAriaValueText={getAriaValueText}
               index={index}
               key={String(index)}
             />

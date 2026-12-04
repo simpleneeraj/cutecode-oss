@@ -1,7 +1,7 @@
 ---
 title: Install command
 seoTitle: React Install Command Component
-description: A React install command box with an npm, pnpm and bun switch and a copy button that shows copied or failed. See usage, props and accessibility notes.
+description: A React install command with an npm, pnpm and bun switch and a copy button. Use it when your docs tell readers to add a registry item.
 ---
 
 Install command is one terminal line with a package manager switch and a copy button. Use it when a docs page tells the reader to add a component from the registry.
@@ -54,7 +54,7 @@ Show it inside [Empty](/docs/components/empty) when there is nothing yet, so the
 
 The switch offers `npm`, `pnpm` and `bun`, and starts on `npm`. The runners are `npx shadcn@latest add`, `pnpm dlx shadcn@latest add` and `bunx --bun shadcn@latest add`. The registry is not published yet, so the command shows the planned shape.
 
-The copy button reads **Copy**, then **Copied** for two seconds. If the browser blocks the clipboard it reads **Copy Failed**.
+The copy button reads **Copy**, then **Copied**. If the browser blocks the clipboard it reads **Copy failed**. It goes back to **Copy** when the pointer leaves the button or the button loses focus, and when the user picks another package manager.
 
 ## Accessibility
 
@@ -69,7 +69,7 @@ The copy button reads **Copy**, then **Copied** for two seconds. If the browser 
 
 ### Screen reader
 
-The switch is named "Package manager". The copy button is a live region, so a screen reader reads **Copied** or **Copy Failed** after the press. The `$` prompt is hidden from screen readers.
+Each switch is named after its item, such as “Package manager for @cutecode/button”, so several install commands on one page stay apart. The copy button is described by the command it copies, and it is a live region, so a screen reader reads **Copied** or **Copy failed** after the press. The `$` prompt is hidden from screen readers.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -87,6 +87,6 @@ Install command has no Base UI part of its own. It builds on [Button](/docs/comp
 
 ## Next steps
 
-- [Install CuteCode UI](/docs/installation) in your app.
+- [Install CuteUI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
 - Build a pricing page with [Price card](/docs/components/price-card).

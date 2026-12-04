@@ -2,7 +2,9 @@ import { Separator as SeparatorPrimitive } from "@base-ui/react/separator";
 
 import { cn } from "../lib/cn";
 
-function Separator({ className, orientation = "horizontal", ...props }: SeparatorPrimitive.Props) {
+type SeparatorProps = Omit<SeparatorPrimitive.Props, "className"> & { className?: string };
+
+function Separator({ className, orientation = "horizontal", ...props }: SeparatorProps) {
   return (
     <SeparatorPrimitive
       className={cn(

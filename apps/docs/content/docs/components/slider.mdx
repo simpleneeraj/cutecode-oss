@@ -1,7 +1,7 @@
 ---
 title: Slider
 seoTitle: React Slider Component on Base UI
-description: A React slider on Base UI to pick a value or a range by dragging a thumb, with keyboard steps and right-to-left support. See usage and props.
+description: A React slider on Base UI. Use it when an approximate value or range is fine, such as volume or price, with keyboard steps and right-to-left support.
 ---
 
 Slider is a track with a draggable thumb that picks a value inside a range. Use it when an approximate value is fine, such as volume or a price range.
@@ -36,7 +36,7 @@ An array value draws one thumb per entry. `format` turns the numbers into prices
 
 ### With marks
 
-Set `max` to the number of choices minus one, and print a label under each stop.
+Set `max` to the number of choices minus one, and print a label under each stop. `getAriaValueText` reads the stop name, such as “Large”, instead of the number.
 
 <ComponentDemo name="slider/marks" />
 
@@ -73,6 +73,7 @@ Wrap the slider in a `DirectionProvider` and set `dir="rtl"`. The track fills fr
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction of the track. A vertical slider needs a height. |
 | `thumbAlignment` | `"center" \| "edge" \| "edge-client-only"` | `"edge"` | Where the thumb sits at `min` and `max`. `edge` keeps it inside the track. |
 | `getAriaLabel` | `(index: number) => string` | | Builds the accessible name of each thumb. A range without it gets “Thumb 1” and “Thumb 2”. |
+| `getAriaValueText` | `(formattedValue: string, value: number, index: number) => string` | | Builds the text a screen reader reads for each thumb value, such as a word for a stop. |
 | `name` | `string` | | The field name when the slider sits in a form. |
 | `disabled` | `boolean` | `false` | Turns the slider off. |
 | `className` | `string` | | Merged after the root classes. |
@@ -102,7 +103,7 @@ Wrap the slider in a `DirectionProvider` and set `dir="rtl"`. The track fills fr
 
 ### Screen reader
 
-Each thumb is a range input with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. Give every thumb a name, or a screen reader announces only the number.
+Each thumb is a range input with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. Give every thumb a name, or a screen reader announces only the number. When the number alone means little, `getAriaValueText` sets the `aria-valuetext` of each thumb.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -121,6 +122,6 @@ Slider is built on the Base UI `Slider`, with `Root`, `Control`, `Track`, `Indic
 
 ## Next steps
 
-- [Install CuteCode UI](/docs/installation) in your app.
+- [Install CuteUI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
 - Pair the slider with a [Number field](/docs/components/number-field) for exact input.
