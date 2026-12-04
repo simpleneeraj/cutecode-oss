@@ -1,7 +1,7 @@
 ---
 title: Breadcrumb
 seoTitle: React Breadcrumb Component with Next.js Links
-description: A React breadcrumb that shows where a page sits, with Next.js links through render and a menu for long trails. See usage, examples and props.
+description: A React breadcrumb that shows where a page sits, with Next.js links, icons, custom separators and a menu for long trails. See usage and examples.
 ---
 
 Breadcrumb is a trail of links from the top level down to the current page. Use it when your pages nest more than two levels deep, such as folders or settings.
@@ -22,47 +22,101 @@ Each step is a `BreadcrumbItem` that holds a `BreadcrumbLink`, with a `Breadcrum
 
 ## Examples
 
+### Long trail in a menu
+
+Put `BreadcrumbEllipsis` in a [Menu](/docs/components/menu) trigger to fold the middle steps of a long file path. Pick a folder from the menu to go back up, then open the next folder below the trail to see the middle steps fold away again.
+
+<ComponentDemo name="breadcrumb/collapsed" />
+
+### Icons
+
+Put a Solar icon inside a step. A step with only an icon needs an `aria-label`, such as “Home”.
+
+<ComponentDemo name="breadcrumb/icons" />
+
+### Custom separator
+
+Pass children to `BreadcrumbSeparator` to swap the chevron for another mark, such as a slash in a repository path.
+
+<ComponentDemo name="breadcrumb/slash-separator" />
+
+### Page header with a long name
+
+Set `flex-nowrap` on `BreadcrumbList` and `truncate` on `BreadcrumbPage` to keep a long name on one line above the page title.
+
+<ComponentDemo name="breadcrumb/page-header" />
+
 ### Next.js links
 
 Pass a Next.js `Link` to `render` on `BreadcrumbLink` for client side routing.
 
 <ComponentSource name="breadcrumb/link" />
 
-### Long trail in a menu
-
-Put `BreadcrumbEllipsis` in a [Menu](/docs/components/menu) trigger to fold the middle steps of a long trail.
-
-<ComponentSource name="breadcrumb/collapsed" />
-
 ## API reference
 
 ### Breadcrumb
 
-A `nav` with `aria-label="Breadcrumb"`. Pass your own `aria-label` to rename it. It takes `render` and the native `nav` attributes.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `aria-label` | `string` | `"Breadcrumb"` | Names the `nav` landmark. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `nav` for another element. |
 
-### BreadcrumbList and BreadcrumbItem
+Breadcrumb also takes every native `nav` attribute.
 
-An `ol` and its `li` steps. Both take `className`, `render` and the native attributes of their element.
+### BreadcrumbList
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the base classes. The list wraps by default. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `ol` for another element. |
+
+BreadcrumbList also takes every native `ol` attribute.
+
+### BreadcrumbItem
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the base classes. Icons inside get a 16 px size unless they set their own. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `li` for another element. |
+
+BreadcrumbItem also takes every native `li` attribute.
 
 ### BreadcrumbLink
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `href` | `string` | | The page this step links to. |
-| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `a` for another element, such as a Next.js `Link`. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `a` for another element, such as a Next.js `Link` or a `button`. |
 | `className` | `string` | | Merged after the base classes. |
+
+BreadcrumbLink also takes every native `a` attribute, such as `target` and `rel`.
 
 ### BreadcrumbPage
 
-A `span` with `aria-current="page"` for the step the user is on. It takes `className`, `render` and the native `span` attributes.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `aria-current` | `"page" \| "step" \| "location" \| "date" \| "time" \| boolean` | `"page"` | Marks the step the user is on. |
+| `className` | `string` | | Merged after the base classes. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `span` for another element. |
+
+BreadcrumbPage also takes every native `span` attribute.
 
 ### BreadcrumbSeparator
 
-An `li` hidden from screen readers. It shows a chevron that flips for right to left text. Pass children to use another mark, such as a slash.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `ReactNode` | Chevron icon | The mark between steps. The chevron flips for right to left text. |
+| `className` | `string` | | Merged after the base classes. |
+
+An `li` with `aria-hidden="true"` and `role="presentation"`. It takes every native `li` attribute.
 
 ### BreadcrumbEllipsis
 
-A `span` with a dots icon and the hidden text “More pages”. Put it inside a menu trigger so the button gets that name.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the base classes. |
+
+A `span` with a dots icon and the hidden text “More pages”. Put it inside a menu trigger so the button gets that name. It takes every native `span` attribute.
 
 ## Accessibility
 
@@ -96,3 +150,4 @@ The link color fades on hover. With Reduce Motion on, the color still changes. B
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Pair it with a [Sidebar](/docs/components/sidebar) in an app shell.

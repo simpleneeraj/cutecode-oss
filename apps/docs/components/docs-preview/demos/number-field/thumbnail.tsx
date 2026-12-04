@@ -8,10 +8,10 @@ import {
 
 export function NumberFieldThumbnail() {
   return (
-    <NumberField aria-label="Quantity" defaultValue={2}>
+    <NumberField defaultValue={2}>
       <NumberFieldGroup>
         <NumberFieldDecrement />
-        <NumberFieldInput />
+        <NumberFieldInput aria-label="Quantity" />
         <NumberFieldIncrement />
       </NumberFieldGroup>
     </NumberField>

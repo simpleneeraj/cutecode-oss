@@ -34,15 +34,50 @@ A context menu is hard to find, so never hide an action only there. For actions 
 
 <ComponentDemo name="context-menu/submenu" />
 
+### File row
+
+Give each row of a file list its own menu, with a Solar icon before each label. Choose **Make a copy** or **Move to trash** to change the list.
+
+<ComponentDemo name="context-menu/file-row" />
+
+### Chat message
+
+Open the menu on a message for **Reply**, **Copy text** and **Pin message**. The pin label flips to **Unpin message** once it is pinned.
+
+<ComponentDemo name="context-menu/message" />
+
+### Canvas settings
+
+`variant="switch"` on `ContextMenuCheckboxItem` shows a switch instead of a check, which suits settings that stay on.
+
+<ComponentDemo name="context-menu/canvas" />
+
 ## API reference
 
 ### ContextMenu
 
-The Base UI root. It takes `open`, `defaultOpen`, `onOpenChange` and `disabled`.
+The Base UI root. It renders no element of its own.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `open` | `boolean` | | Controls the open state. |
+| `defaultOpen` | `boolean` | `false` | Open state on first render, when uncontrolled. |
+| `onOpenChange` | `(open, eventDetails) => void` | | Runs when the menu opens or closes. |
+| `onOpenChangeComplete` | `(open) => void` | | Runs after the open or close transition ends. |
+| `disabled` | `boolean` | `false` | Stops the menu from opening. |
+| `loopFocus` | `boolean` | `true` | Moves focus from the last item back to the first. |
+| `highlightItemOnHover` | `boolean` | `true` | Highlights the item under the pointer. |
+| `actionsRef` | `RefObject<{ close, unmount }>` | | Closes or unmounts the menu from your code. |
 
 ### ContextMenuTrigger
 
-A `div` that opens the menu on right click, and on a long press of 500 ms on touch screens. It takes `className`, `render` and the native `div` attributes.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as an `li`, with the trigger props merged in. |
+| `tabIndex` | `number` | | Set `0` so keyboard users can reach it. |
+| `className` | `string \| (state) => string` | | Styles the area. `data-popup-open` is set while the menu is open. |
+
+It renders a `div`, opens on right click and on a long press of 500 ms on touch screens, and takes the native `div` attributes.
 
 ### ContextMenuPopup
 
@@ -50,7 +85,7 @@ Also exported as `ContextMenuContent`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | | Leave it unset to open at the pointer. |
+| `side` | `"top" \| "bottom" \| "left" \| "right" \| "inline-start" \| "inline-end"` | `"bottom"` | Side of the pointer the popup opens on. |
 | `align` | `"start" \| "center" \| "end"` | `"start"` | Alignment against the pointer. |
 | `sideOffset` | `number` | | Gap to the pointer in points. |
 | `alignOffset` | `number` | | Shift along the alignment axis. |
@@ -58,18 +93,57 @@ Also exported as `ContextMenuContent`.
 | `portalProps` | `ContextMenuPrimitive.Portal.Props` | | Passed to the portal, such as `container`. |
 | `className` | `string` | | Merged after the glass classes. |
 
-### Items
+### ContextMenuItem
 
-The items are the [Menu](/docs/components/menu) parts under context menu names, so they share their props, styles and `data-slot` values:
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "destructive"` | `"default"` | `destructive` tints the item for delete actions. |
+| `inset` | `boolean` | | Adds start padding to line up with items that have an icon or check. |
+| `onClick` | `(event) => void` | | Runs when the user chooses the item. |
+| `closeOnClick` | `boolean` | `true` | Closes the menu after the item is chosen. |
+| `disabled` | `boolean` | `false` | Dims the item and skips it. |
 
-| Context menu part | Menu part |
-|---|---|
-| `ContextMenuItem` | `MenuItem` |
-| `ContextMenuCheckboxItem` | `MenuCheckboxItem` |
-| `ContextMenuRadioGroup` and `ContextMenuRadioItem` | `MenuRadioGroup` and `MenuRadioItem` |
-| `ContextMenuGroup` and `ContextMenuGroupLabel` | `MenuGroup` and `MenuGroupLabel` |
-| `ContextMenuSeparator` and `ContextMenuShortcut` | `MenuSeparator` and `MenuShortcut` |
-| `ContextMenuSub`, `ContextMenuSubTrigger` and `ContextMenuSubPopup` | `MenuSub`, `MenuSubTrigger` and `MenuSubPopup` |
+### ContextMenuCheckboxItem
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `checked` | `boolean` | | Controls the checked state. |
+| `defaultChecked` | `boolean` | `false` | Checked state on first render, when uncontrolled. |
+| `onCheckedChange` | `(checked, eventDetails) => void` | | Runs when the item toggles. |
+| `variant` | `"default" \| "switch"` | `"default"` | `switch` shows a switch at the end instead of a check. |
+| `closeOnClick` | `boolean` | `false` | Keeps the menu open so the user can change more than one setting. |
+| `disabled` | `boolean` | `false` | Dims the item and skips it. |
+
+### ContextMenuRadioGroup and ContextMenuRadioItem
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `any` | | On the group: the chosen value. On an item: the value it stands for. |
+| `defaultValue` | `any` | | On the group: the chosen value on first render, when uncontrolled. |
+| `onValueChange` | `(value, eventDetails) => void` | | On the group: runs when the user picks another item. |
+| `closeOnClick` | `boolean` | `false` | On an item: closes the menu after it is chosen. |
+
+### ContextMenuGroup and ContextMenuGroupLabel
+
+`ContextMenuGroup` wraps related items. `ContextMenuGroupLabel`, also exported as `ContextMenuLabel`, names the group and takes `inset`.
+
+### ContextMenuSeparator and ContextMenuShortcut
+
+`ContextMenuSeparator` draws a line between groups. `ContextMenuShortcut` renders a `kbd` at the end of an item for its shortcut text.
+
+### ContextMenuSub, ContextMenuSubTrigger and ContextMenuSubPopup
+
+`ContextMenuSubTrigger` takes `inset`. `ContextMenuSubPopup`, also exported as `ContextMenuSubContent`, takes these:
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `align` | `"start" \| "center" \| "end"` | `"start"` | Alignment against the submenu trigger. |
+| `alignOffset` | `number` | `-5` | Shift along the alignment axis. Defaults to -5 unless align is center. |
+| `sideOffset` | `number` | `0` | Gap to the parent menu. |
+
+### Shared with Menu
+
+The items are the [Menu](/docs/components/menu) parts under context menu names, so they share their styles and `data-slot` values, such as `menu-item`. `ContextMenuPortal` and `ContextMenuPrimitive` are the Base UI portal and namespace, for cases the parts above do not cover.
 
 ## Accessibility
 
@@ -109,3 +183,4 @@ Context menu is built on the Base UI `ContextMenu` primitive. It uses `Root`, `T
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Add the same actions behind a visible button with [Menu](/docs/components/menu).

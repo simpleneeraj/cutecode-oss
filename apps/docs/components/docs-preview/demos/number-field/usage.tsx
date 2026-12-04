@@ -8,10 +8,10 @@ import {
 
 export function NumberFieldUsage() {
   return (
-    <NumberField aria-label="Quantity" defaultValue={1}>
+    <NumberField defaultValue={1}>
       <NumberFieldGroup>
         <NumberFieldDecrement />
-        <NumberFieldInput />
+        <NumberFieldInput aria-label="Quantity" />
         <NumberFieldIncrement />
       </NumberFieldGroup>
     </NumberField>

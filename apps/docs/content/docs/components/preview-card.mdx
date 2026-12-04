@@ -34,11 +34,33 @@ The card opens on hover and on keyboard focus, not on touch, so never put the on
 
 <ComponentDemo name="preview-card/placement" />
 
+### User hover card
+
+Show who someone is next to their name, with an [Avatar](/docs/components/avatar), a short bio and a follower count. Here `render` turns the trigger into a focusable `span`, since the name has no page to open. Keep the card free of buttons and links, because keyboard and touch users can't reach them.
+
+<ComponentDemo name="preview-card/user" />
+
+### One card for several links
+
+`PreviewCardCreateHandle` makes one card that a list of triggers share. Each trigger passes its own `payload`, and the card reads it in a render function.
+
+<ComponentDemo name="preview-card/dependencies" />
+
 ## API reference
 
 ### PreviewCard
 
-The Base UI root, also exported as `HoverCard`. It takes `open`, `defaultOpen` and `onOpenChange`.
+The Base UI root, also exported as `HoverCard`. It renders no element of its own.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `open` | `boolean` | | Controls the open state. |
+| `defaultOpen` | `boolean` | `false` | Opens the card on first render when uncontrolled. |
+| `onOpenChange` | `(open, eventDetails) => void` | | Runs when the card opens or closes. |
+| `onOpenChangeComplete` | `(open) => void` | | Runs after the open or close transition ends. |
+| `handle` | `PreviewCardHandle` | | Links the card to triggers made with the same handle. |
+| `children` | `ReactNode \| ({ payload }) => ReactNode` | | A render function gets the `payload` of the active trigger. |
+| `actionsRef` | `RefObject<{ close, unmount }>` | | Closes the card from your code. |
 
 ### PreviewCardTrigger
 
@@ -49,6 +71,8 @@ Also exported as `HoverCardTrigger`.
 | `href` | `string` | | The page the link opens. |
 | `delay` | `number` | `600` | Milliseconds before the card opens. |
 | `closeDelay` | `number` | `300` | Milliseconds before the card closes. |
+| `handle` | `PreviewCardHandle` | | Opens the card that shares this handle. Use it when the trigger sits outside `PreviewCard`. |
+| `payload` | `unknown` | | Sent to the card's render function when this trigger opens it. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `a` for another element, such as a Next.js `Link`. |
 
 ### PreviewCardPopup
@@ -65,7 +89,9 @@ Also exported as `HoverCardContent`.
 | `portalProps` | `PreviewCardPrimitive.Portal.Props` | | Passed to the portal, such as `container`. |
 | `className` | `string` | | Merged after the glass classes. The card is 256 points wide by default. |
 
-`PreviewCardCreateHandle` creates a handle so one card can serve several triggers.
+### PreviewCardCreateHandle
+
+`PreviewCardCreateHandle<Payload>()` takes no arguments and returns a `PreviewCardHandle`. Pass it to `handle` on `PreviewCard` and on each trigger so one card serves them all.
 
 ## Accessibility
 
@@ -79,7 +105,7 @@ Also exported as `HoverCardContent`.
 
 ### Screen reader
 
-The trigger is a plain link and reads as one. The card is extra detail, so keep the link text clear on its own.
+The trigger is a plain link and reads as one. The card is extra detail, so keep the link text clear on its own. Put actions such as **Follow** on the full page, not in the card.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -93,8 +119,10 @@ Preview card is built on the Base UI `PreviewCard` primitive. It uses `Root`, `T
 
 - [Popover](/docs/components/popover) for content the user opens with a press.
 - [Tooltip](/docs/components/tooltip) for a short hint on a control.
+- [Avatar](/docs/components/avatar) for the picture in a user card.
 
 ## Next steps
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Open actions on press with [Popover](/docs/components/popover).

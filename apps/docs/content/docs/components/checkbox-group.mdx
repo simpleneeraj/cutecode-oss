@@ -34,6 +34,24 @@ Set `allValues` on the group and `parent` on one checkbox. The parent selects or
 
 <ComponentDemo name="checkbox-group/disabled" />
 
+### Role permissions
+
+Give each section its own group with a parent box, so an admin can grant a whole area at once or pick single rights.
+
+<ComponentDemo name="checkbox-group/permissions" />
+
+### Export columns
+
+Wrap the group in a `Field` and `Fieldset` to give it a legend, and show a `FieldError` while nothing is checked.
+
+<ComponentDemo name="checkbox-group/export-columns" />
+
+### Cookie settings
+
+Put a disabled box in `value` to keep an option on that the user cannot clear, and set `value` from buttons such as **Accept all**.
+
+<ComponentDemo name="checkbox-group/cookie-preferences" />
+
 ## API reference
 
 ### CheckboxGroup
@@ -46,9 +64,17 @@ Set `allValues` on the group and `parent` on one checkbox. The parent selects or
 | `allValues` | `string[]` | | Every value in the group. Required for a parent checkbox. |
 | `disabled` | `boolean` | `false` | Disables every checkbox in the group. |
 
+CheckboxGroup also takes `className`, `render` and every native `div` attribute, such as `aria-label`.
+
 ### Checkbox
 
-Inside a group, `Checkbox` reads its checked state from the group. It takes `value` to join the list, and `parent` to act as the select all box.
+Inside a group, `Checkbox` reads its checked state from the group, so leave `checked` unset.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `string` | | Adds the box to the group list when checked. |
+| `parent` | `boolean` | `false` | Makes the box select or clear every value in `allValues`. |
+| `disabled` | `boolean` | `false` | Turns off this box only. A disabled box keeps the state the group gives it. |
 
 ## Accessibility
 
@@ -76,8 +102,10 @@ Checkbox group is built on the Base UI `CheckboxGroup`, and re-exports it as `Ch
 - [Checkbox](/docs/components/checkbox) for one on or off option.
 - [Fieldset](/docs/components/fieldset) to give the group a legend.
 - [Radio group](/docs/components/radio-group) for one choice from a set.
+- [Field](/docs/components/field) for labels, descriptions and errors.
 
 ## Next steps
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Add a legend and an error with [Field](/docs/components/field).

@@ -24,17 +24,35 @@ For picking a value in a form, use [Combobox](/docs/components/combobox). For a 
 
 ## Examples
 
-### Inline
+### Keyboard shortcut
 
-Put `Command` in any box with a fixed height to show the list on the page.
+Listen for the key on `window` from a ref callback and toggle `open`. Docs search already uses <KbdGroup><Kbd>Cmd</Kbd><Kbd>K</Kbd></KbdGroup> here, so the demo opens with <KbdGroup><Kbd>Cmd</Kbd><Kbd>J</Kbd></KbdGroup> or <KbdGroup><Kbd>Ctrl</Kbd><Kbd>J</Kbd></KbdGroup>.
 
-<ComponentDemo name="command/inline" />
+<ComponentDemo name="command/palette" />
 
 ### Groups and footer
 
 Pass groups to `items`, then render each with `CommandGroup`, `CommandGroupLabel` and `CommandCollection`. `CommandFooter` sits under the list for key hints.
 
 <ComponentDemo name="command/groups" />
+
+### Inline
+
+Put `Command` in any box with a fixed height to show the list on the page.
+
+<ComponentDemo name="command/inline" />
+
+### Assign a teammate
+
+Pass objects with `value` and `label` to `items`, and the list filters by `label`. Control `value` and clear it after a pick, because a pick fills the input with the item label.
+
+<ComponentDemo name="command/assignee" />
+
+### Create from the query
+
+Pass your own matches to `filteredItems` and add a **Create** item when nothing matches exactly, so <Kbd>Enter</Kbd> creates the label.
+
+<ComponentDemo name="command/create-label" />
 
 ## API reference
 
@@ -53,7 +71,9 @@ A `DialogPopup` with `showCloseButton={false}` and `bottomStickOnMobile={false}`
 | `items` | `unknown[]` | | The actions, or groups of actions, to filter. |
 | `value` | `string` | | Controlled query. |
 | `defaultValue` | `string` | | Starting query. |
-| `onValueChange` | `(value: string, eventDetails) => void` | | Called when the query changes. |
+| `onValueChange` | `(value: string, eventDetails) => void` | | Called when the query changes. `eventDetails.reason` is `"item-press"` when a pick fills the input. |
+| `filteredItems` | `unknown[]` | | Your own matches, shown in place of the built-in filter. |
+| `itemToStringValue` | `(item) => string` | | The text to filter and fill with. Objects with `value` and `label` use `label` without it. |
 | `autoHighlight` | `boolean \| "always"` | `"always"` | Keeps the first match highlighted. |
 | `keepHighlight` | `boolean` | `true` | Keeps the highlight when the pointer leaves the list. |
 
@@ -113,3 +133,4 @@ Command is built on the Base UI `Dialog` and `Autocomplete` primitives through t
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Show shortcut keys with [Kbd](/docs/components/kbd).

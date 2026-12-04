@@ -4,9 +4,9 @@ import { Fragment } from "react";
 export function LoaderThumbnail() {
   return (
     <Fragment>
-      <Loader size={LoaderSize.Large} variant={LoaderVariant.Ring} />
-      <Loader size={LoaderSize.Large} variant={LoaderVariant.Dots} />
-      <Loader size={LoaderSize.Large} variant={LoaderVariant.Orbit} />
+      <Loader label="Loading, ring" size={LoaderSize.Large} variant={LoaderVariant.Ring} />
+      <Loader label="Loading, dots" size={LoaderSize.Large} variant={LoaderVariant.Dots} />
+      <Loader label="Loading, orbit" size={LoaderSize.Large} variant={LoaderVariant.Orbit} />
     </Fragment>
   );
 }

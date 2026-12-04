@@ -3,9 +3,12 @@ import type { ComponentType } from "react";
 import { PageControlInteractive } from "../demos/page-control/interactive";
 import { PageControlPreview } from "../demos/page-control/preview";
 import { PageControlUsage } from "../demos/page-control/usage";
+import { PaginationCompact } from "../demos/pagination/compact";
 import { PaginationEllipsisPages } from "../demos/pagination/ellipsis";
+import { PaginationJumpToPage } from "../demos/pagination/jump-to-page";
 import { PaginationNextLink } from "../demos/pagination/link";
 import { PaginationPreview } from "../demos/pagination/preview";
+import { PaginationTableFooter } from "../demos/pagination/table-footer";
 import { PaginationUsage } from "../demos/pagination/usage";
 import { PocketCardChips } from "../demos/pocket-card/chips";
 import { PocketCardPreview } from "../demos/pocket-card/preview";
@@ -20,16 +23,21 @@ import { PopoverSnooze } from "../demos/popover/snooze";
 import { PopoverTooltipStyle } from "../demos/popover/tooltip-style";
 import { PopoverUsage } from "../demos/popover/usage";
 import { PreviewCardDelay } from "../demos/preview-card/delay";
+import { PreviewCardDependencies } from "../demos/preview-card/dependencies";
 import { PreviewCardPlacement } from "../demos/preview-card/placement";
 import { PreviewCardPreview } from "../demos/preview-card/preview";
 import { PreviewCardUsage } from "../demos/preview-card/usage";
+import { PreviewCardUser } from "../demos/preview-card/user";
 import { PriceCardFeatured } from "../demos/price-card/featured";
 import { PriceCardLink } from "../demos/price-card/link";
 import { PriceCardPreview } from "../demos/price-card/preview";
 import { PriceCardUsage } from "../demos/price-card/usage";
+import { ProgressExport } from "../demos/progress/export";
 import { ProgressFormat } from "../demos/progress/format";
 import { ProgressIndeterminate } from "../demos/progress/indeterminate";
 import { ProgressPreview } from "../demos/progress/preview";
+import { ProgressSetupSteps } from "../demos/progress/setup-steps";
+import { ProgressUploadList } from "../demos/progress/upload-list";
 import { ProgressUsage } from "../demos/progress/usage";
 import { RadioGroupAppearance } from "../demos/radio-group/appearance";
 import { RadioGroupCancelReason } from "../demos/radio-group/cancel-reason";
@@ -51,6 +59,9 @@ import { ScrollAreaReleaseNotes } from "../demos/scroll-area/release-notes";
 import { ScrollAreaTerms } from "../demos/scroll-area/terms";
 import { ScrollAreaUsage } from "../demos/scroll-area/usage";
 import { ScrollAreaWide } from "../demos/scroll-area/wide";
+import { SegmentedControlAppearance } from "../demos/segmented-control/appearance";
+import { SegmentedControlBillingPeriod } from "../demos/segmented-control/billing-period";
+import { SegmentedControlChartRange } from "../demos/segmented-control/chart-range";
 import { SegmentedControlDisabled } from "../demos/segmented-control/disabled";
 import { SegmentedControlPreview } from "../demos/segmented-control/preview";
 import { SegmentedControlSizes } from "../demos/segmented-control/sizes";
@@ -84,10 +95,14 @@ import { SheetPreview } from "../demos/sheet/preview";
 import { SheetSides } from "../demos/sheet/sides";
 import { SheetTaskDetails } from "../demos/sheet/task-details";
 import { SheetUsage } from "../demos/sheet/usage";
+import { SidebarAppShell } from "../demos/sidebar/app-shell";
 import { SidebarIcon } from "../demos/sidebar/icon";
+import { SidebarMenuActions } from "../demos/sidebar/menu-actions";
+import { SidebarMobileDrawer } from "../demos/sidebar/mobile-drawer";
 import { SidebarPreview } from "../demos/sidebar/preview";
 import { SidebarSubmenu } from "../demos/sidebar/submenu";
 import { SidebarUsage } from "../demos/sidebar/usage";
+import { SidebarUserMenu } from "../demos/sidebar/user-menu";
 import { SiteToolbarCurrent } from "../demos/site-toolbar/current";
 import { SiteToolbarLinkDemo } from "../demos/site-toolbar/link";
 import { SiteToolbarPreview } from "../demos/site-toolbar/preview";
@@ -99,10 +114,13 @@ import { SkeletonProfile } from "../demos/skeleton/profile";
 import { SkeletonSettings } from "../demos/skeleton/settings";
 import { SkeletonShapes } from "../demos/skeleton/shapes";
 import { SkeletonUsage } from "../demos/skeleton/usage";
+import { SliderEqualizer } from "../demos/slider/equalizer";
+import { SliderMarks } from "../demos/slider/marks";
 import { SliderPreview } from "../demos/slider/preview";
 import { SliderRange } from "../demos/slider/range";
 import { SliderRtl } from "../demos/slider/rtl";
 import { SliderUsage } from "../demos/slider/usage";
+import { SliderVolume } from "../demos/slider/volume";
 import { SpinnerDeployStatus } from "../demos/spinner/deploy-status";
 import { SpinnerInvoicesRefresh } from "../demos/spinner/invoices-refresh";
 import { SpinnerPending } from "../demos/spinner/pending";
@@ -131,9 +149,12 @@ export const demosPToS = {
   "page-control/interactive": PageControlInteractive,
   "page-control/preview": PageControlPreview,
   "page-control/usage": PageControlUsage,
+  "pagination/compact": PaginationCompact,
   "pagination/ellipsis": PaginationEllipsisPages,
+  "pagination/jump-to-page": PaginationJumpToPage,
   "pagination/link": PaginationNextLink,
   "pagination/preview": PaginationPreview,
+  "pagination/table-footer": PaginationTableFooter,
   "pagination/usage": PaginationUsage,
   "pocket-card/chips": PocketCardChips,
   "pocket-card/preview": PocketCardPreview,
@@ -148,16 +169,21 @@ export const demosPToS = {
   "popover/tooltip-style": PopoverTooltipStyle,
   "popover/usage": PopoverUsage,
   "preview-card/delay": PreviewCardDelay,
+  "preview-card/dependencies": PreviewCardDependencies,
   "preview-card/placement": PreviewCardPlacement,
   "preview-card/preview": PreviewCardPreview,
   "preview-card/usage": PreviewCardUsage,
+  "preview-card/user": PreviewCardUser,
   "price-card/featured": PriceCardFeatured,
   "price-card/link": PriceCardLink,
   "price-card/preview": PriceCardPreview,
   "price-card/usage": PriceCardUsage,
+  "progress/export": ProgressExport,
   "progress/format": ProgressFormat,
   "progress/indeterminate": ProgressIndeterminate,
   "progress/preview": ProgressPreview,
+  "progress/setup-steps": ProgressSetupSteps,
+  "progress/upload-list": ProgressUploadList,
   "progress/usage": ProgressUsage,
   "radio-group/appearance": RadioGroupAppearance,
   "radio-group/cancel-reason": RadioGroupCancelReason,
@@ -179,6 +205,9 @@ export const demosPToS = {
   "scroll-area/terms": ScrollAreaTerms,
   "scroll-area/usage": ScrollAreaUsage,
   "scroll-area/wide": ScrollAreaWide,
+  "segmented-control/appearance": SegmentedControlAppearance,
+  "segmented-control/billing-period": SegmentedControlBillingPeriod,
+  "segmented-control/chart-range": SegmentedControlChartRange,
   "segmented-control/disabled": SegmentedControlDisabled,
   "segmented-control/preview": SegmentedControlPreview,
   "segmented-control/sizes": SegmentedControlSizes,
@@ -212,10 +241,14 @@ export const demosPToS = {
   "sheet/sides": SheetSides,
   "sheet/task-details": SheetTaskDetails,
   "sheet/usage": SheetUsage,
+  "sidebar/app-shell": SidebarAppShell,
   "sidebar/icon": SidebarIcon,
+  "sidebar/menu-actions": SidebarMenuActions,
+  "sidebar/mobile-drawer": SidebarMobileDrawer,
   "sidebar/preview": SidebarPreview,
   "sidebar/submenu": SidebarSubmenu,
   "sidebar/usage": SidebarUsage,
+  "sidebar/user-menu": SidebarUserMenu,
   "site-toolbar/current": SiteToolbarCurrent,
   "site-toolbar/link": SiteToolbarLinkDemo,
   "site-toolbar/preview": SiteToolbarPreview,
@@ -227,10 +260,13 @@ export const demosPToS = {
   "skeleton/settings": SkeletonSettings,
   "skeleton/shapes": SkeletonShapes,
   "skeleton/usage": SkeletonUsage,
+  "slider/equalizer": SliderEqualizer,
+  "slider/marks": SliderMarks,
   "slider/preview": SliderPreview,
   "slider/range": SliderRange,
   "slider/rtl": SliderRtl,
   "slider/usage": SliderUsage,
+  "slider/volume": SliderVolume,
   "spinner/deploy-status": SpinnerDeployStatus,
   "spinner/invoices-refresh": SpinnerInvoicesRefresh,
   "spinner/pending": SpinnerPending,

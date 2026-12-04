@@ -22,21 +22,33 @@ For a plain field, use [Input](/docs/components/input). To join separate control
 
 ## Examples
 
-### Text
+### Website address
 
 `InputGroupText` shows a prefix or suffix, such as a protocol or a domain.
 
 <ComponentDemo name="input-group/text" />
 
-### Button
+### Search with clear
+
+A clear button shows once the user types, and clearing moves focus back to the input. With `type="search"`, the group takes the muted search fill.
+
+<ComponentDemo name="input-group/search-clear" />
+
+### Password with reveal
+
+An end button switches the input between `password` and `text`, and the field checks the length as the user types.
+
+<ComponentDemo name="input-group/password" />
+
+### Copy a share link
 
 `InputGroupButton` is a small ghost `Button` that fits inside the frame. Give an icon-only button an `aria-label`.
 
 <ComponentDemo name="input-group/button" />
 
-### Textarea
+### Message with footer
 
-`InputGroupTextarea` takes the place of the input. An addon with `align="block-end"` sits under it as a footer.
+`InputGroupTextarea` takes the place of the input, and an addon with `align="block-end"` sits under it as a footer.
 
 <ComponentDemo name="input-group/textarea" />
 
@@ -67,20 +79,34 @@ The group has `role="group"`. Name it with `aria-label` when the input label doe
 
 ### InputGroupText
 
-A muted `span` for short text. It takes `className` and `render`.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `span` for another element. |
+| `className` | `string` | | Merged after the muted, truncating base classes. |
 
 ### InputGroupButton
-
-Takes every `Button` prop.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `size` | `Button` size | `"icon-sm"` | Use `"sm"` for a button with a label. |
-| `variant` | `Button` variant | `"ghost"` | |
+| `variant` | `Button` variant | `"ghost"` | Muted until hover. |
+
+It takes every other `Button` prop, such as `onClick`, `disabled` and `aria-label`.
 
 ### InputGroupInput and InputGroupTextarea
 
 They take every `Input` or `Textarea` prop and drop the frame, because the group draws it.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `unstyled` | `boolean` | `true` | Drops the frame, since the group draws it. Leave it on. |
+| `className` | `string` | | Merged after `contents`. |
+
+### inputGroupAddonVariants
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `align` | Same as `InputGroupAddon` | `"inline-start"` | Returns the addon classes for another element. |
 
 ## Accessibility
 
@@ -108,9 +134,11 @@ The group has no motion and no blur, so neither setting changes it.
 - [Input](/docs/components/input) for a field with no addons.
 - [Textarea](/docs/components/textarea) for a plain text area.
 - [Combobox](/docs/components/combobox) and [Autocomplete](/docs/components/autocomplete), which are built on it.
-- [Field](/docs/components/field) to add a label and description.
+- [Field](/docs/components/field) to add a label, description and error.
+- [Group](/docs/components/group) to join separate controls side by side.
 
 ## Next steps
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Add a label and live checks with [Field](/docs/components/field).

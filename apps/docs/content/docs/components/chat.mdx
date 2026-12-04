@@ -54,6 +54,12 @@ The empty state, the loading rows and a status bar for when the connection drops
 
 <ComponentDemo name="chat/states" />
 
+### Read receipts
+
+`ChatMessageInfo` lists who read a group message and who has it delivered. Open it from **Message info** in the action toolbar.
+
+<ComponentDemo name="chat/read-receipts" />
+
 ## API reference
 
 ### ChatConversation and useChatScroll
@@ -81,44 +87,156 @@ One message with an optional author, avatar and footer. A string child becomes `
 
 ### Message layout parts
 
-Build a custom message from `ChatMessageLayout` (an `article` with `side`), `ChatMessageAvatar`, `ChatMessageContent`, `ChatMessageHeader`, `ChatMessageFooter` and a bubble. `ChatMessageLayout` takes `render` to swap the element.
+Build a custom message from these parts when `ChatMessage` is not enough, such as to put an action toolbar beside the bubble.
+
+| Part | Element | Notes |
+|---|---|---|
+| `ChatMessageLayout` | `article` | Takes `side` (`ChatSide.Incoming` by default) and `render` to swap the element. Outgoing rows sit at the end. |
+| `ChatMessageAvatar` | `div` | A fixed width column for the avatar. |
+| `ChatMessageContent` | `div` | Stacks the header, bubble and footer, up to five sixths of the row. |
+| `ChatMessageHeader` | `div` | The author name in caption text. |
+| `ChatMessageFooter` | `div` | A row for the time, delivery status or reactions. |
 
 ### ChatBubble and ChatMessageBubble
 
-`ChatBubble` is the rounded surface, colored by `side`. `ChatMessageBubble` adds a small pop when `isNew` is true. `ChatBubbleReactions` is a wrapping row for reaction chips.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `side` | `ChatSide` | `ChatSide.Incoming` | Incoming uses the secondary fill, outgoing the primary fill. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | `ChatBubble` only. Renders another element with the bubble props merged in. |
+| `isNew` | `boolean` | `false` | `ChatMessageBubble` only. Pops the bubble in once. |
 
-### ChatMessageText and ChatCollapsibleMessage
+`ChatBubbleReactions` is a wrapping row for reaction chips. It takes every `div` attribute.
 
-`ChatMessageText` keeps line breaks and sets names listed in `mentions` in medium weight. `ChatCollapsibleMessage` shows the first `maxPreviewLength` characters (500 by default) with a **Show more** button. `showMoreLabel` and `showLessLabel` change the button text.
+### ChatMessageText
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `text` | `string` | | Required. Line breaks are kept. |
+| `mentions` | `string[]` | `[]` | Names without the `@`. Each `@Name` in `text` that matches is set in medium weight. |
+
+### ChatCollapsibleMessage
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `text` | `string` | | Required. Shown in full when it fits in `maxPreviewLength`. |
+| `maxPreviewLength` | `number` | `500` | Characters shown before **Show more**. |
+| `showMoreLabel` | `string` | `"Show more"` | The button text while folded. |
+| `showLessLabel` | `string` | `"Show less"` | The button text while open. |
+| `className` | `string` | | Added to the root. |
 
 ### ChatMessageActionToolbar and ChatMessageAction
 
-A toolbar that appears when the user hovers the message or moves focus into it, and stays visible on touch screens. `ChatMessageAction` is an icon button with a tooltip, labeled by `label`. Put a `ChatReactionPicker` in the same toolbar.
+The toolbar appears when the user hovers the message or moves focus into it, and stays visible on touch screens. Put a `ChatReactionPicker` in the same toolbar.
 
-### Reactions
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | `string` | | Required on both. The toolbar's accessible name, or the action's name and tooltip. |
+| `onClick` | `() => void` | | Required on `ChatMessageAction`. Runs the action. |
+| `children` | `ReactNode` | | Required on `ChatMessageAction`. The icon, with `aria-hidden="true"`. |
 
-`ChatReactionPicker` opens a row of emoji. It takes `options` (`{ emoji, label }[]`), `selected`, `label` and `onSelect`. `ChatReactionChip` is a toggle with the emoji and a count. It takes `emoji`, `count`, `pressed`, `label` and `onPressedChange`.
+### ChatReactionPicker
 
-### Replies
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `options` | `ChatReaction[]` | | Required. Each has an `emoji` and a `label`. |
+| `selected` | `string[]` | | Required. The emoji the user already picked, shown pressed. |
+| `label` | `string` | | Required. Names the trigger and the popup. |
+| `onSelect` | `(emoji: string) => void` | | Required. Runs when the user picks one. The popup then closes. |
 
-`ChatReplyReference` is a button above a reply that names the original author and quotes it. `ChatReplyPreview` sits above the composer while the user writes a reply. It takes `author`, `preview` and `onCancel`, plus `label` and `cancelLabel`.
+### ChatReactionChip
 
-### Status parts
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `emoji` | `string` | | Required. |
+| `count` | `number` | | Required. How many people reacted. |
+| `pressed` | `boolean` | | Required. Whether the user reacted. |
+| `label` | `string` | | Required. The accessible name, such as “Remove thumbs up”. |
+| `onPressedChange` | `(pressed: boolean) => void` | | Required. Runs when the user toggles it. |
+
+### ChatReplyReference
+
+A button above a reply that names the original author and quotes it. It takes every `button` attribute except `children`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `author` | `string` | | Required. |
+| `preview` | `string` | | Required. Clamped to two lines. |
+
+### ChatReplyPreview
+
+Sits above the composer while the user writes a reply.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `author` | `string` | | Required. |
+| `preview` | `string` | | Required. Truncated to one line. |
+| `onCancel` | `() => void` | | Required. Runs when the user cancels the reply. |
+| `label` | `string` | `"Replying to"` | The text before the author. |
+| `cancelLabel` | `string` | `"Cancel reply"` | The cancel button's accessible name. |
+
+### ChatTypingIndicator
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | `string` | | Required. Shown beside the dots, such as “Sam is typing…”. |
+| `visible` | `boolean` | `true` | Slides the indicator in and out. |
+| `className` | `string` | | Added to the row. |
+
+### ChatDeliveryIndicator
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `status` | `ChatDeliveryStatus` | | Required. `Sending`, `Sent`, `Delivered`, `Read` or `Failed`. |
+| `label` | `string` | | Required. The accessible name and tooltip. |
+
+### ChatEmptyState
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | `ReactNode` | | Required. |
+| `description` | `ReactNode` | | Required. |
+| `icon` | `ReactNode` | | Required. |
+| `children` | `ReactNode` | | Optional actions under the text. |
+
+### ChatLoadingState
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `label` | `string` | | Required. Read by screen readers while the rows show. |
+
+### ChatStatusBar
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `title` | `ReactNode` | | Required. |
+| `description` | `ReactNode` | | Required. |
+| `action` | `ReactNode` | | A control at the end, such as **Retry**. |
+
+### Other parts
 
 | Part | Notes |
 |---|---|
-| `ChatTypingIndicator` | Typing dots and a `label`. `visible` slides it in and out. |
-| `ChatDeliveryIndicator` | An icon for `ChatDeliveryStatus` `Sending`, `Sent`, `Delivered`, `Read` or `Failed`, named by `label`. |
-| `ChatDatePill` | A glass pill that sticks to the top of the log. |
-| `ChatUnreadDivider` | A line with text, such as “2 new messages”. |
-| `ChatJumpToLatestButton` | The button `ChatConversation` shows when the user has scrolled up. |
-| `ChatEmptyState` | `title`, `description`, `icon` and optional actions as children. |
-| `ChatLoadingState` | Placeholder rows with a `label` for screen readers. |
-| `ChatStatusBar` | A bar with `title`, `description` and an optional `action`, such as when the user is offline. |
+| `ChatDatePill` | A glass pill that sticks to the top of the log. Takes every `div` attribute. |
+| `ChatUnreadDivider` | A line with text, such as “2 new messages”. Takes every `div` attribute. |
+| `ChatJumpToLatestButton` | The button `ChatConversation` shows when the user has scrolled up. Takes every `Button` prop except `size`. |
 
-### Members
+### ChatMemberList and ChatMemberSection
 
-`ChatMemberList` lists `members`, each with `id`, `name` and optional `avatar`, `badges`, `action` and `isDimmed`. `ChatMemberSection` adds a heading and hides itself when the list is empty. `ChatMessageInfo` shows a message with its metadata and member groups, such as who read it.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `members` | `ChatMember[]` | | Required. Each has `id` and `name`, plus optional `avatar`, `badges`, `action` and `isDimmed`. |
+| `label` | `string` | | Required on `ChatMemberSection`. The section's accessible name. |
+| `heading` | `ReactNode` | | `ChatMemberSection` only. Shown above the list. |
+
+`ChatMemberSection` renders nothing when `members` is empty.
+
+### ChatMessageInfo
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `message` | `ReactNode` | | Required. The message, such as a `ChatBubble`. |
+| `metadata` | `ReactNode` | | Required. A row under the message for the time and status. |
+| `groups` | `{ id, label, icon?, members }[]` | | Required. One `ChatMemberSection` each, such as **Read by**. |
 
 ## Accessibility
 
@@ -146,8 +264,10 @@ Under Reduce Motion the typing dots stand still, bubbles and reactions don't pop
 - [Composer](/docs/components/composer) for writing messages.
 - [Avatar](/docs/components/avatar) for people and groups.
 - [Loader](/docs/components/loader) for the typing dots on their own.
+- [Dialog](/docs/components/dialog) for the message info screen.
 
 ## Next steps
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Build the message box with [Composer](/docs/components/composer).

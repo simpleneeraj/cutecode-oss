@@ -27,11 +27,15 @@ import { AppIconPreview } from "../demos/app-icon/preview";
 import { AppIconSizes } from "../demos/app-icon/sizes";
 import { AppIconTones } from "../demos/app-icon/tones";
 import { AppIconUsage } from "../demos/app-icon/usage";
+import { AutocompleteAddress } from "../demos/autocomplete/address";
 import { AutocompleteButtons } from "../demos/autocomplete/buttons";
 import { AutocompleteDisabled } from "../demos/autocomplete/disabled";
 import { AutocompleteGroups } from "../demos/autocomplete/groups";
+import { AutocompleteHelpSearch } from "../demos/autocomplete/help-search";
 import { AutocompletePreview } from "../demos/autocomplete/preview";
+import { AutocompleteRecipient } from "../demos/autocomplete/recipient";
 import { AutocompleteSizes } from "../demos/autocomplete/sizes";
+import { AutocompleteTimezone } from "../demos/autocomplete/timezone";
 import { AutocompleteUsage } from "../demos/autocomplete/usage";
 import { AvatarStackPreview } from "../demos/avatar-stack/preview";
 import { AvatarStackSingle } from "../demos/avatar-stack/single";
@@ -65,8 +69,11 @@ import { BrandIconSignIn } from "../demos/brand-icon/sign-in";
 import { BrandIconSizes } from "../demos/brand-icon/sizes";
 import { BrandIconUsage } from "../demos/brand-icon/usage";
 import { BreadcrumbCollapsed } from "../demos/breadcrumb/collapsed";
+import { BreadcrumbIcons } from "../demos/breadcrumb/icons";
 import { BreadcrumbNextLink } from "../demos/breadcrumb/link";
+import { BreadcrumbPageHeader } from "../demos/breadcrumb/page-header";
 import { BreadcrumbPreview } from "../demos/breadcrumb/preview";
+import { BreadcrumbSlashSeparator } from "../demos/breadcrumb/slash-separator";
 import { BreadcrumbUsage } from "../demos/breadcrumb/usage";
 import { ButtonPairIcons } from "../demos/button-pair/icons";
 import { ButtonPairPreview } from "../demos/button-pair/preview";
@@ -112,11 +119,15 @@ export const demosAToB = {
   "app-icon/sizes": AppIconSizes,
   "app-icon/tones": AppIconTones,
   "app-icon/usage": AppIconUsage,
+  "autocomplete/address": AutocompleteAddress,
   "autocomplete/buttons": AutocompleteButtons,
   "autocomplete/disabled": AutocompleteDisabled,
   "autocomplete/groups": AutocompleteGroups,
+  "autocomplete/help-search": AutocompleteHelpSearch,
   "autocomplete/preview": AutocompletePreview,
+  "autocomplete/recipient": AutocompleteRecipient,
   "autocomplete/sizes": AutocompleteSizes,
+  "autocomplete/timezone": AutocompleteTimezone,
   "autocomplete/usage": AutocompleteUsage,
   "avatar-stack/preview": AvatarStackPreview,
   "avatar-stack/single": AvatarStackSingle,
@@ -150,8 +161,11 @@ export const demosAToB = {
   "brand-icon/sizes": BrandIconSizes,
   "brand-icon/usage": BrandIconUsage,
   "breadcrumb/collapsed": BreadcrumbCollapsed,
+  "breadcrumb/icons": BreadcrumbIcons,
   "breadcrumb/link": BreadcrumbNextLink,
+  "breadcrumb/page-header": BreadcrumbPageHeader,
   "breadcrumb/preview": BreadcrumbPreview,
+  "breadcrumb/slash-separator": BreadcrumbSlashSeparator,
   "breadcrumb/usage": BreadcrumbUsage,
   "button-pair/icons": ButtonPairIcons,
   "button-pair/preview": ButtonPairPreview,

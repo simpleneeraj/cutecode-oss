@@ -50,6 +50,30 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
 <ComponentDemo name="sidebar/submenu" />
 
+### App shell with team groups
+
+Render a [Collapsible](/docs/components/collapsible) as the `SidebarMenuItem` with `render={<SidebarMenuItem />}`, and render its trigger as a `SidebarMenuButton`, so each team folds its pages away.
+
+<ComponentDemo name="sidebar/app-shell" />
+
+### User menu in the footer
+
+Put a [Menu](/docs/components/menu) trigger in `SidebarFooter` to show who is signed in, with **Sign out** at the end of the list.
+
+<ComponentDemo name="sidebar/user-menu" />
+
+### Actions on a menu item
+
+`SidebarMenuAction` opens a menu of actions for one item, such as **Rename** or **Delete project**, and needs an `aria-label` that names the item.
+
+<ComponentDemo name="sidebar/menu-actions" />
+
+### Phone drawer with search
+
+Below 48rem the sidebar opens as a left drawer. Call `setOpenMobile(false)` from `useSidebar` when the user picks an article, so the drawer closes.
+
+<ComponentDemo name="sidebar/mobile-drawer" />
+
 ## API reference
 
 ### SidebarProvider
@@ -100,7 +124,7 @@ An `a` element by default, with `isActive` and `render` like `SidebarMenuButton`
 
 ### useSidebar
 
-Returns `state`, `open`, `setOpen`, `openMobile`, `setOpenMobile`, `isMobile` and `toggleSidebar`. Call `setOpenMobile(false)` after the user picks a page on a phone, so the drawer closes.
+Returns `state`, `open`, `setOpen`, `openMobile`, `setOpenMobile`, `isMobile` and `toggleSidebar`. `state` is a `SidebarState`, either `Expanded` or `Collapsed`. Call `setOpenMobile(false)` after the user picks a page on a phone, so the drawer closes.
 
 ## Accessibility
 
@@ -130,8 +154,11 @@ Sidebar uses `useRender` and `mergeProps` from Base UI for its layout parts, the
 - [Drawer](/docs/components/drawer) for the phone panel.
 - [Tooltip](/docs/components/tooltip) for the collapsed labels.
 - [Scroll area](/docs/components/scroll-area) for long menus.
+- [Collapsible](/docs/components/collapsible) for groups that fold away.
+- [Menu](/docs/components/menu) for the user menu and item actions.
 
 ## Next steps
 
 - [Install CuteCode UI](/docs/installation) in your app.
+- Add a [Menu](/docs/components/menu) for account actions.
 - See every part in [All components](/docs/components).

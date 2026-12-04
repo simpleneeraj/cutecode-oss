@@ -30,7 +30,7 @@ The default is the ring at the default size, with the label “Loading…” for
 
 ### Page load
 
-The floating mark shows your logo above a sweep while the app opens. Pass the logo as children.
+The floating mark shows your logo above a sweep while the app opens. Pass the logo or an icon as children.
 
 <ComponentDemo name="loader/page-load" />
 
@@ -75,14 +75,21 @@ A `span` with `role="status"`, a visually hidden label and the animation.
 | `variant` | `LoaderVariant` | `LoaderVariant.Ring` | One of `Ring`, `GradientRing`, `Aurora`, `Dots`, `Bars`, `Pulse`, `Typing`, `Orbit`, `Sweep`, `GradientSweep`, `FloatingMark` and `Shimmer`. |
 | `size` | `LoaderSize` | `LoaderSize.Default` | `Small`, `Default` or `Large`. |
 | `label` | `string` | `"Loading…"` | Read by screen readers. Say what is happening, ending with “…”. |
-| `children` | `ReactNode` | | The mark inside `FloatingMark`. Other variants ignore it. |
+| `children` | `ReactNode` | | The mark inside `FloatingMark`. Without it, a code icon shows. Other variants ignore it. |
 | `className` | `string` | | Merged after the base classes. |
 
 `Sweep`, `GradientSweep` and `Shimmer` fill the width of their container. The others keep their own size.
 
 ### LoaderFigure
 
-The animation alone, hidden from screen readers. It takes `variant`, `size`, `children` and `className`. Use it when visible text next to it already says what is happening, and put `role="status"` on the element that holds both.
+The animation alone, with `aria-hidden="true"`. Use it when visible text next to it already says what is happening, and put `role="status"` on the element that holds both.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `LoaderVariant` | `LoaderVariant.Ring` | Same values as `Loader`. |
+| `size` | `LoaderSize` | `LoaderSize.Default` | Same values as `Loader`. |
+| `children` | `ReactNode` | | The mark inside `FloatingMark`. Other variants ignore it. |
+| `className` | `string` | | Merged after the base classes. |
 
 ## Accessibility
 
@@ -116,3 +123,4 @@ Loader is not built on a Base UI primitive. It animates with the `motion` librar
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Show typing in a conversation with [Chat](/docs/components/chat).

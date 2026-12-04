@@ -11,7 +11,9 @@ import { GroupVertical } from "../demos/group/vertical";
 import { GroupWeekNavigation } from "../demos/group/week-navigation";
 import { InputGroupCopyButton } from "../demos/input-group/button";
 import { InputGroupDisabled } from "../demos/input-group/disabled";
+import { InputGroupPassword } from "../demos/input-group/password";
 import { InputGroupPreview } from "../demos/input-group/preview";
+import { InputGroupSearchClear } from "../demos/input-group/search-clear";
 import { InputGroupTextAddon } from "../demos/input-group/text";
 import { InputGroupTextareaFooter } from "../demos/input-group/textarea";
 import { InputGroupUsage } from "../demos/input-group/usage";
@@ -81,8 +83,12 @@ import { NotificationPreview } from "../demos/notification/preview";
 import { NotificationTones } from "../demos/notification/tones";
 import { NotificationUsage } from "../demos/notification/usage";
 import { NumberFieldFormat } from "../demos/number-field/format";
+import { NumberFieldPercentage } from "../demos/number-field/percentage";
 import { NumberFieldPreview } from "../demos/number-field/preview";
+import { NumberFieldQuantity } from "../demos/number-field/quantity";
 import { NumberFieldRange } from "../demos/number-field/range";
+import { NumberFieldSeats } from "../demos/number-field/seats";
+import { NumberFieldSizes } from "../demos/number-field/sizes";
 import { NumberFieldUsage } from "../demos/number-field/usage";
 import { OrbitPreview } from "../demos/orbit/preview";
 import { OrbitRings } from "../demos/orbit/rings";
@@ -112,7 +118,9 @@ export const demosGToO = {
   "group/week-navigation": GroupWeekNavigation,
   "input-group/button": InputGroupCopyButton,
   "input-group/disabled": InputGroupDisabled,
+  "input-group/password": InputGroupPassword,
   "input-group/preview": InputGroupPreview,
+  "input-group/search-clear": InputGroupSearchClear,
   "input-group/text": InputGroupTextAddon,
   "input-group/textarea": InputGroupTextareaFooter,
   "input-group/usage": InputGroupUsage,
@@ -182,8 +190,12 @@ export const demosGToO = {
   "notification/tones": NotificationTones,
   "notification/usage": NotificationUsage,
   "number-field/format": NumberFieldFormat,
+  "number-field/percentage": NumberFieldPercentage,
   "number-field/preview": NumberFieldPreview,
+  "number-field/quantity": NumberFieldQuantity,
   "number-field/range": NumberFieldRange,
+  "number-field/seats": NumberFieldSeats,
+  "number-field/sizes": NumberFieldSizes,
   "number-field/usage": NumberFieldUsage,
   "orbit/preview": OrbitPreview,
   "orbit/rings": OrbitRings,

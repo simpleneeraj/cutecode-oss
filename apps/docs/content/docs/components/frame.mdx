@@ -34,30 +34,91 @@ Put a form in the panel and its save button in `FrameFooter`.
 
 <ComponentDemo name="frame/form" />
 
+### Storage usage
+
+Split a billing section into a [Meter](/docs/components/meter) panel and a breakdown panel, with the upgrade action in the footer.
+
+<ComponentDemo name="frame/storage" />
+
+### Notification settings
+
+Give each setting its own panel with a [Switch](/docs/components/switch), so every row reads as one choice.
+
+<ComponentDemo name="frame/notifications" />
+
+### Webhooks with collapsible details
+
+Wrap each panel in a [Collapsible](/docs/components/collapsible) to hide its details, and delete a webhook to see the empty state.
+
+<ComponentDemo name="frame/webhooks" />
+
 ## API reference
-
-Every part takes the same two props, plus the native attributes of its element.
-
-| Prop | Type | Default | Notes |
-|---|---|---|---|
-| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
-| `className` | `string` | | Merged after the base classes. |
 
 ### Frame
 
 The tray, a `div`. Its corners follow the overlay radius and it pads its panels so their corners nest inside.
 
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
+| `className` | `string` | | Merged after the tray classes. |
+
+Frame also takes every native `div` attribute.
+
 ### FramePanel
 
-The raised surface, a `div` with the card background and an inner radius.
+The raised surface, a `div` with the card background, an inner radius and its own padding.
 
-### FrameHeader, FrameTitle and FrameDescription
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
+| `className` | `string` | | Merged after the panel classes. |
 
-`FrameHeader` is a `header` that stacks `FrameTitle` and `FrameDescription`, both `div` elements. They share their spacing and type with the `CardFrame` header.
+FramePanel also takes every native `div` attribute.
+
+### FrameHeader
+
+A `header` that stacks `FrameTitle` and `FrameDescription`. It shares its spacing with the `CardFrame` header.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
+| `className` | `string` | | Merged after the header classes. |
+
+FrameHeader also takes every native `header` attribute.
+
+### FrameTitle
+
+A `div` with the title type. Pass `render={<h2 />}` when the frame starts a section of the page.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
+| `className` | `string` | | Merged after the title classes. |
+
+FrameTitle also takes every native `div` attribute.
+
+### FrameDescription
+
+A `div` with muted text under the title.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
+| `className` | `string` | | Merged after the description classes. |
+
+FrameDescription also takes every native `div` attribute.
 
 ### FrameFooter
 
-A `footer` with the same padding as the header.
+A `footer` with the same side padding as the header.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
+| `className` | `string` | | Merged after the footer classes. |
+
+FrameFooter also takes every native `footer` attribute.
 
 ## Accessibility
 
@@ -87,8 +148,10 @@ Every part is built with the Base UI `useRender` and `mergeProps` helpers. That 
 - [Card](/docs/components/card) for a single surface, and `CardFrame` for a group of cards.
 - [Field](/docs/components/field) for the form controls inside a panel.
 - [Separator](/docs/components/separator) to divide content inside a panel.
+- [Collapsible](/docs/components/collapsible) to fold details inside a panel.
 
 ## Next steps
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Build the settings inside a panel with [Field](/docs/components/field).

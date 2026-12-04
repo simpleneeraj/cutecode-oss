@@ -16,12 +16,16 @@ import { CardUsage } from "../demos/card/usage";
 import { ChatDelivery } from "../demos/chat/delivery";
 import { ChatDirectMessage } from "../demos/chat/direct-message";
 import { ChatPreview } from "../demos/chat/preview";
+import { ChatReadReceipts } from "../demos/chat/read-receipts";
 import { ChatStates } from "../demos/chat/states";
 import { ChatSupportPanel } from "../demos/chat/support-panel";
 import { ChatTeamDrawer } from "../demos/chat/team-drawer";
 import { ChatUsage } from "../demos/chat/usage";
+import { CheckboxGroupCookiePreferences } from "../demos/checkbox-group/cookie-preferences";
 import { CheckboxGroupDisabled } from "../demos/checkbox-group/disabled";
+import { CheckboxGroupExportColumns } from "../demos/checkbox-group/export-columns";
 import { CheckboxGroupParent } from "../demos/checkbox-group/parent";
+import { CheckboxGroupPermissions } from "../demos/checkbox-group/permissions";
 import { CheckboxGroupPreview } from "../demos/checkbox-group/preview";
 import { CheckboxGroupUsage } from "../demos/checkbox-group/usage";
 import { CheckboxAddOns } from "../demos/checkbox/add-ons";
@@ -44,8 +48,11 @@ import { CodeBlockPreview } from "../demos/code-block/preview";
 import { CodeBlockSaved } from "../demos/code-block/saved";
 import { CodeBlockUsage } from "../demos/code-block/usage";
 import { CollapsibleAdvanced } from "../demos/collapsible/advanced";
+import { CollapsibleFaq } from "../demos/collapsible/faq";
+import { CollapsibleFileTree } from "../demos/collapsible/file-tree";
 import { CollapsibleOpen } from "../demos/collapsible/open";
 import { CollapsiblePreview } from "../demos/collapsible/preview";
+import { CollapsibleShowMore } from "../demos/collapsible/show-more";
 import { CollapsibleUsage } from "../demos/collapsible/usage";
 import { ComboboxClear } from "../demos/combobox/clear";
 import { ComboboxCountry } from "../demos/combobox/country";
@@ -59,14 +66,23 @@ import { ComboboxNoResults } from "../demos/combobox/no-results";
 import { ComboboxPeople } from "../demos/combobox/people";
 import { ComboboxPreview } from "../demos/combobox/preview";
 import { ComboboxUsage } from "../demos/combobox/usage";
+import { CommandAssignee } from "../demos/command/assignee";
+import { CommandCreateLabel } from "../demos/command/create-label";
 import { CommandGroups } from "../demos/command/groups";
 import { CommandInline } from "../demos/command/inline";
+import { CommandPalette } from "../demos/command/palette";
 import { CommandPreview } from "../demos/command/preview";
 import { CommandUsage } from "../demos/command/usage";
 import { ComposerWithActions } from "../demos/composer/actions";
+import { ComposerCharacterLimit } from "../demos/composer/character-limit";
+import { ComposerCommentThread } from "../demos/composer/comment-thread";
 import { ComposerDisabled } from "../demos/composer/disabled";
+import { ComposerInternalNote } from "../demos/composer/internal-note";
 import { ComposerPreview } from "../demos/composer/preview";
 import { ComposerUsage } from "../demos/composer/usage";
+import { ContextMenuCanvas } from "../demos/context-menu/canvas";
+import { ContextMenuFileRow } from "../demos/context-menu/file-row";
+import { ContextMenuMessage } from "../demos/context-menu/message";
 import { ContextMenuOptions } from "../demos/context-menu/options";
 import { ContextMenuPreview } from "../demos/context-menu/preview";
 import { ContextMenuSubmenu } from "../demos/context-menu/submenu";
@@ -115,9 +131,12 @@ import { FieldSignUp } from "../demos/field/sign-up";
 import { FieldUsage } from "../demos/field/usage";
 import { FieldValidate } from "../demos/field/validate";
 import { FieldValidityExample } from "../demos/field/validity";
+import { FieldsetBillingAddress } from "../demos/fieldset/billing-address";
+import { FieldsetCardDetails } from "../demos/fieldset/card-details";
 import { FieldsetCheckboxes } from "../demos/fieldset/checkboxes";
 import { FieldsetPreview } from "../demos/fieldset/preview";
 import { FieldsetRadios } from "../demos/fieldset/radios";
+import { FieldsetSameAsShipping } from "../demos/fieldset/same-as-shipping";
 import { FieldsetUsage } from "../demos/fieldset/usage";
 import { FolderBadgeDemo } from "../demos/folder/badge";
 import { FolderItemsDemo } from "../demos/folder/items";
@@ -132,9 +151,12 @@ import { FormSupportRequest } from "../demos/form/support-request";
 import { FormUsage } from "../demos/form/usage";
 import { FormWorkspaceUrl } from "../demos/form/workspace-url";
 import { FrameForm } from "../demos/frame/form";
+import { FrameNotifications } from "../demos/frame/notifications";
 import { FramePanels } from "../demos/frame/panels";
 import { FramePreview } from "../demos/frame/preview";
+import { FrameStorage } from "../demos/frame/storage";
 import { FrameUsage } from "../demos/frame/usage";
+import { FrameWebhooks } from "../demos/frame/webhooks";
 
 export const demosCToF = {
   "card-stack/chips": CardStackChips,
@@ -153,12 +175,16 @@ export const demosCToF = {
   "chat/delivery": ChatDelivery,
   "chat/direct-message": ChatDirectMessage,
   "chat/preview": ChatPreview,
+  "chat/read-receipts": ChatReadReceipts,
   "chat/states": ChatStates,
   "chat/support-panel": ChatSupportPanel,
   "chat/team-drawer": ChatTeamDrawer,
   "chat/usage": ChatUsage,
+  "checkbox-group/cookie-preferences": CheckboxGroupCookiePreferences,
   "checkbox-group/disabled": CheckboxGroupDisabled,
+  "checkbox-group/export-columns": CheckboxGroupExportColumns,
   "checkbox-group/parent": CheckboxGroupParent,
+  "checkbox-group/permissions": CheckboxGroupPermissions,
   "checkbox-group/preview": CheckboxGroupPreview,
   "checkbox-group/usage": CheckboxGroupUsage,
   "checkbox/add-ons": CheckboxAddOns,
@@ -181,8 +207,11 @@ export const demosCToF = {
   "code-block/saved": CodeBlockSaved,
   "code-block/usage": CodeBlockUsage,
   "collapsible/advanced": CollapsibleAdvanced,
+  "collapsible/faq": CollapsibleFaq,
+  "collapsible/file-tree": CollapsibleFileTree,
   "collapsible/open": CollapsibleOpen,
   "collapsible/preview": CollapsiblePreview,
+  "collapsible/show-more": CollapsibleShowMore,
   "collapsible/usage": CollapsibleUsage,
   "combobox/clear": ComboboxClear,
   "combobox/country": ComboboxCountry,
@@ -196,14 +225,23 @@ export const demosCToF = {
   "combobox/people": ComboboxPeople,
   "combobox/preview": ComboboxPreview,
   "combobox/usage": ComboboxUsage,
+  "command/assignee": CommandAssignee,
+  "command/create-label": CommandCreateLabel,
   "command/groups": CommandGroups,
   "command/inline": CommandInline,
+  "command/palette": CommandPalette,
   "command/preview": CommandPreview,
   "command/usage": CommandUsage,
   "composer/actions": ComposerWithActions,
+  "composer/character-limit": ComposerCharacterLimit,
+  "composer/comment-thread": ComposerCommentThread,
   "composer/disabled": ComposerDisabled,
+  "composer/internal-note": ComposerInternalNote,
   "composer/preview": ComposerPreview,
   "composer/usage": ComposerUsage,
+  "context-menu/canvas": ContextMenuCanvas,
+  "context-menu/file-row": ContextMenuFileRow,
+  "context-menu/message": ContextMenuMessage,
   "context-menu/options": ContextMenuOptions,
   "context-menu/preview": ContextMenuPreview,
   "context-menu/submenu": ContextMenuSubmenu,
@@ -252,9 +290,12 @@ export const demosCToF = {
   "field/usage": FieldUsage,
   "field/validate": FieldValidate,
   "field/validity": FieldValidityExample,
+  "fieldset/billing-address": FieldsetBillingAddress,
+  "fieldset/card-details": FieldsetCardDetails,
   "fieldset/checkboxes": FieldsetCheckboxes,
   "fieldset/preview": FieldsetPreview,
   "fieldset/radios": FieldsetRadios,
+  "fieldset/same-as-shipping": FieldsetSameAsShipping,
   "fieldset/usage": FieldsetUsage,
   "folder/badge": FolderBadgeDemo,
   "folder/items": FolderItemsDemo,
@@ -269,7 +310,10 @@ export const demosCToF = {
   "form/usage": FormUsage,
   "form/workspace-url": FormWorkspaceUrl,
   "frame/form": FrameForm,
+  "frame/notifications": FrameNotifications,
   "frame/panels": FramePanels,
   "frame/preview": FramePreview,
+  "frame/storage": FrameStorage,
   "frame/usage": FrameUsage,
+  "frame/webhooks": FrameWebhooks,
 } satisfies Record<string, ComponentType>;

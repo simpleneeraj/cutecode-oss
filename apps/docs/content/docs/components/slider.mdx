@@ -18,15 +18,33 @@ For an exact number, use [Number field](/docs/components/number-field).
 
 <ComponentSource name="slider/usage" />
 
-Pass a number for one thumb or an array for a range. `Slider` draws one thumb for each value. Name each thumb with `aria-label` or `getAriaLabel`.
+Pass a number for one thumb or an array for a range. `Slider` draws one thumb for each value. Name each thumb with `getAriaLabel`, or point `aria-labelledby` at a visible label.
 
 ## Examples
 
-### Range
+### Volume
 
-An array value draws one thumb per entry. `SliderValue` shows the current values, and `getAriaLabel` names each thumb.
+A [Toggle](/docs/components/toggle) mutes the sound, and dragging the thumb above 0 turns it back on.
+
+<ComponentDemo name="slider/volume" />
+
+### Price range
+
+An array value draws one thumb per entry. `format` turns the numbers into prices, and `minStepsBetweenValues` keeps the thumbs apart.
 
 <ComponentDemo name="slider/range" />
+
+### With marks
+
+Set `max` to the number of choices minus one, and print a label under each stop.
+
+<ComponentDemo name="slider/marks" />
+
+### Equalizer
+
+`orientation="vertical"` stands the track up. Give the slider a height, and a **Reset to flat** button sets every band back to 0.
+
+<ComponentDemo name="slider/equalizer" />
 
 ### Right to left
 
@@ -42,18 +60,32 @@ Wrap the slider in a `DirectionProvider` and set `dir="rtl"`. The track fills fr
 |---|---|---|---|
 | `value` | `number \| number[]` | | The value when you control the slider. |
 | `defaultValue` | `number \| number[]` | | The value on first render when you do not control it. |
-| `onValueChange` | `(value, eventDetails) => void` | | Runs while the thumb moves. |
+| `onValueChange` | `(value, eventDetails) => void` | | Runs while the thumb moves. `value` is typed as `number \| readonly number[]`, so narrow it first. |
 | `onValueCommitted` | `(value, eventDetails) => void` | | Runs when the user lets go. |
 | `min` | `number` | `0` | The lowest value. |
 | `max` | `number` | `100` | The highest value. |
-| `step` | `number` | `1` | How far each key press moves the value. |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction of the track. |
-| `getAriaLabel` | `(index: number) => string` | | Builds the accessible name of each thumb. |
+| `step` | `number` | `1` | How far each arrow key moves the value. |
+| `largeStep` | `number` | `10` | How far <Kbd>Page Up</Kbd>, <Kbd>Page Down</Kbd> and <KbdGroup><Kbd>Shift</Kbd><Kbd>Up</Kbd></KbdGroup> move the value. |
+| `minStepsBetweenValues` | `number` | `0` | The smallest gap between two thumbs, in steps. |
+| `thumbCollisionBehavior` | `"push" \| "swap" \| "none"` | `"push"` | What happens when one thumb is dragged into another. |
+| `format` | `Intl.NumberFormatOptions` | | How `SliderValue` and screen readers format the value. |
+| `locale` | `Intl.LocalesArgument` | | The locale for `format`. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The direction of the track. A vertical slider needs a height. |
+| `thumbAlignment` | `"center" \| "edge" \| "edge-client-only"` | `"edge"` | Where the thumb sits at `min` and `max`. `edge` keeps it inside the track. |
+| `getAriaLabel` | `(index: number) => string` | | Builds the accessible name of each thumb. A range without it gets “Thumb 1” and “Thumb 2”. |
+| `name` | `string` | | The field name when the slider sits in a form. |
 | `disabled` | `boolean` | `false` | Turns the slider off. |
+| `className` | `string` | | Merged after the root classes. |
+
+`children` render above the track, which is where a label and `SliderValue` go.
 
 ### SliderValue
 
-Shows the formatted value. It takes `className`, `render` and a function child that receives the formatted values and the raw values.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `(formattedValues, values) => ReactNode` | | Renders your own text from the formatted and raw values. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element. |
+| `className` | `string` | | Merged after the value classes. |
 
 ## Accessibility
 
@@ -66,6 +98,7 @@ Shows the formatted value. It takes `className`, `render` and a function child t
 | <Kbd>Right</Kbd> or <Kbd>Up</Kbd> | Raises the value by `step`. |
 | <Kbd>Home</Kbd> | Jumps to `min`. |
 | <Kbd>End</Kbd> | Jumps to `max`. |
+| <Kbd>Page Up</Kbd> or <Kbd>Page Down</Kbd> | Moves the value by `largeStep`. |
 
 ### Screen reader
 
@@ -84,8 +117,10 @@ Slider is built on the Base UI `Slider`, with `Root`, `Control`, `Track`, `Indic
 - [Number field](/docs/components/number-field) for an exact number.
 - [Progress](/docs/components/progress) for a bar the user does not drag.
 - [Field](/docs/components/field) to add a label and description.
+- [Toggle](/docs/components/toggle) for a mute button next to a volume slider.
 
 ## Next steps
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Pair the slider with a [Number field](/docs/components/number-field) for exact input.

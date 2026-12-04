@@ -34,6 +34,24 @@ Hide the rarely used fields of a form behind a plain trigger.
 
 <ComponentDemo name="collapsible/advanced" />
 
+### FAQ
+
+Give each question its own `Collapsible`, so the user can open several answers at once.
+
+<ComponentDemo name="collapsible/faq" />
+
+### Show more
+
+Control the panel with `open` and `onOpenChange`, and change the trigger label to match, such as “Show 3 more” and “Show less”.
+
+<ComponentDemo name="collapsible/show-more" />
+
+### File tree
+
+Open a folder in a sidebar to show its files. Select a file to mark it as the current one.
+
+<ComponentDemo name="collapsible/file-tree" />
+
 ## API reference
 
 ### Collapsible
@@ -44,10 +62,18 @@ Hide the rarely used fields of a form behind a plain trigger.
 | `defaultOpen` | `boolean` | `false` | The open state on first render when you do not control it. |
 | `onOpenChange` | `(open: boolean, eventDetails) => void` | | Runs when the trigger opens or closes the panel. |
 | `disabled` | `boolean` | `false` | Stops the trigger from opening or closing the panel. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element in place of the `div`. |
+| `className` | `string \| (state) => string` | | Classes for the root `div`. |
 
 ### CollapsibleTrigger
 
-A `button` that toggles the panel. It takes `className`, `render` and the native `button` attributes, and sets `data-panel-open` while the panel is open.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Pass `<Button />` to give the trigger a button look. |
+| `nativeButton` | `boolean` | `true` | Set to `false` when `render` returns an element that is not a `button`. |
+| `className` | `string \| (state) => string` | | The trigger has no styles of its own. |
+
+The trigger takes the native `button` attributes and sets `data-panel-open` while the panel is open.
 
 ### CollapsiblePanel
 
@@ -84,8 +110,10 @@ Collapsible is built on the Base UI `Collapsible`, with `Root`, `Trigger` and `P
 - [Accordion](/docs/components/accordion) for a set of sections.
 - [Tabs](/docs/components/tabs) to switch between panels in one place.
 - [Button](/docs/components/button) to style the trigger.
+- [Sidebar](/docs/components/sidebar) for an app shell with groups that open and close.
 
 ## Next steps
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Group sections that close each other with [Accordion](/docs/components/accordion).

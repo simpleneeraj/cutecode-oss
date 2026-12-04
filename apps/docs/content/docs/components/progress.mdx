@@ -34,6 +34,24 @@ Set `value` to `null` when the length of the task is unknown. The bar reports no
 
 <ComponentDemo name="progress/format" />
 
+### Upload list
+
+Give each file its own bar with the file name as `ProgressLabel`, and color the indicator through `className` when an upload is done or fails. Press **Upload files** to start, then **Retry** on the video that fails.
+
+<ComponentDemo name="progress/upload-list" />
+
+### Export with cancel
+
+Start with `value={null}` while the export gets ready, then switch to numbers and offer **Cancel** while it runs. Press **Export video** to try it.
+
+<ComponentDemo name="progress/export" />
+
+### Setup steps
+
+Set `max` to the number of steps and pass `getAriaValueText` so screen readers hear "Step 2 of 4" instead of a percent. `ProgressValue` takes a function child to show the same text.
+
+<ComponentDemo name="progress/setup-steps" />
+
 ## API reference
 
 ### Progress
@@ -45,12 +63,45 @@ Set `value` to `null` when the length of the task is unknown. The bar reports no
 | `max` | `number` | `100` | The highest value. |
 | `format` | `Intl.NumberFormatOptions` | | How to format the value. |
 | `locale` | `Intl.LocalesArgument` | | The locale for formatting. |
-| `getAriaValueText` | `(formattedValue: string \| null, value: number \| null) => string` | | Builds the `aria-valuetext` string. |
+| `getAriaValueText` | `(formattedValue: string, value: number \| null) => string` | | Builds the `aria-valuetext` string. |
 | `children` | `ReactNode` | track and indicator | Replaces the default track. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element in place of the `div`. |
+| `className` | `string` | | Merged after the default classes. |
 
-### ProgressLabel, ProgressTrack, ProgressIndicator and ProgressValue
+Progress also takes the native attributes of a `div`. The root, label, track and value get `data-indeterminate`, `data-progressing` or `data-complete`, and the indicator gets them while it shows a value, so you can style each state.
 
-These take `className`, `render` and the native attributes of their element. `ProgressValue` also takes a function child that receives the formatted value and the raw value.
+### ProgressLabel
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the default classes. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element in place of the `span`. |
+
+The label text becomes the accessible name of the bar.
+
+### ProgressTrack
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the default classes. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element in place of the `div`. |
+
+### ProgressIndicator
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the default classes. Pass a fill such as `bg-success` to recolor it. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element in place of the `div`. |
+
+While the bar is indeterminate, the indicator is a third of the track and sweeps across it.
+
+### ProgressValue
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `(formattedValue: string \| null, value: number \| null) => ReactNode` | formatted value | Returns your own text from the formatted and raw values. |
+| `className` | `string` | | Merged after the default classes. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element in place of the `span`. |
 
 ## Accessibility
 
@@ -66,7 +117,7 @@ Progress renders with `role="progressbar"` and sets `aria-valuenow`, `aria-value
 
 ### Reduce Motion and Reduce Transparency
 
-The indicator animates its width over 500 milliseconds. With Reduce Motion on, the transition is removed and the bar jumps to the new value. Progress has no glass, so Reduce Transparency changes nothing.
+The indicator animates its width over 500 milliseconds. With Reduce Motion on, the transition is removed and the bar jumps to the new value. The indeterminate sweep stands still. Progress has no glass, so Reduce Transparency changes nothing.
 
 ### Base UI
 
@@ -82,3 +133,4 @@ Progress is built on the Base UI `Progress`, with `Root`, `Label`, `Track`, `Ind
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Show upload results with [Toast](/docs/components/toast).

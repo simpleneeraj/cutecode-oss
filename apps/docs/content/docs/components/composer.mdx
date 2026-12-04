@@ -34,6 +34,24 @@ Put more buttons in `ComposerActions` next to `ComposerSubmit`, such as one to a
 
 <ComponentDemo name="composer/actions" />
 
+### Comment thread
+
+Put a composer under a list of comments, with `mentions` to loop in a teammate. A posted comment joins the end of the list.
+
+<ComponentDemo name="composer/comment-thread" />
+
+### Reply or internal note
+
+Put a [Select](/docs/components/select) in `ComposerActions` to switch between a customer reply and a note only your team sees.
+
+<ComponentDemo name="composer/internal-note" />
+
+### Character limit
+
+Pass `maxLength` and your own `onChange` to `ComposerInput` to show how many characters are left. Reset the count in `onSubmit`, because the box clears itself.
+
+<ComponentDemo name="composer/character-limit" />
+
 ### Disabled
 
 `disabled` turns off the text box and the send button, for example in an archived channel.

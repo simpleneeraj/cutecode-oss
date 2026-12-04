@@ -1,12 +1,12 @@
 ---
 title: Autocomplete
 seoTitle: React Autocomplete Component on Base UI
-description: A React autocomplete on Base UI that suggests matches as you type, with sizes, an add-on icon, clear and trigger buttons and groups. See props.
+description: A React autocomplete on Base UI that suggests matches as the user types, with examples for addresses, email recipients, time zones and help search.
 ---
 
-Autocomplete is a text input that suggests matches as you type. Use it when the person may type free text and the list is only a hint.
+Autocomplete is a text input that suggests matches as the user types. Use it when the user may type free text and the list is only a hint.
 
-To make the person pick a value from the list, use [Combobox](/docs/components/combobox). For a short fixed list, use [Select](/docs/components/select).
+To make the user pick a value from the list, use [Combobox](/docs/components/combobox). For a short fixed list, use [Select](/docs/components/select).
 
 <ComponentDemo name="autocomplete/preview" />
 
@@ -18,13 +18,13 @@ To make the person pick a value from the list, use [Combobox](/docs/components/c
 
 <ComponentSource name="autocomplete/usage" />
 
-`Autocomplete` takes the `items` and filters them as the person types. `AutocompleteEmpty` shows its content when nothing matches.
+`Autocomplete` takes the `items` and filters them as the user types. `AutocompleteEmpty` shows its content when nothing matches.
 
 ## Examples
 
 ### Clear, trigger and add-on
 
-`showClear` adds a clear button, `showTrigger` adds a chevron that opens the list, and `startAddon` puts an icon before the text.
+`showClear` adds a clear button, `showTrigger` adds an arrows button that opens the list, and `startAddon` puts an icon before the text.
 
 <ComponentDemo name="autocomplete/buttons" />
 
@@ -46,7 +46,31 @@ Pass items as groups with `items`, and render each one with `AutocompleteGroup` 
 
 <ComponentDemo name="autocomplete/disabled" />
 
-## Props
+### Shipping address
+
+Wrap the autocomplete in a [Field](/docs/components/field) so the label names the input. Items shaped as `{ value, label }` put the `label` in the input, and `AutocompleteEmpty` tells the user they can still type the address.
+
+<ComponentDemo name="autocomplete/address" />
+
+### Email recipient
+
+`itemToStringValue` fills the input with the email, and a custom `filter` matches the name or the email. `autoHighlight` lets the user press <Kbd>Enter</Kbd> to take the first match.
+
+<ComponentDemo name="autocomplete/recipient" />
+
+### Time zone with a result limit
+
+`limit` caps the list at five rows, and `AutocompleteStatus` says how many more match. `openOnInputClick` opens the list as soon as the input is selected.
+
+<ComponentDemo name="autocomplete/timezone" />
+
+### Help search
+
+`mode="both"` filters the list and shows the highlighted suggestion in the input as the user moves through it with the arrow keys.
+
+<ComponentDemo name="autocomplete/help-search" />
+
+## API reference
 
 ### Autocomplete
 
@@ -55,26 +79,30 @@ Pass items as groups with `items`, and render each one with `AutocompleteGroup` 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `items` | `readonly ItemValue[] \| readonly Group<ItemValue>[]` | | The items to filter. A group is `{ value, items }`. |
+| `filteredItems` | `readonly ItemValue[] \| readonly Group<ItemValue>[]` | | Items you filtered yourself. The list shows them as they are. |
 | `value` | `string` | | The controlled input text. |
 | `defaultValue` | `string` | | The initial input text. |
 | `onValueChange` | `(value: string, details) => void` | | Runs as the text changes. |
-| `mode` | `"list" \| "both" \| "inline" \| "none"` | | How the input and the list work together. |
-| `filter` | `Filter` | | A custom filter. `useAutocompleteFilter` gives a locale aware one. |
+| `mode` | `"list" \| "both" \| "inline" \| "none"` | `"list"` | `list` and `both` filter the list. `both` and `inline` show the highlighted item in the input. |
+| `filter` | `(item, query, itemToString) => boolean` | | A custom filter. `useAutocompleteFilter` gives a locale aware `contains`. |
+| `itemToStringValue` | `(item: ItemValue) => string` | | Turns an object item into the input text. Items with a `label` use it without this prop. |
+| `limit` | `number` | `-1` | The most rows the list shows. `-1` shows all. |
 | `open` | `boolean` | | The controlled open state. |
 | `onOpenChange` | `(open: boolean, details) => void` | | Runs when the popup opens or closes. |
-| `autoHighlight` | `boolean \| "always"` | | Highlights the first match. |
-| `openOnInputClick` | `boolean` | | Opens the list when the input is selected. |
-| `disabled` | `boolean` | | Disables the input. |
+| `autoHighlight` | `boolean \| "always"` | `false` | Highlights the first match. |
+| `openOnInputClick` | `boolean` | `false` | Opens the list when the input is selected. |
+| `submitOnItemClick` | `boolean` | `false` | Submits the owning form when an item is picked. |
+| `disabled` | `boolean` | `false` | Disables the input. |
 
 ### AutocompleteInput
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `size` | `"sm" \| "default" \| "lg" \| number` | `"default"` | A number sets the native `size`. |
-| `showTrigger` | `boolean` | `false` | Shows the chevron button. |
+| `showTrigger` | `boolean` | `false` | Shows the trigger button. |
 | `showClear` | `boolean` | `false` | Shows the clear button. |
 | `startAddon` | `ReactNode` | | Rendered before the text. It is hidden from screen readers. |
-| `triggerProps` | `AutocompletePrimitive.Trigger.Props` | | Props for the chevron button. |
+| `triggerProps` | `AutocompletePrimitive.Trigger.Props` | | Props for the trigger button. |
 | `clearProps` | `AutocompletePrimitive.Clear.Props` | | Props for the clear button. |
 | `className` | `string` | | Styles the input group that wraps the input and its buttons. |
 
@@ -87,11 +115,13 @@ Pass items as groups with `items`, and render each one with `AutocompleteGroup` 
 | `sideOffset` | `number` | `4` | Gap to the input in pixels. |
 | `alignOffset` | `number` | | Shifts the popup along the alignment. |
 | `anchor` | `Element \| RefObject` | | Anchors to another element. |
+| `portalProps` | `AutocompletePrimitive.Portal.Props` | | Props for the portal, such as `container`. |
 
 ### Other parts
 
-- `AutocompleteList`, `AutocompleteItem` (`value`, `disabled`), `AutocompleteGroup`, `AutocompleteGroupLabel`, `AutocompleteSeparator`, `AutocompleteEmpty`, `AutocompleteStatus`, `AutocompleteRow`, `AutocompleteCollection`, `AutocompleteValue`, `AutocompleteTrigger` and `AutocompleteClear` wrap the Base UI parts of the same name and take their props.
-- `useAutocompleteFilter` is the Base UI `useFilter` hook.
+- `AutocompleteList` wraps the list in a [Scroll area](/docs/components/scroll-area) with a fade at the edges.
+- `AutocompleteItem` (`value`, `disabled`), `AutocompleteGroup`, `AutocompleteGroupLabel`, `AutocompleteSeparator`, `AutocompleteEmpty`, `AutocompleteStatus`, `AutocompleteRow`, `AutocompleteCollection`, `AutocompleteValue`, `AutocompleteTrigger` and `AutocompleteClear` wrap the Base UI parts of the same name and take their props.
+- `useAutocompleteFilter` is the Base UI `useFilter` helper. It returns `contains`, `startsWith` and `endsWith` matchers.
 - `AutocompletePrimitive` exposes the raw Base UI namespace.
 
 ## Accessibility
@@ -124,3 +154,10 @@ Autocomplete is built on the Base UI `Autocomplete` part, with `Input` from the 
 - [Select](/docs/components/select) for a short fixed list.
 - [Input](/docs/components/input) for text with no suggestions.
 - [Field](/docs/components/field) to add a label and an error.
+- [Input group](/docs/components/input-group) for add-ons and buttons around a plain input.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Add labels, hints and errors with [Field](/docs/components/field).

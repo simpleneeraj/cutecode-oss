@@ -34,20 +34,44 @@ The same pattern names a set of checkboxes.
 
 <ComponentDemo name="fieldset/checkboxes" />
 
+### Billing address
+
+Group the address fields of a checkout or billing settings screen under one legend, with a **Save billing address** button below.
+
+<ComponentDemo name="fieldset/billing-address" />
+
+### Same as shipping
+
+`disabled` on the fieldset turns off every field inside it. Clear **Bill to my shipping address** to edit the billing fields.
+
+<ComponentDemo name="fieldset/same-as-shipping" />
+
+### Card details
+
+Name the card fields as one group, and put short fields side by side in a row.
+
+<ComponentDemo name="fieldset/card-details" />
+
 ## API reference
 
 ### Fieldset
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `render` | `ReactElement` | | Replaces the `fieldset` element, for example with a group. |
+| `disabled` | `boolean` | `false` | Turns off every `Field` and control inside, and sets `data-disabled`. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Replaces the `fieldset` element, for example with a group. |
 | `className` | `string` | | Merged after the base classes. |
 
 It also takes the native attributes of `fieldset`.
 
 ### FieldsetLegend
 
-A `div` that labels the group. It takes `className`, `render` and the native attributes of its element.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Replaces the `div` element. |
+| `className` | `string` | | Merged after the base classes. |
+
+It renders a `div` and takes its native attributes. The fieldset reads it as the group name.
 
 ## Accessibility
 
@@ -60,6 +84,8 @@ A `div` that labels the group. It takes `className`, `render` and the native att
 ### Screen reader
 
 The legend becomes the accessible name of the group, so a screen reader announces it when focus enters the first control.
+
+A `disabled` fieldset disables each control in it, so a screen reader reads them as dimmed and skips them in the tab order.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -79,3 +105,4 @@ Fieldset is built on the Base UI `Fieldset`, with `Root` and `Legend`. It also r
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Add validation to each control with [Field](/docs/components/field).

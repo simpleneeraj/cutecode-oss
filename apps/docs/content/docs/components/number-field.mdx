@@ -34,6 +34,30 @@ For free text, use [Input](/docs/components/input).
 
 <ComponentDemo name="number-field/format" />
 
+### Percentage
+
+`format={{ style: "percent" }}` shows the value as a percent, so `0.25` reads as 25%. A `step` of `0.05` moves it 5 points per press.
+
+<ComponentDemo name="number-field/percentage" />
+
+### Sizes
+
+`size` sets the height of the field to `sm`, `default` or `lg`.
+
+<ComponentDemo name="number-field/sizes" />
+
+### Cart quantity
+
+A small field per line controls the quantity, and the subtotal updates from `onValueChange`.
+
+<ComponentDemo name="number-field/quantity" />
+
+### Seats with an error
+
+Inside a [Field](/docs/components/field), `validate` checks the value as the user changes it and `FieldError` shows the message. Lower the seats below 12 to see it.
+
+<ComponentDemo name="number-field/seats" />
+
 ## API reference
 
 ### NumberField
@@ -51,7 +75,17 @@ For free text, use [Input](/docs/components/input).
 | `format` | `Intl.NumberFormatOptions` | | How to format the value. |
 | `locale` | `Intl.LocalesArgument` | | The locale for formatting. |
 | `size` | `"sm" \| "default" \| "lg"` | `"default"` | The height of the field. |
+| `allowOutOfRange` | `boolean` | `false` | Lets a typed value stay outside `min` and `max`. |
+| `snapOnStep` | `boolean` | `false` | Snaps a stepped value to a multiple of `step`. |
+| `allowWheelScrub` | `boolean` | `false` | Lets the mouse wheel change the value while the input has focus. |
+| `onValueCommitted` | `(value: number \| null, eventDetails) => void` | | Runs when the user finishes a change, such as on blur. |
+| `name` | `string` | | The field name in a form. |
+| `required` | `boolean` | `false` | The user must enter a value before the form submits. |
+| `readOnly` | `boolean` | `false` | Shows the value without letting the user change it. |
 | `disabled` | `boolean` | `false` | Turns the field off. |
+| `className` | `string` | | Merged after the root classes. |
+
+NumberField renders a `div` and takes its native attributes.
 
 ### NumberFieldGroup, NumberFieldDecrement, NumberFieldIncrement and NumberFieldInput
 
@@ -65,12 +99,12 @@ These take `className`, `render` and the native attributes of their element. The
 |---|---|
 | <Kbd>Up</Kbd> | Raises the value by `step`. |
 | <Kbd>Down</Kbd> | Lowers the value by `step`. |
-| <Kbd>Home</Kbd> | Jumps to `min`. |
-| <Kbd>End</Kbd> | Jumps to `max`. |
+| <Kbd>Home</Kbd> | Jumps to `min` when `min` is set. |
+| <Kbd>End</Kbd> | Jumps to `max` when `max` is set. |
 
 ### Screen reader
 
-The input is announced as a spin button. The steppers are plain buttons that are out of the tab order, so keyboard users change the value from the input. On touch screens each stepper has a 44 point target.
+The input is announced as a spin button. Inside a `Field`, `FieldLabel` names it. Without a visible label, put `aria-label` on `NumberFieldInput`, because the root is a plain `div`. The steppers are plain buttons that are out of the tab order, so keyboard users change the value from the input. On touch screens each stepper has a 44 point target.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -85,8 +119,10 @@ Number field is built on the Base UI `NumberField`, with `Root`, `Group`, `Decre
 - [Input](/docs/components/input) for free text.
 - [Field](/docs/components/field) to add a label, description and error.
 - [Slider](/docs/components/slider) to pick a number by dragging.
+- [Input group](/docs/components/input-group) to add text or icons around an input.
 
 ## Next steps
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Add labels and errors with [Field](/docs/components/field).
