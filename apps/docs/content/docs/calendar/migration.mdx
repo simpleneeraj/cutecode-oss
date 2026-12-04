@@ -1,7 +1,7 @@
 ---
 title: Migration
 seoTitle: Migrate from react-big-calendar or FullCalendar
-description: Move to the CuteCode UI Calendar from react-big-calendar, FullCalendar or the old CuteUI view entries. See what maps to what and what changes.
+description: Move to the CuteUI Calendar from react-big-calendar, FullCalendar or its old grouped view entries. See what maps to what and what changes.
 ---
 
 This migration guide maps react-big-calendar, FullCalendar and the old CuteUI entries onto one `<Calendar>` from `@cutecode/calendar/calendar`. Use it when you replace another React calendar and want each old prop's new name.
@@ -53,7 +53,7 @@ const DragAndDropCalendar = withDragAndDrop(BigCalendar);
 />
 ```
 
-| react-big-calendar | CuteCode UI |
+| react-big-calendar | CuteUI |
 |---|---|
 | `localizer`, `culture` | `locale` and `timeZone`. No localizer to set up. |
 | `events` with `startAccessor`, `endAccessor`, `titleAccessor`, `allDayAccessor` | `events` as `{ id, title, start, end, allDay }`. Map your fields before you pass them. |
@@ -127,7 +127,7 @@ The names below are for FullCalendar 6. They were checked against `@fullcalendar
 />;
 ```
 
-| FullCalendar | CuteCode UI |
+| FullCalendar | CuteUI |
 |---|---|
 | `initialView`, `initialDate` | `defaultView`, `defaultDate` |
 | `eventClick` | `onEventClick` |
