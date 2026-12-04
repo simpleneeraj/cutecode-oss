@@ -12,7 +12,7 @@ On a desktop, prefer [Dialog](/docs/components/dialog). For a panel from any edg
 
 ## Installation
 
-<ComponentInstall item="drawer" from="@cutecode/ui/components/drawer" names={["Drawer", "DrawerPosition", "DrawerVariant", "DrawerPopup", "DrawerBar", "DrawerSwipeArea", "DrawerHeader", "DrawerTitle", "DrawerDescription", "DrawerPanel", "DrawerFooter", "DrawerMenu", "DrawerMenuItem", "DrawerPrimitive"]} />
+<ComponentInstall item="drawer" from="@cutecode/ui/components/drawer" names={["Drawer", "DrawerPosition", "DrawerVariant", "DrawerPopup", "DrawerBar", "DrawerSwipeArea", "DrawerHeader", "DrawerTitle", "DrawerDescription", "DrawerPanel", "DrawerFooter", "DrawerMenu", "DrawerMenuItem", "DrawerMenuTrigger", "DrawerMenuCheckboxItem", "DrawerMenuRadioGroup", "DrawerMenuRadioItem", "DrawerMenuGroup", "DrawerMenuGroupLabel", "DrawerMenuSeparator", "DrawerPrimitive"]} />
 
 ## Usage
 
@@ -26,7 +26,7 @@ The drawer opens from the bottom by default. `position` picks another edge, and 
 
 ### Positions
 
-`position` sets the edge: `Bottom`, `Top`, `Left` (the start edge) or `Right` (the end edge). Left and Right swap sides in right-to-left text.
+`position` sets the edge, `Bottom`, `Top`, `Left` (the start edge) or `Right` (the end edge), and Left and Right swap sides in right-to-left text.
 
 <ComponentDemo name="drawer/positions" />
 
@@ -50,17 +50,47 @@ The drawer opens from the bottom by default. `position` picks another edge, and 
 
 ### Scrolling panel
 
-Put long content in `DrawerPanel`. It scrolls inside the drawer and fades at the edges.
+Put long content, such as house rules, in `DrawerPanel`, which scrolls inside the drawer and fades at the edges.
 
 <ComponentDemo name="drawer/panel" />
 
 ### Block backdrop dismissal
 
-`disablePointerDismissal` keeps the drawer open when the person selects the backdrop. The close button, <Kbd>Esc</Kbd> and the footer buttons still close it.
+`disablePointerDismissal` keeps the drawer open when the user selects the backdrop, while the close button, <Kbd>Esc</Kbd> and the footer buttons still close it.
 
 <ComponentDemo name="drawer/pinned" />
 
-## Props
+### Mobile filters
+
+A bottom drawer holds search filters on a phone, with a [Slider](/docs/components/slider) range, a [Toggle group](/docs/components/toggle-group) strip and checkboxes that **Clear all** resets.
+
+<ComponentDemo name="drawer/filters" />
+
+### Order details
+
+`DrawerPosition.Right` opens an order beside the list it came from, with the items, totals and address in a scrolling `DrawerPanel`.
+
+<ComponentDemo name="drawer/order-details" />
+
+### Inset settings
+
+`DrawerVariant.Inset` floats a notification settings drawer off the screen edges, built from switch and radio menu items.
+
+<ComponentDemo name="drawer/inset-settings" />
+
+### Action sheet
+
+Menu items with icons make a file action sheet, and `DrawerMenuTrigger` opens a nested drawer to pick a folder.
+
+<ComponentDemo name="drawer/action-sheet" />
+
+### Chat composer
+
+A [Composer](/docs/components/composer) sits at the bottom of a chat drawer, and `DrawerPopup` keeps the focused field in view when the on-screen keyboard opens.
+
+<ComponentDemo name="drawer/chat-composer" />
+
+## API reference
 
 ### Drawer
 
@@ -75,20 +105,21 @@ Put long content in `DrawerPanel`. It scrolls inside the drawer and fades at the
 | `onOpenChangeComplete` | `(open: boolean) => void` | | Runs after the animation ends. |
 | `modal` | `boolean \| "trap-focus"` | `true` | Locks the page behind it. |
 | `disablePointerDismissal` | `boolean` | `false` | Ignores selection of the backdrop. |
-| `swipeDirection` | `DrawerSwipeDirection` | from `position` | Which drag direction closes it. |
-| `snapPoints` | `DrawerSnapPoint[]` | | Heights the drawer can rest at. |
-| `snapPoint` | `DrawerSnapPoint \| null` | | The controlled snap point. |
-| `defaultSnapPoint` | `DrawerSnapPoint \| null` | | The initial snap point. |
+| `swipeDirection` | `"up" \| "down" \| "left" \| "right"` | from `position` | Which drag direction closes it. Left and Right swap in right-to-left text. |
+| `snapPoints` | `(number \| string)[]` | | Heights the drawer can rest at. |
+| `snapPoint` | `number \| string \| null` | | The controlled snap point. |
+| `defaultSnapPoint` | `number \| string \| null` | | The initial snap point. |
 | `onSnapPointChange` | `(snapPoint, details) => void` | | Runs when the snap point changes. |
 
 ### DrawerPopup
 
-Takes the props of the Base UI `Drawer.Popup` plus `className`. It renders the backdrop, a bar on top and bottom drawers, the content and a **Close** icon button.
+Takes the props of the Base UI `Drawer.Popup`. It renders the backdrop, a bar on top and bottom drawers, the content and a **Close** icon button.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `variant` | `DrawerVariant` | `Default` | `Default`, `Straight` or `Inset`. Sets the corners and the gap to the screen edges. |
 | `portalProps` | `Drawer.Portal.Props` | | Props for the Base UI portal, such as `container`. |
+| `className` | `string` | | Merged after the position and variant classes. |
 
 ### DrawerBar
 
@@ -108,21 +139,109 @@ Wraps the Base UI `Drawer.SwipeArea`. Place it inside `Drawer`, outside `DrawerP
 | `position` | `DrawerPosition` | from `Drawer` | The edge the strip sits on. |
 | `disabled` | `boolean` | `false` | Turns the swipe off. |
 
-### Drawer menu parts
+### DrawerHeader and DrawerFooter
 
-- `DrawerMenu` is a `nav` that lines up its items with the drawer padding.
-- `DrawerMenuItem` is a plain button with `variant` set to `default` or `destructive`.
-- `DrawerMenuTrigger` is a `Drawer` trigger styled as an item, with an arrow at the end. Use it to open a nested drawer.
-- `DrawerMenuCheckboxItem` wraps the Base UI `Checkbox`, with `variant` set to `default` (a check) or `switch`.
-- `DrawerMenuRadioGroup` and `DrawerMenuRadioItem` wrap the Base UI `RadioGroup` and `Radio`.
-- `DrawerMenuGroup`, `DrawerMenuGroupLabel` and `DrawerMenuSeparator` group and divide items.
-- `readDrawerPopupClassName(position, variant)` returns the popup classes, for a custom popup.
+Layout blocks that take native `div` attributes. The footer stacks on a phone and sits in a row from the `sm` breakpoint.
 
-### Other parts
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement` | | Swaps the `div` for another element. |
+| `className` | `string` | | Merged after the default classes. |
 
-- `DrawerHeader`, `DrawerFooter` and `DrawerPanel` are layout blocks and take native `div` attributes. The footer stacks on a phone and sits in a row from the `sm` breakpoint.
-- `DrawerTitle` and `DrawerDescription` wrap the Base UI parts and name the dialog for screen readers.
-- `DrawerPrimitive` exposes the raw Base UI namespace, such as `Trigger` and `Close`.
+### DrawerPanel
+
+The scrolling body. It wraps the Base UI `Drawer.Content` in a [Scroll area](/docs/components/scroll-area) with faded edges.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Goes on the content, inside the scroll area. |
+
+### DrawerTitle and DrawerDescription
+
+Wrap the Base UI `Drawer.Title` and `Drawer.Description`, which name and describe the drawer for screen readers.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement` | | Swaps the heading or paragraph for another element. |
+| `className` | `string` | | Merged after the default classes. |
+
+### DrawerMenu
+
+A `nav` that lines up its items with the drawer padding.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement` | | Swaps the `nav` for another element. |
+
+### DrawerMenuItem
+
+A plain button row.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "destructive"` | `"default"` | `destructive` turns the label and icon red. |
+| `render` | `ReactElement` | | Swaps the `button` for another element. |
+| `disabled` | `boolean` | `false` | Native `disabled`. |
+
+### DrawerMenuTrigger
+
+A Base UI `Drawer.Trigger` styled as a row, with an arrow at the end. Place it inside a nested `Drawer` to open that drawer.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `disabled` | `boolean` | `false` | Dims the row and ignores presses. |
+| `className` | `string` | | Merged after the row classes. |
+
+### DrawerMenuCheckboxItem
+
+Wraps the Base UI `Checkbox`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "switch"` | `"default"` | `default` shows a check at the start. `switch` shows a switch at the end and sets `role="switch"`. |
+| `checked` | `boolean` | | The controlled state. |
+| `defaultChecked` | `boolean` | `false` | The initial state. |
+| `onCheckedChange` | `(checked: boolean, details) => void` | | Runs when it flips. |
+| `disabled` | `boolean` | `false` | Dims the row and ignores presses. |
+
+### DrawerMenuRadioGroup
+
+Wraps the Base UI `RadioGroup`. Inside a `DrawerMenuGroup`, the group label names it.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `unknown` | | The controlled selected value. |
+| `defaultValue` | `unknown` | | The initial selected value. |
+| `onValueChange` | `(value, details) => void` | | Runs when the selection changes. |
+| `disabled` | `boolean` | `false` | Turns off every item. |
+
+### DrawerMenuRadioItem
+
+Wraps the Base UI `Radio`, with a check at the start when it is selected.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `value` | `unknown` | | The value it selects. Required. |
+| `disabled` | `boolean` | `false` | Dims the row and ignores presses. |
+
+### DrawerMenuGroup, DrawerMenuGroupLabel and DrawerMenuSeparator
+
+`DrawerMenuGroup` sets `role="group"` and is named by its `DrawerMenuGroupLabel`. `DrawerMenuSeparator` draws a line with `role="separator"`.
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement` | | Swaps the `div` for another element. |
+| `className` | `string` | | Merged after the default classes. |
+
+### Helpers
+
+| Export | Type | Notes |
+|---|---|---|
+| `DrawerPosition` | `enum` | `Bottom`, `Top`, `Left` and `Right`. |
+| `DrawerVariant` | `enum` | `Default`, `Straight` and `Inset`. |
+| `readDrawerPopupClassName` | `(position, variant) => string` | Returns the popup classes, for a custom popup. |
+| `drawerPositions` | `Record<DrawerPosition, ...>` | The swipe direction and classes for each edge. |
+| `DrawerPrimitive` | Base UI namespace | The raw parts, such as `Trigger` and `Close`. |
 
 ## Accessibility
 
@@ -132,12 +251,14 @@ Wraps the Base UI `Drawer.SwipeArea`. Place it inside `Drawer`, outside `DrawerP
 |---|---|
 | <Kbd>Tab</Kbd> | Moves focus to the next control inside the drawer. Focus stays in the drawer. |
 | <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
-| <Kbd>Enter</Kbd> | Presses the focused button. |
+| <Kbd>Enter</Kbd> | Presses the focused button or menu item. |
+| <Kbd>Space</Kbd> | Flips the focused checkbox or switch item. |
+| <Kbd>Up</Kbd> <Kbd>Down</Kbd> | Moves between radio items and selects one. |
 | <Kbd>Esc</Kbd> | Closes the drawer. |
 
 ### Screen reader
 
-Always render a `DrawerTitle`, since it names the drawer. Add a `DrawerDescription` when the drawer needs more context. The close button is named “Close” and the bar is hidden from screen readers. Drawer menu checkbox and radio items announce their checked state.
+Always render a `DrawerTitle`, since it names the drawer, and add a `DrawerDescription` when the drawer needs more context. The close button is named “Close” and the bar is hidden from screen readers. Drawer menu checkbox, switch and radio items announce their checked state.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -145,7 +266,7 @@ With Reduce Motion on, the slide and the backdrop fade switch off. The drawer us
 
 ### Base UI
 
-Drawer is built on the Base UI `Drawer` part, with `Root`, `Portal`, `Backdrop`, `Viewport`, `Popup`, `Content`, `Close`, `SwipeArea` and `VirtualKeyboardProvider`. The menu parts use the Base UI `Checkbox`, `RadioGroup` and `Radio`. The provider keeps the drawer clear of the on-screen keyboard.
+Drawer is built on the Base UI `Drawer` part, with `Root`, `Portal`, `Backdrop`, `Viewport`, `Popup`, `Content`, `Close`, `SwipeArea` and `VirtualKeyboardProvider`. The menu parts use the Base UI `Checkbox`, `RadioGroup` and `Radio`. The provider keeps a focused field in view when the on-screen keyboard opens.
 
 ## Related
 
@@ -154,3 +275,10 @@ Drawer is built on the Base UI `Drawer` part, with `Root`, `Portal`, `Backdrop`,
 - [Sidebar](/docs/components/sidebar) for app navigation that becomes a left drawer on phones.
 - [Alert dialog](/docs/components/alert-dialog) to confirm an action.
 - [Button](/docs/components/button) for the trigger and footer actions.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show the same task in a centered window on desktop with [Dialog](/docs/components/dialog).
+- Build a menu for wider screens with [Menu](/docs/components/menu).

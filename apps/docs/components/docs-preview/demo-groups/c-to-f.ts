@@ -6,7 +6,11 @@ import { CardStackTones } from "../demos/card-stack/tones";
 import { CardStackUsage } from "../demos/card-stack/usage";
 import { CardActionExample } from "../demos/card/action";
 import { CardFrameExample } from "../demos/card/frame";
+import { CardNotifications } from "../demos/card/notifications";
 import { CardPreview } from "../demos/card/preview";
+import { CardSettings } from "../demos/card/settings";
+import { CardSignIn } from "../demos/card/sign-in";
+import { CardStat } from "../demos/card/stat";
 import { CardTableExample } from "../demos/card/table";
 import { CardUsage } from "../demos/card/usage";
 import { ChatDelivery } from "../demos/chat/delivery";
@@ -65,11 +69,21 @@ import { ContextMenuSubmenu } from "../demos/context-menu/submenu";
 import { ContextMenuUsage } from "../demos/context-menu/usage";
 import { DialogBareFooter } from "../demos/dialog/bare-footer";
 import { DialogControlled } from "../demos/dialog/controlled";
+import { DialogEditProfile } from "../demos/dialog/edit-profile";
+import { DialogFromMenu } from "../demos/dialog/from-menu";
+import { DialogInviteTeammates } from "../demos/dialog/invite-teammates";
 import { DialogNoCloseButton } from "../demos/dialog/no-close-button";
 import { DialogPreview } from "../demos/dialog/preview";
+import { DialogResponsive } from "../demos/dialog/responsive";
 import { DialogScrolling } from "../demos/dialog/scrolling";
+import { DialogUnsavedChanges } from "../demos/dialog/unsaved-changes";
 import { DialogUsage } from "../demos/dialog/usage";
+import { DrawerActionSheet } from "../demos/drawer/action-sheet";
+import { DrawerChatComposer } from "../demos/drawer/chat-composer";
+import { DrawerFilters } from "../demos/drawer/filters";
+import { DrawerInsetSettings } from "../demos/drawer/inset-settings";
 import { DrawerMenuExample } from "../demos/drawer/menu";
+import { DrawerOrderDetails } from "../demos/drawer/order-details";
 import { DrawerPanelExample } from "../demos/drawer/panel";
 import { DrawerPinned } from "../demos/drawer/pinned";
 import { DrawerPositions } from "../demos/drawer/positions";
@@ -113,7 +127,11 @@ export const demosCToF = {
   "card-stack/usage": CardStackUsage,
   "card/action": CardActionExample,
   "card/frame": CardFrameExample,
+  "card/notifications": CardNotifications,
   "card/preview": CardPreview,
+  "card/settings": CardSettings,
+  "card/sign-in": CardSignIn,
+  "card/stat": CardStat,
   "card/table": CardTableExample,
   "card/usage": CardUsage,
   "chat/delivery": ChatDelivery,
@@ -172,11 +190,21 @@ export const demosCToF = {
   "context-menu/usage": ContextMenuUsage,
   "dialog/bare-footer": DialogBareFooter,
   "dialog/controlled": DialogControlled,
+  "dialog/edit-profile": DialogEditProfile,
+  "dialog/from-menu": DialogFromMenu,
+  "dialog/invite-teammates": DialogInviteTeammates,
   "dialog/no-close-button": DialogNoCloseButton,
   "dialog/preview": DialogPreview,
+  "dialog/responsive": DialogResponsive,
   "dialog/scrolling": DialogScrolling,
+  "dialog/unsaved-changes": DialogUnsavedChanges,
   "dialog/usage": DialogUsage,
+  "drawer/action-sheet": DrawerActionSheet,
+  "drawer/chat-composer": DrawerChatComposer,
+  "drawer/filters": DrawerFilters,
+  "drawer/inset-settings": DrawerInsetSettings,
   "drawer/menu": DrawerMenuExample,
+  "drawer/order-details": DrawerOrderDetails,
   "drawer/panel": DrawerPanelExample,
   "drawer/pinned": DrawerPinned,
   "drawer/positions": DrawerPositions,

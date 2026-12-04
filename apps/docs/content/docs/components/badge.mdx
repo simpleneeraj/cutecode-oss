@@ -40,13 +40,39 @@ Put a Solar icon before the label, or use a number alone. Icons shrink to fit th
 
 <ComponentDemo name="badge/icons" />
 
+### Invoice status
+
+Put a badge in a [Table](/docs/components/table) cell to show where each invoice stands. `success`, `warning` and `error` map to **Paid**, **Pending** and **Overdue**.
+
+<ComponentDemo name="badge/invoice-status" />
+
+### Count on a tab
+
+Put a `secondary` badge inside a [Tabs](/docs/components/tabs) tab to show how many items wait there.
+
+<ComponentDemo name="badge/tab-count" />
+
+### Verified
+
+Pair an `info` badge with a Solar icon next to a name to mark a checked account.
+
+<ComponentDemo name="badge/verified" />
+
+### New and Beta
+
+Put a badge after a heading to flag a feature that just shipped or is still in testing.
+
+<ComponentDemo name="badge/heading-label" />
+
 ### As a link
 
 `render` swaps the element and keeps the badge look. Pass a Next.js `Link` to move to another page.
 
-<ComponentDemo name="badge/link" />
+<ComponentSource name="badge/link" />
 
-## Props
+## API reference
+
+### Badge
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -57,7 +83,15 @@ Put a Solar icon before the label, or use a number alone. Icons shrink to fit th
 
 Badge also takes every native `span` attribute.
 
-The module also exports `badgeVariants`. Call `badgeVariants({ variant, size })` to give another element the same classes.
+### badgeVariants
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | Same as Badge | `"default"` | |
+| `size` | Same as Badge | `"default"` | |
+| `className` | `string` | | Added after the variant classes. |
+
+Call `badgeVariants({ variant, size })` to give another element the same classes.
 
 ## Accessibility
 
@@ -74,7 +108,9 @@ A plain badge is not interactive and takes no focus. A badge rendered as a link 
 
 ### Screen reader
 
-The text is read inline with the content around it. Color alone does not carry the meaning, so write the state in words such as "Paid" or "Failed".
+The text is read inline with the content around it. Color alone does not carry the meaning, so write the state in words such as “Paid” or “Failed”.
+
+A count inside a tab joins the tab name, so the tab reads as “Inbox 12”. Say what the number counts in the panel or a nearby label.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -91,3 +127,11 @@ Badge is built with the Base UI `useRender` and `mergeProps` helpers. That is wh
 - [Chip](/docs/components/chip) for a small rounded tag with an icon.
 - [Status badge](/docs/components/status-badge) for a pill that shows a state.
 - [Button](/docs/components/button) for an action.
+- [Table](/docs/components/table) for rows that carry a status badge.
+- [Tabs](/docs/components/tabs) for tabs with a count.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show a person next to a badge with [Avatar](/docs/components/avatar).

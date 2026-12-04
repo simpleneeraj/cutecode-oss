@@ -58,7 +58,37 @@ For content that is not a list of actions, use [Popover](/docs/components/popove
 
 <ComponentDemo name="menu/links" />
 
-## Props
+### Account menu
+
+Put an `Avatar` in the trigger, name the person in a `MenuGroupLabel`, and end with a destructive **Sign out**.
+
+<ComponentDemo name="menu/account" />
+
+### Table row actions
+
+An icon trigger at the end of each row holds the actions for that row. Choose **Remove from team** to see the row go, and note that the owner cannot be removed.
+
+<ComponentDemo name="menu/row-actions" />
+
+### View options
+
+Switch items turn parts of a list on and off, and the menu stays open between changes.
+
+<ComponentDemo name="menu/view-options" />
+
+### Share
+
+A **Post to** submenu holds `MenuLinkItem` links that open each site in a new tab.
+
+<ComponentDemo name="menu/share" />
+
+### Shortcuts
+
+Put a `KbdGroup` at the end of each item to show its keys, as in an **Edit** menu.
+
+<ComponentDemo name="menu/shortcuts" />
+
+## API reference
 
 ### MenuPopup
 
@@ -71,6 +101,7 @@ Also exported as `DropdownMenuContent`.
 | `sideOffset` | `number` | `4` | Gap to the trigger in points. |
 | `alignOffset` | `number` | | Shift along the alignment axis. |
 | `anchor` | `Element \| RefObject \| null` | | Positions against another element. |
+| `portalProps` | `MenuPortal` props | | Passed to the portal, such as `container`. |
 | `className` | `string` | | Merged after the glass classes. |
 
 ### MenuItem
@@ -163,3 +194,10 @@ Menu is built on the Base UI `Menu` primitive. It uses `Root`, `Trigger`, `Porta
 - [Select](/docs/components/select) for choosing a value.
 - [Button](/docs/components/button) as the trigger.
 - [Kbd](/docs/components/kbd) for shortcut keys.
+- [Table](/docs/components/table) for rows that carry a row menu.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Join a menu to a main action with a [Button](/docs/components/button) split button.

@@ -40,24 +40,94 @@ Place a `Table` as a direct child of `Card` and it runs edge to edge, lined up w
 
 <ComponentDemo name="card/table" />
 
+### Sign-in card
+
+Pass `render={<form />}` to make the card the form itself, so the parts stay direct children and keep their spacing. Press **Sign in** to see the loading state.
+
+<ComponentDemo name="card/sign-in" />
+
+### Stat card with a meter
+
+Put a [Meter](/docs/components/meter) in the panel to show how much of a plan is used.
+
+<ComponentDemo name="card/stat" />
+
+### Settings section
+
+A footer with `border-t` keeps the panel padding and carries a hint and a **Save** button that turns on once the name changes.
+
+<ComponentDemo name="card/settings" />
+
+### Notification preferences
+
+Stack a [Switch](/docs/components/switch) row for each email so the user can turn them on and off in one place.
+
+<ComponentDemo name="card/notifications" />
+
 ## API reference
 
-Every part takes the same two props, plus every native `div` attribute.
+Every part renders a `div`, takes every native `div` attribute, and sets a `data-slot` named after the part, such as `card-header`.
+
+### Card
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a `form`, with the card props merged in. |
+| `className` | `string` | | Merged after the base classes. |
+
+A `Table` that is a direct child of `Card` or `CardFrame` drops its radius, edge and shadow. The card clips it, draws a line between it and the parts around it, and indents the first and last columns to match the header.
+
+### CardHeader, CardTitle and CardDescription
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Use it to make `CardTitle` a heading, such as `render={<h2 />}`. |
+| `className` | `string` | | Merged after the base classes. |
+
+The header is a grid. It lays out in two columns when it holds a `CardAction`.
+
+### CardAction
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
 | `className` | `string` | | Merged after the base classes. |
 
-The parts are `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardPanel`, `CardFooter`, `CardFrame`, `CardFrameHeader`, `CardFrameTitle`, `CardFrameDescription`, `CardFrameAction` and `CardFrameFooter`.
+Place it inside `CardHeader`. It sits in the second column, at the top end, across the title and description rows.
+
+### CardPanel
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
+| `className` | `string` | | Merged after the base classes. |
+
+The panel drops its top padding after a header and its bottom padding before a footer. A header with `border-b` or a footer with `border-t` keeps the padding. `CardContent` is another name for it.
+
+### CardFooter
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
+| `className` | `string` | | Merged after the base classes. Add `border-t` to draw a line above it. |
 
 ### CardFrame
 
-`CardFrame` is the outer tray, and its header, title, description, action and footer parts match the card parts with tighter spacing. The header lays out in two columns when it holds a `CardFrameAction`.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
+| `className` | `string` | | Merged after the base classes. |
 
-### Tables
+`CardFrame` is a muted tray that clips its corners. Cards inside it lose their shadow, get a hairline and take a smaller radius where they meet each other.
 
-A `Table` that is a direct child of `Card` or `CardFrame` drops its radius, edge and shadow. The card clips it, draws a line between it and the parts around it, and indents the first and last columns to match the header.
+### CardFrameHeader, CardFrameTitle, CardFrameDescription, CardFrameAction and CardFrameFooter
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the part props merged in. |
+| `className` | `string` | | Merged after the base classes. |
+
+They match the card parts with tighter spacing. `CardFrameHeader` lays out in two columns when it holds a `CardFrameAction`.
 
 ## Accessibility
 
@@ -88,6 +158,7 @@ Every part is built with the Base UI `useRender` and `mergeProps` helpers. That 
 - [Pocket card](/docs/components/pocket-card) for a card face with chips and a caption.
 - [Price card](/docs/components/price-card) for a pricing plan.
 - [Button](/docs/components/button) for the actions in a footer.
+- [Meter](/docs/components/meter) for usage in a stat card.
 
 ## Next steps
 

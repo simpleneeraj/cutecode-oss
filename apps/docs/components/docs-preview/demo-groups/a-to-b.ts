@@ -37,12 +37,16 @@ import { AvatarPreview } from "../demos/avatar/preview";
 import { AvatarSizes } from "../demos/avatar/sizes";
 import { AvatarStatus } from "../demos/avatar/status";
 import { AvatarUsage } from "../demos/avatar/usage";
+import { BadgeHeadingLabel } from "../demos/badge/heading-label";
 import { BadgeIcons } from "../demos/badge/icons";
+import { BadgeInvoiceStatus } from "../demos/badge/invoice-status";
 import { BadgeLink } from "../demos/badge/link";
 import { BadgePreview } from "../demos/badge/preview";
 import { BadgeSizes } from "../demos/badge/sizes";
+import { BadgeTabCount } from "../demos/badge/tab-count";
 import { BadgeUsage } from "../demos/badge/usage";
 import { BadgeVariants } from "../demos/badge/variants";
+import { BadgeVerified } from "../demos/badge/verified";
 import { BrandIconBrands } from "../demos/brand-icon/brands";
 import { BrandIconPreview } from "../demos/brand-icon/preview";
 import { BrandIconSizes } from "../demos/brand-icon/sizes";
@@ -105,12 +109,16 @@ export const demosAToB = {
   "avatar/sizes": AvatarSizes,
   "avatar/status": AvatarStatus,
   "avatar/usage": AvatarUsage,
+  "badge/heading-label": BadgeHeadingLabel,
   "badge/icons": BadgeIcons,
+  "badge/invoice-status": BadgeInvoiceStatus,
   "badge/link": BadgeLink,
   "badge/preview": BadgePreview,
   "badge/sizes": BadgeSizes,
+  "badge/tab-count": BadgeTabCount,
   "badge/usage": BadgeUsage,
   "badge/variants": BadgeVariants,
+  "badge/verified": BadgeVerified,
   "brand-icon/brands": BrandIconBrands,
   "brand-icon/preview": BrandIconPreview,
   "brand-icon/sizes": BrandIconSizes,

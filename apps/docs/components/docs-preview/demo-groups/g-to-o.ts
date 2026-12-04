@@ -42,14 +42,19 @@ import { LoaderSizes } from "../demos/loader/sizes";
 import { LoaderTyping } from "../demos/loader/typing";
 import { LoaderUpload } from "../demos/loader/upload";
 import { LoaderUsage } from "../demos/loader/usage";
+import { MenuAccount } from "../demos/menu/account";
 import { MenuCheckbox } from "../demos/menu/checkbox";
 import { MenuDisabled } from "../demos/menu/disabled";
 import { MenuGroups } from "../demos/menu/groups";
 import { MenuLinks } from "../demos/menu/links";
 import { MenuPreview } from "../demos/menu/preview";
 import { MenuRadio } from "../demos/menu/radio";
+import { MenuRowActions } from "../demos/menu/row-actions";
+import { MenuShare } from "../demos/menu/share";
+import { MenuShortcuts } from "../demos/menu/shortcuts";
 import { MenuSubmenu } from "../demos/menu/submenu";
 import { MenuUsage } from "../demos/menu/usage";
+import { MenuViewOptions } from "../demos/menu/view-options";
 import { MeterFormat } from "../demos/meter/format";
 import { MeterPreview } from "../demos/meter/preview";
 import { MeterRange } from "../demos/meter/range";
@@ -119,14 +124,19 @@ export const demosGToO = {
   "loader/typing": LoaderTyping,
   "loader/upload": LoaderUpload,
   "loader/usage": LoaderUsage,
+  "menu/account": MenuAccount,
   "menu/checkbox": MenuCheckbox,
   "menu/disabled": MenuDisabled,
   "menu/groups": MenuGroups,
   "menu/links": MenuLinks,
   "menu/preview": MenuPreview,
   "menu/radio": MenuRadio,
+  "menu/row-actions": MenuRowActions,
+  "menu/share": MenuShare,
+  "menu/shortcuts": MenuShortcuts,
   "menu/submenu": MenuSubmenu,
   "menu/usage": MenuUsage,
+  "menu/view-options": MenuViewOptions,
   "meter/format": MeterFormat,
   "meter/preview": MeterPreview,
   "meter/range": MeterRange,

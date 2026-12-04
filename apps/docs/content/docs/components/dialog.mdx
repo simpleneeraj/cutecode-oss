@@ -1,10 +1,10 @@
 ---
 title: Dialog
 seoTitle: React Dialog Component on Base UI
-description: A React dialog on Base UI that opens a focused window over the page, with a header, footer, scrolling panel and a sheet on phones. See props and usage.
+description: A React dialog on Base UI with a header, footer, scrolling panel and phone sheet, plus forms, invites and close checks. See props and examples.
 ---
 
-Dialog is a modal window that sits over the page and traps focus. Use it when a person must finish or dismiss a focused task, such as sharing, renaming or accepting terms.
+Dialog is a modal window that sits over the page and traps focus. Use it when the user must finish or dismiss a focused task, such as editing a profile, inviting people or accepting terms.
 
 To confirm a risky action, use [Alert dialog](/docs/components/alert-dialog). For a small panel next to its trigger, use [Popover](/docs/components/popover).
 
@@ -12,7 +12,7 @@ To confirm a risky action, use [Alert dialog](/docs/components/alert-dialog). Fo
 
 ## Installation
 
-<ComponentInstall item="dialog" from="@cutecode/ui/components/dialog" names={["Dialog", "DialogTrigger", "DialogPopup", "DialogHeader", "DialogTitle", "DialogDescription", "DialogFooter", "DialogClose"]} />
+<ComponentInstall item="dialog" from="@cutecode/ui/components/dialog" names={["Dialog", "DialogTrigger", "DialogPopup", "DialogHeader", "DialogTitle", "DialogDescription", "DialogPanel", "DialogFooter", "DialogClose"]} />
 
 ## Usage
 
@@ -22,21 +22,51 @@ To confirm a risky action, use [Alert dialog](/docs/components/alert-dialog). Fo
 
 ## Examples
 
+### Edit profile
+
+Wrap `DialogPanel` and `DialogFooter` in a `Form`, and keep the dialog open until the save ends. Press **Save changes** to see the loading state.
+
+<ComponentDemo name="dialog/edit-profile" />
+
+### Invite teammates
+
+Join an `InputGroup` and a role `Select` in a [Group](/docs/components/group), and list the people added so far.
+
+<ComponentDemo name="dialog/invite-teammates" />
+
+### Opened from a menu
+
+A `MenuItem` sets your own `open` state, so the dialog lives outside the menu and stays open after the menu closes.
+
+<ComponentDemo name="dialog/from-menu" />
+
+### Close check for unsaved text
+
+Check `onOpenChange` and open an [Alert dialog](/docs/components/alert-dialog) inside the popup when the user would lose a draft.
+
+<ComponentDemo name="dialog/unsaved-changes" />
+
+### Long terms
+
+`DialogPanel` scrolls long content between the header and the footer, with a fade at the edges.
+
+<ComponentDemo name="dialog/scrolling" />
+
+### Dialog on desktop, drawer on phone
+
+Read the screen width with `useMediaQuery` from `@cutecode/ui/lib/use-media-query` and render a [Drawer](/docs/components/drawer) on phones, so it closes like a native sheet.
+
+<ComponentDemo name="dialog/responsive" />
+
 ### Footer without a bar
 
 `variant="bare"` on `DialogFooter` drops the tinted bar and the top border.
 
 <ComponentDemo name="dialog/bare-footer" />
 
-### Scrolling content
-
-`DialogPanel` scrolls long content between the header and the footer, with a fade at the edges.
-
-<ComponentDemo name="dialog/scrolling" />
-
 ### Without the close button
 
-`showCloseButton={false}` hides the corner button. Give people a `DialogClose` in the footer instead.
+`showCloseButton={false}` hides the corner button. Give the user a `DialogClose` in the footer instead.
 
 <ComponentDemo name="dialog/no-close-button" />
 
@@ -46,7 +76,7 @@ Pass `open` and `onOpenChange` to drive the dialog from your own state. A dialog
 
 <ComponentDemo name="dialog/controlled" />
 
-## Props
+## API reference
 
 ### Dialog
 
@@ -56,10 +86,20 @@ Pass `open` and `onOpenChange` to drive the dialog from your own state. A dialog
 |---|---|---|---|
 | `open` | `boolean` | | Controlled open state. |
 | `defaultOpen` | `boolean` | `false` | Initial open state when uncontrolled. |
-| `onOpenChange` | `(open, eventDetails) => void` | | Runs when the dialog opens or closes. |
-| `onOpenChangeComplete` | `(open) => void` | | Runs after the animation ends. |
+| `onOpenChange` | `(open, eventDetails) => void` | | Runs when the dialog asks to open or close. Skip the state change to keep it open. |
+| `onOpenChangeComplete` | `(open) => void` | | Runs after the animation ends. Clear form data here. |
 | `modal` | `boolean \| "trap-focus"` | `true` | Whether the dialog blocks the page behind it. |
 | `disablePointerDismissal` | `boolean` | `false` | Stops an outside press from closing the dialog. |
+| `handle` | `DialogHandle` | | Links triggers outside the root. Make one with `DialogCreateHandle`. |
+| `actionsRef` | `RefObject<DialogRoot.Actions>` | | Gives you `close()` and `unmount()`. |
+
+### DialogTrigger
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Pass `<Button />` to keep the button look. |
+| `handle` | `DialogHandle` | | Opens the dialog that shares this handle. |
+| `payload` | `unknown` | | Data the dialog reads when this trigger opens it. |
 
 ### DialogPopup
 
@@ -69,23 +109,40 @@ Pass `open` and `onOpenChange` to drive the dialog from your own state. A dialog
 | `bottomStickOnMobile` | `boolean` | `true` | Makes the window a bottom sheet under the `sm` breakpoint. |
 | `closeProps` | `DialogPrimitive.Close.Props` | | Props for the corner close button. |
 | `backdropClassName` | `string` | | Merged onto the backdrop. |
+| `portalProps` | `DialogPrimitive.Portal.Props` | | Props for the portal, such as `container`. |
 | `className` | `string` | | Merged onto the window. |
 
-### DialogFooter
+### DialogHeader
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `variant` | `"default" \| "bare"` | `"default"` | `bare` removes the tinted bar and border. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `div` for another element. |
+| `className` | `string` | | Merged onto the header. |
 
 ### DialogPanel
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `scrollFade` | `boolean` | `true` | Fades the edges while there is more to scroll. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the inner `div`. |
+| `className` | `string` | | Merged onto the inner `div`, inside the scroll area. |
 
-### Other parts
+### DialogFooter
 
-`DialogTrigger`, `DialogClose`, `DialogTitle` and `DialogDescription` take the props of the matching Base UI parts, including `render`. `DialogHeader` takes native `div` attributes. The module also exports `DialogBackdrop`, `DialogViewport`, `DialogPortal`, `DialogCreateHandle`, the aliases `DialogContent` and `DialogOverlay`, and `DialogPrimitive`.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "bare"` | `"default"` | `bare` removes the tinted bar and border. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `div` for another element. |
+| `className` | `string` | | Merged onto the footer. |
+
+### DialogTitle, DialogDescription and DialogClose
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Pass `<Button />` to `DialogClose` for a footer action. |
+| `className` | `string` | | Merged onto the part. |
+
+They take the props of the matching Base UI parts. The module also exports `DialogBackdrop`, `DialogViewport`, `DialogPortal`, `DialogCreateHandle`, the aliases `DialogContent` and `DialogOverlay`, and `DialogPrimitive`.
 
 ## Accessibility
 
@@ -109,7 +166,7 @@ The fade and the scale or slide of the window turn off with Reduce Motion, so it
 
 ### Base UI
 
-Dialog is built with the Base UI Dialog primitive. It handles focus trapping, scroll lock, the open and close state and the `handle` that links detached triggers.
+Dialog is built with the Base UI Dialog primitive. It handles focus trapping, scroll lock, nested dialogs, the open and close state and the `handle` that links detached triggers.
 
 ## Related
 
@@ -117,4 +174,10 @@ Dialog is built with the Base UI Dialog primitive. It handles focus trapping, sc
 - [Drawer](/docs/components/drawer) for a bottom sheet that slides away.
 - [Sheet](/docs/components/sheet) for a panel from any screen edge.
 - [Popover](/docs/components/popover) for a small panel at its trigger.
-- [Button](/docs/components/button) for the trigger and footer actions.
+- [Field](/docs/components/field) for labels, hints and errors in a dialog form.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Open a dialog from a row action with [Menu](/docs/components/menu).
