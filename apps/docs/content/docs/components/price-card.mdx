@@ -20,26 +20,44 @@ Price card is a card for one pricing plan. Use it when a page lists plans side b
 
 ## Examples
 
+### Pricing page
+
+Put three cards in a grid under a [Segmented control](/docs/components/segmented-control) for the billing period. Pick **Monthly** or **Yearly** to see the prices change.
+
+<ComponentDemo name="price-card/pricing-page" />
+
 ### Featured
 
-`isFeatured` adds a brand ring and a raised shadow to the card. Pass it to `PriceCardAction` as well to fill the button. Add a `badge` to the header for a label such as Popular.
+`isFeatured` adds a brand ring and a raised shadow to the card. Pass it to `PriceCardAction` as well to fill the button. Add a `badge` to the header for a label such as **Popular**.
 
 <ComponentDemo name="price-card/featured" />
+
+### Seat count
+
+Place a [Number field](/docs/components/number-field) between the parts and work out the price from its value. Change the seats to see the total and the action label update.
+
+<ComponentDemo name="price-card/seats" />
+
+### Current plan
+
+For a billing settings page, mark the plan the user is on with a `badge` and use a [Button](/docs/components/button) with `loading` and `disabled` in place of `PriceCardAction`. Press **Upgrade to Pro** to see it.
+
+<ComponentDemo name="price-card/current-plan" />
 
 ### Action as a link
 
 `render` on `PriceCardAction` swaps the button for another element, such as a Next.js `Link`.
 
-<ComponentDemo name="price-card/link" />
+<ComponentSource name="price-card/link" />
 
-## Props
+## API reference
 
 ### PriceCard
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `isFeatured` | `boolean` | `false` | Adds the brand ring. |
-| `children` | `ReactNode` | | Required. The parts of the card. |
+| `children` | `ReactNode` | | Required. The parts of the card. Any element fits, such as a Number field or a Button. |
 
 ### PriceCardHeader
 
@@ -102,3 +120,11 @@ Price card uses the Base UI `useRender` type for the `render` prop on its action
 - [Button](/docs/components/button) for the action.
 - [Chip](/docs/components/chip) for the badge.
 - [Pocket card](/docs/components/pocket-card) for a card face with a caption.
+- [Segmented control](/docs/components/segmented-control) for the billing period.
+- [Number field](/docs/components/number-field) for a seat count.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build the plan action with [Button](/docs/components/button).

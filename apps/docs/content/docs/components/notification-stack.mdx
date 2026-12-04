@@ -28,26 +28,50 @@ With one item the stack shows the notification and no plates. An empty array ren
 
 <ComponentDemo name="notification-stack/single" />
 
-## Props
+### Lock screen
+
+A lock screen puts the newest message under the clock, with the older ones as plates behind it.
+
+<ComponentDemo name="notification-stack/lock-screen" />
+
+### Grouped by app
+
+Give each app its own stack, so one busy inbox does not push the rest off the screen.
+
+<ComponentDemo name="notification-stack/grouped" />
+
+### Unread messages
+
+Add an item to the end of the array to bring it to the top, and remove it to show the one below.
+
+<ComponentDemo name="notification-stack/inbox" />
+
+### Long text
+
+A long title is cut to one line and a long body to two, so the stack keeps its height at any width.
+
+<ComponentDemo name="notification-stack/long-text" />
+
+## API reference
 
 ### NotificationStack
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `notifications` | `StackedNotification[]` | | Required. The last item is shown on top. |
+| `notifications` | `StackedNotification[]` | | Required. The last item is shown on top. Plates show for up to 2 of the rest. |
 
 ### StackedNotification
 
-A `StackedNotification` is a [Notification](/docs/components/notification) with an `id`.
+A `StackedNotification` is the [Notification](/docs/components/notification) props plus an `id`. The type is not exported, so write the array inline or build it from `NotificationProps` in `@cutecode/ui/tactile/notification`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `id` | `string` | | Required. Unique in the stack. |
 | `icon` | `Icon` | | Required. A Solar icon component. |
 | `tone` | `Tone` | | `Tone.Neutral`, `Tone.Gray` or `Tone.Accent`. Import `Tone` from `@cutecode/ui/tactile/tone`. |
-| `title` | `string` | | Required. The app or sender. |
+| `title` | `string` | | Required. The app or sender, cut to one line. |
 | `time` | `string` | | Required. The time text, such as `now`. |
-| `body` | `string` | | Required. The message. |
+| `body` | `string` | | Required. The message, cut to two lines. |
 
 ## Accessibility
 
@@ -76,3 +100,10 @@ Notification stack uses no Base UI part. It composes [Notification](/docs/compon
 - [Notification](/docs/components/notification) for one banner.
 - [Toast](/docs/components/toast) for messages that dismiss themselves.
 - [Card stack](/docs/components/card-stack) for a fanned deck of cards.
+- [App icon](/docs/components/app-icon) for the icon inside each notification.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show one message at a time with [Notification](/docs/components/notification).

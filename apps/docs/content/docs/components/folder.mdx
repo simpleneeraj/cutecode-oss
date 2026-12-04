@@ -54,7 +54,25 @@ The other parts import from their own paths:
 
 <ComponentDemo name="folder/badge" />
 
-## Props
+### Files app
+
+A grid of folders makes the home screen of a files app. Press **New folder** to add an empty one.
+
+<ComponentDemo name="folder/files-app" />
+
+### Camera uploads
+
+An empty folder fills as photos arrive, and the badge counts the ones the user has not seen yet. Press **Import photo**, then **Mark as seen**.
+
+<ComponentDemo name="folder/camera-uploads" />
+
+### Shared folders
+
+Put an [Avatar](/docs/components/avatar) group under each folder to show who has access.
+
+<ComponentDemo name="folder/shared" />
+
+## API reference
 
 ### Folder
 
@@ -93,7 +111,7 @@ The other parts import from their own paths:
 
 | Key | Action |
 |---|---|
-| <Kbd>Tab</Kbd> | The folder itself is not a tab stop. Wrap it in a link or a button when it needs to be pressed. |
+| <Kbd>Tab</Kbd> | Skips the folder, which has `tabIndex={-1}`. Wrap it in a link when it needs to open something. |
 
 The folder opens on pointer hover or on touch. A touch outside it closes a folder opened by touch.
 
@@ -117,3 +135,10 @@ Folder does not use Base UI. It is built with the `motion` library, which is whe
 - [App icon](/docs/components/app-icon) for the tile inside the sticker.
 - [Chip](/docs/components/chip) for small tags.
 - [Window](/docs/components/window) for a window frame.
+- [Avatar](/docs/components/avatar) for the people a folder is shared with.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a stack of cards with [Card stack](/docs/components/card-stack).

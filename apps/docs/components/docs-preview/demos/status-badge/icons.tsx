@@ -1,14 +1,16 @@
+"use client";
+
 import { StatusBadge } from "@cutecode/ui/tactile/status-badge";
-import { BellIcon } from "@solar-icons/react/linear/bell";
+import { BellOffIcon } from "@solar-icons/react/linear/bell-off";
 import { ClockCircleIcon } from "@solar-icons/react/linear/clock-circle";
 import { Fragment } from "react";
 
 export function StatusBadgeIcons() {
   return (
     <Fragment>
-      <StatusBadge>Default check</StatusBadge>
+      <StatusBadge>Deployed</StatusBadge>
       <StatusBadge icon={ClockCircleIcon}>Pending</StatusBadge>
-      <StatusBadge icon={BellIcon}>Muted</StatusBadge>
+      <StatusBadge icon={BellOffIcon}>Muted</StatusBadge>
     </Fragment>
   );
 }

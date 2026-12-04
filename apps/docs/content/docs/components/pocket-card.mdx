@@ -36,7 +36,27 @@ The `Tone` enum comes from `@cutecode/ui/tactile/tone`.
 
 <ComponentDemo name="pocket-card/chips" />
 
-## Props
+### Snippet library
+
+Put each card in a horizontal strip with a button over it, and switch the open collection to `Tone.Accent`. Select a collection to open it.
+
+<ComponentDemo name="pocket-card/snippet-library" />
+
+### New collection
+
+A new collection starts as a `Tone.Gray` card whose caption names the next step. Select **New collection** to add one.
+
+<ComponentDemo name="pocket-card/new-collection" />
+
+### Links to other sites
+
+Wrap each card in a link that opens a new tab, and use the caption for the site name.
+
+<ComponentDemo name="pocket-card/learning-paths" />
+
+## API reference
+
+### PocketCard
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -46,7 +66,15 @@ The `Tone` enum comes from `@cutecode/ui/tactile/tone`.
 | `tone` | `Tone` | `Tone.Neutral` | Tints the caption and the chips. |
 | `chips` | `string[]` | `[]` | Labels shown as chips. Each label is its own key, so keep them unique. |
 
-The module also exports the `PocketCardProps` type.
+The module also exports the `PocketCardProps` type. Pocket card takes no `className` or other attributes.
+
+### Tone
+
+| Value | Notes |
+|---|---|
+| `Tone.Neutral` | The default. A secondary caption strip with gray chips. |
+| `Tone.Gray` | Looks the same as `Neutral` on this card. |
+| `Tone.Accent` | A brand caption strip with accent chips. |
 
 ## Accessibility
 
@@ -54,11 +82,13 @@ The module also exports the `PocketCardProps` type.
 
 | Key | Action |
 |---|---|
-| <Kbd>Tab</Kbd> | The card is not a tab stop. Focus goes to a link or button you put around it. |
+| <Kbd>Tab</Kbd> | The card is not a tab stop. Focus goes to a link or button you put around or over it. |
 
 ### Screen reader
 
 The card is an `article`, and the title, meta, chips and caption are plain text read in that order.
+
+An `article` cannot sit inside a `button`. For a selectable card, place a button over it with an `aria-label` and `aria-pressed`, as the snippet library example does. A link can wrap the card.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -74,3 +104,9 @@ Pocket card does not use Base UI. It is a static element styled with `tv()`.
 - [Chip](/docs/components/chip) for the tags on the card.
 - [Price card](/docs/components/price-card) for a plan with a price and an action.
 - [Sticky note](/docs/components/sticky-note) for a short message.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a collection that opens with [Folder](/docs/components/folder).

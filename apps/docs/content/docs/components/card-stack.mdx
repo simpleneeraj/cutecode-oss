@@ -34,17 +34,37 @@ The last card in the array starts on top. Give every card a stable `id`, because
 
 <ComponentDemo name="card-stack/chips" />
 
-## Props
+### Wallet
+
+Stack payment cards with the default card on top in `Tone.Accent`, and put the expiry date on the strip.
+
+<ComponentDemo name="card-stack/wallet" />
+
+### Boarding passes
+
+Order the passes so the next flight starts on top, with its gate and group as chips.
+
+<ComponentDemo name="card-stack/boarding-passes" />
+
+### Add a card
+
+Adding to `cards` slips the new card under the stack, so the card on top stays put. Press **Add gift card** to see it.
+
+<ComponentDemo name="card-stack/add-card" />
+
+## API reference
 
 ### CardStack
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `cards` | `StackedCard[]` | | Required. The last item starts on top. |
+| `cards` | `StackedCard[]` | | Required. The last item starts on top. The fan has three places, so a fourth card shares the first card's place. |
+
+CardStack takes no other props.
 
 ### StackedCard
 
-A `StackedCard` is a [Pocket card](/docs/components/pocket-card) with an `id`.
+Each item in `cards` is the props of a [Pocket card](/docs/components/pocket-card) plus an `id`. The `StackedCard` type is not exported, so type your list as `PocketCardProps & { id: string }` with `PocketCardProps` from `@cutecode/ui/tactile/pocket-card`.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -85,3 +105,10 @@ Card stack uses no Base UI part. It is built with the `motion` library.
 - [Pocket card](/docs/components/pocket-card) for a single card face.
 - [Notification stack](/docs/components/notification-stack) for stacked notifications.
 - [Folder](/docs/components/folder) for a folder that opens.
+- [Ticket](/docs/components/ticket) for an event or travel ticket.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Style one card face with [Pocket card](/docs/components/pocket-card).

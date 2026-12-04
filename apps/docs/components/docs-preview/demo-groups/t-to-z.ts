@@ -1,7 +1,11 @@
 import type { ComponentType } from "react";
 
+import { TabBarFilledIcon } from "../demos/tab-bar/filled-icon";
+import { TabBarFiveTabs } from "../demos/tab-bar/five-tabs";
 import { TabBarLink } from "../demos/tab-bar/link";
+import { TabBarPhoneApp } from "../demos/tab-bar/phone-app";
 import { TabBarPreview } from "../demos/tab-bar/preview";
+import { TabBarUnreadCounts } from "../demos/tab-bar/unread-counts";
 import { TabBarUsage } from "../demos/tab-bar/usage";
 import { TableBulkActions } from "../demos/table/bulk-actions";
 import { TableCardFrame } from "../demos/table/card-frame";
@@ -33,6 +37,11 @@ import { TextareaPreview } from "../demos/textarea/preview";
 import { TextareaRecoveryCodes } from "../demos/textarea/recovery-codes";
 import { TextareaSizes } from "../demos/textarea/sizes";
 import { TextareaUsage } from "../demos/textarea/usage";
+import { TicketBoardingPass } from "../demos/ticket/boarding-pass";
+import { TicketCheckIn } from "../demos/ticket/check-in";
+import { TicketCoupon } from "../demos/ticket/coupon";
+import { TicketEvent } from "../demos/ticket/event";
+import { TicketMovie } from "../demos/ticket/movie";
 import { TicketPreview } from "../demos/ticket/preview";
 import { TicketTones } from "../demos/ticket/tones";
 import { TicketUsage } from "../demos/ticket/usage";
@@ -87,13 +96,21 @@ import { TooltipIconLabels } from "../demos/tooltip/icon-labels";
 import { TooltipPreview } from "../demos/tooltip/preview";
 import { TooltipSides } from "../demos/tooltip/sides";
 import { TooltipUsage } from "../demos/tooltip/usage";
+import { WindowAppPreview } from "../demos/window/app-preview";
 import { WindowContent } from "../demos/window/content";
+import { WindowLongTitle } from "../demos/window/long-title";
 import { WindowPreview } from "../demos/window/preview";
+import { WindowSignIn } from "../demos/window/sign-in";
+import { WindowTerminal } from "../demos/window/terminal";
 import { WindowUsage } from "../demos/window/usage";
 
 export const demosTToZ = {
+  "tab-bar/filled-icon": TabBarFilledIcon,
+  "tab-bar/five-tabs": TabBarFiveTabs,
   "tab-bar/link": TabBarLink,
+  "tab-bar/phone-app": TabBarPhoneApp,
   "tab-bar/preview": TabBarPreview,
+  "tab-bar/unread-counts": TabBarUnreadCounts,
   "tab-bar/usage": TabBarUsage,
   "table/bulk-actions": TableBulkActions,
   "table/card-frame": TableCardFrame,
@@ -125,6 +142,11 @@ export const demosTToZ = {
   "textarea/recovery-codes": TextareaRecoveryCodes,
   "textarea/sizes": TextareaSizes,
   "textarea/usage": TextareaUsage,
+  "ticket/boarding-pass": TicketBoardingPass,
+  "ticket/check-in": TicketCheckIn,
+  "ticket/coupon": TicketCoupon,
+  "ticket/event": TicketEvent,
+  "ticket/movie": TicketMovie,
   "ticket/preview": TicketPreview,
   "ticket/tones": TicketTones,
   "ticket/usage": TicketUsage,
@@ -179,7 +201,11 @@ export const demosTToZ = {
   "tooltip/preview": TooltipPreview,
   "tooltip/sides": TooltipSides,
   "tooltip/usage": TooltipUsage,
+  "window/app-preview": WindowAppPreview,
   "window/content": WindowContent,
+  "window/long-title": WindowLongTitle,
   "window/preview": WindowPreview,
+  "window/sign-in": WindowSignIn,
+  "window/terminal": WindowTerminal,
   "window/usage": WindowUsage,
 } satisfies Record<string, ComponentType>;

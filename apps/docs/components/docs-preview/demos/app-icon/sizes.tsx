@@ -1,3 +1,5 @@
+"use client";
+
 import { AppIcon } from "@cutecode/ui/tactile/app-icon";
 import { AppIconSize } from "@cutecode/ui/tactile/app-icon/style";
 import { StarIcon } from "@solar-icons/react/linear/star";

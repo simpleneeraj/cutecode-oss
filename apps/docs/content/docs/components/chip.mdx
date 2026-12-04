@@ -34,7 +34,33 @@ A chip renders a `span` with the neutral tone. Its text stays on one line.
 
 <ComponentDemo name="chip/icons" />
 
-## Props
+### Repository card
+
+Mark visibility with an `accent` chip and list the stack with `gray` chips under a repository name.
+
+<ComponentDemo name="chip/repository" />
+
+### Job post
+
+Neutral chips with icons give the place, hours and pay of a job at a glance.
+
+<ComponentDemo name="chip/job-post" />
+
+### Profile skills
+
+A wrapping row of `gray` chips lists skills, and an `accent` chip shows **Open to work**.
+
+<ComponentDemo name="chip/profile" />
+
+### Snippet tags
+
+Type a tag and select **Add** to see the chip list grow. The form checks for repeats, odd characters and the limit of five as you type.
+
+<ComponentDemo name="chip/snippet-tags" />
+
+## API reference
+
+### Chip
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -42,13 +68,15 @@ A chip renders a `span` with the neutral tone. Its text stays on one line.
 | `icon` | `Icon` | | A Solar icon component, shown before the text. |
 | `children` | `ReactNode` | | Required. The label. |
 
+Chip takes no `className` or other `span` attributes. It has no remove button, so it cannot be dismissed.
+
 ### Tone
 
 `Tone` is a string enum shared by the tactile parts. Import it from `@cutecode/ui/tactile/tone`.
 
 | Member | Value | Look on Chip |
 |---|---|---|
-| `Tone.Neutral` | `"neutral"` | Card fill with dark text and a soft shadow. |
+| `Tone.Neutral` | `"neutral"` | Card fill with foreground text and a soft shadow. |
 | `Tone.Gray` | `"gray"` | Secondary fill with muted text. |
 | `Tone.Accent` | `"accent"` | Brand tint with brand text. |
 
@@ -77,3 +105,11 @@ Chip does not use a Base UI primitive. It is a styled `span`.
 - [Status badge](/docs/components/status-badge) for a state with a dot.
 - [Pocket card](/docs/components/pocket-card) which shows chips on a card.
 - [Button](/docs/components/button) for a pressable action.
+- [Badge](/docs/components/badge) for a count or a short status.
+- [Combobox](/docs/components/combobox) for chips the user can remove.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Put chips on a surface with [Card](/docs/components/card).

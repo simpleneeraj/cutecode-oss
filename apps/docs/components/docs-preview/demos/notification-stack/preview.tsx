@@ -1,3 +1,5 @@
+"use client";
+
 import { NotificationStack } from "@cutecode/ui/tactile/notification-stack";
 import { Tone } from "@cutecode/ui/tactile/tone";
 import { CalendarIcon } from "@solar-icons/react/linear/calendar";

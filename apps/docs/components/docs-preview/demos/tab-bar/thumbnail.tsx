@@ -1,3 +1,5 @@
+"use client";
+
 import { TabBar, TabBarTab } from "@cutecode/ui/tactile/tab-bar";
 import { GalleryIcon } from "@solar-icons/react/linear/gallery";
 import { Home2Icon } from "@solar-icons/react/linear/home-2";

@@ -26,7 +26,27 @@ Each `InstallCommand` keeps its own package manager choice and its own copy stat
 
 <ComponentDemo name="install-command/items" />
 
-## Props
+### Registry card
+
+Put it in a [Card](/docs/components/card) with the item name, what it does and what else it adds.
+
+<ComponentDemo name="install-command/registry-card" />
+
+### Setup steps
+
+Number each command in an ordered list, so the user runs them in order.
+
+<ComponentDemo name="install-command/setup-steps" />
+
+### Empty project
+
+Show it inside [Empty](/docs/components/empty) when there is nothing yet, so the next step is one copy away.
+
+<ComponentDemo name="install-command/empty-project" />
+
+## API reference
+
+### InstallCommand
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -53,7 +73,7 @@ The switch is named "Package manager". The copy button is a live region, so a sc
 
 ### Reduce Motion and Reduce Transparency
 
-The copy label fades between states in 0.12 seconds. The button follows the Button press behavior, and the switch follows the Toggle group behavior.
+The copy label fades between states in 0.12 seconds, and the fade stays with Reduce Motion on since nothing moves. Install command has no glass, so Reduce Transparency changes nothing. The button follows the Button press behavior, and the switch follows the Toggle group behavior.
 
 ### Base UI
 
@@ -64,3 +84,9 @@ Install command has no Base UI part of its own. It builds on [Button](/docs/comp
 - [Code block](/docs/components/code-block) for a longer snippet.
 - [Toggle group](/docs/components/toggle-group) for the switch.
 - [Button](/docs/components/button) for the copy button.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a pricing page with [Price card](/docs/components/price-card).

@@ -1,12 +1,12 @@
 ---
 title: Page control
 seoTitle: React Page Control Dots Component
-description: A React page control of glass dots that shows which page of a set is current, with a spring that stretches the active dot. See usage and props.
+description: A React page control of glass dots that shows which page of a set is current, with a spring that stretches the active dot. See usage and examples.
 ---
 
-Page control is a row of dots that shows which page of a set is current. Use it when a carousel, a card stack or an onboarding flow needs to show the current position.
+Page control is a row of dots that shows which page of a set is current. Use it when a carousel, a gallery or an onboarding flow needs to show the current position.
 
-It only shows the position. Change `current` from your own buttons or gesture handler.
+It only shows the position. Change `current` from your own buttons, scroll handler or gesture handler. For numbered pages of a table or a list, use [Pagination](/docs/components/pagination).
 
 <ComponentDemo name="page-control/preview" />
 
@@ -24,16 +24,38 @@ It only shows the position. Change `current` from your own buttons or gesture ha
 
 ### Driven by buttons
 
-Hold `current` in state and change it from your own controls. The dots animate to the new page.
+Hold `current` in state and change it from your own **Back** and **Next** buttons.
 
 <ComponentDemo name="page-control/interactive" />
 
-## Props
+### Onboarding
+
+Show the step of a welcome flow under its text, with **Skip** and **Next** below.
+
+<ComponentDemo name="page-control/onboarding" />
+
+### Photo gallery
+
+Read the page from the scroll position of a snapping strip, and float the dots over the photos.
+
+<ComponentDemo name="page-control/gallery" />
+
+### Weather cards
+
+Change `current` when a drag passes a set distance, and from the Left and Right arrow keys.
+
+<ComponentDemo name="page-control/weather" />
+
+## API reference
+
+### PageControl
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `count` | `number` | | How many dots to show. Required. |
 | `current` | `number` | | The active page, counting from 0. Required. |
+
+PageControl takes no other props. Place it with a wrapper element.
 
 ## Accessibility
 
@@ -47,7 +69,7 @@ The dots are not buttons, so they take no focus and have no keys. Put your own c
 
 ### Screen reader
 
-The control is one image with the label "Page 2 of 5", built from `current` and `count`. The label updates as `current` changes. It is not a live region, so announce a page change yourself if it matters.
+The control is one image with the label "Page 2 of 5", built from `current` and `count`. The label updates as `current` changes. It is not a live region, so announce a page change yourself if it matters, as the onboarding example does with `aria-live` on its text.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -60,5 +82,12 @@ Page control uses the `motion` library for the dot width and does not use a Base
 ## Related
 
 - [Card stack](/docs/components/card-stack) for cards you move through.
+- [Pagination](/docs/components/pagination) for numbered pages of a table or a list.
+- [Scroll area](/docs/components/scroll-area) for content that scrolls in a box.
 - [Tab bar](/docs/components/tab-bar) for top level sections.
-- [Tabs](/docs/components/tabs) to switch panels of content.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Stack swipeable cards with [Card stack](/docs/components/card-stack).

@@ -18,23 +18,41 @@ For a row of controls that move with arrow keys, use [Toolbar](/docs/components/
 
 <ComponentSource name="site-toolbar/usage" />
 
-`SiteToolbar` renders a `header`. Place `SiteToolbarBrand`, `SiteToolbarLinks` and `SiteToolbarActions` inside it in that order, and each part is optional.
+`SiteToolbar` renders a `header`. Place `SiteToolbarBrand`, `SiteToolbarLinks` and `SiteToolbarActions` inside it in that order, and each part is optional. The links hide below the `md` breakpoint.
 
 ## Examples
 
 ### Current page
 
-`isCurrent` marks the link for the page the reader is on.
+`isCurrent` marks the link for the page the user is on, so select a link to move the mark.
 
 <ComponentDemo name="site-toolbar/current" />
 
+### App header with account menu
+
+Put icon buttons and an account [Menu](/docs/components/menu) in `SiteToolbarActions` for a signed in app, and give each icon button an `aria-label`.
+
+<ComponentDemo name="site-toolbar/account" />
+
+### Mobile menu
+
+The links hide on small screens, so add a menu button with `md:hidden` that lists the same pages.
+
+<ComponentDemo name="site-toolbar/mobile-menu" />
+
+### Docs site with an external link
+
+Pass `render` an `a` with `target="_blank"` to open a link in a new tab, and add an arrow icon so the user knows it leaves the site.
+
+<ComponentDemo name="site-toolbar/docs-site" />
+
 ### Next.js links
 
-`render` swaps the `a` for another element. Pass a Next.js `Link` for client side navigation.
+Pass a Next.js `Link` to `render` for client side navigation.
 
-<ComponentDemo name="site-toolbar/link" />
+<ComponentSource name="site-toolbar/link" />
 
-## Props
+## API reference
 
 ### SiteToolbar
 
@@ -102,3 +120,9 @@ Site toolbar is built with the Base UI `useRender` helper. That is why `render` 
 - [Tab bar](/docs/components/tab-bar) for a floating bar of icon tabs.
 - [Button](/docs/components/button) for the actions.
 - [Menu](/docs/components/menu) for a list of actions behind a button.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Add an account menu with [Menu](/docs/components/menu).

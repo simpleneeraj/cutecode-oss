@@ -4,7 +4,7 @@ seoTitle: React Status Badge Component with Icon
 description: A React status pill that shows a state with a round icon in neutral, gray or accent tones, and any Solar icon. See usage, props and accessibility.
 ---
 
-Status badge is a pill that shows a state with a small round icon. Use it when a row or card needs a short label such as Deployed or Pending.
+Status badge is a pill that shows a state with a small round icon. Use it when a row or card needs a short label such as **Deployed** or **Pending**.
 
 For a count or a tag, use [Badge](/docs/components/badge). For a tag that can be removed, use [Chip](/docs/components/chip).
 
@@ -34,13 +34,49 @@ With no `icon`, the badge shows a check circle. With no `tone`, it uses `Tone.Ne
 
 <ComponentDemo name="status-badge/icons" />
 
-## Props
+### Deploy list
+
+Put a badge in a [List group](/docs/components/list-group) value to show how each deploy went.
+
+<ComponentDemo name="status-badge/deployments" />
+
+### Order tracking
+
+Swap the label, icon and tone together as the order moves on, then select **Mark as shipped** to try it.
+
+<ComponentDemo name="status-badge/order-tracking" />
+
+### Service status
+
+A status page gives the whole system one badge in the card header and one badge per service.
+
+<ComponentDemo name="status-badge/service-status" />
+
+### Domains table
+
+Put a badge in a [Table](/docs/components/table) cell, and make the label say what to do next, such as “Check records”.
+
+<ComponentDemo name="status-badge/domains" />
+
+## API reference
+
+### StatusBadge
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `tone` | `Tone` | `Tone.Neutral` | One of `Tone.Neutral`, `Tone.Gray` or `Tone.Accent`, from `@cutecode/ui/tactile/tone`. |
 | `icon` | `Icon` | `CheckCircleIcon` | A Solar icon component. |
-| `children` | `ReactNode` | | The label. |
+| `children` | `ReactNode` | | The label. Required. |
+
+Status badge takes only these props. It sets no `className` and passes no native attributes to its `span`, so wrap it to add `aria-live` or layout classes.
+
+### Tone
+
+| Member | Value | Notes |
+|---|---|---|
+| `Tone.Neutral` | `"neutral"` | Secondary fill behind the icon. |
+| `Tone.Gray` | `"gray"` | Same look as `Tone.Neutral`. |
+| `Tone.Accent` | `"accent"` | Brand fill behind the icon. |
 
 ## Accessibility
 
@@ -51,6 +87,8 @@ The badge is not interactive and takes no focus.
 ### Screen reader
 
 The label text is read as plain text and the icon gets `aria-hidden="true"`. Color alone does not carry the state, so keep the label clear.
+
+The badge is not a live region. When the state changes while the user watches, put `aria-live="polite"` on its wrapper, as the order tracking example does.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -65,3 +103,10 @@ Status badge is a plain element and does not use a Base UI primitive.
 - [Badge](/docs/components/badge) for a count or a tag.
 - [Chip](/docs/components/chip) for a removable tag.
 - [List group](/docs/components/list-group) for a badge inside a row.
+- [Table](/docs/components/table) for a status column.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a settings screen with [List group](/docs/components/list-group).

@@ -28,12 +28,40 @@ The window fills the width of its parent. The three lights are decoration and do
 
 <ComponentDemo name="window/content" />
 
-## Props
+### App preview
+
+Show a settings screen in a window to preview a feature on a landing page. The switches work, so the user can try it.
+
+<ComponentDemo name="window/app-preview" />
+
+### Terminal
+
+Put monospaced lines in the body to show a command and its output.
+
+<ComponentDemo name="window/terminal" />
+
+### Sign-in screen
+
+A form in a window previews a flow step by step. Enter an email and select **Send link** to see the loading and sent states.
+
+<ComponentDemo name="window/sign-in" />
+
+### Long title
+
+A long `title` stays centered and ends with an ellipsis, so it never runs into the traffic lights.
+
+<ComponentDemo name="window/long-title" />
+
+## API reference
+
+### Window
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `title` | `string` | | Required. Centered in the title bar and cut with an ellipsis when long. |
 | `children` | `ReactNode` | | Required. The body of the window. |
+
+Window takes no `className`. Set its width from a parent element, as the examples do with a `max-w-*` wrapper.
 
 ## Accessibility
 
@@ -61,3 +89,9 @@ Window does not use Base UI. It is a static element styled with `tv()`.
 - [Folder](/docs/components/folder) for a collection tile.
 - [Button](/docs/components/button) for actions inside a window.
 - [Dialog](/docs/components/dialog) for a modal window.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build the settings rows inside a window with [Switch](/docs/components/switch).

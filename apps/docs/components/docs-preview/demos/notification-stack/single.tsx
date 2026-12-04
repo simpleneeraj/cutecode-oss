@@ -1,3 +1,5 @@
+"use client";
+
 import { NotificationStack } from "@cutecode/ui/tactile/notification-stack";
 import { ChatRoundIcon } from "@solar-icons/react/linear/chat-round";
 

@@ -28,21 +28,45 @@ For rows that carry data in columns, use [Table](/docs/components/table).
 
 <ComponentDemo name="list-group/tones" />
 
+### Settings with a switch
+
+Render a row as a `label` around a [Switch](/docs/components/switch), so the whole row flips it. Turn on **Airplane mode** to see the values change.
+
+<ComponentDemo name="list-group/settings" />
+
+### Pick one option
+
+Render each row as a `button` with `aria-pressed` and show a check on the selected one. Select **Dark** to move the check.
+
+<ComponentDemo name="list-group/appearance" />
+
+### Account screen
+
+Stack groups for a profile row with an [Avatar](/docs/components/avatar), account rows and a separate **Sign out** row.
+
+<ComponentDemo name="list-group/account" />
+
+### External links
+
+Render a row as an `a` with `target="_blank"` and an arrow icon, and tell screen readers the link opens a new tab.
+
+<ComponentDemo name="list-group/resources" />
+
 ### Links
 
 `render` swaps the row element, and the row gains a hover and press state. Pass a Next.js `Link` to move to another page.
 
-<ComponentDemo name="list-group/links" />
+<ComponentSource name="list-group/links" />
 
-## Props
+## API reference
 
 ### ListGroupRow
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `icon` | `Icon` | | A Solar icon shown in a tile before the content. |
+| `icon` | `Icon` | | A Solar icon shown in a tile before the content. Leave it out to start the row with your own content, such as an avatar. |
 | `tone` | `Tone` | `Tone.Neutral` | Colors the icon tile. |
-| `render` | `useRender.RenderProp` | | Renders another element, such as a link. The row becomes interactive. |
+| `render` | `useRender.RenderProp` | | Renders another element, such as a link, button or label. The row gains a hover and press state. |
 | `children` | `ReactNode` | | Row content. |
 
 ### ListGroupTitle
@@ -52,9 +76,25 @@ For rows that carry data in columns, use [Table](/docs/components/table).
 | `subtitle` | `ReactNode` | | A second line under the title. |
 | `children` | `ReactNode` | | The title text. |
 
-### Other parts
+### ListGroup, ListGroupHeader, ListGroupRows, ListGroupValue and ListGroupFooter
 
-`ListGroup`, `ListGroupHeader`, `ListGroupRows`, `ListGroupValue` and `ListGroupFooter` each take only `children`. `ListGroupChevron` takes no props.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `ReactNode` | | Content of the part. |
+
+### ListGroupChevron
+
+`ListGroupChevron` takes no props. It shows a right arrow icon with `aria-hidden="true"`.
+
+### Tone
+
+| Value | Notes |
+|---|---|
+| `Tone.Neutral` | Secondary tile. The default. |
+| `Tone.Gray` | Same as `Tone.Neutral`. |
+| `Tone.Accent` | Brand fill with a light icon. |
+
+Import `Tone` from `@cutecode/ui/tactile/tone`.
 
 ## Accessibility
 
@@ -63,9 +103,10 @@ For rows that carry data in columns, use [Table](/docs/components/table).
 | Key | Action |
 |---|---|
 | <Kbd>Tab</Kbd> | Moves focus to a row that renders a link or button. A focus ring shows. |
-| <Kbd>Enter</Kbd> | Follows the link on a focused row. |
+| <Kbd>Enter</Kbd> | Follows the link or presses the button on a focused row. |
+| <Kbd>Space</Kbd> | Presses a button row. A link row ignores it. |
 
-Rows that stay a `div` are not focusable.
+Rows that stay a `div` are not focusable. A `label` row is not focusable either, so focus lands on the control inside it.
 
 ### Screen reader
 
@@ -84,3 +125,10 @@ List group uses the Base UI `useRender` helper on `ListGroupRow`, so `render` ca
 - [Table](/docs/components/table) for columns of data.
 - [Menu](/docs/components/menu) for a list of actions.
 - [Status badge](/docs/components/status-badge) for a state inside a row.
+- [Switch](/docs/components/switch) for an on and off setting inside a row.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show a user in a row with [Avatar](/docs/components/avatar).

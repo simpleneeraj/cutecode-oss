@@ -1,9 +1,12 @@
 import type { ComponentType } from "react";
 
+import { CardStackAddCard } from "../demos/card-stack/add-card";
+import { CardStackBoardingPasses } from "../demos/card-stack/boarding-passes";
 import { CardStackChips } from "../demos/card-stack/chips";
 import { CardStackPreview } from "../demos/card-stack/preview";
 import { CardStackTones } from "../demos/card-stack/tones";
 import { CardStackUsage } from "../demos/card-stack/usage";
+import { CardStackWallet } from "../demos/card-stack/wallet";
 import { CardActionExample } from "../demos/card/action";
 import { CardFrameExample } from "../demos/card/frame";
 import { CardNotifications } from "../demos/card/notifications";
@@ -39,14 +42,21 @@ import { CheckboxStates } from "../demos/checkbox/states";
 import { CheckboxTerms } from "../demos/checkbox/terms";
 import { CheckboxUsage } from "../demos/checkbox/usage";
 import { ChipIcons } from "../demos/chip/icons";
+import { ChipJobPost } from "../demos/chip/job-post";
 import { ChipPreview } from "../demos/chip/preview";
+import { ChipProfile } from "../demos/chip/profile";
+import { ChipRepository } from "../demos/chip/repository";
+import { ChipSnippetTags } from "../demos/chip/snippet-tags";
 import { ChipTones } from "../demos/chip/tones";
 import { ChipUsage } from "../demos/chip/usage";
+import { CodeBlockBuildError } from "../demos/code-block/build-error";
 import { CodeBlockChildren } from "../demos/code-block/children";
+import { CodeBlockFileTabs } from "../demos/code-block/file-tabs";
 import { CodeBlockHighlighted } from "../demos/code-block/highlighted";
 import { CodeBlockPreview } from "../demos/code-block/preview";
 import { CodeBlockSaved } from "../demos/code-block/saved";
 import { CodeBlockUsage } from "../demos/code-block/usage";
+import { CodeBlockWalkthrough } from "../demos/code-block/walkthrough";
 import { CollapsibleAdvanced } from "../demos/collapsible/advanced";
 import { CollapsibleFaq } from "../demos/collapsible/faq";
 import { CollapsibleFileTree } from "../demos/collapsible/file-tree";
@@ -139,8 +149,11 @@ import { FieldsetRadios } from "../demos/fieldset/radios";
 import { FieldsetSameAsShipping } from "../demos/fieldset/same-as-shipping";
 import { FieldsetUsage } from "../demos/fieldset/usage";
 import { FolderBadgeDemo } from "../demos/folder/badge";
+import { FolderCameraUploads } from "../demos/folder/camera-uploads";
+import { FolderFilesApp } from "../demos/folder/files-app";
 import { FolderItemsDemo } from "../demos/folder/items";
 import { FolderPreview } from "../demos/folder/preview";
+import { FolderShared } from "../demos/folder/shared";
 import { FolderStickerDemo } from "../demos/folder/sticker";
 import { FolderTones } from "../demos/folder/tones";
 import { FolderUsage } from "../demos/folder/usage";
@@ -159,10 +172,13 @@ import { FrameUsage } from "../demos/frame/usage";
 import { FrameWebhooks } from "../demos/frame/webhooks";
 
 export const demosCToF = {
+  "card-stack/add-card": CardStackAddCard,
+  "card-stack/boarding-passes": CardStackBoardingPasses,
   "card-stack/chips": CardStackChips,
   "card-stack/preview": CardStackPreview,
   "card-stack/tones": CardStackTones,
   "card-stack/usage": CardStackUsage,
+  "card-stack/wallet": CardStackWallet,
   "card/action": CardActionExample,
   "card/frame": CardFrameExample,
   "card/notifications": CardNotifications,
@@ -198,14 +214,21 @@ export const demosCToF = {
   "checkbox/terms": CheckboxTerms,
   "checkbox/usage": CheckboxUsage,
   "chip/icons": ChipIcons,
+  "chip/job-post": ChipJobPost,
   "chip/preview": ChipPreview,
+  "chip/profile": ChipProfile,
+  "chip/repository": ChipRepository,
+  "chip/snippet-tags": ChipSnippetTags,
   "chip/tones": ChipTones,
   "chip/usage": ChipUsage,
+  "code-block/build-error": CodeBlockBuildError,
   "code-block/children": CodeBlockChildren,
+  "code-block/file-tabs": CodeBlockFileTabs,
   "code-block/highlighted": CodeBlockHighlighted,
   "code-block/preview": CodeBlockPreview,
   "code-block/saved": CodeBlockSaved,
   "code-block/usage": CodeBlockUsage,
+  "code-block/walkthrough": CodeBlockWalkthrough,
   "collapsible/advanced": CollapsibleAdvanced,
   "collapsible/faq": CollapsibleFaq,
   "collapsible/file-tree": CollapsibleFileTree,
@@ -298,8 +321,11 @@ export const demosCToF = {
   "fieldset/same-as-shipping": FieldsetSameAsShipping,
   "fieldset/usage": FieldsetUsage,
   "folder/badge": FolderBadgeDemo,
+  "folder/camera-uploads": FolderCameraUploads,
+  "folder/files-app": FolderFilesApp,
   "folder/items": FolderItemsDemo,
   "folder/preview": FolderPreview,
+  "folder/shared": FolderShared,
   "folder/sticker": FolderStickerDemo,
   "folder/tones": FolderTones,
   "folder/usage": FolderUsage,

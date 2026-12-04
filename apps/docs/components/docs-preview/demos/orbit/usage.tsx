@@ -1,3 +1,5 @@
+"use client";
+
 import { Orbit } from "@cutecode/ui/tactile/orbit";
 import { OrbitRing } from "@cutecode/ui/tactile/orbit/style";
 import { StarIcon } from "@solar-icons/react/linear/star";

@@ -40,7 +40,25 @@ Pass the icon component, not an element. The tile is `medium` and `neutral` by d
 
 <ComponentDemo name="app-icon/label" />
 
-## Props
+### Home screen
+
+Put each tile in a button with its name below, and add a [Badge](/docs/components/badge) for unread items. Open **Mail** or **Messages** to clear the count.
+
+<ComponentDemo name="app-icon/home-screen" />
+
+### Notification settings
+
+An `AppIconSize.Small` tile beside each app name helps the user find the app in a settings list. Each row has its own [Switch](/docs/components/switch).
+
+<ComponentDemo name="app-icon/notification-settings" />
+
+### Share sheet
+
+Show share targets in a row that scrolls sideways, and turn the chosen tile to `Tone.Accent`. Select an app, then select **Share to Messages**.
+
+<ComponentDemo name="app-icon/share-sheet" />
+
+## API reference
 
 ### AppIcon
 
@@ -65,7 +83,7 @@ Pass the icon component, not an element. The tile is `medium` and `neutral` by d
 
 ### Keyboard
 
-App icon is not interactive. Wrap it in a [Button](/docs/components/button) or a link when it should act.
+App icon is not interactive. Wrap it in a [Button](/docs/components/button), a `button` or a link when it should act, and put the app name in that element.
 
 | Key | Action |
 |---|---|
@@ -88,3 +106,9 @@ App icon is plain markup and does not use a Base UI part.
 - [Notification](/docs/components/notification) for a banner that shows an app icon.
 - [List group](/docs/components/list-group) for rows with icons.
 - [Chip](/docs/components/chip) for a small tag with an icon.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show an app icon in a message with [Notification](/docs/components/notification).

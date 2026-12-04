@@ -24,15 +24,43 @@ The note is 196 pixels wide at most and tilts a few degrees. The tape is decorat
 
 ### Long text
 
-The note grows taller with its text and wraps long words. Keep the text short so it still reads as a note.
+The note keeps its width and grows taller with its text. Keep the text short so it still reads as a note.
 
 <ComponentDemo name="sticky-note/long-text" />
 
-## Props
+### Design review
+
+Pin a note over the corner of a card to leave feedback on a mockup.
+
+<ComponentDemo name="sticky-note/design-review" />
+
+### Checklist
+
+Put a short to-do list with checkboxes inside the note, and checked items get crossed out.
+
+<ComponentDemo name="sticky-note/checklist" />
+
+### Signed note
+
+Add an avatar, a name and a time under the message, as in a shift handoff.
+
+<ComponentDemo name="sticky-note/signed" />
+
+### Add a note
+
+Type a note and select **Pin note** to add it to the board, which keeps the last 3.
+
+<ComponentDemo name="sticky-note/add-note" />
+
+## API reference
+
+### StickyNote
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `children` | `ReactNode` | | The note text. Required. |
+| `children` | `ReactNode` | | The note content: text, or parts such as a checklist. Required. |
+
+Sticky note takes no other props. The tilt, size and colors are fixed.
 
 ## Accessibility
 
@@ -40,11 +68,11 @@ The note grows taller with its text and wraps long words. Keep the text short so
 
 | Key | Action |
 |---|---|
-| <Kbd>Tab</Kbd> | Sticky note is not interactive and takes no focus. |
+| <Kbd>Tab</Kbd> | Sticky note takes no focus. Focus moves to any control inside it. |
 
 ### Screen reader
 
-The note is plain text in a `div`, so its content is read as is. The tape is hidden with `aria-hidden="true"`.
+The note is a `div`, so its content is read as is. The tape is hidden with `aria-hidden="true"`. Interactive parts you put inside, such as checkboxes, keep their own keyboard and screen reader support.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -59,3 +87,10 @@ Sticky note does not import a Base UI primitive.
 - [Card](/docs/components/card) for longer content.
 - [Notification](/docs/components/notification) for an alert banner.
 - [Pocket card](/docs/components/pocket-card) for a card in a pocket.
+- [Checkbox](/docs/components/checkbox) for a checklist inside a note.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Leave feedback on a mockup with [Card](/docs/components/card).

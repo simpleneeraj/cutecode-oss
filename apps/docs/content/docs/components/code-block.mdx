@@ -40,7 +40,27 @@ With no `lines`, the sheet shows `children` as one unnumbered block.
 
 <ComponentDemo name="code-block/children" />
 
-## Props
+### Step-by-step walkthrough
+
+Move `highlightedLine` as the user steps through a guide. Press **Next** to walk the upload route line by line.
+
+<ComponentDemo name="code-block/walkthrough" />
+
+### Build error
+
+Pair an error [Alert](/docs/components/alert) with the failing line highlighted, so the user sees the message and the fix together.
+
+<ComponentDemo name="code-block/build-error" />
+
+### File tabs
+
+Put one code block in each [Tabs](/docs/components/tabs) panel, and set `isSaved` once a file is saved. Press **Save file** to mark `schema.ts`.
+
+<ComponentDemo name="code-block/file-tabs" />
+
+## API reference
+
+### CodeBlock
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -48,6 +68,8 @@ With no `lines`, the sheet shows `children` as one unnumbered block.
 | `highlightedLine` | `number` | | The row to mark, counting from 1. |
 | `isSaved` | `boolean` | `false` | Shows the saved mark. |
 | `children` | `ReactNode` | | Shown as one block when `lines` is empty. |
+
+Code block takes only these props. It has no `className` and does not pass other attributes to the element.
 
 ## Accessibility
 
@@ -65,7 +87,7 @@ The code sits in a `pre`, so line breaks are kept. Line numbers and the sheet la
 
 ### Reduce Motion and Reduce Transparency
 
-Code block has no motion and no blur. Reduce Motion and Reduce Transparency change nothing.
+Code block has no motion and no glass. Reduce Motion and Reduce Transparency change nothing.
 
 ### Base UI
 
@@ -76,3 +98,9 @@ Code block is built from plain elements and does not use a Base UI primitive.
 - [Install command](/docs/components/install-command) for a copyable command.
 - [Sticky note](/docs/components/sticky-note) for a taped paper note.
 - [Window](/docs/components/window) to frame code in a desktop window.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show a file per panel with [Tabs](/docs/components/tabs).

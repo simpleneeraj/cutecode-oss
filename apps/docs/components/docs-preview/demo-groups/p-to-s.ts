@@ -1,8 +1,11 @@
 import type { ComponentType } from "react";
 
+import { PageControlGallery } from "../demos/page-control/gallery";
 import { PageControlInteractive } from "../demos/page-control/interactive";
+import { PageControlOnboarding } from "../demos/page-control/onboarding";
 import { PageControlPreview } from "../demos/page-control/preview";
 import { PageControlUsage } from "../demos/page-control/usage";
+import { PageControlWeather } from "../demos/page-control/weather";
 import { PaginationCompact } from "../demos/pagination/compact";
 import { PaginationEllipsisPages } from "../demos/pagination/ellipsis";
 import { PaginationJumpToPage } from "../demos/pagination/jump-to-page";
@@ -11,7 +14,10 @@ import { PaginationPreview } from "../demos/pagination/preview";
 import { PaginationTableFooter } from "../demos/pagination/table-footer";
 import { PaginationUsage } from "../demos/pagination/usage";
 import { PocketCardChips } from "../demos/pocket-card/chips";
+import { PocketCardLearningPaths } from "../demos/pocket-card/learning-paths";
+import { PocketCardNewCollection } from "../demos/pocket-card/new-collection";
 import { PocketCardPreview } from "../demos/pocket-card/preview";
+import { PocketCardSnippetLibrary } from "../demos/pocket-card/snippet-library";
 import { PocketCardTones } from "../demos/pocket-card/tones";
 import { PocketCardUsage } from "../demos/pocket-card/usage";
 import { PopoverCloseDemo } from "../demos/popover/close";
@@ -28,9 +34,12 @@ import { PreviewCardPlacement } from "../demos/preview-card/placement";
 import { PreviewCardPreview } from "../demos/preview-card/preview";
 import { PreviewCardUsage } from "../demos/preview-card/usage";
 import { PreviewCardUser } from "../demos/preview-card/user";
+import { PriceCardCurrentPlan } from "../demos/price-card/current-plan";
 import { PriceCardFeatured } from "../demos/price-card/featured";
 import { PriceCardLink } from "../demos/price-card/link";
 import { PriceCardPreview } from "../demos/price-card/preview";
+import { PriceCardPricingPage } from "../demos/price-card/pricing-page";
+import { PriceCardSeats } from "../demos/price-card/seats";
 import { PriceCardUsage } from "../demos/price-card/usage";
 import { ProgressExport } from "../demos/progress/export";
 import { ProgressFormat } from "../demos/progress/format";
@@ -103,8 +112,11 @@ import { SidebarPreview } from "../demos/sidebar/preview";
 import { SidebarSubmenu } from "../demos/sidebar/submenu";
 import { SidebarUsage } from "../demos/sidebar/usage";
 import { SidebarUserMenu } from "../demos/sidebar/user-menu";
+import { SiteToolbarAccount } from "../demos/site-toolbar/account";
 import { SiteToolbarCurrent } from "../demos/site-toolbar/current";
+import { SiteToolbarDocsSite } from "../demos/site-toolbar/docs-site";
 import { SiteToolbarLinkDemo } from "../demos/site-toolbar/link";
+import { SiteToolbarMobileMenu } from "../demos/site-toolbar/mobile-menu";
 import { SiteToolbarPreview } from "../demos/site-toolbar/preview";
 import { SiteToolbarUsage } from "../demos/site-toolbar/usage";
 import { SkeletonFeed } from "../demos/skeleton/feed";
@@ -128,12 +140,20 @@ import { SpinnerPreview } from "../demos/spinner/preview";
 import { SpinnerSizes } from "../demos/spinner/sizes";
 import { SpinnerUsage } from "../demos/spinner/usage";
 import { SpinnerUsernameCheck } from "../demos/spinner/username-check";
+import { StatusBadgeDeployments } from "../demos/status-badge/deployments";
+import { StatusBadgeDomains } from "../demos/status-badge/domains";
 import { StatusBadgeIcons } from "../demos/status-badge/icons";
+import { StatusBadgeOrderTracking } from "../demos/status-badge/order-tracking";
 import { StatusBadgePreview } from "../demos/status-badge/preview";
+import { StatusBadgeServiceStatus } from "../demos/status-badge/service-status";
 import { StatusBadgeTones } from "../demos/status-badge/tones";
 import { StatusBadgeUsage } from "../demos/status-badge/usage";
+import { StickyNoteAddNote } from "../demos/sticky-note/add-note";
+import { StickyNoteChecklist } from "../demos/sticky-note/checklist";
+import { StickyNoteDesignReview } from "../demos/sticky-note/design-review";
 import { StickyNoteLongText } from "../demos/sticky-note/long-text";
 import { StickyNotePreview } from "../demos/sticky-note/preview";
+import { StickyNoteSigned } from "../demos/sticky-note/signed";
 import { StickyNoteUsage } from "../demos/sticky-note/usage";
 import { SwitchAvailability } from "../demos/switch/availability";
 import { SwitchControlled } from "../demos/switch/controlled";
@@ -146,9 +166,12 @@ import { SwitchStates } from "../demos/switch/states";
 import { SwitchUsage } from "../demos/switch/usage";
 
 export const demosPToS = {
+  "page-control/gallery": PageControlGallery,
   "page-control/interactive": PageControlInteractive,
+  "page-control/onboarding": PageControlOnboarding,
   "page-control/preview": PageControlPreview,
   "page-control/usage": PageControlUsage,
+  "page-control/weather": PageControlWeather,
   "pagination/compact": PaginationCompact,
   "pagination/ellipsis": PaginationEllipsisPages,
   "pagination/jump-to-page": PaginationJumpToPage,
@@ -157,7 +180,10 @@ export const demosPToS = {
   "pagination/table-footer": PaginationTableFooter,
   "pagination/usage": PaginationUsage,
   "pocket-card/chips": PocketCardChips,
+  "pocket-card/learning-paths": PocketCardLearningPaths,
+  "pocket-card/new-collection": PocketCardNewCollection,
   "pocket-card/preview": PocketCardPreview,
+  "pocket-card/snippet-library": PocketCardSnippetLibrary,
   "pocket-card/tones": PocketCardTones,
   "pocket-card/usage": PocketCardUsage,
   "popover/close": PopoverCloseDemo,
@@ -174,9 +200,12 @@ export const demosPToS = {
   "preview-card/preview": PreviewCardPreview,
   "preview-card/usage": PreviewCardUsage,
   "preview-card/user": PreviewCardUser,
+  "price-card/current-plan": PriceCardCurrentPlan,
   "price-card/featured": PriceCardFeatured,
   "price-card/link": PriceCardLink,
   "price-card/preview": PriceCardPreview,
+  "price-card/pricing-page": PriceCardPricingPage,
+  "price-card/seats": PriceCardSeats,
   "price-card/usage": PriceCardUsage,
   "progress/export": ProgressExport,
   "progress/format": ProgressFormat,
@@ -249,8 +278,11 @@ export const demosPToS = {
   "sidebar/submenu": SidebarSubmenu,
   "sidebar/usage": SidebarUsage,
   "sidebar/user-menu": SidebarUserMenu,
+  "site-toolbar/account": SiteToolbarAccount,
   "site-toolbar/current": SiteToolbarCurrent,
+  "site-toolbar/docs-site": SiteToolbarDocsSite,
   "site-toolbar/link": SiteToolbarLinkDemo,
+  "site-toolbar/mobile-menu": SiteToolbarMobileMenu,
   "site-toolbar/preview": SiteToolbarPreview,
   "site-toolbar/usage": SiteToolbarUsage,
   "skeleton/feed": SkeletonFeed,
@@ -274,12 +306,20 @@ export const demosPToS = {
   "spinner/sizes": SpinnerSizes,
   "spinner/usage": SpinnerUsage,
   "spinner/username-check": SpinnerUsernameCheck,
+  "status-badge/deployments": StatusBadgeDeployments,
+  "status-badge/domains": StatusBadgeDomains,
   "status-badge/icons": StatusBadgeIcons,
+  "status-badge/order-tracking": StatusBadgeOrderTracking,
   "status-badge/preview": StatusBadgePreview,
+  "status-badge/service-status": StatusBadgeServiceStatus,
   "status-badge/tones": StatusBadgeTones,
   "status-badge/usage": StatusBadgeUsage,
+  "sticky-note/add-note": StickyNoteAddNote,
+  "sticky-note/checklist": StickyNoteChecklist,
+  "sticky-note/design-review": StickyNoteDesignReview,
   "sticky-note/long-text": StickyNoteLongText,
   "sticky-note/preview": StickyNotePreview,
+  "sticky-note/signed": StickyNoteSigned,
   "sticky-note/usage": StickyNoteUsage,
   "switch/availability": SwitchAvailability,
   "switch/controlled": SwitchControlled,

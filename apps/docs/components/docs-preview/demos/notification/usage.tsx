@@ -1,3 +1,5 @@
+"use client";
+
 import { Notification } from "@cutecode/ui/tactile/notification";
 import { BellIcon } from "@solar-icons/react/linear/bell";
 

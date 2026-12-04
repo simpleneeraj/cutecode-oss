@@ -1,6 +1,11 @@
+"use client";
+
+import { AppIcon } from "@cutecode/ui/tactile/app-icon";
 import { Orbit } from "@cutecode/ui/tactile/orbit";
 import { OrbitRing } from "@cutecode/ui/tactile/orbit/style";
+import { Tone } from "@cutecode/ui/tactile/tone";
 import { CloudIcon } from "@solar-icons/react/linear/cloud";
+import { HomeSmileIcon } from "@solar-icons/react/linear/home-smile";
 import { StarIcon } from "@solar-icons/react/linear/star";
 import { SunIcon } from "@solar-icons/react/linear/sun";
 
@@ -11,5 +16,9 @@ const items = [
 ];
 
 export function OrbitRings() {
-  return <Orbit items={items}>Hub</Orbit>;
+  return (
+    <Orbit items={items}>
+      <AppIcon icon={HomeSmileIcon} tone={Tone.Accent} />
+    </Orbit>
+  );
 }

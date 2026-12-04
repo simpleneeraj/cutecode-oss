@@ -28,17 +28,53 @@ To stack several, use [Notification stack](/docs/components/notification-stack).
 
 <ComponentDemo name="notification/tones" />
 
-## Props
+### Lock screen
+
+Put banners in an ordered list under a clock, newest first, to show what the user sees when they wake their phone.
+
+<ComponentDemo name="notification/lock-screen" />
+
+### Long text
+
+A long title is cut to one line and the body to two, so the banner keeps its height. Lead with what changed, so the cut part is the least useful.
+
+<ComponentDemo name="notification/long-text" />
+
+### Send a test
+
+Press **Send test** to drop a new banner on top of the list. A settings screen can use this to show the alert before the user turns it on.
+
+<ComponentDemo name="notification/send-test" />
+
+### Hidden previews
+
+Turn off **Show previews** to swap the message for a short label, the way a lock screen hides private mail.
+
+<ComponentDemo name="notification/show-previews" />
+
+## API reference
+
+### Notification
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `icon` | `Icon` | | A Solar icon component for the app tile. Required. |
-| `tone` | `Tone` | `Tone.Neutral` | Import `Tone` from `@cutecode/ui/tactile/tone`. |
-| `title` | `string` | | The app or sender name. Required. |
+| `tone` | `Tone` | `Tone.Neutral` | Colors the app tile. |
+| `title` | `string` | | The app or sender name. Cut to one line. Required. |
 | `time` | `string` | | A short time label such as `now`. Required. |
-| `body` | `string` | | The message. Shown on two lines at most. Required. |
+| `body` | `string` | | The message. Cut to two lines. Required. |
 
-The module also exports the `NotificationProps` type.
+Notification takes no other props, so it has no `className`, click handler or close button. The module also exports the `NotificationProps` type.
+
+### Tone
+
+| Value | Notes |
+|---|---|
+| `Tone.Neutral` | `"neutral"`. The default. |
+| `Tone.Gray` | `"gray"`. Same tile as `Tone.Neutral`. |
+| `Tone.Accent` | `"accent"`. The accent color. |
+
+Import `Tone` from `@cutecode/ui/tactile/tone`.
 
 ## Accessibility
 
@@ -65,3 +101,9 @@ Notification does not import a Base UI primitive.
 - [Notification stack](/docs/components/notification-stack) for several banners in a pile.
 - [Toast](/docs/components/toast) for a message that appears and fades.
 - [App icon](/docs/components/app-icon) for the tile used in the banner.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Pile banners up with [Notification stack](/docs/components/notification-stack).

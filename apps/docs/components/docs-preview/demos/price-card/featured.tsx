@@ -12,7 +12,7 @@ export function PriceCardFeatured() {
     <PriceCard isFeatured>
       <PriceCardHeader badge="Popular" name="Pro" />
       <PriceCardAmount period="per month" price="$6" />
-      <PriceCardNote>Billed yearly for $48.</PriceCardNote>
+      <PriceCardNote>Billed every month. Cancel any time.</PriceCardNote>
       <PriceCardFeatures features={["Unlimited exports", "All presets", "Priority support"]} />
       <PriceCardAction isFeatured>Upgrade</PriceCardAction>
     </PriceCard>

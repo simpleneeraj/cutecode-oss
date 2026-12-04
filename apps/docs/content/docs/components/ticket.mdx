@@ -28,14 +28,50 @@ The barcode is a picture of the code, not a scannable one.
 
 <ComponentDemo name="ticket/tones" />
 
-## Props
+### Event pass
+
+Put the date and place on the main side and the attendee and seat on the stub.
+
+<ComponentDemo name="ticket/event" />
+
+### Boarding pass
+
+A `dl` grid keeps flight, gate and boarding time in even columns, and long city names truncate.
+
+<ComponentDemo name="ticket/boarding-pass" />
+
+### Movie ticket
+
+Show the screen, row and seats on the main side and the order on the stub.
+
+<ComponentDemo name="ticket/movie" />
+
+### Coupon
+
+A button in the stub copies the code, so the user can paste it at checkout. Press **Copy code** to try it.
+
+<ComponentDemo name="ticket/coupon" />
+
+### Door check-in
+
+A badge on the ticket shows the guest status, and the button below flips it. Press **Check in guest** to try it.
+
+<ComponentDemo name="ticket/check-in" />
+
+## API reference
+
+### Ticket
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `code` | `string` | | Required. Drawn as bars and shown as text under them. |
-| `stub` | `ReactNode` | | Required. Content of the stub, above the barcode. |
-| `tone` | `Tone` | | The color treatment. Neutral when unset. |
+| `stub` | `ReactNode` | | Required. Content of the stub, beside the barcode. |
+| `tone` | `Tone` | `Tone.Neutral` | The color of the main side. |
 | `children` | `ReactNode` | | Required. Content of the main side. |
+
+Ticket takes no other props. It renders a `div` with `data-slot="ticket"` and is at most 20rem wide.
+
+### Tone
 
 `Tone` is a string enum with `Neutral`, `Gray` and `Accent`. See the table on the [Chip](/docs/components/chip) page.
 
@@ -64,3 +100,9 @@ Ticket does not use a Base UI primitive. It is a styled layout.
 - [Pocket card](/docs/components/pocket-card) for a card with chips.
 - [Price card](/docs/components/price-card) for a plan card.
 - [Chip](/docs/components/chip) for small labels.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Add a status to a ticket with [Badge](/docs/components/badge).

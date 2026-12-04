@@ -18,7 +18,7 @@ For a single action, use [Button](/docs/components/button). For a segmented choi
 
 <ComponentSource name="button-pair/usage" />
 
-`label` names the group for screen readers. Each side takes its own content and its own `onClick` handler.
+`label` names the group for screen readers. Each side takes its own content, and `onPrimaryClick` and `onSecondaryClick` handle the presses.
 
 ## Examples
 
@@ -28,7 +28,33 @@ For a single action, use [Button](/docs/components/button). For a segmented choi
 
 <ComponentDemo name="button-pair/icons" />
 
-## Props
+### Unsaved changes
+
+Put the pair in a card footer so the user can save or discard an edit. Change the workspace name to try it.
+
+<ComponentDemo name="button-pair/unsaved-changes" />
+
+### Team invite
+
+Pair **Join team** with **Decline** on an invite card, and show the result next to it.
+
+<ComponentDemo name="button-pair/team-invite" />
+
+### App update
+
+Offer **Restart now** with a **Later** option when an update is ready to install.
+
+<ComponentDemo name="button-pair/app-update" />
+
+### Cookie consent
+
+Show **Accept all** and **Reject all** side by side, so both choices are one step away.
+
+<ComponentDemo name="button-pair/cookie-consent" />
+
+## API reference
+
+### ButtonPair
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -38,7 +64,7 @@ For a single action, use [Button](/docs/components/button). For a segmented choi
 | `onPrimaryClick` | `() => void` | | Called when the primary button is pressed. Required. |
 | `onSecondaryClick` | `() => void` | | Called when the secondary button is pressed. Required. |
 
-Both buttons are native `button` elements with `type="button"`.
+Both buttons are native `button` elements with `type="button"`. Button pair takes no `className`, `disabled` or `loading`, so use two [Button](/docs/components/button) parts in a [Group](/docs/components/group) when you need them.
 
 ## Accessibility
 
@@ -68,3 +94,9 @@ Button pair uses plain `button` elements and does not import a Base UI primitive
 - [Button](/docs/components/button) for a single action.
 - [Toggle group](/docs/components/toggle-group) for a segmented control.
 - [Group](/docs/components/group) to join controls in one row.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build the cards in these examples with [Card](/docs/components/card).

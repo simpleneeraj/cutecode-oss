@@ -22,8 +22,11 @@ import { AlertPreview } from "../demos/alert/preview";
 import { AlertTitleOnly } from "../demos/alert/title-only";
 import { AlertUsage } from "../demos/alert/usage";
 import { AlertVariants } from "../demos/alert/variants";
+import { AppIconHomeScreen } from "../demos/app-icon/home-screen";
 import { AppIconLabel } from "../demos/app-icon/label";
+import { AppIconNotificationSettings } from "../demos/app-icon/notification-settings";
 import { AppIconPreview } from "../demos/app-icon/preview";
+import { AppIconShareSheet } from "../demos/app-icon/share-sheet";
 import { AppIconSizes } from "../demos/app-icon/sizes";
 import { AppIconTones } from "../demos/app-icon/tones";
 import { AppIconUsage } from "../demos/app-icon/usage";
@@ -37,7 +40,10 @@ import { AutocompleteRecipient } from "../demos/autocomplete/recipient";
 import { AutocompleteSizes } from "../demos/autocomplete/sizes";
 import { AutocompleteTimezone } from "../demos/autocomplete/timezone";
 import { AutocompleteUsage } from "../demos/autocomplete/usage";
+import { AvatarStackEventAttendees } from "../demos/avatar-stack/event-attendees";
 import { AvatarStackPreview } from "../demos/avatar-stack/preview";
+import { AvatarStackProjectList } from "../demos/avatar-stack/project-list";
+import { AvatarStackSharedDocument } from "../demos/avatar-stack/shared-document";
 import { AvatarStackSingle } from "../demos/avatar-stack/single";
 import { AvatarStackTones } from "../demos/avatar-stack/tones";
 import { AvatarStackUsage } from "../demos/avatar-stack/usage";
@@ -75,8 +81,12 @@ import { BreadcrumbPageHeader } from "../demos/breadcrumb/page-header";
 import { BreadcrumbPreview } from "../demos/breadcrumb/preview";
 import { BreadcrumbSlashSeparator } from "../demos/breadcrumb/slash-separator";
 import { BreadcrumbUsage } from "../demos/breadcrumb/usage";
+import { ButtonPairAppUpdate } from "../demos/button-pair/app-update";
+import { ButtonPairCookieConsent } from "../demos/button-pair/cookie-consent";
 import { ButtonPairIcons } from "../demos/button-pair/icons";
 import { ButtonPairPreview } from "../demos/button-pair/preview";
+import { ButtonPairTeamInvite } from "../demos/button-pair/team-invite";
+import { ButtonPairUnsavedChanges } from "../demos/button-pair/unsaved-changes";
 import { ButtonPairUsage } from "../demos/button-pair/usage";
 import { ButtonDestructiveConfirm } from "../demos/button/destructive-confirm";
 import { ButtonDisabled } from "../demos/button/disabled";
@@ -114,8 +124,11 @@ export const demosAToB = {
   "alert/title-only": AlertTitleOnly,
   "alert/usage": AlertUsage,
   "alert/variants": AlertVariants,
+  "app-icon/home-screen": AppIconHomeScreen,
   "app-icon/label": AppIconLabel,
+  "app-icon/notification-settings": AppIconNotificationSettings,
   "app-icon/preview": AppIconPreview,
+  "app-icon/share-sheet": AppIconShareSheet,
   "app-icon/sizes": AppIconSizes,
   "app-icon/tones": AppIconTones,
   "app-icon/usage": AppIconUsage,
@@ -129,7 +142,10 @@ export const demosAToB = {
   "autocomplete/sizes": AutocompleteSizes,
   "autocomplete/timezone": AutocompleteTimezone,
   "autocomplete/usage": AutocompleteUsage,
+  "avatar-stack/event-attendees": AvatarStackEventAttendees,
   "avatar-stack/preview": AvatarStackPreview,
+  "avatar-stack/project-list": AvatarStackProjectList,
+  "avatar-stack/shared-document": AvatarStackSharedDocument,
   "avatar-stack/single": AvatarStackSingle,
   "avatar-stack/tones": AvatarStackTones,
   "avatar-stack/usage": AvatarStackUsage,
@@ -167,8 +183,12 @@ export const demosAToB = {
   "breadcrumb/preview": BreadcrumbPreview,
   "breadcrumb/slash-separator": BreadcrumbSlashSeparator,
   "breadcrumb/usage": BreadcrumbUsage,
+  "button-pair/app-update": ButtonPairAppUpdate,
+  "button-pair/cookie-consent": ButtonPairCookieConsent,
   "button-pair/icons": ButtonPairIcons,
   "button-pair/preview": ButtonPairPreview,
+  "button-pair/team-invite": ButtonPairTeamInvite,
+  "button-pair/unsaved-changes": ButtonPairUnsavedChanges,
   "button-pair/usage": ButtonPairUsage,
   "button/destructive-confirm": ButtonDestructiveConfirm,
   "button/disabled": ButtonDisabled,

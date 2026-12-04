@@ -1,7 +1,7 @@
 ---
 title: Tab bar
 seoTitle: React Tab Bar with Glass Icon Tabs
-description: A React tab bar of icon links on a floating glass pill for top level sections, with a current state and Next.js Link support. See usage and props.
+description: A React tab bar of icon links on a floating glass pill for top level sections, with a current state and Next.js Link support. See usage and examples.
 ---
 
 Tab bar is a floating bar of icon tabs for top level sections. Use it when a few pages need navigation in one step, like the bottom of a phone app.
@@ -18,9 +18,33 @@ For tabs that switch panels on one page, use [Tabs](/docs/components/tabs). For 
 
 <ComponentSource name="tab-bar/usage" />
 
-Each tab is a link, so it needs an `href`. Set `isCurrent` on the tab for the page you are on, which marks it with `aria-current="page"` and a soft fill.
+A tab renders a link, so give it an `href` when it opens a page. To switch content on the same screen, pass a `button` through `render`, as above. Set `isCurrent` on the current tab to give it a soft fill.
 
 ## Examples
+
+### Phone app
+
+Float the bar over the bottom of a screen and swap the screen when the user picks a tab, here in a music app.
+
+<ComponentDemo name="tab-bar/phone-app" />
+
+### Unread counts
+
+Put a [Badge](/docs/components/badge) inside a tab to show new items, and clear it when the user opens that tab.
+
+<ComponentDemo name="tab-bar/unread-counts" />
+
+### Filled icon for the current tab
+
+Pass the Solar bold icon to the current tab and the linear icon to the rest, so the current section stands out.
+
+<ComponentDemo name="tab-bar/filled-icon" />
+
+### Five tabs
+
+Keep each label to one short word, since five tabs is the most a phone bar should hold.
+
+<ComponentDemo name="tab-bar/five-tabs" />
 
 ### As a Next.js link
 
@@ -28,7 +52,7 @@ Each tab is a link, so it needs an `href`. Set `isCurrent` on the tab for the pa
 
 <ComponentSource name="tab-bar/link" />
 
-## Props
+## API reference
 
 ### TabBar
 
@@ -41,9 +65,9 @@ Each tab is a link, so it needs an `href`. Set `isCurrent` on the tab for the pa
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `href` | `string` | | Required. Where the link goes. |
+| `href` | `string` | | Where the link goes. Leave it out when `render` passes a `button`. |
 | `icon` | `Icon` | | Required. A Solar icon component, hidden from screen readers. |
-| `isCurrent` | `boolean` | | Marks the tab as the current page. |
+| `isCurrent` | `boolean` | | Marks the current tab with `data-current` and `aria-current`: `"page"` with an `href`, `"true"` without one. |
 | `render` | `useRender.RenderProp` | | Renders another element, such as a Next.js `Link`. |
 | `children` | `ReactNode` | | Required. The label under the icon. |
 
@@ -55,11 +79,12 @@ Each tab is a link, so it needs an `href`. Set `isCurrent` on the tab for the pa
 |---|---|
 | <Kbd>Tab</Kbd> | Moves focus to the next tab. A focus ring shows. |
 | <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus to the previous tab. |
-| <Kbd>Enter</Kbd> | Follows the link. |
+| <Kbd>Enter</Kbd> | Follows the link, or presses a button tab. |
+| <Kbd>Space</Kbd> | Presses a button tab. A link ignores it. |
 
 ### Screen reader
 
-The bar is a `nav` landmark named by `label`, and each tab is a link named by its label text. The current tab is announced as the current page. The icons are hidden from screen readers.
+The bar is a `nav` landmark named by `label`, and each tab is a link or button named by its label text. The current tab is announced as the current page, or as current when it is a button. The icons are hidden from screen readers.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -74,3 +99,10 @@ Tab bar is built with the Base UI `useRender` helper. That is why `render` can s
 - [Tabs](/docs/components/tabs) for switching panels on one page.
 - [Toolbar](/docs/components/toolbar) for a row of actions.
 - [Page control](/docs/components/page-control) for dots that show the current page.
+- [Badge](/docs/components/badge) for a count on a tab.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Switch panels on one page with [Tabs](/docs/components/tabs).

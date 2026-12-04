@@ -34,7 +34,25 @@ One person renders one avatar, and the label reads "1 person".
 
 <ComponentDemo name="avatar-stack/single" />
 
-## Props
+### Shared document
+
+Put the names in text next to the stack, since a screen reader only hears the count.
+
+<ComponentDemo name="avatar-stack/shared-document" />
+
+### Event attendees
+
+Pass a new `people` array when the list changes, as **I’m going** does here.
+
+<ComponentDemo name="avatar-stack/event-attendees" />
+
+### Project list
+
+Wrap the stack in a `shrink-0` element so long project names truncate instead of squeezing the avatars.
+
+<ComponentDemo name="avatar-stack/project-list" />
+
+## API reference
 
 ### AvatarStack
 
@@ -43,6 +61,8 @@ One person renders one avatar, and the label reads "1 person".
 | `people` | `Person[]` | | The people to show, in order. |
 
 ### Person
+
+`Person` is the shape of each item in `people`. The type is not exported, so write the objects inline or type them yourself.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -73,3 +93,10 @@ Avatar stack builds on the Avatar component, which is built on the Base UI `Avat
 - [Avatar](/docs/components/avatar) for one person.
 - [Chip](/docs/components/chip) for a tag with a label.
 - [Status badge](/docs/components/status-badge) for a state.
+- [Card](/docs/components/card) to hold a stack with its details.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show one person with a photo using [Avatar](/docs/components/avatar).

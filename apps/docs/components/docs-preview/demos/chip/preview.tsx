@@ -1,3 +1,5 @@
+"use client";
+
 import { Chip } from "@cutecode/ui/tactile/chip";
 import { Tone } from "@cutecode/ui/tactile/tone";
 import { StarIcon } from "@solar-icons/react/linear/star";

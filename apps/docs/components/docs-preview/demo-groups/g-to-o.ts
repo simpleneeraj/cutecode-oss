@@ -24,8 +24,11 @@ import { InputPreview } from "../demos/input/preview";
 import { InputSizes } from "../demos/input/sizes";
 import { InputTypes } from "../demos/input/types";
 import { InputUsage } from "../demos/input/usage";
+import { InstallCommandEmptyProject } from "../demos/install-command/empty-project";
 import { InstallCommandItems } from "../demos/install-command/items";
 import { InstallCommandPreview } from "../demos/install-command/preview";
+import { InstallCommandRegistryCard } from "../demos/install-command/registry-card";
+import { InstallCommandSetupSteps } from "../demos/install-command/setup-steps";
 import { InstallCommandUsage } from "../demos/install-command/usage";
 import { KbdButtonHint } from "../demos/kbd/button-hint";
 import { KbdGroupExample } from "../demos/kbd/group";
@@ -43,8 +46,12 @@ import { LabelPreview } from "../demos/label/preview";
 import { LabelRequired } from "../demos/label/required";
 import { LabelSettingsRow } from "../demos/label/settings-row";
 import { LabelUsage } from "../demos/label/usage";
+import { ListGroupAccount } from "../demos/list-group/account";
+import { ListGroupAppearance } from "../demos/list-group/appearance";
 import { ListGroupLinks } from "../demos/list-group/links";
 import { ListGroupPreview } from "../demos/list-group/preview";
+import { ListGroupResources } from "../demos/list-group/resources";
+import { ListGroupSettings } from "../demos/list-group/settings";
 import { ListGroupTones } from "../demos/list-group/tones";
 import { ListGroupUsage } from "../demos/list-group/usage";
 import { LoaderGenerating } from "../demos/loader/generating";
@@ -76,10 +83,18 @@ import { MeterPreview } from "../demos/meter/preview";
 import { MeterRange } from "../demos/meter/range";
 import { MeterStorage } from "../demos/meter/storage";
 import { MeterUsage } from "../demos/meter/usage";
+import { NotificationStackGrouped } from "../demos/notification-stack/grouped";
+import { NotificationStackInbox } from "../demos/notification-stack/inbox";
+import { NotificationStackLockScreen } from "../demos/notification-stack/lock-screen";
+import { NotificationStackLongText } from "../demos/notification-stack/long-text";
 import { NotificationStackPreview } from "../demos/notification-stack/preview";
 import { NotificationStackSingle } from "../demos/notification-stack/single";
 import { NotificationStackUsage } from "../demos/notification-stack/usage";
+import { NotificationLockScreen } from "../demos/notification/lock-screen";
+import { NotificationLongText } from "../demos/notification/long-text";
 import { NotificationPreview } from "../demos/notification/preview";
+import { NotificationSendTest } from "../demos/notification/send-test";
+import { NotificationShowPreviews } from "../demos/notification/show-previews";
 import { NotificationTones } from "../demos/notification/tones";
 import { NotificationUsage } from "../demos/notification/usage";
 import { NumberFieldFormat } from "../demos/number-field/format";
@@ -90,6 +105,9 @@ import { NumberFieldRange } from "../demos/number-field/range";
 import { NumberFieldSeats } from "../demos/number-field/seats";
 import { NumberFieldSizes } from "../demos/number-field/sizes";
 import { NumberFieldUsage } from "../demos/number-field/usage";
+import { OrbitDeviceSync } from "../demos/orbit/device-sync";
+import { OrbitEmptyState } from "../demos/orbit/empty-state";
+import { OrbitIntegrations } from "../demos/orbit/integrations";
 import { OrbitPreview } from "../demos/orbit/preview";
 import { OrbitRings } from "../demos/orbit/rings";
 import { OrbitTones } from "../demos/orbit/tones";
@@ -131,8 +149,11 @@ export const demosGToO = {
   "input/sizes": InputSizes,
   "input/types": InputTypes,
   "input/usage": InputUsage,
+  "install-command/empty-project": InstallCommandEmptyProject,
   "install-command/items": InstallCommandItems,
   "install-command/preview": InstallCommandPreview,
+  "install-command/registry-card": InstallCommandRegistryCard,
+  "install-command/setup-steps": InstallCommandSetupSteps,
   "install-command/usage": InstallCommandUsage,
   "kbd/button-hint": KbdButtonHint,
   "kbd/group": KbdGroupExample,
@@ -150,8 +171,12 @@ export const demosGToO = {
   "label/required": LabelRequired,
   "label/settings-row": LabelSettingsRow,
   "label/usage": LabelUsage,
+  "list-group/account": ListGroupAccount,
+  "list-group/appearance": ListGroupAppearance,
   "list-group/links": ListGroupLinks,
   "list-group/preview": ListGroupPreview,
+  "list-group/resources": ListGroupResources,
+  "list-group/settings": ListGroupSettings,
   "list-group/tones": ListGroupTones,
   "list-group/usage": ListGroupUsage,
   "loader/generating": LoaderGenerating,
@@ -183,10 +208,18 @@ export const demosGToO = {
   "meter/range": MeterRange,
   "meter/storage": MeterStorage,
   "meter/usage": MeterUsage,
+  "notification-stack/grouped": NotificationStackGrouped,
+  "notification-stack/inbox": NotificationStackInbox,
+  "notification-stack/lock-screen": NotificationStackLockScreen,
+  "notification-stack/long-text": NotificationStackLongText,
   "notification-stack/preview": NotificationStackPreview,
   "notification-stack/single": NotificationStackSingle,
   "notification-stack/usage": NotificationStackUsage,
+  "notification/lock-screen": NotificationLockScreen,
+  "notification/long-text": NotificationLongText,
   "notification/preview": NotificationPreview,
+  "notification/send-test": NotificationSendTest,
+  "notification/show-previews": NotificationShowPreviews,
   "notification/tones": NotificationTones,
   "notification/usage": NotificationUsage,
   "number-field/format": NumberFieldFormat,
@@ -197,6 +230,9 @@ export const demosGToO = {
   "number-field/seats": NumberFieldSeats,
   "number-field/sizes": NumberFieldSizes,
   "number-field/usage": NumberFieldUsage,
+  "orbit/device-sync": OrbitDeviceSync,
+  "orbit/empty-state": OrbitEmptyState,
+  "orbit/integrations": OrbitIntegrations,
   "orbit/preview": OrbitPreview,
   "orbit/rings": OrbitRings,
   "orbit/tones": OrbitTones,
