@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buttonComponent, manifest, mockSite } from "../mock-site.js";
-import { codeAfterHeading, getExample, getExampleInput } from "./get-example.js";
+import { buttonComponent, manifest, mockSite } from "../mock-site.ts";
+import { codeAfterHeading, getExample, getExampleInput } from "./get-example.ts";
 
 const markdown = [
   "# Button",

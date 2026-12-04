@@ -4,6 +4,9 @@
   "description": "MCP server that lets coding agents find, read and install CuteUI components.",
   "license": "MIT",
   "type": "module",
+  "exports": {
+    "./http": "./src/http.ts"
+  },
   "bin": {
     "cutecode-mcp": "./dist/bin.js"
   },

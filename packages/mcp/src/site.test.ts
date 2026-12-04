@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { mockBaseUrl, mockSite, unreachableSite } from "./mock-site.js";
-import { createSite, fetchJson, fetchText, siteDefaults, siteUrl } from "./site.js";
+import { mockBaseUrl, mockSite, unreachableSite } from "./mock-site.ts";
+import { createSite, fetchJson, fetchText, siteDefaults, siteUrl } from "./site.ts";
 
 describe("site", () => {
   it("defaults to cuteui.dev", () => {

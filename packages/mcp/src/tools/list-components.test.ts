@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { manifest, mockSite, unreachableSite } from "../mock-site.js";
-import { listComponents } from "./list-components.js";
+import { manifest, mockSite, unreachableSite } from "../mock-site.ts";
+import { listComponents } from "./list-components.ts";
 
 describe("list_components", () => {
   it("lists every component with its slug and the notice", async () => {

@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { findComponent, loadManifest, type Component } from "../manifest.js";
-import { fetchText, type Site } from "../site.js";
+import { findComponent, loadManifest, type Component } from "../manifest.ts";
+import { fetchText, type Site } from "../site.ts";
 
 export const getExampleInput = z.object({
   component: z.string().min(1).describe("Component name, slug or registry name, such as button."),

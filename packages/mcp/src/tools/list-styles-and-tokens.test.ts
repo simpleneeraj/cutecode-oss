@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { mockSite } from "../mock-site.js";
-import { listStylesAndTokens } from "./list-styles-and-tokens.js";
+import { mockSite } from "../mock-site.ts";
+import { listStylesAndTokens } from "./list-styles-and-tokens.ts";
 
 const style = {
   description: "CuteCode tokens, theme, utilities and base styles for Tailwind CSS v4.",

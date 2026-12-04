@@ -12,7 +12,7 @@ CuteUI for AI agents is a set of plain text entry points that let a coding agent
 
 ## Install a component with an agent
 
-Each part is a registry item at `https://cuteui.dev/r/<name>.json`. With the `@cutecode` namespace in your `components.json` (see [Installation](/docs/installation)), the agent adds a part with one command.
+Each part is a registry item at `https://cuteui.dev/r/{name}.json`. With the `@cutecode` namespace in your `components.json` (see [Installation](/docs/installation)), the agent adds a part with one command.
 
 ```npm
 npx shadcn@latest add @cutecode/button
@@ -28,17 +28,17 @@ Tell the agent to read `llms.txt` first, then open the page for the part it is a
 
 ## Read a page as Markdown
 
-Each docs page has a **Copy Markdown** button. The route `/docs/<path>.md` returns the same page as Markdown, such as `/docs/installation.md`.
+Each docs page has a **Copy Markdown** button. The route `/docs/<path>.md` returns the same page as Markdown, such as [`/docs/installation.md`](/docs/installation.md).
 
 ## Read the component manifest
 
-The file `https://cuteui.dev/components.json` lists every component with its description, docs links, parts, props, examples, dependencies, registry name and install command. The MCP server reads the same data.
+[`/components.json`](/components.json) lists every component with its description, docs links, parts, props, examples, dependencies, registry name and install command. The MCP server reads the same data.
 
 The site's `/components.json` is the component manifest. It is not the shadcn `components.json` in your app root.
 
 ## Add the agent skill
 
-The agent skill is in the repo at `skills/cuteui`. It is not published for install yet. It teaches an agent the rules for building with the parts:
+The [`cuteui` agent skill](https://github.com/simpleneeraj/cutecode-oss/tree/feat/cuteui/skills/cuteui) lives in the repo at `skills/cuteui`. It is not published for install yet. It teaches an agent the rules for building with the parts:
 
 - Style through slots and props, never by changing a primitive's `data-slot` internals.
 - Use theme tokens only: no hex values, raw palette colors or bracket values.
@@ -46,25 +46,80 @@ The agent skill is in the repo at `skills/cuteui`. It is not published for insta
 - Animate with the `motion` package and its tokens. Never animate opacity on an element that contains glass.
 - Keep loops still under reduced motion.
 
-Until it is published, ask the agent to read `packages/ui/AGENTS.md` in the repo.
+Copy the `skills/cuteui` folder into your agent's skills folder, such as `.claude/skills/cuteui` for Claude Code.
 
-## Run the MCP server
+## Connect the CuteUI MCP server
 
-The `@cutecode/mcp` package lives in `packages/mcp` and runs over stdio. Its binary is `cutecode-mcp`. It gives an agent these tools:
+The `@cutecode/mcp` server gives an agent the docs, examples and tokens as tools. It reads `/components.json`, `/llms.txt`, `/docs/<path>.md` and `/r/{name}.json`, so its answers match the docs.
 
 | Tool | What it returns |
 | --- | --- |
 | `list_components` | Every component with its slug and a short description |
 | `get_component` | One component's docs as Markdown, with its parts, dependencies, examples and install command |
-| `get_example` | The source of one example |
+| `get_example` | The source of one example, by its title or demo id |
 | `search_components` | Components and docs pages that match a query |
 | `list_styles_and_tokens` | The theme tokens for light and dark mode and the utilities the style adds |
 
-```npm
-npx @cutecode/mcp
+### Over HTTP
+
+The hosted server lives at `https://cuteui.dev/mcp`. Add it to Claude Code:
+
+```bash
+claude mcp add --transport http cuteui https://cuteui.dev/mcp
 ```
 
-The server reads `https://cuteui.dev` by default. Set `CUTEUI_URL` to another base URL, such as `http://localhost:4100`, to read a local docs app. A hosted HTTP endpoint is planned for later.
+### Over stdio
+
+<Callout title="Not on npm yet">
+`@cutecode/mcp` is not published, so the `npx` command does not work today. It lives in `packages/mcp` in the repo, with the binary `cutecode-mcp`.
+</Callout>
+
+```bash
+claude mcp add cuteui -- npx -y @cutecode/mcp
+```
+
+In Cursor, add the server to `.cursor/mcp.json`:
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "cuteui": {
+      "command": "npx",
+      "args": ["-y", "@cutecode/mcp"]
+    }
+  }
+}
+```
+
+The stdio server reads `https://cuteui.dev` by default. Set `CUTEUI_URL` to another base URL, such as `http://localhost:4100`, to read a local docs app.
+
+## Browse CuteUI with the shadcn MCP server
+
+The shadcn MCP server lets an agent list, search and install items from every registry in your `components.json`. Add the `@cutecode` registry, then set up the server.
+
+<Callout title="Registry not published yet">
+`cuteui.dev` is not deployed, so the shadcn MCP server cannot reach the registry today.
+</Callout>
+
+1. Add the `@cutecode` namespace to the `registries` field of your `components.json`:
+
+```json title="components.json"
+{
+  "registries": {
+    "@cutecode": "https://cuteui.dev/r/{name}.json"
+  }
+}
+```
+
+2. Set up the shadcn MCP server for your client, here Claude Code:
+
+```npm
+npx shadcn@latest mcp init --client claude
+```
+
+3. Restart the client and ask for parts by registry name, such as “Show me every component in the @cutecode registry” or “Install @cutecode/dialog”.
+
+See the [shadcn MCP server docs](https://ui.shadcn.com/docs/mcp) for Cursor, VS Code and Codex.
 
 ## Next steps
 

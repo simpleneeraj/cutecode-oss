@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { fetchJson, siteUrl, type Site } from "../site.js";
+import { fetchJson, siteUrl, type Site } from "../site.ts";
 
 const stylePath = "/r/style.json";
 const utilityPattern = /^@utility\s+([^\s{]+)/gm;

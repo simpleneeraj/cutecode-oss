@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { manifest, mockSite } from "../mock-site.js";
-import { parseLlmsPages, searchComponents, searchComponentsInput } from "./search-components.js";
+import { manifest, mockSite } from "../mock-site.ts";
+import { parseLlmsPages, searchComponents, searchComponentsInput } from "./search-components.ts";
 
 const llms = [
   "# Docs",

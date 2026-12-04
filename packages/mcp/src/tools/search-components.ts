@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { loadManifest, type Component } from "../manifest.js";
-import { fetchText, siteDefaults, type Site } from "../site.js";
+import { loadManifest, type Component } from "../manifest.ts";
+import { fetchText, siteDefaults, type Site } from "../site.ts";
 
 export const searchComponentsInput = z.object({
   query: z.string().trim().min(1).describe("Words to match, such as date picker or confirm dialog."),

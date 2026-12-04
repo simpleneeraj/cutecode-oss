@@ -1,5 +1,5 @@
-import type { Component } from "./manifest.js";
-import { createSite } from "./site.js";
+import type { Component } from "./manifest.ts";
+import { createSite } from "./site.ts";
 
 export const mockBaseUrl = "http://localhost:4100";
 

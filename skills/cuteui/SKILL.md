@@ -9,8 +9,9 @@ CuteUI is a React component library forked from COSS UI and built on Base UI, Ta
 
 ## Status
 
-- The `@cutecode` registry and `cuteui.dev` are not published yet. Commands and URLs below show the planned shape.
-- Inside the CuteUI repo, read `packages/ui/AGENTS.md` and import from `@cutecode/ui/components/<name>` instead.
+- `cuteui.dev` is not deployed and `@cutecode/mcp` is not on npm yet. Commands and URLs below show the planned shape. A local docs app serves the same routes.
+- Until `cuteui.dev` is live, replace `https://cuteui.dev` with your local docs URL (for example `http://localhost:4100`) in every link, including the links inside `llms.txt`, `components.json` and the `.md` pages. For the MCP server, set `CUTEUI_URL` to the same URL.
+- Inside the CuteUI repo, read `packages/ui/AGENTS.md` and keep the monorepo package paths (`@cutecode/ui/components/<name>`).
 
 ## Read before you write
 
@@ -23,6 +24,7 @@ Never copy props from memory. Read the source of truth for the part you are abou
 | One component page as Markdown | `https://cuteui.dev/docs/components/<slug>.md` |
 | Machine-readable component list | `https://cuteui.dev/components.json` |
 | A registry item with its source | `https://cuteui.dev/r/<name>.json` |
+| Every registry item | `https://cuteui.dev/r/registry.json` |
 
 The site's `/components.json` is the component manifest. It is not the shadcn `components.json` in the app root.
 
@@ -45,7 +47,12 @@ The site's `/components.json` is the component manifest. It is not the shadcn `c
 npx shadcn@latest add @cutecode/button @cutecode/dialog
 ```
 
-Each part pulls in `@cutecode/style` (tokens, theme and utilities, written to `app/cutecode.css`) and `@cutecode/utils` (the `cn` helper). npm dependencies (`@base-ui/react`, `@solar-icons/react`, `class-variance-authority`, `motion`, `tailwind-variants`) install with the part that needs them.
+Each part pulls in `@cutecode/style` (tokens, theme and utilities, written to `app/cutecode.css`), and most pull in `@cutecode/utils` (the `cn` helper). npm dependencies (`@base-ui/react`, `@solar-icons/react`, `class-variance-authority`, `motion`, `tailwind-variants`) install with the part that needs them.
+
+## MCP servers
+
+- CuteUI MCP server: `https://cuteui.dev/mcp` over HTTP, or `npx -y @cutecode/mcp` over stdio. Tools: `list_components`, `search_components`, `get_component`, `get_example`, `list_styles_and_tokens`. Set `CUTEUI_URL` to read another docs site.
+- shadcn MCP server (`npx shadcn@latest mcp`): lists, searches and installs `@cutecode` items once the namespace is in `components.json`.
 
 ## Imports
 
@@ -56,6 +63,16 @@ Each part pulls in `@cutecode/style` (tokens, theme and utilities, written to `a
 | `cn` helper | `import { cn } from "@/lib/utils";` |
 | Motion tokens | `import { motion as motionTokens } from "@/lib/motion-tokens";` |
 | Icons | `import { CloseIcon } from "@solar-icons/react/linear/close";` |
+
+The docs pages and the `parts[].from` field in `/components.json` show the monorepo package paths. In an app that installs with the shadcn CLI, rewrite them to the paths the CLI writes:
+
+| Docs and manifest path | App path |
+| --- | --- |
+| `@cutecode/ui/components/<name>` | `@/components/ui/<name>` |
+| `@cutecode/ui/tactile/<name>` | `@/components/tactile/<name>` |
+| `@cutecode/ui/lib/<name>` | `@/lib/<name>` |
+
+`@cutecode/calendar` parts have no registry item yet, so keep that import as it is.
 
 Parts export shadcn aliases too (`DialogContent`, `CardContent`, `TabsContent`, `DropdownMenu`), plus the Base UI namespace as an escape hatch (`DialogPrimitive`, `DrawerPrimitive`).
 
@@ -107,16 +124,26 @@ Dark mode is the `dark` class on an ancestor. A style changes radius, edge, elev
 ## Overlays
 
 - Always mounted, driven by `open` and `onOpenChange`. Keep shown data until `onOpenChangeComplete`.
-- `Dialog` on desktop, `Drawer` on phones, `Sheet` for side panels.
-- Every dialog has `DialogTitle` and `DialogDescription`. The built-in close button already has `aria-label="Close"`.
+- `DialogPopup` and `AlertDialogPopup` already become bottom sheets on phones (`bottomStickOnMobile`, default `true`). Swap a `Dialog` for a `Drawer` on phones only when the user should drag it closed, such as a form or a longer task. Pick the part with `useMediaQuery("(min-width: 40rem)")`.
+- Confirmations, such as delete or leave, use `AlertDialog`. `AlertDialogClose` is the Cancel button. Block closing while the action runs. No Drawer swap.
+- `Sheet` for side panels.
+- Every dialog has a title and a description (`DialogTitle`, `AlertDialogTitle` and their `Description`). The built-in close button already has `aria-label="Close"`.
 - To change portal behavior pass `portalProps`. There are no other portal options.
 
 ## Forms
 
 - `Form`, `Field`, `FieldLabel`, `FieldDescription`, `FieldError`. Validate per field with `validate` and `validationMode="onChange"`.
-- Set `type` on every `Button` and `Input`. `Button` defaults to `type="button"`, so a submit button needs `type="submit"`.
+- Submit with `<Form onFormSubmit={(values) => ...}>`, not `<form onSubmit>` with `preventDefault`. `values` holds each named `Field` and is not typed, so narrow each value (`typeof values.name === "string"`) before you use it. To make a Card a form, wrap the `Card` in `Form`. See `references/composition.md`.
+- Set `type` on every `Button` and `Input`. `Button` defaults to `type="button"`, so a submit button needs `type="submit"`. The exception is a `Button` passed to a trigger or close `render`: it stays `type="button"`, so leave `type` off.
 - Pending saves use `<Button loading>`. It sets `disabled`, `aria-disabled` and `aria-busy` and shows the spinner.
-- Wrap a checkbox, radio or switch in its `Label`. Add `aria-label` only when no visible label exists.
+- Every pending action handles failure and shows success: wrap the `await` in `try` and `catch`, then show a toast or a form error. A failed action in a transition otherwise reaches the nearest error boundary and replaces the screen.
+- A hint goes in `FieldDescription`, so the input's `aria-describedby` points to it. An error goes in `FieldError`, with different words from the hint.
+- Name a checkbox, radio or switch with a visible label. Add `aria-label` only when no visible label exists.
+  - Inside a `Field`, use `FieldLabel`. The `Field` links the label and the description to the control by id.
+  - Short row: `<Field><FieldLabel><Switch />Notifications</FieldLabel></Field>`.
+  - Settings row with a description: `Field` > icon + (`FieldLabel` + `FieldDescription`) + `Switch`. Only the label text toggles the switch.
+  - Whole row pressable: put the icon, text and `Switch` inside `FieldLabel`, and the description in a `span` in that label.
+  - Outside a `Field`, wrap the control in the standalone `Label`: `<Label><Checkbox />Accept the terms</Label>`.
 - In a dialog form, keep `DialogHeader` outside `<Form>` and put `DialogPanel` and `DialogFooter` inside it.
 
 ## RTL
@@ -126,6 +153,29 @@ Dark mode is the `dark` class on an ancestor. A style changes radius, edge, elev
 
 ## Layout and styling
 
+- Put screen classes in a colocated `<name>.style.ts` with `tv()` slots from `tailwind-variants`, then call `styles.slot()`. The docs examples import a `./<name>.style` file in this shape:
+
+```ts
+import { tv } from "tailwind-variants";
+
+export const settingsStyles = tv(
+  {
+    slots: {
+      page: "mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-8",
+      row: "flex-row items-center gap-3",
+    },
+  },
+  { twMerge: false },
+);
+```
+
+```tsx
+const styles = settingsStyles();
+
+<div className={styles.page()} />
+```
+
+- The default Tailwind spacing and size scale (`max-w-2xl`, `px-4`, `py-8`, `gap-6`, `size-12`) is fine. CuteUI has no page width, page padding or section gap tokens. Colors, radius, shadows and control sizes must use tokens. Prefer the `text-density-*` sizes over `text-sm`.
 - Space children with `gap-*` in flex or grid, never `space-x-*` or `space-y-*`.
 - Style hover from a parent slot with `in-[[data-slot=button]:hover]:`, never `group-hover`.
 - Style a part through its `className` and props. Never edit a part's internal `data-slot` markup to restyle one screen.
@@ -142,6 +192,8 @@ See `references/mistakes.md` for each wrong and right pair. The short list:
 5. `animate-spin` or `@keyframes` instead of `motion` with reduced motion.
 6. `ml-2` or `left-0` instead of `ms-2` or `start-0`.
 7. A hand-made spinner in a button instead of `loading`.
+8. A pending action with no `catch`, so a failure replaces the screen.
+9. A hint in a loose `span` instead of `FieldDescription`.
 
 ## References
 

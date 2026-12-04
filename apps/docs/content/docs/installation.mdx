@@ -16,7 +16,7 @@ The CLI reads the shadcn registry, so each part arrives with its dependencies.
 ## Add the registry
 
 <Callout title="Registry not published yet">
-The CuteUI registry is not published yet, so this config does not work today. It shows the planned shape.
+`cuteui.dev` is not deployed yet, so this config does not work today. The docs app already serves each item at `/r/{name}.json`.
 </Callout>
 
 Add the `@cutecode` namespace to the `registries` field of your `components.json`.
@@ -47,7 +47,7 @@ import { Button } from "@/components/ui/button";
 
 ## AI
 
-A coding agent installs parts with the same command. It can also read the docs as text and, once published, call an MCP server for props and install commands.
+A coding agent installs parts with the same command. It can also read the docs as text, call the CuteUI MCP server for props and install commands, or browse the `@cutecode` registry through the shadcn MCP server.
 
 | Entry point | What it gives the agent | Status |
 | --- | --- | --- |
@@ -56,7 +56,9 @@ A coding agent installs parts with the same command. It can also read the docs a
 | `/docs/<path>.md` | One page as Markdown | In the docs app |
 | `https://cuteui.dev/components.json` | A manifest of every component, not your app's `components.json` | In the docs app |
 | `skills/cuteui` | An agent skill with the repo rules | In the repo, not published yet |
-| `@cutecode/mcp` | An MCP server over the same data | Not on npm yet |
+| `https://cuteui.dev/mcp` | The CuteUI MCP server over HTTP | Live once `cuteui.dev` is deployed |
+| `@cutecode/mcp` | The same MCP server over stdio | Not on npm yet |
+| shadcn MCP server | Lists and installs `@cutecode` items from your `components.json` | Live once `cuteui.dev` is deployed |
 
 Start with `llms.txt`, then open the page for the part the agent is about to use. See [Use CuteUI with AI agents](/docs/ai-agents) for each entry point in detail.
 

@@ -183,4 +183,58 @@ Right: pass `className` with tokens to that one `Card`, or pick a different `dat
 </Label>
 ```
 
-Wrap the control in its `Label`. Use `id` and `htmlFor` only when a description sits outside the label.
+Outside a `Field`, wrap the control in the standalone `Label`.
+
+Inside a `Field`, use `FieldLabel`. The `Field` links the label and the description by id:
+
+```tsx
+<Field>
+  <FieldLabel>
+    <Switch />
+    Weekly email
+  </FieldLabel>
+  <FieldDescription>A summary of your projects every Monday.</FieldDescription>
+</Field>
+```
+
+For a settings row with an icon and a description, `FieldLabel` and `Switch` can be siblings. See "Settings row with a switch" in `composition.md`.
+
+## 13. A pending action with no catch
+
+```tsx
+startSaving(async () => {
+  await saveName(name);
+});
+```
+
+```tsx
+startSaving(async () => {
+  try {
+    await saveName(name);
+    toastManager.add({ title: "Name saved", type: "success" });
+  } catch {
+    toastManager.add({ title: "Could not save the name", description: "Try again.", type: "error" });
+  }
+});
+```
+
+A failed action in a transition reaches the nearest error boundary and replaces the screen. Show the failure, and show success too.
+
+## 14. A hint outside the Field
+
+```tsx
+<CardFooter>
+  <span className="text-muted-foreground">Use 40 characters at most.</span>
+</CardFooter>
+```
+
+```tsx
+<Field name="name" validate={checkName}>
+  <FieldLabel>Name</FieldLabel>
+  <Input type="text" />
+  <FieldDescription>Up to 40 characters.</FieldDescription>
+  <FieldError />
+</Field>
+```
+
+`FieldDescription` is linked to the input by `aria-describedby`. Word the hint and the error differently, so the same sentence never shows twice.

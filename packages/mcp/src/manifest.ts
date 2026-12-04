@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { fetchJson, siteUrl, type Site } from "./site.js";
+import { fetchJson, siteUrl, type Site } from "./site.ts";
 
 const registrySchema = z.object({
   name: z.string(),

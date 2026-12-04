@@ -51,7 +51,7 @@ function redirectsFor(moved, base) {
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  transpilePackages: ["@cutecode/ui", "@cutecode/calendar", "@cutecode/calendar-pro"],
+  transpilePackages: ["@cutecode/ui", "@cutecode/calendar", "@cutecode/calendar-pro", "@cutecode/mcp"],
   outputFileTracingRoot: repositoryRoot,
   outputFileTracingIncludes: {
     "/docs/\\[\\[\\.\\.\\.slug\\]\\]": [

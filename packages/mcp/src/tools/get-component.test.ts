@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { manifest, mockSite } from "../mock-site.js";
-import { getComponent, getComponentInput } from "./get-component.js";
+import { manifest, mockSite } from "../mock-site.ts";
+import { getComponent, getComponentInput } from "./get-component.ts";
 
 const routes = {
   "/components.json": manifest,

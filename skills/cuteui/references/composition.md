@@ -36,6 +36,7 @@ import {
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Form } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { toastManager } from "@/components/ui/toast";
 
 function checkName(value: unknown) {
   const hasName = typeof value === "string" && value.trim().length > 0;
@@ -43,7 +44,7 @@ function checkName(value: unknown) {
   return "Enter a project name.";
 }
 
-export function RenameProject({ save }: { save: () => Promise<void> }) {
+export function RenameProject({ save }: { save: (name: string) => Promise<void> }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isSaving, startSaving] = useTransition();
 
@@ -52,10 +53,16 @@ export function RenameProject({ save }: { save: () => Promise<void> }) {
     setIsOpen(nextOpen);
   }
 
-  function submit() {
+  function submit(values: Record<string, unknown>) {
+    const name = typeof values.name === "string" ? values.name.trim() : "";
     startSaving(async () => {
-      await save();
-      setIsOpen(false);
+      try {
+        await save(name);
+        setIsOpen(false);
+        toastManager.add({ title: "Project renamed", type: "success" });
+      } catch {
+        toastManager.add({ title: "Could not rename the project", description: "Try again.", type: "error" });
+      }
     });
   }
 
@@ -92,9 +99,120 @@ export function RenameProject({ save }: { save: () => Promise<void> }) {
 
 - The dialog stays mounted. `open` and `onOpenChange` drive it.
 - It cannot close while the save is pending.
+- `values` holds each named `Field` and is not typed, so narrow it before use.
+- A failure shows an error toast and keeps the dialog open. Without `catch`, the error reaches the nearest error boundary and replaces the screen. Success closes the dialog and shows a toast.
 - `DialogPopup` adds the close button (`showCloseButton`, default `true`) and sticks to the bottom on phones (`bottomStickOnMobile`, default `true`).
 
+## Card form
+
+```tsx
+"use client";
+
+import { useTransition } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardDescription, CardFooter, CardHeader, CardPanel, CardTitle } from "@/components/ui/card";
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import { Form } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { toastManager } from "@/components/ui/toast";
+
+const nameLimits = { maximum: 40 };
+
+function checkName(value: unknown) {
+  const name = typeof value === "string" ? value.trim() : "";
+  const isEmpty = name.length === 0;
+  const isTooLong = name.length > nameLimits.maximum;
+  if (isEmpty) return "Enter a workspace name.";
+  if (isTooLong) return `Shorten the name to ${nameLimits.maximum} characters.`;
+  return null;
+}
+
+export function WorkspaceName({ save }: { save: (name: string) => Promise<void> }) {
+  const [isSaving, startSaving] = useTransition();
+
+  function submit(values: Record<string, unknown>) {
+    const name = typeof values.name === "string" ? values.name.trim() : "";
+    startSaving(async () => {
+      try {
+        await save(name);
+        toastManager.add({ title: "Name saved", type: "success" });
+      } catch {
+        toastManager.add({ title: "Could not save the name", description: "Try again.", type: "error" });
+      }
+    });
+  }
+
+  return (
+    <Form onFormSubmit={submit}>
+      <Card>
+        <CardHeader>
+          <CardTitle>Workspace name</CardTitle>
+          <CardDescription>Your team sees this name in the sidebar and in invites.</CardDescription>
+        </CardHeader>
+        <CardPanel>
+          <Field name="name" validate={checkName} validationMode="onChange">
+            <FieldLabel>Name</FieldLabel>
+            <Input defaultValue="Studio" type="text" />
+            <FieldDescription>Up to {nameLimits.maximum} characters.</FieldDescription>
+            <FieldError />
+          </Field>
+        </CardPanel>
+        <CardFooter>
+          <Button loading={isSaving} type="submit">
+            Save
+          </Button>
+        </CardFooter>
+      </Card>
+    </Form>
+  );
+}
+```
+
+- `Form` wraps the `Card`. `onFormSubmit` already prevents the native submit.
+- The hint is a `FieldDescription`, so the input's `aria-describedby` points to it. The error uses different words, so the same sentence never shows twice.
+
+## Settings row with a switch
+
+```tsx
+<Field className={styles.row()}>
+  <BellIcon aria-hidden="true" className={styles.icon()} />
+  <div className={styles.text()}>
+    <FieldLabel>Allow notifications</FieldLabel>
+    <FieldDescription>Turn off to pause every alert below.</FieldDescription>
+  </div>
+  <Switch checked={isAllowed} onCheckedChange={setIsAllowed} />
+</Field>
+```
+
+The `Field` links `FieldLabel` and `FieldDescription` to the switch by id, so no `htmlFor` or `aria-label` is needed. Pass `disabled` to a `Field` to pause its row. To make the whole row pressable, move the icon, the text and the `Switch` inside `FieldLabel`.
+
+## Confirm with an alert dialog
+
+```tsx
+<AlertDialog onOpenChange={changeOpen} open={isOpen}>
+  <AlertDialogTrigger render={<Button variant="destructive-outline" />}>Delete project</AlertDialogTrigger>
+  <AlertDialogPopup>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+      <AlertDialogDescription>Every deployment goes with it. You cannot undo this.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogClose disabled={isDeleting} render={<Button variant="gray" />}>
+        Cancel
+      </AlertDialogClose>
+      <Button loading={isDeleting} onClick={deleteProject} type="button" variant="destructive">
+        Delete project
+      </Button>
+    </AlertDialogFooter>
+  </AlertDialogPopup>
+</AlertDialog>
+```
+
+`changeOpen` and `deleteProject` follow the rename dialog above: block closing while `isDeleting`, and `catch` the failure with an error toast. `AlertDialogPopup` is already a bottom sheet on phones, so it needs no Drawer swap.
+
 ## Dialog on desktop, drawer on phones
+
+Swap only when the user should drag the panel closed, such as a form or a longer task. A plain `DialogPopup` is already a bottom sheet on phones.
 
 `Drawer` has no `DrawerTrigger` or `DrawerClose` export. Use `DrawerPrimitive.Trigger` and `DrawerPrimitive.Close`.
 

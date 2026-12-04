@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { findComponent, loadManifest, type Component } from "../manifest.js";
-import { fetchJson, fetchText, siteUrl, type Site } from "../site.js";
+import { findComponent, loadManifest, type Component } from "../manifest.ts";
+import { fetchJson, fetchText, siteUrl, type Site } from "../site.ts";
 
 export const getComponentInput = z.object({
   name: z.string().min(1).describe("Component name, slug or registry name, such as button or @cutecode/button."),

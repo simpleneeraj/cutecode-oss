@@ -88,7 +88,12 @@ async function renderDemoSource(attributes: string) {
     throw new Error(`Unknown demo "${name}" in docs Markdown`);
   }
   const code = await readFile(path.join(paths.demos, `${file}.tsx`), "utf8");
-  return fenced(code, "tsx");
+  const styleFile = `${path.basename(file)}.style.ts`;
+  const styleCode = await readFile(path.join(paths.demos, `${file}.style.ts`), "utf8").catch(() => undefined);
+  if (styleCode === undefined) {
+    return fenced(code, "tsx");
+  }
+  return [fenced(code, "tsx"), `\`${styleFile}\`:`, fenced(styleCode, "ts")].join("\n\n");
 }
 
 function renderInstall(attributes: string) {

@@ -1,6 +1,6 @@
 # CuteUI tokens
 
-Every token is a CSS variable from `app/cutecode.css` (the `@cutecode/style` registry item), exposed as a Tailwind 4 utility. Use these names. Never hex, raw palette colors or bracket values.
+Every token is a CSS variable from `app/cutecode.css` (the `@cutecode/style` registry item), exposed as a Tailwind 4 utility. Use these names. Never hex, raw palette colors or bracket values. The default Tailwind spacing and size scale is fine for layout.
 
 ## Colors
 
@@ -41,6 +41,8 @@ Use `-ink` for text on a soft fill and `-fill` for a solid chip. Keep one accent
 | `text-density-body`, `-callout`, `-subheadline`, `-footnote`, `-caption` | Text that shrinks on compact screens |
 | `text-title3`, `text-body`, `text-subheadline`, `text-footnote`, `text-caption1`, `text-caption2`, `text-price` | Fixed text sizes |
 | `font-heading`, `font-sans`, `font-serif`, `font-mono` | Font stacks from `data-font` |
+
+There are no page width, page padding or section gap tokens. Use the default Tailwind spacing and size scale for layout (`max-w-2xl`, `px-4`, `py-8`, `gap-6`, `size-12`). Colors, radius, shadows and control sizes must use the tokens on this page. Prefer the text tokens over `text-sm` and the like, so text follows density.
 
 ## Shadows
 

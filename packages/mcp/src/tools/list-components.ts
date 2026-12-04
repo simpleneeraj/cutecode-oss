@@ -1,5 +1,5 @@
-import { loadManifest } from "../manifest.js";
-import type { Site } from "../site.js";
+import { loadManifest } from "../manifest.ts";
+import type { Site } from "../site.ts";
 
 export async function listComponents(site: Site) {
   const { components, notice } = await loadManifest(site);

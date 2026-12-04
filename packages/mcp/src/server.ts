@@ -1,10 +1,10 @@
 import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
-import type { Site } from "./site.js";
-import { getComponent, getComponentInput } from "./tools/get-component.js";
-import { getExample, getExampleInput } from "./tools/get-example.js";
-import { listComponents } from "./tools/list-components.js";
-import { listStylesAndTokens } from "./tools/list-styles-and-tokens.js";
-import { searchComponents, searchComponentsInput } from "./tools/search-components.js";
+import type { Site } from "./site.ts";
+import { getComponent, getComponentInput } from "./tools/get-component.ts";
+import { getExample, getExampleInput } from "./tools/get-example.ts";
+import { listComponents } from "./tools/list-components.ts";
+import { listStylesAndTokens } from "./tools/list-styles-and-tokens.ts";
+import { searchComponents, searchComponentsInput } from "./tools/search-components.ts";
 
 export const serverInfo = { name: "cutecode-mcp", version: "0.0.0" };
 

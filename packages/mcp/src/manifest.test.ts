@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { findComponent, loadManifest } from "./manifest.js";
-import { manifest, mockSite } from "./mock-site.js";
+import { findComponent, loadManifest } from "./manifest.ts";
+import { manifest, mockSite } from "./mock-site.ts";
 
 describe("manifest", () => {
   it("loads the components and the notice", async () => {
