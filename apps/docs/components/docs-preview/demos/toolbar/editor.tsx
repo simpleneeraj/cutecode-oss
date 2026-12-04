@@ -42,9 +42,8 @@ export function ToolbarEditor() {
         </ToolbarButton>
       </ToolbarGroup>
       <ToolbarSeparator />
-      <ToolbarButton>
+      <ToolbarButton aria-label="Add link">
         <LinkIcon aria-hidden="true" />
-        Add link
       </ToolbarButton>
     </Toolbar>
   );

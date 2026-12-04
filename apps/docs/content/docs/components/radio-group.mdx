@@ -1,7 +1,7 @@
 ---
 title: Radio group
 seoTitle: React Radio Group Component on Base UI
-description: A React radio group on Base UI where only one option can be chosen, with disabled and invalid styles. See usage, props and accessibility notes.
+description: A React radio group on Base UI for one choice from a short list, with plan, delivery and required form examples. See usage, props and accessibility.
 ---
 
 Radio group is a set of options where only one can be chosen. Use it when a person must pick exactly one item from a short list that should stay visible.
@@ -40,20 +40,48 @@ Pass `value` and `onValueChange` to keep the choice in your own state.
 
 <ComponentDemo name="radio-group/controlled" />
 
-## Props
+### Change plan
+
+Put each option in a bordered `Label` and style the checked one with `has-data-checked`. The button stays off until the user picks a new plan.
+
+<ComponentDemo name="radio-group/plan" />
+
+### Delivery speed
+
+Render the group as a [Fieldset](/docs/components/fieldset) so the legend names it, and update the total as the choice changes.
+
+<ComponentDemo name="radio-group/delivery" />
+
+### Required reason
+
+Inside a [Form](/docs/components/form), a `Field` with `validate` shows the error when the user submits with nothing chosen. Select **Cancel subscription** to try it.
+
+<ComponentDemo name="radio-group/cancel-reason" />
+
+### Appearance
+
+Lay the group out as a row of tiles that scrolls sideways on small screens, and name it with `aria-labelledby`.
+
+<ComponentDemo name="radio-group/appearance" />
+
+## API reference
 
 ### RadioGroup
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `value` | `unknown` | | Controlled value. |
-| `defaultValue` | `unknown` | | Starting value when uncontrolled. |
-| `onValueChange` | `(value: unknown, eventDetails) => void` | | Called when the choice changes. |
+| `value` | `any` | | Controlled value. |
+| `defaultValue` | `any` | | Starting value when uncontrolled. |
+| `onValueChange` | `(value: any, eventDetails) => void` | | Called when the choice changes. |
 | `disabled` | `boolean` | `false` | Disables every option. |
 | `readOnly` | `boolean` | `false` | Keeps the choice from changing. |
-| `required` | `boolean` | `false` | Marks the field as required in a form. |
-| `name` | `string` | | Form field name. |
+| `required` | `boolean` | `false` | The form can't submit until an option is chosen. |
+| `name` | `string` | | Form field name. Inside a `Field`, the field's `name` is used. |
+| `form` | `string` | | Id of a form outside the group to submit with. |
+| `inputRef` | `Ref<HTMLInputElement>` | | Ref to the hidden input. |
 | `className` | `string` | | Merged after `flex flex-col gap-3`. |
+
+The value is typed `any`, so match it against your own options before you store it, as the examples do.
 
 ### Radio
 
@@ -61,11 +89,18 @@ Pass `value` and `onValueChange` to keep the choice in your own state.
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `value` | `unknown` | | The value this option stands for. |
+| `value` | `any` | | Required. The value this option stands for. |
 | `disabled` | `boolean` | `false` | Dims the option and skips it. |
+| `readOnly` | `boolean` | `false` | Keeps this option from being chosen. |
+| `required` | `boolean` | `false` | Marks this option as required. |
+| `inputRef` | `Ref<HTMLInputElement>` | | Ref to the hidden input. |
 | `className` | `string` | | Merged after the base classes. |
 
 `Radio` also takes the other Base UI `Radio.Root` props and native attributes such as `aria-invalid`.
+
+### RadioGroupPrimitive and RadioPrimitive
+
+The Base UI `RadioGroup` and `Radio` namespaces, exported for parts the wrapper doesn't cover.
 
 ## Accessibility
 
@@ -74,8 +109,8 @@ Pass `value` and `onValueChange` to keep the choice in your own state.
 | Key | Action |
 |---|---|
 | <Kbd>Tab</Kbd> | Moves focus into the group, onto the chosen option. |
-| <Kbd>Down</Kbd> | Moves to the next option and chooses it. |
-| <Kbd>Up</Kbd> | Moves to the previous option and chooses it. |
+| <Kbd>Down</Kbd> or <Kbd>Right</Kbd> | Moves to the next option and chooses it. |
+| <Kbd>Up</Kbd> or <Kbd>Left</Kbd> | Moves to the previous option and chooses it. |
 | <Kbd>Space</Kbd> | Chooses the focused option. |
 
 ### Screen reader
@@ -96,3 +131,10 @@ Radio group is built on the Base UI `RadioGroup` and `Radio` primitives, using `
 - [Select](/docs/components/select) for a long list.
 - [Toggle group](/docs/components/toggle-group) for a segmented choice.
 - [Label](/docs/components/label) to name each option.
+- [Fieldset](/docs/components/fieldset) to group options under a legend.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Validate a choice on submit with [Form](/docs/components/form).

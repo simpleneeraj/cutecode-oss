@@ -46,7 +46,37 @@ Pass `value` and `onValueChange` to keep the active tab in your own state.
 
 <ComponentDemo name="tabs/controlled" />
 
-## Props
+### Account settings
+
+Icons before the labels and a full-width list make a settings screen with one panel for each group.
+
+<ComponentDemo name="tabs/account-settings" />
+
+### Counts
+
+Put a `secondary` [Badge](/docs/components/badge) after the label to show how many items each panel holds.
+
+<ComponentDemo name="tabs/pull-request" />
+
+### Icon only
+
+An icon-only tab needs an `aria-label`. Wrap it in a [Tooltip](/docs/components/tooltip) trigger so the user can read the name on hover or focus.
+
+<ComponentDemo name="tabs/view-switcher" />
+
+### Billing period
+
+`size="sm"` on `TabsList` makes a compact switch, such as **Monthly** and **Yearly** above a price.
+
+<ComponentDemo name="tabs/billing-period" />
+
+### Install command
+
+An underline list across the top of a card switches one command between package managers.
+
+<ComponentDemo name="tabs/install-command" />
+
+## API reference
 
 ### Tabs
 
@@ -86,7 +116,12 @@ Pass `value` and `onValueChange` to keep the active tab in your own state.
 
 ### tabsListVariants
 
-A `cva` helper that returns the list classes for a `variant`, for a custom list that should match `TabsList`.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | `"default" \| "underline"` | `"default"` | Same as `TabsList`. |
+| `className` | `string` | | Added after the list classes. |
+
+Call `tabsListVariants({ variant })` to give a custom list the same classes as `TabsList`.
 
 The module also exports the aliases `TabsTrigger` and `TabsContent`, and `TabsPrimitive`.
 
@@ -124,3 +159,9 @@ Tabs is built with the Base UI Tabs primitive. The sliding indicator reads the C
 - [Toggle group](/docs/components/toggle-group) for a segmented choice without panels.
 - [Tab bar](/docs/components/tab-bar) for a floating bar of top level sections.
 - [Menu](/docs/components/menu) for actions rather than views.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a settings panel with [Field](/docs/components/field).

@@ -18,23 +18,49 @@ For a spinning loader on a button or a small area, use [Spinner](/docs/component
 
 <ComponentSource name="skeleton/usage" />
 
-A skeleton is a `div` with a muted fill and small rounded corners. It has no size of its own, so set the width and height to match the content that replaces it.
+A skeleton is a `div` with a muted fill and the `rounded-chip` radius. It has no size of its own, so set the width and height to match the content that replaces it.
 
 ## Examples
 
 ### Shapes
 
-Set `style` or `className` for the size and the radius. A round avatar, a line of text and a card are three shapes.
+Set the size and radius with `className` to match a round avatar, a line of text or a card.
 
 <ComponentDemo name="skeleton/shapes" />
 
-## Props
+### Feed
+
+Stack placeholder posts that match the real post layout, and set `aria-busy` on the feed while it loads.
+
+<ComponentDemo name="skeleton/feed" />
+
+### Swap for content
+
+Show the skeleton while a request runs, then put the real content in the same spot, as **Reload profile** does.
+
+<ComponentDemo name="skeleton/profile" />
+
+### Product grid
+
+Square image blocks with two short lines hold a store grid in place until the products arrive.
+
+<ComponentDemo name="skeleton/products" />
+
+### Settings form
+
+Show the labels you already know and put skeletons only where the saved values go.
+
+<ComponentDemo name="skeleton/settings" />
+
+## API reference
+
+### Skeleton
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `className` | `string` | | Merged after `rounded-sm bg-muted`. Use it for size and radius. |
+| `className` | `string` | | Merged after `rounded-chip bg-muted`. Use it for size and radius. |
 
-Skeleton also takes every native `div` attribute, such as `style` and `aria-hidden`.
+Skeleton also takes every native `div` attribute, such as `style` and `aria-hidden`. It sets `data-slot="skeleton"`.
 
 ## Accessibility
 
@@ -63,3 +89,11 @@ Skeleton uses no Base UI part. It is a styled `div`.
 - [Spinner](/docs/components/spinner) for a spinning loader.
 - [Empty](/docs/components/empty) for a view with no content.
 - [Avatar](/docs/components/avatar) for the content a round skeleton replaces.
+- [Loader](/docs/components/loader) for an animated loader when the layout is not known yet.
+- [Table](/docs/components/table) for loading rows inside a table.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Place a loading profile in a surface with [Card](/docs/components/card).

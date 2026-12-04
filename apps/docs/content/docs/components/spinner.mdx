@@ -1,7 +1,7 @@
 ---
 title: Spinner
 seoTitle: React Spinner Component for Pending Work
-description: A React loading spinner that draws the Loader ring in the text color and stays still under Reduce Motion. See usage, sizes, a pending button and props.
+description: A React loading spinner in the text color that stays still under Reduce Motion. See sizes, a pending button, a live field check and status badges.
 ---
 
 Spinner is a small spinning ring. Use it when work is running and the result is not ready, such as a saving button.
@@ -30,11 +30,29 @@ Set the size with a `size-*` class. Inside a Button or another part that sizes i
 
 ### Pending button
 
-Put a spinner in a disabled button while work runs.
+Put a spinner in a disabled button while work runs, and set `aria-busy` on the button.
 
 <ComponentDemo name="spinner/pending" />
 
 For a button that keeps its width while it waits, use `loading` on [Button](/docs/components/button). It centers the same ring over the hidden label.
+
+### Username check
+
+Show a spinner at the end of an [Input group](/docs/components/input-group) while the server checks the value. Type a name such as “admin” to see the taken state.
+
+<ComponentDemo name="spinner/username-check" />
+
+### Deploy status
+
+Put a spinner in a [Badge](/docs/components/badge) for a row that is still running. The badge sizes the ring to match its icons.
+
+<ComponentDemo name="spinner/deploy-status" />
+
+### Loading a card
+
+Swap a card's content for a spinner and a short label while it reloads. Press **Refresh** to see it.
+
+<ComponentDemo name="spinner/invoices-refresh" />
 
 ## API reference
 
@@ -61,6 +79,8 @@ Spinner passes every other `svg` prop to the ring, so `role`, `color` and `aria-
 
 The ring has `role="status"` and `aria-label="Loading"`, so a screen reader announces it. Pass your own `aria-label` to describe the work, such as "Saving". Set `aria-hidden="true"` when text next to it already says what is happening.
 
+When you hide the ring, put `role="status"` or `aria-live="polite"` on the element that holds the text, so the change is still read out.
+
 ### Reduce Motion and Reduce Transparency
 
 With Reduce Motion on, the ring does not turn and the spinner gets `data-still`. The check uses `useReducedMotion` from `motion/react`. Spinner has no glass, so Reduce Transparency changes nothing.
@@ -74,8 +94,10 @@ Spinner does not use a Base UI primitive. It turns the Loader ring with `motion`
 - [Loader](/docs/components/loader) for the ring with a label, and eleven more animations.
 - [Button](/docs/components/button) for the pending state.
 - [Skeleton](/docs/components/skeleton) for content placeholders.
+- [Progress](/docs/components/progress) for work with a known length.
 
 ## Next steps
 
 - [Install CuteCode UI](/docs/installation) in your app.
 - See every part in [All components](/docs/components).
+- Show a pending save with [Button](/docs/components/button) `loading`.

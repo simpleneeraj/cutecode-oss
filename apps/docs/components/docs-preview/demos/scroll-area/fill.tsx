@@ -2,7 +2,20 @@ import { ScrollArea } from "@cutecode/ui/components/scroll-area";
 
 import { scrollAreaFillStyles } from "./fill.style";
 
-const lines = Array.from({ length: 12 }, (_, index) => `Line ${index + 1}`);
+const channels = [
+  "General",
+  "Announcements",
+  "Design",
+  "Engineering",
+  "Launch plan",
+  "Customer support",
+  "Billing",
+  "Hiring",
+  "Marketing",
+  "Sales",
+  "Feedback",
+  "Random",
+];
 
 export function ScrollAreaFill() {
   const styles = scrollAreaFillStyles();
@@ -10,8 +23,8 @@ export function ScrollAreaFill() {
     <div style={{ height: 160, width: 240 }}>
       <ScrollArea fill>
         <div className={styles.lines()}>
-          {lines.map((line) => (
-            <p key={line}>{line}</p>
+          {channels.map((channel) => (
+            <p key={channel}>{channel}</p>
           ))}
         </div>
       </ScrollArea>

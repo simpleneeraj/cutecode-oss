@@ -2,13 +2,13 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "@cutecode/ui/components/tabs
 
 export function TabsUsage() {
   return (
-    <Tabs defaultValue="first">
+    <Tabs defaultValue="account">
       <TabsList>
-        <TabsTab value="first">First</TabsTab>
-        <TabsTab value="second">Second</TabsTab>
+        <TabsTab value="account">Account</TabsTab>
+        <TabsTab value="password">Password</TabsTab>
       </TabsList>
-      <TabsPanel value="first">First panel</TabsPanel>
-      <TabsPanel value="second">Second panel</TabsPanel>
+      <TabsPanel value="account">Change your name and email.</TabsPanel>
+      <TabsPanel value="password">Change your password.</TabsPanel>
     </Tabs>
   );
 }

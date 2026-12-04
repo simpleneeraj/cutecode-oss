@@ -40,7 +40,25 @@ Alert renders a `div` with `role="alert"`. It is `default` unless you pass a `va
 
 <ComponentDemo name="alert/title-only" />
 
-## Props
+### Billing issue
+
+Use `error` with an action when something blocks the account, and say what to fix and by when.
+
+<ComponentDemo name="alert/billing-issue" />
+
+### Form errors
+
+Put a list in `AlertDescription` to sum up every field the user needs to fix before they can send the form.
+
+<ComponentDemo name="alert/form-errors" />
+
+### Dismissible
+
+Add an icon button to `AlertAction` and remove the alert from your state when the user dismisses it.
+
+<ComponentDemo name="alert/dismissible" />
+
+## API reference
 
 ### Alert
 
@@ -51,9 +69,29 @@ Alert renders a `div` with `role="alert"`. It is `default` unless you pass a `va
 
 Alert takes every native `div` attribute.
 
-### AlertTitle, AlertDescription and AlertAction
+### AlertTitle
 
-Each one renders a `div` and takes every native `div` attribute plus `className`. Use `AlertTitle` for the heading line, `AlertDescription` for the body and `AlertAction` for buttons.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the title classes. |
+
+Renders a `div` with `data-slot="alert-title"` and takes every native `div` attribute.
+
+### AlertDescription
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the description classes. |
+
+Renders a `div` with `data-slot="alert-description"` that stacks its children, and takes every native `div` attribute.
+
+### AlertAction
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the action classes. |
+
+Renders a `div` with `data-slot="alert-action"` and takes every native `div` attribute. It sits under the text on a phone and at the end from `sm` up.
 
 ## Accessibility
 
@@ -70,7 +108,7 @@ Each one renders a `div` and takes every native `div` attribute plus `className`
 
 ### Reduce Motion and Reduce Transparency
 
-Alert has no motion and no blur, so both settings leave it unchanged.
+Alert has no motion and no blur, so both settings leave it unchanged. The dismissible example fades only, with no slide, when Reduce Motion is on.
 
 ### Base UI
 
@@ -81,4 +119,11 @@ Alert is plain markup and does not use a Base UI part.
 - [Toast](/docs/components/toast) for a message that dismisses itself.
 - [Alert dialog](/docs/components/alert-dialog) to confirm an action.
 - [Empty](/docs/components/empty) for a view with no content.
+- [Field](/docs/components/field) for an error under one input.
 - [Button](/docs/components/button) for the action.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show a short-lived message with [Toast](/docs/components/toast).

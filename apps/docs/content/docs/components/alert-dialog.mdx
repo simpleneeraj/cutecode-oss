@@ -22,9 +22,27 @@ For a form or a task that is not a confirmation, use [Dialog](/docs/components/d
 
 ## Examples
 
+### Delete a project
+
+Ask the user to type the project name, keep **Delete project** disabled until it matches, and block closing while the delete runs.
+
+<ComponentDemo name="alert-dialog/delete-project" />
+
+### Opened from a menu
+
+Pass `open` and `onOpenChange` to open the dialog from a menu item, such as **Leave workspace**.
+
+<ComponentDemo name="alert-dialog/from-menu" />
+
+### One dialog for many rows
+
+Create a handle with `AlertDialogCreateHandle`, give each row's trigger the handle and a `payload`, and render the popup from the payload of the trigger that opened it.
+
+<ComponentDemo name="alert-dialog/revoke-key" />
+
 ### Controlled
 
-Pass `open` and `onOpenChange` to open the dialog from your own state, for example from a menu item.
+Open the dialog from your own state with any button.
 
 <ComponentDemo name="alert-dialog/controlled" />
 
@@ -34,7 +52,7 @@ Pass `open` and `onOpenChange` to open the dialog from your own state, for examp
 
 <ComponentDemo name="alert-dialog/bare" />
 
-## Props
+## API reference
 
 ### AlertDialog
 
@@ -43,13 +61,27 @@ Pass `open` and `onOpenChange` to open the dialog from your own state, for examp
 | `open` | `boolean` | | Opens the dialog, for a controlled dialog. |
 | `defaultOpen` | `boolean` | `false` | Whether the dialog is open at first render. |
 | `onOpenChange` | `(open: boolean, eventDetails) => void` | | Called when the dialog opens or closes. |
-| `handle` | `AlertDialogHandle` | | Links a trigger that sits outside the root. Create one with `AlertDialogCreateHandle`. |
+| `onOpenChangeComplete` | `(open: boolean) => void` | | Called after the open or close transition ends. Clear form values here. |
+| `handle` | `AlertDialogHandle<Payload>` | | Links triggers that sit outside the root. Create one with `AlertDialogCreateHandle`. |
+| `actionsRef` | `RefObject<{ close, unmount }>` | | Closes the dialog from code. |
+| `children` | `ReactNode \| ({ payload }) => ReactNode` | | A function receives the `payload` of the trigger that opened the dialog. |
+
+### AlertDialogTrigger
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `handle` | `AlertDialogHandle` | | Opens the root that uses the same handle, from outside that root. |
+| `payload` | `unknown` | | Passed to the root's `children` function when this trigger opens the dialog. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a `Button`. |
+
+The trigger also takes every native `button` attribute.
 
 ### AlertDialogPopup
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `bottomStickOnMobile` | `boolean` | `true` | Sticks the popup to the bottom of a phone screen as a sheet. |
+| `portalProps` | `AlertDialogPortal props` | | Passed to the portal, such as `container`. |
 | `className` | `string` | | Merged after the base classes. |
 
 ### AlertDialogFooter
@@ -59,11 +91,35 @@ Pass `open` and `onOpenChange` to open the dialog from your own state, for examp
 | `variant` | `"default" \| "bare"` | `"default"` | `default` adds a muted bar and a top border. |
 | `className` | `string` | | Merged after the base classes. |
 
+### AlertDialogClose
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a `Button`. |
+| `disabled` | `boolean` | `false` | Blocks the close, for example while a delete runs. |
+
+The close part also takes every native `button` attribute, such as `onClick`.
+
+### AlertDialogHeader, AlertDialogTitle and AlertDialogDescription
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the base classes. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Title and description only. Swaps the element. |
+
+`AlertDialogHeader` is a `div` and takes its native attributes.
+
+### AlertDialogCreateHandle
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `Payload` | type parameter | `unknown` | Types the payload the root's `children` function receives. |
+
+Call `AlertDialogCreateHandle<Payload>()` once, outside the component, and pass the result to the root and to each trigger.
+
 ### Other parts
 
-`AlertDialogTrigger` and `AlertDialogClose` take `render` and the native `button` attributes. `AlertDialogTitle` and `AlertDialogDescription` take `className` and `render`. `AlertDialogHeader` is a `div`.
-
-`AlertDialogBackdrop`, `AlertDialogViewport` and `AlertDialogPortal` are the parts the popup uses. `AlertDialogContent` and `AlertDialogOverlay` are other names for the popup and the backdrop.
+`AlertDialogBackdrop`, `AlertDialogViewport` and `AlertDialogPortal` are the parts the popup uses. `AlertDialogContent` and `AlertDialogOverlay` are other names for the popup and the backdrop. `AlertDialogPrimitive` is the Base UI namespace.
 
 ## Accessibility
 
@@ -95,3 +151,9 @@ The dialog is built on the Base UI `AlertDialog`. Base UI traps focus, locks pag
 - [Drawer](/docs/components/drawer) for a bottom sheet that slides away.
 - [Button](/docs/components/button) for the buttons in the footer.
 - [Menu](/docs/components/menu) for the list that often opens a confirmation.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Open a form in a popup with [Dialog](/docs/components/dialog).

@@ -1,7 +1,7 @@
 ---
 title: Sheet
 seoTitle: React Sheet Component on Base UI
-description: A React sheet on Base UI that slides in from the right, left, top or bottom edge, with an inset look, a scroll panel and a footer. See usage and props.
+description: A React sheet on Base UI that slides in from the right, left, top or bottom edge, with an inset look, a scroll panel and a footer. See usage and examples.
 ---
 
 Sheet is a panel that slides in from any edge of the screen. Use it when a task or a set of details needs room next to the page.
@@ -40,7 +40,31 @@ For a small centered window, use [Dialog](/docs/components/dialog). For a bottom
 
 <ComponentDemo name="sheet/footer" />
 
-## Props
+### Mobile navigation
+
+A `left` sheet holds the main menu on small screens. Picking a page closes it through `open` and `onOpenChange`.
+
+<ComponentDemo name="sheet/navigation" />
+
+### Shopping cart
+
+A cart lists items with a quantity stepper, a total and a **Check out** action, and shows an empty state when the last item goes.
+
+<ComponentDemo name="sheet/cart" />
+
+### Notifications
+
+A long list scrolls inside `SheetPanel` while the header and the **Mark all as read** footer stay put.
+
+<ComponentDemo name="sheet/notifications" />
+
+### Task details
+
+An `inset` sheet shows a task next to the board, with its status, a checklist and a **Mark as done** action.
+
+<ComponentDemo name="sheet/task-details" />
+
+## API reference
 
 ### Sheet
 
@@ -65,6 +89,32 @@ The Base UI `Dialog.Root`.
 | `variant` | `"default" \| "inset"` | `"default"` | `inset` floats the sheet away from the edge on wide screens. |
 | `showCloseButton` | `boolean` | `true` | Shows the close icon button at the top end. |
 | `closeProps` | `Dialog.Close.Props` | | Props for the close icon button. |
+| `portalProps` | `Dialog.Portal.Props` | | Props for the portal, such as `container`. |
+| `initialFocus` | `boolean \| RefObject<HTMLElement> \| (openType) => ...` | | Element that gets focus when the sheet opens. |
+| `finalFocus` | `boolean \| RefObject<HTMLElement> \| (closeType) => ...` | | Element that gets focus when the sheet closes. |
+| `className` | `string` | | Merged after the base classes. |
+
+### SheetTrigger
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders your own element, such as a `Button`. |
+| `handle` | `DialogHandle` | | Opens a sheet whose root lives elsewhere. |
+| `payload` | `unknown` | | Data passed to the sheet that this trigger opens. |
+| `disabled` | `boolean` | `false` | Stops the trigger from opening the sheet. |
+
+### SheetClose
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders your own element, such as a `Button`. |
+| `disabled` | `boolean` | `false` | Stops the button from closing the sheet. |
+
+### SheetHeader
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `div` for another element. |
 | `className` | `string` | | Merged after the base classes. |
 
 ### SheetFooter
@@ -72,18 +122,29 @@ The Base UI `Dialog.Root`.
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `variant` | `"default" \| "bare"` | `"default"` | `default` adds a top line and a muted fill. `bare` has neither. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `div` for another element. |
+| `className` | `string` | | Merged after the base classes. |
 
 ### SheetPanel
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `scrollFade` | `boolean` | `true` | Fades the edges of the scrolling content. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the inner `div`, for example for a `nav`. |
+| `className` | `string` | | Merged after the base classes. |
+
+`SheetPanel` wraps its content in a [Scroll area](/docs/components/scroll-area), so a long list scrolls inside the sheet.
+
+### SheetTitle and SheetDescription
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the heading or paragraph element. |
+| `className` | `string` | | Merged after the base classes. |
 
 ### Other parts
 
-`SheetTrigger`, `SheetClose`, `SheetTitle` and `SheetDescription` take their Base UI `Dialog` props, and the trigger and close parts take `render`. `SheetHeader` is a `div` with a title and a description. `SheetPortal`, `SheetBackdrop` and `SheetViewport` are the layers `SheetPopup` uses, for custom layouts.
-
-`SheetOverlay` and `SheetContent` are aliases of `SheetBackdrop` and `SheetPopup`.
+`SheetPortal` and `SheetBackdrop` are the layers `SheetPopup` uses, for custom layouts. `SheetOverlay` and `SheetContent` are aliases of `SheetBackdrop` and `SheetPopup`, and `SheetPrimitive` is the Base UI `Dialog` namespace.
 
 ## Accessibility
 
@@ -115,3 +176,10 @@ Sheet is built on the Base UI `Dialog` primitive. It uses `Dialog.Root`, `Trigge
 - [Drawer](/docs/components/drawer) for a bottom panel that slides away.
 - [Alert dialog](/docs/components/alert-dialog) to confirm an action.
 - [Button](/docs/components/button) for the trigger and the footer actions.
+- [Scroll area](/docs/components/scroll-area) for the scrolling panel.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a phone panel with [Drawer](/docs/components/drawer).

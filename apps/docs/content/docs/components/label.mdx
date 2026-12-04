@@ -34,7 +34,27 @@ A label can wrap a control and its text. Pressing the text toggles the checkbox.
 
 <ComponentDemo name="label/checkbox" />
 
-## Props
+### Required and optional
+
+Put a marker or an "Optional" hint inside the label, so it sits next to the name. Hide the `*` from screen readers and set `required` on the input.
+
+<ComponentDemo name="label/required" />
+
+### Settings row
+
+Spread the name and a [Switch](/docs/components/switch) across the row, and link the hint below with `aria-describedby`.
+
+<ComponentDemo name="label/settings-row" />
+
+### Plan picker
+
+Wrap each [Radio](/docs/components/radio-group) and its details in a label, so the whole card selects the plan.
+
+<ComponentDemo name="label/plan" />
+
+## API reference
+
+### Label
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -70,3 +90,10 @@ Label is built with the Base UI `useRender` and `mergeProps` helpers. That is wh
 - [Input](/docs/components/input) for a text field.
 - [Checkbox](/docs/components/checkbox) for a box that turns an option on or off.
 - [Switch](/docs/components/switch) for an on and off setting.
+- [Radio group](/docs/components/radio-group) for one choice from a short list.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a full form row with [Field](/docs/components/field).

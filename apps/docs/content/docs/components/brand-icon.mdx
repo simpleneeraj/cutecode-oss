@@ -34,13 +34,51 @@ The icon is a 24 by 24 viewBox that scales to any `width` and `height`.
 
 <ComponentDemo name="brand-icon/sizes" />
 
-## Props
+### Share a post
+
+Put each icon in an icon [Button](/docs/components/button) that opens the share page in a new tab, with an `aria-label` that names the network.
+
+<ComponentDemo name="brand-icon/share" />
+
+### Social sign in
+
+Under an email form, a row of icon buttons offers a social sign in without three long labels.
+
+<ComponentDemo name="brand-icon/sign-in" />
+
+### Connected accounts
+
+In a settings [Card](/docs/components/card), a brand icon on a soft tile marks each account the user can connect or disconnect.
+
+<ComponentDemo name="brand-icon/connected-accounts" />
+
+### Site footer
+
+`ghost` icon buttons keep social links quiet in a footer, and each icon fills with the button's foreground color.
+
+<ComponentDemo name="brand-icon/footer" />
+
+## API reference
+
+### BrandIcon
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `brand` | `Brand` | | Required. `Brand.X`, `Brand.LinkedIn` or `Brand.Facebook`. |
+| `brand` | `Brand` | | Required. Picks the logo path. |
+| `aria-hidden` | `boolean` | `true` | Set before your props, so you can override it. |
+| `fill` | `string` | `"currentColor"` | Follows the text color of the parent. |
+| `viewBox` | `string` | `"0 0 24 24"` | |
+| `className` | `string` | | Sets the size inside parts that size their icons, such as `size-5`. |
 
-BrandIcon also takes every `svg` attribute except `children`, such as `width`, `height`, `className` and `style`. It sets `aria-hidden="true"` by default, and your props are applied after it.
+BrandIcon also takes every `svg` attribute except `children`, such as `width`, `height` and `style`. It sets `data-slot="brand-icon"`.
+
+### Brand
+
+| Member | Value | Notes |
+|---|---|---|
+| `Brand.X` | `"x"` | The X logo. |
+| `Brand.LinkedIn` | `"linkedin"` | The LinkedIn logo. |
+| `Brand.Facebook` | `"facebook"` | The Facebook logo. |
 
 ## Accessibility
 
@@ -66,3 +104,10 @@ Brand icon is a plain SVG and does not use a Base UI primitive.
 
 - [Button](/docs/components/button) to wrap the icon in a pressable control.
 - [Spinner](/docs/components/spinner) for another small icon that takes the text color.
+- [Card](/docs/components/card) for a settings section with connected accounts.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a social sign in with [Button](/docs/components/button).

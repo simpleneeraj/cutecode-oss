@@ -1,11 +1,17 @@
 import { Skeleton } from "@cutecode/ui/components/skeleton";
-import { Fragment } from "react";
+
+import { skeletonRowStyles } from "./row.style";
+
+const styles = skeletonRowStyles();
 
 export function SkeletonThumbnail() {
   return (
-    <Fragment>
-      <Skeleton style={{ borderRadius: "50%", height: 48, width: 48 }} />
-      <Skeleton style={{ height: 16, width: 160 }} />
-    </Fragment>
+    <div aria-hidden="true" className={styles.row()}>
+      <Skeleton className={styles.avatar()} />
+      <div className={styles.lines()}>
+        <Skeleton className={styles.lineLong()} />
+        <Skeleton className={styles.lineShort()} />
+      </div>
+    </div>
   );
 }

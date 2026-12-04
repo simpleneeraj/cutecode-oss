@@ -40,7 +40,31 @@ A `Kbd` can hold a Solar icon. Give it an `aria-label`, and set `aria-hidden="tr
 
 <ComponentDemo name="kbd/shortcut" />
 
-## Props
+### Shortcut sheet
+
+Stack `Shortcut` rows in a [Card](/docs/components/card) to list every shortcut an app supports.
+
+<ComponentDemo name="kbd/shortcut-sheet" />
+
+### Search field
+
+Put a `KbdGroup` in the end addon of an [Input group](/docs/components/input-group) to show the key that opens search.
+
+<ComponentDemo name="kbd/search-field" />
+
+### Button hint
+
+A `Kbd` inside a [Button](/docs/components/button) names the key that runs the same action.
+
+<ComponentDemo name="kbd/button-hint" />
+
+### Tooltip hint
+
+Show the shortcut next to the label in a [Tooltip](/docs/components/tooltip), so icon buttons teach their keys.
+
+<ComponentDemo name="kbd/tooltip-hint" />
+
+## API reference
 
 ### Kbd
 
@@ -64,6 +88,8 @@ KbdGroup renders a `kbd` element too, and takes every native `kbd` attribute.
 |---|---|---|---|
 | `children` | `ReactNode` | | The label on the left. |
 | `keys` | `string[]` | | One `Kbd` per string. Each string is also the React key, so keep them unique. |
+
+Shortcut renders a `div` and takes only these two props.
 
 ## Accessibility
 
@@ -92,3 +118,10 @@ Kbd is plain markup and does not use a Base UI part.
 - [Button](/docs/components/button) for a control that runs an action.
 - [Menu](/docs/components/menu) for a list of actions that can show shortcuts.
 - [Tooltip](/docs/components/tooltip) for a hint that can name a shortcut.
+- [Command](/docs/components/command) for a palette that lists actions with their keys.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show shortcuts in a list of actions with [Menu](/docs/components/menu).

@@ -46,7 +46,33 @@ Pass `checked` and `onCheckedChange` to keep the value in your own state.
 
 <ComponentDemo name="checkbox/controlled" />
 
-## Props
+### Terms agreement
+
+Set `aria-invalid` and point `aria-describedby` at a message when the user selects **Create account** without agreeing.
+
+<ComponentDemo name="checkbox/terms" />
+
+### Notification settings
+
+Put each checkbox in a [Field](/docs/components/field) with a `FieldDescription`, so the description is read with the label.
+
+<ComponentDemo name="checkbox/notifications" />
+
+### Checkout add-ons
+
+Wrap the whole card in a `Label`, so a press anywhere on it toggles the add-on and the total updates.
+
+<ComponentDemo name="checkbox/add-ons" />
+
+### Select all
+
+A **Select all** box is checked when every row is, and `indeterminate` when only some are.
+
+<ComponentDemo name="checkbox/select-all" />
+
+## API reference
+
+### Checkbox
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -58,10 +84,17 @@ Pass `checked` and `onCheckedChange` to keep the value in your own state.
 | `readOnly` | `boolean` | `false` | Keeps the value from changing. |
 | `required` | `boolean` | `false` | Marks the field as required in a form. |
 | `name` | `string` | | Form field name. |
-| `value` | `string` | | Form value sent when checked. |
+| `value` | `string` | | Sent with the form when checked. Without it the form gets “on”. |
+| `uncheckedValue` | `string` | | Sent with the form when unchecked. By default nothing is sent. |
+| `parent` | `boolean` | `false` | Checks or clears every box in a [Checkbox group](/docs/components/checkbox-group). Works only inside one. |
+| `inputRef` | `Ref<HTMLInputElement>` | | Ref to the hidden native input. |
 | `className` | `string` | | Merged after the base classes. |
 
 `Checkbox` also takes the other Base UI `Checkbox.Root` props and native attributes such as `aria-invalid`.
+
+### CheckboxPrimitive
+
+The Base UI `Checkbox` namespace, exported as an escape hatch. Use `CheckboxPrimitive.Root` and `CheckboxPrimitive.Indicator` to build a checkbox with your own markup.
 
 ## Accessibility
 
@@ -91,3 +124,10 @@ Checkbox is built on the Base UI `Checkbox` primitive, using `Root` and `Indicat
 - [Switch](/docs/components/switch) for an on or off setting.
 - [Label](/docs/components/label) to name the checkbox.
 - [Field](/docs/components/field) to add a description and an error.
+- [Checkbox group](/docs/components/checkbox-group) for a list of options with one shared value.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a form with [Field](/docs/components/field) and [Fieldset](/docs/components/fieldset).

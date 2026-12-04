@@ -28,13 +28,41 @@ A separator is horizontal by default. It fills the width of its parent and is on
 
 <ComponentDemo name="separator/vertical" />
 
-## Props
+### Settings list
+
+Put a separator between rows of a settings card, and skip it before the first row.
+
+<ComponentDemo name="separator/settings-list" />
+
+### Sign-in divider
+
+Two separators with a short label between them split a social sign in from the email form.
+
+<ComponentDemo name="separator/sign-in-divider" />
+
+### Post details
+
+A vertical separator with an `h-4` class keeps a short line between the author, date and read time.
+
+<ComponentDemo name="separator/post-meta" />
+
+### Order summary
+
+A separator above the total sets it apart from the line items.
+
+<ComponentDemo name="separator/order-summary" />
+
+## API reference
+
+### Separator
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Sets the direction of the line and the `aria-orientation` value. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the separator props merged in. |
-| `className` | `string \| (state) => string` | | Merged after the base classes. |
+| `className` | `string` | | Merged after the base classes. A vertical separator with an `h-*` class keeps that height instead of stretching. |
+
+Separator also takes every native `div` attribute, such as `id` and `aria-label`.
 
 ## Accessibility
 
@@ -61,3 +89,9 @@ Separator is built on the Base UI `Separator` primitive. It also re-exports the 
 - [Card](/docs/components/card) to divide sections inside a card.
 - [Group](/docs/components/group) to join controls in one row.
 - [Toolbar](/docs/components/toolbar) for grouped actions with dividers.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a settings screen with [Card](/docs/components/card).

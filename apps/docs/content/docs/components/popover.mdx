@@ -40,7 +40,25 @@ For a short text hint, use [Tooltip](/docs/components/tooltip). For a task that 
 
 <ComponentDemo name="popover/tooltip-style" />
 
-## Props
+### Filters
+
+Put a [Checkbox group](/docs/components/checkbox-group) in the popup to filter a list. The trigger shows how many filters are on.
+
+<ComponentDemo name="popover/filters" />
+
+### Snooze until
+
+Control `open` to close the popup from your own handler, here after the user picks a time and presses **Snooze**.
+
+<ComponentDemo name="popover/snooze" />
+
+### Feedback form
+
+Put a short form in the popup. `onOpenChangeComplete` clears it after the close transition ends, so the panel never empties while it fades out.
+
+<ComponentDemo name="popover/feedback" />
+
+## API reference
 
 ### Popover
 
@@ -51,8 +69,10 @@ For a short text hint, use [Tooltip](/docs/components/tooltip). For a task that 
 | `open` | `boolean` | | Controlled open state. |
 | `defaultOpen` | `boolean` | `false` | Initial open state when uncontrolled. |
 | `onOpenChange` | `(open: boolean, details) => void` | | Called when the state changes. |
+| `onOpenChangeComplete` | `(open: boolean) => void` | | Called after the open or close transition ends. |
 | `modal` | `boolean \| "trap-focus"` | `false` | Blocks outside interaction while open. |
 | `handle` | `PopoverHandle` | | Links a trigger that sits outside the root. Create one with `PopoverCreateHandle`. |
+| `actionsRef` | `RefObject<{ close, unmount }>` | | Closes or unmounts the popover from outside. |
 
 ### PopoverPopup
 
@@ -67,10 +87,36 @@ For a short text hint, use [Tooltip](/docs/components/tooltip). For a task that 
 | `tooltipStyle` | `boolean` | `false` | Compact, text-fitting panel. |
 | `anchor` | `Element \| RefObject \| null` | | Anchors to another element than the trigger. |
 | `keepMounted` | `boolean` | | Keeps the panel in the DOM while closed. |
+| `portalProps` | `PopoverPrimitive.Portal.Props` | | Props for the portal, such as `container`. |
+| `initialFocus` | `boolean \| RefObject \| function` | | Element to focus when the popup opens. |
+| `finalFocus` | `boolean \| RefObject \| function` | | Element to focus when the popup closes. |
+| `className` | `string` | | Merged after the glass panel classes. |
 
-### PopoverTrigger, PopoverTitle, PopoverDescription and PopoverClose
+### PopoverTrigger
 
-These take `className`, `render` and the native attributes of their element. The Base UI trigger also takes `openOnHover`, `delay` and `closeDelay`.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a `Button`, as the trigger. |
+| `openOnHover` | `boolean` | `false` | Also opens the popup on hover. |
+| `delay` | `number` | `300` | Milliseconds before a hover opens it. Needs `openOnHover`. |
+| `closeDelay` | `number` | `0` | Milliseconds before a hover close. Needs `openOnHover`. |
+| `handle` | `PopoverHandle` | | Links this trigger to a root it sits outside of. |
+| `payload` | `unknown` | | Data passed to the root children function when this trigger opens it. |
+
+### PopoverTitle and PopoverDescription
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Swaps the `h2` or `p` for another element. |
+| `className` | `string` | | Merged after the default type styles. |
+
+### PopoverClose
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a `Button`, as the close control. |
+
+Every part also takes the native attributes of its element.
 
 ## Accessibility
 
@@ -101,3 +147,10 @@ Popover is built on the Base UI `Popover` primitive, with `Root`, `Trigger`, `Po
 - [Menu](/docs/components/menu) for a list of actions.
 - [Dialog](/docs/components/dialog) for a task that needs full focus.
 - [Select](/docs/components/select) for picking a value.
+- [Preview card](/docs/components/preview-card) for a card that opens on hover.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build the filter list with [Checkbox group](/docs/components/checkbox-group).

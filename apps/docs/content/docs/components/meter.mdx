@@ -6,7 +6,7 @@ description: A React meter on Base UI that shows a value inside a known range, w
 
 Meter is a bar that shows a value inside a known range. Use it when the value is a measure such as storage used, not progress of a task.
 
-For work that moves toward done, use a progress bar instead.
+For work that moves toward done, use [Progress](/docs/components/progress) instead.
 
 <ComponentDemo name="meter/preview" />
 
@@ -34,7 +34,25 @@ With no children, `Meter` draws a track and an indicator. Pass `MeterLabel`, `Me
 
 <ComponentDemo name="meter/format" />
 
-## Props
+### Storage
+
+Put a meter in a [Card](/docs/components/card) with a unit format and a `MeterValue` function child that adds the plan limit.
+
+<ComponentDemo name="meter/storage" />
+
+### Plan limits
+
+Stack one meter per limit, and pass a `className` such as `bg-warning` to `MeterIndicator` when usage nears the cap.
+
+<ComponentDemo name="meter/plan-limits" />
+
+### Password strength
+
+Score the password as the user types and use `getAriaValueText` so screen readers hear the strength word, not a number. Type a password to see it.
+
+<ComponentDemo name="meter/password-strength" />
+
+## API reference
 
 ### Meter
 
@@ -47,10 +65,47 @@ With no children, `Meter` draws a track and an indicator. Pass `MeterLabel`, `Me
 | `locale` | `Intl.LocalesArgument` | | The locale for formatting. Defaults to the runtime locale. |
 | `getAriaValueText` | `(formattedValue: string, value: number) => string` | | Builds the `aria-valuetext` string. |
 | `children` | `ReactNode` | track and indicator | Replaces the default track. |
+| `className` | `string` | | Merged after the column layout classes. |
 
-### MeterLabel, MeterTrack, MeterIndicator and MeterValue
+### MeterLabel
 
-These take `className`, `render` and the native attributes of their element. `MeterValue` also takes a function child that receives the formatted value and the raw value.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the label classes. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element in place of the `span`. |
+
+### MeterTrack
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the track classes, such as a taller `h-3`. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element in place of the `div`. |
+
+### MeterIndicator
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the indicator classes. Pass a fill such as `bg-warning` to change the color. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element in place of the `div`. |
+
+### MeterValue
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `(formattedValue: string, value: number) => ReactNode` | | Builds the shown text. Without it, the formatted value shows. |
+| `className` | `string` | | Merged after the value classes. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element in place of the `span`. |
+
+Each part also takes the native attributes of its element.
+
+### meterClassNames
+
+| Key | Classes | Notes |
+|---|---|---|
+| `track` | `block h-2 w-full overflow-hidden rounded-full bg-muted` | The classes `MeterTrack` uses. |
+| `indicator` | `rounded-full bg-brand transition-all duration-500 motion-reduce:transition-none` | The classes `MeterIndicator` uses. |
+
+Use `meterClassNames` to give another element the same track or fill look.
 
 ## Accessibility
 
@@ -74,6 +129,14 @@ Meter is built on the Base UI `Meter` primitive, with `Root`, `Label`, `Track`, 
 
 ## Related
 
+- [Progress](/docs/components/progress) for a task that moves toward done.
 - [Spinner](/docs/components/spinner) for work of unknown length.
 - [Skeleton](/docs/components/skeleton) for content that is loading.
 - [Field](/docs/components/field) to pair a meter with a form label.
+- [Card](/docs/components/card) to frame a meter with a title and an action.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show upload progress with [Progress](/docs/components/progress).

@@ -1,7 +1,7 @@
 ---
 title: Toggle
 seoTitle: React Toggle Button Component on Base UI
-description: A React toggle button on Base UI that stays pressed until you press it again, with default and outline looks and three sizes. See props and examples.
+description: A React toggle button on Base UI that stays pressed until you press it again, with default and outline looks and three sizes. See usage and examples.
 ---
 
 Toggle is a button that stays pressed until you press it again. Use it when one control turns a single option on or off, such as pin, mute or favorite.
@@ -52,7 +52,33 @@ Put a Solar icon in a toggle. An icon alone needs an `aria-label`.
 
 <ComponentDemo name="toggle/disabled" />
 
-## Props
+### Favorite
+
+Save a product to favorites, and swap the outline heart for a filled one while it is pressed.
+
+<ComponentDemo name="toggle/favorite" />
+
+### Call controls
+
+Use `outline` icon toggles for the microphone, camera, captions and raised hand in a call bar.
+
+<ComponentDemo name="toggle/call-controls" />
+
+### Pinned notes
+
+Give each row its own `pressed` state, and sort the pinned notes to the top.
+
+<ComponentDemo name="toggle/pinned-notes" />
+
+### Unread filter
+
+Put a toggle with a label in a list header to show only unread messages.
+
+<ComponentDemo name="toggle/unread-filter" />
+
+## API reference
+
+### Toggle
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
@@ -63,9 +89,20 @@ Put a Solar icon in a toggle. An icon alone needs an `aria-label`.
 | `onPressedChange` | `(pressed: boolean, eventDetails) => void` | | Runs when the state changes. |
 | `value` | `string` | | Name of the toggle inside a toggle group. |
 | `disabled` | `boolean` | `false` | Ignores presses. |
+| `loading` | `boolean` | `false` | Shows a spinner, sets `aria-busy` and ignores presses. |
 | `className` | `string` | | Merged after the variant classes. |
 
-Toggle also takes the other Base UI toggle props and every native `button` attribute. The module also exports `toggleVariants` and `TogglePrimitive`.
+Toggle also takes the other Base UI toggle props and every native `button` attribute, such as `aria-label` and `render`.
+
+### toggleVariants
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `variant` | Same as Toggle | `"default"` | |
+| `size` | Same as Toggle | `"default"` | |
+| `className` | `string` | | Added after the variant classes. |
+
+Call `toggleVariants({ variant, size })` to give another element the same classes. The module also exports `TogglePrimitive`, the Base UI `Toggle`.
 
 ## Accessibility
 
@@ -95,3 +132,10 @@ Toggle wraps the Base UI `Toggle` primitive from `@base-ui/react/toggle`.
 - [Toggle group](/docs/components/toggle-group) for a segmented control of toggles.
 - [Switch](/docs/components/switch) for an on and off setting in a form.
 - [Button](/docs/components/button) for an action that does not hold a state.
+- [Toolbar](/docs/components/toolbar) to hold toggles and buttons in an editor bar.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a text format bar with [Toggle group](/docs/components/toggle-group).

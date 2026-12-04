@@ -28,7 +28,31 @@ For content with links or buttons inside, use [Popover](/docs/components/popover
 
 <ComponentDemo name="tooltip/sides" />
 
-## Props
+### Icon labels
+
+Name each icon button in a [Toolbar](/docs/components/toolbar), which moves focus between them with the arrow keys. One `TooltipProvider` around the row lets the next hint open at once as the user moves along it.
+
+<ComponentDemo name="tooltip/icon-labels" />
+
+### Copy feedback
+
+Set `closeOnClick={false}` on the trigger and swap the text to “Copied” after the press. Reset it in `onOpenChangeComplete` so the text never flips while the hint fades out.
+
+<ComponentDemo name="tooltip/copy" />
+
+### Disabled reason
+
+A disabled button ignores the pointer, so wrap it in a focusable `span` and make that the trigger. Say what unlocks the action.
+
+<ComponentDemo name="tooltip/disabled-reason" />
+
+### Full file names
+
+Show the whole name of a truncated row. `trackCursorAxis="x"` lets the hint follow the pointer along the row.
+
+<ComponentDemo name="tooltip/file-names" />
+
+## API reference
 
 ### Tooltip
 
@@ -37,6 +61,8 @@ For content with links or buttons inside, use [Popover](/docs/components/popover
 | `open` | `boolean` | | Controlled open state. |
 | `defaultOpen` | `boolean` | `false` | Starting state when uncontrolled. |
 | `onOpenChange` | `(open: boolean, eventDetails) => void` | | Runs when the tooltip opens or closes. |
+| `onOpenChangeComplete` | `(open: boolean) => void` | | Runs after the open or close transition ends. |
+| `disableHoverablePopup` | `boolean` | `false` | Closes the tooltip as the pointer leaves the trigger, even onto the popup. |
 | `disabled` | `boolean` | `false` | Stops the tooltip from opening. |
 | `trackCursorAxis` | `"none" \| "x" \| "y" \| "both"` | `"none"` | Follows the cursor on an axis. |
 
@@ -47,6 +73,8 @@ For content with links or buttons inside, use [Popover](/docs/components/popover
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Renders your element with the trigger props merged in. |
 | `delay` | `number` | `600` | Milliseconds before it opens. |
 | `closeDelay` | `number` | `0` | Milliseconds before it closes. |
+| `closeOnClick` | `boolean` | `true` | Closes the tooltip when the trigger is pressed. |
+| `disabled` | `boolean` | `false` | Stops this trigger from opening the tooltip. It does not disable the element. |
 
 ### TooltipPopup
 
@@ -56,6 +84,7 @@ For content with links or buttons inside, use [Popover](/docs/components/popover
 | `align` | `"start" \| "center" \| "end"` | `"center"` | Alignment along that edge. |
 | `sideOffset` | `number` | `4` | Gap to the trigger in pixels. |
 | `anchor` | `Element \| null` | | Anchors to another element than the trigger. |
+| `portalProps` | `TooltipPrimitive.Portal.Props` | | Passed to the portal, such as `container`. |
 | `className` | `string` | | Merged after the popup classes. |
 
 ### TooltipProvider
@@ -81,6 +110,8 @@ The module also exports `TooltipContent` as an alias of `TooltipPopup`, `Tooltip
 
 The tooltip text is linked to the trigger as its description. It is not the accessible name, so an icon button still needs an `aria-label`. Keep tooltip text short and never put interactive content in it.
 
+A disabled button cannot take focus. A focusable wrapper around it, as in the disabled reason example, lets keyboard and screen reader users reach the hint.
+
 ### Reduce Motion and Reduce Transparency
 
 The popup fades and scales in. With Reduce Motion on, the transition is dropped. With Reduce Transparency on, the glass popup shows a solid fill.
@@ -94,3 +125,9 @@ Tooltip is built from the Base UI `Tooltip` parts from `@base-ui/react/tooltip`:
 - [Popover](/docs/components/popover) for richer content that opens on press.
 - [Button](/docs/components/button) as a common trigger.
 - [Menu](/docs/components/menu) for a list of actions.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Show shortcuts inside a hint with [Kbd](/docs/components/kbd).

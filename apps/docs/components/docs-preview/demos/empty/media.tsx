@@ -8,7 +8,7 @@ export function EmptyMediaVariants() {
       <Empty>
         <EmptyHeader>
           <EmptyMedia>
-            <InboxIcon aria-hidden="true" size={32} />
+            <InboxIcon aria-hidden="true" className="size-8" />
           </EmptyMedia>
           <EmptyTitle>Default media</EmptyTitle>
           <EmptyDescription>Plain, with no tile.</EmptyDescription>

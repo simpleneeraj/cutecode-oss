@@ -30,37 +30,103 @@ For content that is loading, use [Skeleton](/docs/components/skeleton).
 
 ### Action
 
-Put buttons in `EmptyContent` to give the person a next step.
+Put buttons in `EmptyContent` to give the user a next step.
 
 <ComponentDemo name="empty/action" />
 
-## Props
+### No invoices
+
+Place the empty state in a [Frame](/docs/components/frame) panel so the page keeps its title while the list is empty.
+
+<ComponentDemo name="empty/invoices" />
+
+### No search results
+
+Name what the user typed and offer **Clear search**. Type a project name such as “Mobile app” to see the list come back.
+
+<ComponentDemo name="empty/search" />
+
+### All caught up
+
+An empty inbox is good news, so say so. Press **Mark all as read** to clear the list, then **Undo** to bring it back.
+
+<ComponentDemo name="empty/notifications" />
+
+### Load error
+
+When the list failed to load, say what happened and offer a retry with a `loading` [Button](/docs/components/button).
+
+<ComponentDemo name="empty/load-error" />
+
+## API reference
+
+### Empty
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the centered column classes. |
+
+Empty takes every native `div` attribute. It sets `flex-1`, so it fills the space its parent gives it.
+
+### EmptyHeader
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the classes that cap the width at `max-w-sm`. |
+
+EmptyHeader takes every native `div` attribute.
 
 ### EmptyMedia
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `variant` | `"default" \| "icon"` | `"default"` | `icon` draws a tile with two cards behind it. |
+| `variant` | `"default" \| "icon"` | `"default"` | `icon` draws a tile with two cards behind it and sizes the icon. |
+| `className` | `string` | | Added to the wrapper and to the tile. |
+
+EmptyMedia takes every native `div` attribute. With `default`, size the icon yourself, for example `className="size-8"`.
 
 ### EmptyTitle
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a heading. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as `<h2 />`. |
+| `className` | `string` | | Merged after the title classes. |
 
-### Other parts
+EmptyTitle renders a `div` by default and takes every native `div` attribute.
 
-`Empty`, `EmptyHeader`, `EmptyDescription` and `EmptyContent` take every native `div` attribute and `className`. `EmptyTitle` renders a `div` by default, so pass `render={<h2 />}` for a heading.
+### EmptyDescription
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the muted text classes. |
+
+EmptyDescription renders a `div`. Links inside it get an underline.
+
+### EmptyContent
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `className` | `string` | | Merged after the column classes. |
+
+EmptyContent takes every native `div` attribute and stacks its children in a centered column.
 
 ## Accessibility
 
 ### Keyboard
 
-The placeholder is not interactive. Buttons in `EmptyContent` follow their own keys, as in [Button](/docs/components/button).
+The placeholder itself is not focusable. Only the buttons and links you put in it take focus.
+
+| Key | Action |
+|---|---|
+| <Kbd>Tab</Kbd> | Moves focus to the next action in `EmptyContent`. |
+| <KbdGroup><Kbd>Shift</Kbd><Kbd>Tab</Kbd></KbdGroup> | Moves focus back. |
+| <Kbd>Enter</Kbd> | Presses the focused action. |
 
 ### Screen reader
 
-The title and description are read as plain text. Use `render` on `EmptyTitle` to make the title a heading so it shows in the page outline. The stacked cards behind an icon tile get `aria-hidden="true"`, and the icon you pass needs the same.
+The title and description are read as plain text. Use `render` on `EmptyTitle` to make the title a heading so it shows in the page outline.
+
+The stacked cards behind an icon tile get `aria-hidden="true"`, and the icon you pass needs the same. When an empty state replaces a list after a search, the user hears it only when they move to it, so keep the search field label clear.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -74,4 +140,11 @@ Empty uses the Base UI `useRender` and `mergeProps` helpers on `EmptyTitle`, so 
 
 - [Skeleton](/docs/components/skeleton) for loading content.
 - [Button](/docs/components/button) for the next step.
+- [Frame](/docs/components/frame) to keep a titled panel around the empty state.
 - [Alert](/docs/components/alert) for a message about something that went wrong.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See loading and empty rows together in [Table](/docs/components/table).
+- See every part in [All components](/docs/components).

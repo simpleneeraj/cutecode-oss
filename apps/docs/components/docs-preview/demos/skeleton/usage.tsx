@@ -1,5 +1,5 @@
 import { Skeleton } from "@cutecode/ui/components/skeleton";
 
 export function SkeletonUsage() {
-  return <Skeleton style={{ height: 16, width: 200 }} />;
+  return <Skeleton className="h-4 w-48" />;
 }

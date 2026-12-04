@@ -1,7 +1,7 @@
 import { ScrollArea } from "@cutecode/ui/components/scroll-area";
 import { scrollAreaWideStyles } from "./wide.style";
 
-const columns = Array.from({ length: 8 }, (_, index) => `Column ${index + 1}`);
+const months = ["January", "February", "March", "April", "May", "June", "July", "August"];
 const styles = scrollAreaWideStyles();
 
 export function ScrollAreaWide() {
@@ -9,9 +9,9 @@ export function ScrollAreaWide() {
     <div style={{ width: 240 }}>
       <ScrollArea clampContentMinWidth={false}>
         <div className={styles.row()}>
-          {columns.map((column) => (
-            <p className={styles.column()} key={column}>
-              {column}
+          {months.map((month) => (
+            <p className={styles.column()} key={month}>
+              {month}
             </p>
           ))}
         </div>

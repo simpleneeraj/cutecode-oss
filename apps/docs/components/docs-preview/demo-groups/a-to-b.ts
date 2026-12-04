@@ -1,14 +1,23 @@
 import type { ComponentType } from "react";
 
 import { AccordionDisabled } from "../demos/accordion/disabled";
+import { AccordionFaq } from "../demos/accordion/faq";
 import { AccordionMultiple } from "../demos/accordion/multiple";
 import { AccordionPreview } from "../demos/accordion/preview";
+import { AccordionReleaseNotes } from "../demos/accordion/release-notes";
+import { AccordionSettings } from "../demos/accordion/settings";
 import { AccordionUsage } from "../demos/accordion/usage";
 import { AlertDialogBare } from "../demos/alert-dialog/bare";
 import { AlertDialogControlled } from "../demos/alert-dialog/controlled";
+import { AlertDialogDeleteProject } from "../demos/alert-dialog/delete-project";
+import { AlertDialogFromMenu } from "../demos/alert-dialog/from-menu";
 import { AlertDialogPreview } from "../demos/alert-dialog/preview";
+import { AlertDialogRevokeKey } from "../demos/alert-dialog/revoke-key";
 import { AlertDialogUsage } from "../demos/alert-dialog/usage";
 import { AlertActionExample } from "../demos/alert/action";
+import { AlertBillingIssue } from "../demos/alert/billing-issue";
+import { AlertDismissible } from "../demos/alert/dismissible";
+import { AlertFormErrors } from "../demos/alert/form-errors";
 import { AlertPreview } from "../demos/alert/preview";
 import { AlertTitleOnly } from "../demos/alert/title-only";
 import { AlertUsage } from "../demos/alert/usage";
@@ -48,7 +57,11 @@ import { BadgeUsage } from "../demos/badge/usage";
 import { BadgeVariants } from "../demos/badge/variants";
 import { BadgeVerified } from "../demos/badge/verified";
 import { BrandIconBrands } from "../demos/brand-icon/brands";
+import { BrandIconConnectedAccounts } from "../demos/brand-icon/connected-accounts";
+import { BrandIconFooter } from "../demos/brand-icon/footer";
 import { BrandIconPreview } from "../demos/brand-icon/preview";
+import { BrandIconShare } from "../demos/brand-icon/share";
+import { BrandIconSignIn } from "../demos/brand-icon/sign-in";
 import { BrandIconSizes } from "../demos/brand-icon/sizes";
 import { BrandIconUsage } from "../demos/brand-icon/usage";
 import { BreadcrumbCollapsed } from "../demos/breadcrumb/collapsed";
@@ -73,14 +86,23 @@ import { ButtonVariants } from "../demos/button/variants";
 
 export const demosAToB = {
   "accordion/disabled": AccordionDisabled,
+  "accordion/faq": AccordionFaq,
   "accordion/multiple": AccordionMultiple,
   "accordion/preview": AccordionPreview,
+  "accordion/release-notes": AccordionReleaseNotes,
+  "accordion/settings": AccordionSettings,
   "accordion/usage": AccordionUsage,
   "alert-dialog/bare": AlertDialogBare,
   "alert-dialog/controlled": AlertDialogControlled,
+  "alert-dialog/delete-project": AlertDialogDeleteProject,
+  "alert-dialog/from-menu": AlertDialogFromMenu,
   "alert-dialog/preview": AlertDialogPreview,
+  "alert-dialog/revoke-key": AlertDialogRevokeKey,
   "alert-dialog/usage": AlertDialogUsage,
   "alert/action": AlertActionExample,
+  "alert/billing-issue": AlertBillingIssue,
+  "alert/dismissible": AlertDismissible,
+  "alert/form-errors": AlertFormErrors,
   "alert/preview": AlertPreview,
   "alert/title-only": AlertTitleOnly,
   "alert/usage": AlertUsage,
@@ -120,7 +142,11 @@ export const demosAToB = {
   "badge/variants": BadgeVariants,
   "badge/verified": BadgeVerified,
   "brand-icon/brands": BrandIconBrands,
+  "brand-icon/connected-accounts": BrandIconConnectedAccounts,
+  "brand-icon/footer": BrandIconFooter,
   "brand-icon/preview": BrandIconPreview,
+  "brand-icon/share": BrandIconShare,
+  "brand-icon/sign-in": BrandIconSignIn,
   "brand-icon/sizes": BrandIconSizes,
   "brand-icon/usage": BrandIconUsage,
   "breadcrumb/collapsed": BreadcrumbCollapsed,

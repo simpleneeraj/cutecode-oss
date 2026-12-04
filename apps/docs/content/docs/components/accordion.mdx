@@ -4,7 +4,7 @@ seoTitle: React Accordion Component on Base UI
 description: A React accordion on Base UI with stacked sections that open one at a time or together, with animated height and disabled items. See usage and props.
 ---
 
-Accordion is a stack of sections that each open and close. Use it when a page has many short answers and the reader needs only a few at a time.
+Accordion is a stack of sections that each open and close. Use it when a page has many short answers and the user needs only a few at a time.
 
 For content that switches in one place, use [Tabs](/docs/components/tabs). For a single hidden panel, use a button that toggles it.
 
@@ -34,7 +34,25 @@ Only one item is open at a time. Each `AccordionItem` takes a `value` that names
 
 <ComponentDemo name="accordion/disabled" />
 
-## Props
+### FAQ
+
+Map a list of questions to items for a help or pricing page. `hiddenUntilFound` lets the browser find in page open the answer that matches.
+
+<ComponentDemo name="accordion/faq" />
+
+### Settings sections
+
+Group settings under sections with an icon and a short summary in the trigger. The summary counts what is on, so the user sees it before opening the section.
+
+<ComponentDemo name="accordion/settings" />
+
+### Expand all
+
+Control `value` with `onValueChange` to open or close every item from one button.
+
+<ComponentDemo name="accordion/release-notes" />
+
+## API reference
 
 ### Accordion
 
@@ -48,6 +66,7 @@ Only one item is open at a time. Each `AccordionItem` takes a `value` that names
 | `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | Deprecated. Only sets `data-orientation`. |
 | `keepMounted` | `boolean` | `false` | Keeps closed panels in the DOM. |
 | `hiddenUntilFound` | `boolean` | `false` | Lets browser find in page open a closed panel. |
+| `className` | `string` | | Applies to the root `div`. |
 
 ### AccordionItem
 
@@ -55,15 +74,28 @@ Only one item is open at a time. Each `AccordionItem` takes a `value` that names
 |---|---|---|---|
 | `value` | `string` | | Names the item. A unique id is made when left out. |
 | `disabled` | `boolean` | `false` | Disables this item. |
+| `onOpenChange` | `(open: boolean, eventDetails) => void` | | Called when this item opens or closes. |
 | `className` | `string` | | Merged after the base classes. |
 
 ### AccordionTrigger
 
-The trigger is a `button` inside a heading. It adds a chevron that turns when the panel opens, and takes `className`, `disabled` and the native `button` attributes.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `children` | `ReactNode` | | The label. A chevron is added after it and turns when the panel opens. |
+| `disabled` | `boolean` | `false` | Native `disabled`. |
+| `className` | `string` | | Merged after the base classes. |
+
+The trigger is a `button` inside a heading, and takes the native `button` attributes.
 
 ### AccordionPanel
 
-The panel animates its height. It takes `className`, which applies to the inner block that holds the children, and `keepMounted`.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `keepMounted` | `boolean` | `false` | Keeps this panel in the DOM while closed. |
+| `hiddenUntilFound` | `boolean` | `false` | Lets browser find in page open this panel. |
+| `className` | `string` | | Applies to the inner block that holds the children, not the animated panel. |
+
+The panel animates its height.
 
 ## Accessibility
 
@@ -93,3 +125,11 @@ Accordion is built on the Base UI `Accordion`. Base UI owns the open state, the 
 - [Tabs](/docs/components/tabs) to switch panels in one place.
 - [Toggle group](/docs/components/toggle-group) for a short choice.
 - [Separator](/docs/components/separator) for a plain divider.
+- [Collapsible](/docs/components/collapsible) for one panel that opens and closes.
+- [Switch](/docs/components/switch) for the settings rows inside a panel.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build the settings rows with [Field](/docs/components/field).

@@ -58,7 +58,31 @@ The value is always an array of item values, even when only one item can be pres
 
 <ComponentDemo name="toggle-group/separator" />
 
-## Props
+### Text format bar
+
+Put a `multiple` group for text styles next to a single group for alignment, with a [Tooltip](/docs/components/tooltip) on each icon. Ignore an empty value in `onValueChange` so one alignment always stays picked.
+
+<ComponentDemo name="toggle-group/text-format" />
+
+### View switcher
+
+Icon items in a card header switch a list between rows and tiles. Each icon item needs its own `aria-label`.
+
+<ComponentDemo name="toggle-group/view-switcher" />
+
+### Inbox filters
+
+A `multiple` group filters a list, and every pressed item narrows it further. Show a short line with the next step when nothing matches.
+
+<ComponentDemo name="toggle-group/inbox-filters" />
+
+### Repeat days
+
+One letter per day keeps seven items on a phone screen, with the full day name in `aria-label`. A line below says the result in words.
+
+<ComponentDemo name="toggle-group/repeat-days" />
+
+## API reference
 
 ### ToggleGroup
 
@@ -83,6 +107,8 @@ The value is always an array of item values, even when only one item can be pres
 |---|---|---|---|
 | `value` | `string` | | Required in practice. Names the item in the group value. |
 | `disabled` | `boolean` | `false` | Turns off this item. |
+| `size` | `"default" \| "sm" \| "lg"` | | Ignored inside a group. The group `size` wins. |
+| `variant` | `"default" \| "outline"` | | Ignored inside a group. The group `variant` wins. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | | The group already renders a `button` with a thumb, so leave it unset. |
 | `className` | `string` | | Merged after the base classes. |
 
@@ -124,3 +150,10 @@ The group is built on the Base UI `ToggleGroup` and each item on `Toggle`. Base 
 - [Tabs](/docs/components/tabs) to switch panels of content.
 - [Button](/docs/components/button) for an action instead of a choice.
 - [Separator](/docs/components/separator) for the line `ToggleGroupSeparator` draws.
+- [Tooltip](/docs/components/tooltip) to name icon items.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Build a full editor bar with [Toolbar](/docs/components/toolbar).

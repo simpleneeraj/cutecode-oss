@@ -3,11 +3,13 @@ import { Toolbar, ToolbarButton, ToolbarInput, ToolbarLink, ToolbarSeparator } f
 
 export function ToolbarInputAndLink() {
   return (
-    <Toolbar aria-label="Search">
-      <ToolbarInput aria-label="Search snippets" placeholder="Search" />
-      <ToolbarButton render={<Button size="sm" />}>Find</ToolbarButton>
+    <Toolbar aria-label="Help">
+      <ToolbarInput aria-label="Search help articles" placeholder="Reset my password" />
+      <ToolbarButton render={<Button size="sm" />}>Search</ToolbarButton>
       <ToolbarSeparator />
-      <ToolbarLink href="/docs">Docs</ToolbarLink>
+      <ToolbarLink href="https://base-ui.com/react/components/toolbar" rel="noreferrer" target="_blank">
+        Base UI
+      </ToolbarLink>
     </Toolbar>
   );
 }

@@ -40,6 +40,30 @@ Set `size` to `sm`, `default` or `lg`. The track and the slide follow the thumb.
 
 <ComponentDemo name="switch/sizes" />
 
+### Notification settings
+
+Put each switch at the end of a [Field](/docs/components/field) row, and pass `disabled` to the Field to pause the rows under a main switch.
+
+<ComponentDemo name="switch/notification-settings" />
+
+### Security cards
+
+Wrap the whole card in `FieldLabel`, so a press anywhere on it turns the setting on or off.
+
+<ComponentDemo name="switch/security-card" />
+
+### In a form
+
+Give the Field a `name`, and the form gets `true` or `false` for that switch on submit. Turn on **Public link**, then select **Save sharing**.
+
+<ComponentDemo name="switch/share-form" />
+
+### Weekly availability
+
+Show the hours for a day only while its switch is on.
+
+<ComponentDemo name="switch/availability" />
+
 ## API reference
 
 ### Switch
@@ -62,7 +86,16 @@ Set `size` to `sm`, `default` or `lg`. The track and the slide follow the thumb.
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element. |
 | `className` | `string` | | Merged after the base classes. |
 
-The module also exports `SwitchPrimitive`, the Base UI `Switch` namespace.
+Switch also takes `aria-label`, `aria-describedby` and the other native attributes.
+
+### switchVariants
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Same as Switch. |
+| `className` | `string` | | Added after the size classes. |
+
+Call `switchVariants({ size })` to give another element the track classes. The module also exports `SwitchPrimitive`, the Base UI `Switch` namespace.
 
 ## Accessibility
 

@@ -52,7 +52,31 @@ The box needs a set height or width from its parent, because it fills the space 
 
 <ComponentDemo name="scroll-area/chaining" />
 
-## Props
+### Release notes
+
+Give a card body a set height and turn on `scrollFade`, so a long changelog stays inside the card.
+
+<ComponentDemo name="scroll-area/release-notes" />
+
+### Notifications
+
+`scrollbarGutter` keeps the unread dots clear of the bar in a notification panel. Press **Mark all as read** to clear them.
+
+<ComponentDemo name="scroll-area/notifications" />
+
+### Filter strip
+
+A row of filters scrolls sideways with `clampContentMinWidth={false}`, so it fits a phone screen. Select a team to filter the roles.
+
+<ComponentDemo name="scroll-area/filter-strip" />
+
+### Terms of service
+
+Put long terms in a short box above the **Accept terms** button, so the checkbox and button stay in view.
+
+<ComponentDemo name="scroll-area/terms" />
+
+## API reference
 
 ### ScrollArea
 
@@ -76,6 +100,12 @@ The children sit in a content box with `data-slot="scroll-area-content"` inside 
 |---|---|---|---|
 | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | `ScrollArea` already renders one of each. |
 | `className` | `string` | | Merged after the bar classes. |
+
+`ScrollBar` also takes the Base UI `ScrollArea.Scrollbar` props.
+
+### ScrollAreaPrimitive
+
+The Base UI `ScrollArea` namespace, exported as is. Use it to build a scroll area with your own viewport or bars.
 
 ## Accessibility
 
@@ -107,3 +137,9 @@ Scroll area is built on the Base UI `ScrollArea` primitive: `Root`, `Viewport`, 
 - [Table](/docs/components/table) for rows that scroll sideways.
 - [List group](/docs/components/list-group) for a grouped list inside a scroll box.
 - [Menu](/docs/components/menu) for long action lists.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Frame a scroll box with [Card](/docs/components/card).

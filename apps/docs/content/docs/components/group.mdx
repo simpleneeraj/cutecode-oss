@@ -24,7 +24,7 @@ Group renders a `div` with `role="group"` and rounds only the outer corners of i
 
 ### Vertical
 
-`orientation="vertical"` stacks the children and joins them top to bottom.
+`orientation="vertical"` stacks the children and joins them top to bottom, as in these map zoom controls.
 
 <ComponentDemo name="group/vertical" />
 
@@ -40,14 +40,38 @@ Group renders a `div` with `role="group"` and rounds only the outer corners of i
 
 <ComponentDemo name="group/separator" />
 
-## Props
+### Price with a unit
+
+Put `GroupText` on both sides of an `Input` to show the currency and the billing period.
+
+<ComponentDemo name="group/price" />
+
+### Search with a filter
+
+Join a [Select](/docs/components/select), an `Input` and a `Button` so the user can pick a scope and search in one row.
+
+<ComponentDemo name="group/issue-search" />
+
+### Star count
+
+Pair a button with a `GroupText` count, and the count updates when the user stars the project.
+
+<ComponentDemo name="group/star-count" />
+
+### Nested groups
+
+Put groups inside a group to space them apart while each inner group stays joined, as in this calendar week bar.
+
+<ComponentDemo name="group/week-navigation" />
+
+## API reference
 
 ### Group
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Sets the flow and which edges are squared. |
-| `children` | `ReactNode` | | The controls to join. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Sets the flow and which edges are squared. Also set as `data-orientation` when you pass it. |
+| `children` | `ReactNode` | | Required. The controls to join. |
 | `className` | `string` | | Merged after the group classes. |
 
 Group also takes every native `div` attribute, such as `aria-label`.
@@ -59,14 +83,23 @@ Group also takes every native `div` attribute, such as `aria-label`.
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the text props merged in. |
 | `className` | `string` | | Merged after the text classes. |
 
+GroupText renders a `div` and takes every native `div` attribute.
+
 ### GroupSeparator
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | Passed to [Separator](/docs/components/separator). |
+| `orientation` | `"horizontal" \| "vertical"` | `"vertical"` | Passed to [Separator](/docs/components/separator). Use `"horizontal"` in a vertical group. |
 | `className` | `string` | | Merged after the separator classes. |
 
-The module also exports the aliases `ButtonGroup`, `ButtonGroupText` and `ButtonGroupSeparator`, and `groupVariants`.
+### groupVariants
+
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `orientation` | Same as Group | `"horizontal"` | |
+| `className` | `string` | | Added after the group classes. |
+
+Call `groupVariants({ orientation })` to give another element the group classes. The module also exports the aliases `ButtonGroup`, `ButtonGroupText` and `ButtonGroupSeparator`.
 
 ## Accessibility
 
@@ -93,7 +126,14 @@ Group builds `GroupText` with the Base UI `useRender` and `mergeProps` helpers, 
 
 ## Related
 
-- [Button](/docs/components/button) for the controls you join.
+- [Button](/docs/components/button) for the controls you join, plus a split button and an icon toolbar built with Group.
 - [Input](/docs/components/input) for a text field with an add-on.
+- [Select](/docs/components/select) for the scope picker in a search row.
 - [Toggle group](/docs/components/toggle-group) for a segmented control with a selected value.
 - [Separator](/docs/components/separator) for a standalone line.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Add an icon inside a field with [Input group](/docs/components/input-group).

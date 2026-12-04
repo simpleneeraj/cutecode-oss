@@ -28,16 +28,38 @@ Give each `Field` a `name`. Form lays its children out in a column with a gap. I
 
 <ComponentDemo name="form/errors" />
 
-## Props
+### Check on the server
+
+Run the check in `onFormSubmit`, then pass what the server returns to `errors`. Try **Claim URL** with “acme”, then edit the name to clear the error.
+
+<ComponentDemo name="form/workspace-url" />
+
+### Validate on blur
+
+`validationMode="onBlur"` checks each field when focus leaves it, so the user sees a mistake before they reach **Save billing contact**.
+
+<ComponentDemo name="form/billing-contact" />
+
+### Read the values
+
+`onFormSubmit` gets an object keyed by each field `name`, and only runs when every `validate` passes.
+
+<ComponentDemo name="form/support-request" />
+
+## API reference
+
+### Form
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
-| `errors` | `Record<string, string \| string[]>` | | Errors by field name, usually from the server. |
-| `onFormSubmit` | `(formValues, eventDetails) => void` | | Runs with the parsed values when the form is valid. |
-| `validationMode` | `"onSubmit" \| "onBlur" \| "onChange"` | `"onSubmit"` | When fields validate. |
+| `errors` | `Record<string, string \| string[]>` | | Errors by field name, usually from the server. A field's error clears when its value changes. |
+| `onFormSubmit` | `(formValues, eventDetails) => void` | | Runs with the values by field name when the form is valid. Prevents the native submit. |
+| `validationMode` | `"onSubmit" \| "onBlur" \| "onChange"` | `"onSubmit"` | When fields validate. A `validationMode` on `Field` wins. After a submit, fields check again on change. |
+| `actionsRef` | `RefObject<{ validate: (fieldName?: string) => void }>` | | Validates every field, or one field by name, from outside the form. |
+| `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element with the form props merged in. |
 | `className` | `string` | | Merged after the layout classes. |
 
-Form also takes every native `form` attribute, such as `onSubmit` and `action`. The module also exports `FormPrimitive`.
+Form also takes every native `form` attribute, such as `onSubmit` and `action`. The module also exports `FormPrimitive`, the Base UI `Form`.
 
 ## Accessibility
 
@@ -50,7 +72,9 @@ Form also takes every native `form` attribute, such as `onSubmit` and `action`. 
 
 ### Screen reader
 
-An invalid field gets `aria-invalid`, and its `FieldError` is linked to it. Keep a visible label on every field. After a failed submit, focus moves to the first invalid field.
+An invalid field gets `aria-invalid`, and its `FieldError` is linked to it. Keep a visible label on every field. After a failed submit, or when `errors` arrive after one, focus moves to the first invalid field.
+
+Put a success message in an element with `role="status"` that stays in the page, so screen readers announce it when the text appears.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -58,11 +82,18 @@ Form has no motion or glass of its own, so both settings change nothing. Its fie
 
 ### Base UI
 
-Form wraps the Base UI `Form` primitive from `@base-ui/react/form`.
+Form wraps the Base UI `Form` primitive from `@base-ui/react/form`. It sets `noValidate`, so error text comes from your `validate` functions instead of the browser.
 
 ## Related
 
 - [Field](/docs/components/field) for labels, descriptions and error text.
+- [Fieldset](/docs/components/fieldset) to group related fields under one legend.
 - [Input](/docs/components/input) for a single line text field.
 - [Textarea](/docs/components/textarea) for a multi line text field.
-- [Button](/docs/components/button) for the submit button.
+- [Button](/docs/components/button) for the submit button and its `loading` state.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Put a form in a modal with [Dialog](/docs/components/dialog).

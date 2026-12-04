@@ -24,11 +24,15 @@ import { CheckboxGroupDisabled } from "../demos/checkbox-group/disabled";
 import { CheckboxGroupParent } from "../demos/checkbox-group/parent";
 import { CheckboxGroupPreview } from "../demos/checkbox-group/preview";
 import { CheckboxGroupUsage } from "../demos/checkbox-group/usage";
+import { CheckboxAddOns } from "../demos/checkbox/add-ons";
 import { CheckboxControlled } from "../demos/checkbox/controlled";
 import { CheckboxDisabled } from "../demos/checkbox/disabled";
 import { CheckboxError } from "../demos/checkbox/error";
+import { CheckboxNotifications } from "../demos/checkbox/notifications";
 import { CheckboxPreview } from "../demos/checkbox/preview";
+import { CheckboxSelectAll } from "../demos/checkbox/select-all";
 import { CheckboxStates } from "../demos/checkbox/states";
+import { CheckboxTerms } from "../demos/checkbox/terms";
 import { CheckboxUsage } from "../demos/checkbox/usage";
 import { ChipIcons } from "../demos/chip/icons";
 import { ChipPreview } from "../demos/chip/preview";
@@ -92,8 +96,12 @@ import { DrawerSwipeAreaExample } from "../demos/drawer/swipe-area";
 import { DrawerUsage } from "../demos/drawer/usage";
 import { DrawerVariants } from "../demos/drawer/variants";
 import { EmptyAction } from "../demos/empty/action";
+import { EmptyInvoices } from "../demos/empty/invoices";
+import { EmptyLoadError } from "../demos/empty/load-error";
 import { EmptyMediaVariants } from "../demos/empty/media";
+import { EmptyNotifications } from "../demos/empty/notifications";
 import { EmptyPreview } from "../demos/empty/preview";
+import { EmptySearch } from "../demos/empty/search";
 import { EmptyUsage } from "../demos/empty/usage";
 import { FieldCharacterCount } from "../demos/field/character-count";
 import { FieldDisabled } from "../demos/field/disabled";
@@ -117,9 +125,12 @@ import { FolderPreview } from "../demos/folder/preview";
 import { FolderStickerDemo } from "../demos/folder/sticker";
 import { FolderTones } from "../demos/folder/tones";
 import { FolderUsage } from "../demos/folder/usage";
+import { FormBillingContact } from "../demos/form/billing-contact";
 import { FormErrors } from "../demos/form/errors";
 import { FormPreview } from "../demos/form/preview";
+import { FormSupportRequest } from "../demos/form/support-request";
 import { FormUsage } from "../demos/form/usage";
+import { FormWorkspaceUrl } from "../demos/form/workspace-url";
 import { FrameForm } from "../demos/frame/form";
 import { FramePanels } from "../demos/frame/panels";
 import { FramePreview } from "../demos/frame/preview";
@@ -150,11 +161,15 @@ export const demosCToF = {
   "checkbox-group/parent": CheckboxGroupParent,
   "checkbox-group/preview": CheckboxGroupPreview,
   "checkbox-group/usage": CheckboxGroupUsage,
+  "checkbox/add-ons": CheckboxAddOns,
   "checkbox/controlled": CheckboxControlled,
   "checkbox/disabled": CheckboxDisabled,
   "checkbox/error": CheckboxError,
+  "checkbox/notifications": CheckboxNotifications,
   "checkbox/preview": CheckboxPreview,
+  "checkbox/select-all": CheckboxSelectAll,
   "checkbox/states": CheckboxStates,
+  "checkbox/terms": CheckboxTerms,
   "checkbox/usage": CheckboxUsage,
   "chip/icons": ChipIcons,
   "chip/preview": ChipPreview,
@@ -218,8 +233,12 @@ export const demosCToF = {
   "drawer/usage": DrawerUsage,
   "drawer/variants": DrawerVariants,
   "empty/action": EmptyAction,
+  "empty/invoices": EmptyInvoices,
+  "empty/load-error": EmptyLoadError,
   "empty/media": EmptyMediaVariants,
+  "empty/notifications": EmptyNotifications,
   "empty/preview": EmptyPreview,
+  "empty/search": EmptySearch,
   "empty/usage": EmptyUsage,
   "field/character-count": FieldCharacterCount,
   "field/disabled": FieldDisabled,
@@ -243,9 +262,12 @@ export const demosCToF = {
   "folder/sticker": FolderStickerDemo,
   "folder/tones": FolderTones,
   "folder/usage": FolderUsage,
+  "form/billing-contact": FormBillingContact,
   "form/errors": FormErrors,
   "form/preview": FormPreview,
+  "form/support-request": FormSupportRequest,
   "form/usage": FormUsage,
+  "form/workspace-url": FormWorkspaceUrl,
   "frame/form": FrameForm,
   "frame/panels": FramePanels,
   "frame/preview": FramePreview,

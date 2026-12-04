@@ -1,8 +1,28 @@
 import { ScrollArea } from "@cutecode/ui/components/scroll-area";
 import { scrollAreaChainingStyles } from "./chaining.style";
 
-const notes = Array.from({ length: 8 }, (_, index) => `Note ${index + 1}`);
-const lines = Array.from({ length: 10 }, (_, index) => `Line ${index + 1}`);
+const notes = [
+  "Book the venue",
+  "Send the invites",
+  "Order the snacks",
+  "Test the projector",
+  "Print the name tags",
+  "Set up the stream",
+  "Write the welcome talk",
+  "Share the slides",
+];
+const agenda = [
+  "9:00 Doors open",
+  "9:30 Welcome talk",
+  "10:00 Product roadmap",
+  "11:00 Coffee break",
+  "11:30 Customer stories",
+  "12:30 Lunch",
+  "13:30 Workshops",
+  "15:00 Q and A",
+  "16:00 Closing notes",
+  "16:30 Drinks",
+];
 const styles = scrollAreaChainingStyles();
 
 export function ScrollAreaChaining() {
@@ -10,7 +30,7 @@ export function ScrollAreaChaining() {
     <div style={{ height: 200, width: 240 }}>
       <ScrollArea>
         <div className={styles.content()}>
-          <p>Scroll the notes to the end and the page keeps going.</p>
+          <p>Scroll the checklist to the end and the agenda keeps going.</p>
           <div className={styles.notesFrame()}>
             <ScrollArea overscrollContain={false}>
               <ul className={styles.notes()}>
@@ -20,8 +40,8 @@ export function ScrollAreaChaining() {
               </ul>
             </ScrollArea>
           </div>
-          {lines.map((line) => (
-            <p key={line}>{line}</p>
+          {agenda.map((item) => (
+            <p key={item}>{item}</p>
           ))}
         </div>
       </ScrollArea>

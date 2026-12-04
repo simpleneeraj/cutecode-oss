@@ -12,7 +12,7 @@ For a site header with a brand and links, use Site toolbar from the gallery. For
 
 ## Installation
 
-<ComponentInstall item="toolbar" from="@cutecode/ui/components/toolbar" names={["Toolbar", "ToolbarButton", "ToolbarGroup", "ToolbarSeparator"]} />
+<ComponentInstall item="toolbar" from="@cutecode/ui/components/toolbar" names={["Toolbar", "ToolbarButton", "ToolbarGroup", "ToolbarSeparator", "ToolbarInput", "ToolbarLink"]} />
 
 ## Usage
 
@@ -28,23 +28,41 @@ Icon buttons, `Toggle` items for bold, italic and underline, and separators make
 
 <ComponentDemo name="toolbar/editor" />
 
+### Invoice filters
+
+A `ToolbarInput` search, a status `Menu` and a **New invoice** button sit above an invoice table. The menu trigger gets the item look from `toolbarItemVariants`.
+
+<ComponentDemo name="toolbar/invoices" />
+
+### Bulk actions
+
+Show the count of selected files with actions for them, and disable the action group when nothing is selected. Delete the files to see the empty state.
+
+<ComponentDemo name="toolbar/file-selection" />
+
+### Call controls
+
+`Toggle` items mute the microphone, turn off the camera and share the screen, and a `destructive` button leaves the call.
+
+<ComponentDemo name="toolbar/call-controls" />
+
+### Vertical
+
+`orientation="vertical"` stacks a canvas tool palette and moves focus with <Kbd>Up</Kbd> and <Kbd>Down</Kbd>. One tool stays pressed at a time.
+
+<ComponentDemo name="toolbar/vertical" />
+
+### Input and link
+
+`ToolbarInput` and `ToolbarLink` join the arrow key order with the buttons. This link opens Base UI in a new tab.
+
+<ComponentDemo name="toolbar/input-and-link" />
+
 ### Sizes
 
 `size` on each item sets the height. Use the same size for every item in one toolbar.
 
 <ComponentDemo name="toolbar/sizes" />
-
-### Input and link
-
-`ToolbarInput` and `ToolbarLink` join the arrow key order with the buttons.
-
-<ComponentDemo name="toolbar/input-and-link" />
-
-### Vertical
-
-`orientation="vertical"` stacks the items and moves focus with <Kbd>Up</Kbd> and <Kbd>Down</Kbd>.
-
-<ComponentDemo name="toolbar/vertical" />
 
 ### Disabled
 
@@ -70,6 +88,7 @@ Icon buttons, `Toggle` items for bold, italic and underline, and separators make
 |---|---|---|---|
 | `size` | `"sm" \| "default" \| "lg"` | `"default"` | Sets the item height. Ignored when you pass `render`. |
 | `disabled` | `boolean` | `false` | Button and input only. Dims the item and ignores presses. |
+| `loading` | `boolean` | `false` | Button only. Shows a spinner over the content, sets `aria-busy` and disables the button. |
 | `focusableWhenDisabled` | `boolean` | `true` | Button and input only. A disabled item stays in the arrow key order. |
 | `render` | `ReactElement \| (props, state) => ReactElement` | | Renders another element, such as a `Button` or `Toggle`, with its own look. |
 | `className` | `string` | | Merged after the item classes. `ToolbarLink` has no `disabled` or `focusableWhenDisabled`. |
@@ -83,7 +102,12 @@ Icon buttons, `Toggle` items for bold, italic and underline, and separators make
 
 ### toolbarItemVariants and toolbarInputVariants
 
-`cva` helpers that return the item and input classes for a `size`, for parts that sit in a toolbar without wrapping them.
+| Prop | Type | Default | Notes |
+|---|---|---|---|
+| `size` | `"sm" \| "default" \| "lg"` | `"default"` | Returns the item or input classes for that height. |
+| `className` | `string` | | Added after the size classes. |
+
+Use them for parts that sit in a toolbar without the wrappers, such as a `MenuTrigger` passed to `ToolbarButton` through `render`.
 
 The module also re-exports `ToolbarPrimitive`, the Base UI namespace.
 
@@ -122,6 +146,7 @@ Toolbar is built with the Base UI Toolbar primitive. `ToolbarButton`, `ToolbarLi
 - [Toggle group](/docs/components/toggle-group) for a segmented control.
 - [Menu](/docs/components/menu) for a list of actions behind one button.
 - [Toggle](/docs/components/toggle) for a button that stays pressed.
+- [Select](/docs/components/select) for a sort menu inside a toolbar.
 
 ## Next steps
 

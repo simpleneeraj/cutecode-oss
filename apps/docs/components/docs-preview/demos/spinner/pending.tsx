@@ -4,8 +4,8 @@ import { Spinner } from "@cutecode/ui/components/spinner";
 export function SpinnerPending() {
   return (
     <Button aria-busy="true" disabled>
-      <Spinner />
-      Saving
+      <Spinner aria-hidden="true" />
+      Saving…
     </Button>
   );
 }

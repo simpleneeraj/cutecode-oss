@@ -1,10 +1,10 @@
 ---
 title: OTP field
 seoTitle: React OTP Input Component on Base UI
-description: A React one time code field on Base UI with one box per character, two sizes, masking, numeric or letter input and paste support. See usage and props.
+description: A React one time code field on Base UI with one box per character, two sizes, masking, numeric or letter input and paste support. See usage and examples.
 ---
 
-OTP field is a row of boxes, one per character of a one time code. Use it when a person types a code from an email, a text or an authenticator app.
+OTP field is a row of boxes, one per character of a one time code. Use it when the user types a code from an email, a text or an authenticator app.
 
 For free text, use [Input](/docs/components/input).
 
@@ -18,7 +18,7 @@ For free text, use [Input](/docs/components/input).
 
 <ComponentSource name="otp-field/usage" />
 
-`length` is required and must match the number of `OTPFieldInput` boxes. The field takes digits only by default, and typing moves to the next box.
+`length` is required and must match the number of `OTPFieldInput` boxes. The field takes digits only by default, and typing moves to the next box. Wrap it in a `Field` with a `FieldLabel` to name it.
 
 ## Examples
 
@@ -42,7 +42,7 @@ For free text, use [Input](/docs/components/input).
 
 ### Error
 
-Set `aria-invalid` on each `OTPFieldInput` to show the error ring. Show the reason in text next to the field.
+`invalid` on the parent `Field` marks every box with `aria-invalid` and shows the error ring. Put the reason in a `FieldError`.
 
 <ComponentDemo name="otp-field/error" />
 
@@ -52,7 +52,31 @@ Set `aria-invalid` on each `OTPFieldInput` to show the error ring. Show the reas
 
 <ComponentDemo name="otp-field/disabled" />
 
-## Props
+### Two-step sign in
+
+Check the code in `onValueComplete` and set `invalid` on the `Field` when it is wrong. Enter 246810 to sign in, or any other code to see the error.
+
+<ComponentDemo name="otp-field/two-factor" />
+
+### Email verification
+
+`autoSubmit` with `required` submits the form as soon as the last box is filled, and blocks a short code.
+
+<ComponentDemo name="otp-field/email-verification" />
+
+### Invite code
+
+`normalizeValue` turns letters uppercase, and `onValueInvalid` tells the user when a character is rejected. Try typing a dash.
+
+<ComponentDemo name="otp-field/invite-code" />
+
+### App PIN
+
+Two masked fields set a PIN. The confirm field turns invalid when the codes differ.
+
+<ComponentDemo name="otp-field/app-pin" />
+
+## API reference
 
 ### OTPField
 
@@ -80,7 +104,7 @@ Set `aria-invalid` on each `OTPFieldInput` to show the error ring. Show the reas
 
 ### OTPFieldInput
 
-Takes every native `input` attribute plus `className`. It sets `spellCheck` to `false`.
+Takes every native `input` attribute plus `className`. It sets `spellCheck` to `false`. The first box ignores `aria-label` and takes its name from the field label.
 
 ### OTPFieldSeparator
 
@@ -99,7 +123,9 @@ A short bar between groups of boxes. It takes the props of `Separator` and is al
 
 ### Screen reader
 
-Name the group with `aria-label` on `OTPField`, and give each box an `aria-label` such as "Digit 1". With `autoComplete` on, the first box and a hidden input let the browser fill a received code.
+Name the field with a `FieldLabel`. The group and the first box take that name. Give every other box an `aria-label`, such as “Digit 2”.
+
+With `autoComplete` on, the first box and a hidden input let the browser fill a received code. Inside a `Field`, `invalid` sets `aria-invalid` on every box.
 
 ### Reduce Motion and Reduce Transparency
 
@@ -114,3 +140,9 @@ OTP field is built on the Base UI `OTPField` part, with its `Root`, `Input` and 
 - [Input](/docs/components/input) for a single text field.
 - [Field](/docs/components/field) to add a label and an error.
 - [Form](/docs/components/form) to show server errors.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- See every part in [All components](/docs/components).
+- Validate a sign-in form with [Field](/docs/components/field).

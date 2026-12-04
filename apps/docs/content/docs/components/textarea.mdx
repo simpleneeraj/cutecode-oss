@@ -40,15 +40,41 @@ Mark the `Field` as `invalid` to give the textarea a red ring and `aria-invalid`
 
 <ComponentDemo name="textarea/error" />
 
-## Props
+### Page feedback
+
+Ask a yes or no question first, then let the user add a note. The label changes with the answer.
+
+<ComponentDemo name="textarea/feedback" />
+
+### Comment reply
+
+Use `size="sm"` for a reply box in a thread. Press <KbdGroup><Kbd>Cmd or Ctrl</Kbd><Kbd>Enter</Kbd></KbdGroup> or select **Comment** to post.
+
+<ComponentDemo name="textarea/comment" />
+
+### Issue description
+
+Keep a saved copy next to the draft, so **Save** and **Discard** only turn on after an edit.
+
+<ComponentDemo name="textarea/issue-description" />
+
+### Recovery codes
+
+`readOnly` keeps the text selectable but not editable. Pair it with a **Copy codes** button.
+
+<ComponentDemo name="textarea/recovery-codes" />
+
+## API reference
+
+### Textarea
 
 | Prop | Type | Default | Notes |
 |---|---|---|---|
 | `size` | `"sm" \| "default" \| "lg" \| number` | `"default"` | Only the three names change the height. A number is written to `data-size` and does nothing else. |
 | `unstyled` | `boolean` | `false` | Skips the frame styles on the wrapper. |
-| `className` | `string` | | Applied to the wrapper. |
+| `className` | `string` | | Applied to the wrapper `span`, not the `textarea`. |
 
-Textarea also takes every native `textarea` attribute, such as `placeholder`, `rows`, `value` and `onChange`. The module also exports the `TextareaProps` type and `FieldPrimitive`.
+Textarea also takes every native `textarea` attribute, such as `placeholder`, `rows`, `readOnly`, `value` and `onChange`. The height grows with the text through `field-sizing: content`. The module also exports the `TextareaProps` type and `FieldPrimitive`.
 
 ## Accessibility
 
@@ -77,3 +103,11 @@ Textarea renders the Base UI `Field.Control` from `@base-ui/react/field` and mer
 - [Input](/docs/components/input) for a single line text field.
 - [Field](/docs/components/field) for labels, descriptions and errors.
 - [Form](/docs/components/form) to submit and validate fields.
+- [Input group](/docs/components/input-group) to add a footer or buttons around a textarea.
+- [Composer](/docs/components/composer) for a chat message box.
+
+## Next steps
+
+- [Install CuteCode UI](/docs/installation) in your app.
+- Add labels and errors with [Field](/docs/components/field).
+- See every part in [All components](/docs/components).
