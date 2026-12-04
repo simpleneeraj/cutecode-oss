@@ -7,6 +7,7 @@
     "build": "next build",
     "typecheck": "next typegen && node ../../node_modules/typescript-7/bin/tsc --noEmit && node ../../node_modules/typescript-7/bin/tsc --noEmit -p components/data-examples/tsconfig.json",
     "lint": "eslint .",
+    "test:unit": "vitest run",
     "postinstall": "fumadocs-mdx"
   },
   "dependencies": {
@@ -38,6 +39,7 @@
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "typescript-7": "npm:typescript@7.0.2"
+    "typescript-7": "npm:typescript@7.0.2",
+    "vitest": "^5.1.1"
   }
 }

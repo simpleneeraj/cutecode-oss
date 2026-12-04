@@ -62,6 +62,12 @@ const nextConfig = {
       "./components/docs-preview/demos/**/*.tsx",
     ],
   },
+  rewrites() {
+    return [
+      { source: "/docs.md", destination: "/llms.mdx/docs.md" },
+      { source: "/docs/:path*.md", destination: "/llms.mdx/docs/:path*.md" },
+    ];
+  },
   redirects() {
     return [...redirectsFor(movedCalendarPages, "/docs/calendar"), ...redirectsFor(movedPreviews, "/preview")];
   },

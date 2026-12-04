@@ -1,10 +1,10 @@
 ---
-title: Installation
-seoTitle: Install CuteCode UI with the shadcn CLI
-description: Add CuteCode UI parts to your React app with the shadcn CLI. Follow the install steps, then import a component and use it.
+title: Install CuteUI components
+seoTitle: Install CuteUI with the shadcn CLI
+description: Add CuteUI components to a Next.js app with the shadcn CLI. Set the registry, add a part, import it, and let a coding agent do the same.
 ---
 
-Installation is adding CuteCode UI parts to your app through the shadcn CLI. Use it when you want the part source copied into your project so you own the code.
+Installation is adding CuteUI parts to your app through the shadcn CLI. Use it when you want the part source copied into your project so you own the code.
 
 The CLI reads the shadcn registry, so each part arrives with its dependencies.
 
@@ -16,15 +16,15 @@ The CLI reads the shadcn registry, so each part arrives with its dependencies.
 ## Add the registry
 
 <Callout title="Registry not published yet">
-The CuteCode UI registry is not published yet, so this config does not work today. The URL below is a placeholder for the planned shape.
+The CuteUI registry is not published yet, so this config does not work today. It shows the planned shape.
 </Callout>
 
-Add the `@cutecode` namespace to the `registries` field of your `components.json`. Replace `<registry-host>` with the registry address once it is published.
+Add the `@cutecode` namespace to the `registries` field of your `components.json`.
 
 ```json title="components.json"
 {
   "registries": {
-    "@cutecode": "https://<registry-host>/r/{name}.json"
+    "@cutecode": "https://cuteui.dev/r/{name}.json"
   }
 }
 ```
@@ -45,7 +45,23 @@ import { Button } from "@/components/ui/button";
 <Button>Save</Button>;
 ```
 
+## AI
+
+A coding agent installs parts with the same command. It can also read the docs as text and, once published, call an MCP server for props and install commands.
+
+| Entry point | What it gives the agent | Status |
+| --- | --- | --- |
+| `/llms.txt` | A link to every docs page | In the docs app |
+| `/llms-full.txt` | Every page as plain text in one file | In the docs app |
+| `/docs/<path>.md` | One page as Markdown | In the docs app |
+| `https://cuteui.dev/components.json` | A manifest of every component, not your app's `components.json` | In the docs app |
+| `skills/cuteui` | An agent skill with the repo rules | In the repo, not published yet |
+| `@cutecode/mcp` | An MCP server over the same data | Not on npm yet |
+
+Start with `llms.txt`, then open the page for the part the agent is about to use. See [Use CuteUI with AI agents](/docs/ai-agents) for each entry point in detail.
+
 ## Next steps
 
 - Browse every part live on [Components](/docs/components).
+- Set up a coding agent with [Use CuteUI with AI agents](/docs/ai-agents).
 - Read the [calendar overview](/docs/calendar) to add a calendar.

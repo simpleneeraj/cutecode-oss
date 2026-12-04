@@ -1691,7 +1691,7 @@
   dependencies:
     zod "^4.2.0"
 
-"@modelcontextprotocol/server@^2.3.1":
+"@modelcontextprotocol/server@^2.3.1", "@modelcontextprotocol/server@^2.4.0":
   version "2.4.0"
   resolved "https://registry.yarnpkg.com/@modelcontextprotocol/server/-/server-2.4.0.tgz#282a61ccbdc531361f03525a33e33283534d6fc7"
   integrity sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q==

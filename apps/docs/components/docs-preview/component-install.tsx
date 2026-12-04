@@ -4,6 +4,7 @@ import { Fragment } from "react";
 
 import { Callout } from "@/components/docs-mdx/callout";
 import { CodeLanguage, highlightCode } from "@/components/docs-mdx/highlight-code";
+import { registryInstallCommand } from "@/lib/registry-install";
 
 type ComponentInstallProps = {
   item: string;
@@ -25,7 +26,7 @@ const packageManagerGroup = "package-manager";
 async function InstallCommand({ item }: Pick<ComponentInstallProps, "item">) {
   const blocks = await Promise.all(
     packageManagers.map(({ runner }) =>
-      highlightCode({ code: `${runner} shadcn@latest add @cutecode/${item}`, language: CodeLanguage.Bash }),
+      highlightCode({ code: registryInstallCommand(item, runner), language: CodeLanguage.Bash }),
     ),
   );
 

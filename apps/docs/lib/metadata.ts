@@ -11,13 +11,33 @@ export enum TwitterCard {
   LargeImage = "summary_large_image",
 }
 
+export enum AlternateType {
+  Markdown = "text/markdown",
+}
+
 type PageMetadataInput = {
   title: string;
   description: string | undefined;
   path: string;
   kind: PageKind;
   image?: string;
+  markdownPath?: string;
 };
+
+function createAlternates(path: string, markdownPath: string | undefined) {
+  if (markdownPath === undefined) {
+    return { canonical: path };
+  }
+  return { canonical: path, types: { [AlternateType.Markdown]: markdownPath } };
+}
+
+function createDocumentTitle(title: string) {
+  const hasSiteName = title.includes(site.name);
+  if (hasSiteName) {
+    return { absolute: title };
+  }
+  return title;
+}
 
 export function createPageMetadata({
   title,
@@ -25,11 +45,12 @@ export function createPageMetadata({
   path,
   kind,
   image = site.imagePath,
+  markdownPath,
 }: PageMetadataInput): Metadata {
   return {
-    title,
+    title: createDocumentTitle(title),
     description,
-    alternates: { canonical: path },
+    alternates: createAlternates(path, markdownPath),
     openGraph: {
       type: kind,
       siteName: site.name,

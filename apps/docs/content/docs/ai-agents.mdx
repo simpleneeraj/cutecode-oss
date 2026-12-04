@@ -1,16 +1,16 @@
 ---
 title: Use CuteUI with AI agents
-seoTitle: Use CuteUI with AI agents and llms.txt
-description: Let a coding agent add CuteUI parts through the shadcn registry, read llms.txt for the docs and follow the repo rules for premium results.
+seoTitle: CuteUI for AI agents, llms.txt and MCP
+description: Point Claude Code, Cursor or Codex at CuteUI with llms.txt, Markdown pages, a component manifest, an agent skill and an MCP server.
 ---
 
-Using CuteUI with AI agents means giving a coding agent three things: a way to install parts, the docs as plain text, and the style rules. Use it when Claude Code, Cursor or Codex builds screens in your app.
+CuteUI for AI agents is a set of plain text entry points that let a coding agent find, read and install parts without guessing. Use it when Claude Code, Cursor or Codex builds screens in your app.
 
-<Callout title="Registry not published yet">
-The `@cutecode` registry is not published yet, so the install commands below do not work today. They show the planned shape.
+<Callout title="Not published yet">
+`cuteui.dev` is not deployed and `@cutecode/mcp` is not on npm. The commands and `cuteui.dev` URLs below show the planned shape. The routes already work on a local docs app.
 </Callout>
 
-## Install parts from the registry
+## Install a component with an agent
 
 Each part is a registry item at `https://cuteui.dev/r/<name>.json`. With the `@cutecode` namespace in your `components.json` (see [Installation](/docs/installation)), the agent adds a part with one command.
 
@@ -20,22 +20,51 @@ npx shadcn@latest add @cutecode/button
 
 The CLI copies the source into your project and installs its dependencies, so the agent edits real files you own.
 
-## Point the agent at llms.txt
+## Read llms.txt
 
-[`/llms.txt`](/llms.txt) lists every docs page with a link. [`/llms-full.txt`](/llms-full.txt) holds every page as plain text in one file. Each docs page also has a **Copy Markdown** button for a single page.
+[`/llms.txt`](/llms.txt) lists every docs page with a link. [`/llms-full.txt`](/llms-full.txt) holds every page as plain text in one file.
 
-Tell the agent to read `llms.txt` first, then open the page for the part it is about to use. Props, defaults and keyboard behavior come from the page, so the agent does not guess them.
+Tell the agent to read `llms.txt` first, then open the page for the part it is about to use. Props, defaults and keyboard behavior come from the page.
 
-## Give the agent the repo rules
+## Read a page as Markdown
 
-The repo keeps its rules for agents in [`packages/ui/AGENTS.md`](https://github.com/simpleneeraj/cutecode-oss/blob/main/packages/ui/AGENTS.md). Ask the agent to read it before it adds or edits a part.
+Each docs page has a **Copy Markdown** button. The route `/docs/<path>.md` returns the same page as Markdown, such as `/docs/installation.md`.
 
-The parts follow the coss style rules, built on Base UI:
+## Read the component manifest
+
+The file `https://cuteui.dev/components.json` lists every component with its description, docs links, parts, props, examples, dependencies, registry name and install command. The MCP server reads the same data.
+
+The site's `/components.json` is the component manifest. It is not the shadcn `components.json` in your app root.
+
+## Add the agent skill
+
+The agent skill is in the repo at `skills/cuteui`. It is not published for install yet. It teaches an agent the rules for building with the parts:
 
 - Style through slots and props, never by changing a primitive's `data-slot` internals.
 - Use theme tokens only: no hex values, raw palette colors or bracket values.
 - Use Solar icons, one import per icon.
-- Keep motion to transform, and keep loops still under reduced motion.
+- Animate with the `motion` package and its tokens. Never animate opacity on an element that contains glass.
+- Keep loops still under reduced motion.
+
+Until it is published, ask the agent to read `packages/ui/AGENTS.md` in the repo.
+
+## Run the MCP server
+
+The `@cutecode/mcp` package lives in `packages/mcp` and runs over stdio. Its binary is `cutecode-mcp`. It gives an agent these tools:
+
+| Tool | What it returns |
+| --- | --- |
+| `list_components` | Every component with its slug and a short description |
+| `get_component` | One component's docs as Markdown, with its parts, dependencies, examples and install command |
+| `get_example` | The source of one example |
+| `search_components` | Components and docs pages that match a query |
+| `list_styles_and_tokens` | The theme tokens for light and dark mode and the utilities the style adds |
+
+```npm
+npx @cutecode/mcp
+```
+
+The server reads `https://cuteui.dev` by default. Set `CUTEUI_URL` to another base URL, such as `http://localhost:4100`, to read a local docs app. A hosted HTTP endpoint is planned for later.
 
 ## Next steps
 

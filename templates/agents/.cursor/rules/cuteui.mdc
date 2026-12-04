@@ -1,0 +1,21 @@
+---
+description: Rules for building UI with CuteUI parts from the @cutecode shadcn registry
+globs: **/*.tsx
+alwaysApply: false
+---
+
+# CuteUI
+
+The `@cutecode` registry and `cuteui.dev` are not published yet. Commands and URLs below show the planned shape.
+
+- Read `https://cuteui.dev/llms.txt` and the part's page at `https://cuteui.dev/docs/components/<slug>.md` before using a part. Never guess props.
+- Add parts with `npx shadcn@latest add @cutecode/<name>`. Import from `@/components/ui/<name>` and `@/components/tactile/<name>`.
+- Use `render={<Button />}`, never `asChild`.
+- Overlays stay mounted, driven by `open` and `onOpenChange`. Dialog on desktop, `Drawer` on phones.
+- Forms use `Form`, `Field`, `FieldLabel`, `FieldError`. Set `type` on every `Button` and `Input`. Pending saves use `<Button loading>`.
+- Theme tokens only (`bg-card`, `text-muted-foreground`, `rounded-control`, `h-control-medium`, `shadow-rest`). No hex, raw palette colors or bracket values.
+- Surfaces use `edge`, `squircle`, `glass`, `press`. Never animate opacity on an element that holds `glass`.
+- Theme with `data-style`, `data-palette`, `data-font`, `data-density` on `<html>`.
+- Logical directions (`ps-`, `ms-`, `start-`, `end-`). `gap-*`, never `space-*`. No `group-hover`.
+- Solar icons, one import per icon, sized with classes, decorative ones with `aria-hidden="true"`.
+- Motion from `motion` with `@/lib/motion-tokens`. No `@keyframes` or `animate-*`. Loops stay still under Reduce Motion.

@@ -1,22 +1,35 @@
 ---
-title: Introduction
-seoTitle: "CuteCode UI: React Parts on Base UI"
-description: CuteCode UI is a set of React interface parts built on Base UI and tuned to the Apple Human Interface Guidelines. Start here.
+title: CuteUI introduction
+seoTitle: "CuteUI: React components on Base UI"
+description: CuteUI is a React component library on Base UI with Solar icons and Apple sizing. Install parts with the shadcn CLI or point a coding agent at it.
 ---
 
-CuteCode UI gives you React interface parts on top of Base UI, with sizes, spacing and motion taken from Apple's design guidelines. Use it when you want Base UI behavior with a finished look you can restyle from one token layer.
+CuteUI is a React component library built on Base UI, with Solar icons and sizes, spacing and motion taken from Apple's design guidelines. Use it when you want Base UI behavior with a finished look you can restyle from one token layer.
 
-## What is in it
+<Callout title="Not published yet">
+CuteUI is not on npm yet and `cuteui.dev` is not deployed yet. The install steps show the planned shape.
+</Callout>
+
+## What is in CuteUI
 
 - Base UI primitives such as dialogs, menus, selects and tabs. Keyboard and screen reader support comes from the base.
 - Solar icons, one icon family across every part.
-- Apple HIG sizes, spacing, touch targets and motion.
+- Apple sizes, spacing, touch targets and motion.
 - Styles, so you can change the look of the whole set from one token layer.
 - Palettes, so you can swap the accent color without touching a component.
 - Font pairings, so a heading font and a body font fit together.
+
+## Install a component
+
+Each part is a shadcn registry item. The CLI copies the source into your project, so you own the code. See [Installation](/docs/installation) for the setup.
+
+## Use CuteUI with a coding agent
+
+The docs serve `llms.txt`, `llms-full.txt`, a Markdown copy of every page and a component manifest for coding agents. See [Use CuteUI with AI agents](/docs/ai-agents) for each entry point.
 
 ## Next steps
 
 - Follow [Installation](/docs/installation) to add the parts to your app.
 - Browse every part live on [Components](/docs/components).
+- Set up a coding agent with [Use CuteUI with AI agents](/docs/ai-agents).
 - Read the [React event calendar](/docs/calendar) overview for the calendar packages.

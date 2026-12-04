@@ -21,6 +21,8 @@ export const chromeStyles = tv(
       links: "not-prose -mt-1 mb-6 flex flex-wrap gap-2",
       link: "hit-area relative inline-flex h-8 press items-center gap-1.5 rounded-control bg-foreground/4 px-3 text-footnote font-medium text-foreground transition-colors duration-fade outline-none hover:bg-foreground/7 focus-visible:shadow-focus",
       linkIcon: "size-4 text-muted-foreground",
+      menuItem: "justify-between pointer-coarse:min-h-11",
+      menuItemIcon: "text-muted-foreground",
     },
   },
   { twMerge: false },
