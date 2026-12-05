@@ -1,345 +1,175 @@
+import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
-import { CardStackAddCard } from "../demos/card-stack/add-card";
-import { CardStackBoardingPasses } from "../demos/card-stack/boarding-passes";
-import { CardStackChips } from "../demos/card-stack/chips";
-import { CardStackPreview } from "../demos/card-stack/preview";
-import { CardStackTones } from "../demos/card-stack/tones";
-import { CardStackUsage } from "../demos/card-stack/usage";
-import { CardStackWallet } from "../demos/card-stack/wallet";
-import { CardActionExample } from "../demos/card/action";
-import { CardFrameExample } from "../demos/card/frame";
-import { CardNotifications } from "../demos/card/notifications";
-import { CardPreview } from "../demos/card/preview";
-import { CardSettings } from "../demos/card/settings";
-import { CardSignIn } from "../demos/card/sign-in";
-import { CardStat } from "../demos/card/stat";
-import { CardTableExample } from "../demos/card/table";
-import { CardUsage } from "../demos/card/usage";
-import { ChatDelivery } from "../demos/chat/delivery";
-import { ChatDirectMessage } from "../demos/chat/direct-message";
-import { ChatPreview } from "../demos/chat/preview";
-import { ChatReadReceipts } from "../demos/chat/read-receipts";
-import { ChatStates } from "../demos/chat/states";
-import { ChatSupportPanel } from "../demos/chat/support-panel";
-import { ChatTeamDrawer } from "../demos/chat/team-drawer";
-import { ChatUsage } from "../demos/chat/usage";
-import { CheckboxGroupCookiePreferences } from "../demos/checkbox-group/cookie-preferences";
-import { CheckboxGroupDisabled } from "../demos/checkbox-group/disabled";
-import { CheckboxGroupExportColumns } from "../demos/checkbox-group/export-columns";
-import { CheckboxGroupParent } from "../demos/checkbox-group/parent";
-import { CheckboxGroupPermissions } from "../demos/checkbox-group/permissions";
-import { CheckboxGroupPreview } from "../demos/checkbox-group/preview";
-import { CheckboxGroupUsage } from "../demos/checkbox-group/usage";
-import { CheckboxAddOns } from "../demos/checkbox/add-ons";
-import { CheckboxControlled } from "../demos/checkbox/controlled";
-import { CheckboxDisabled } from "../demos/checkbox/disabled";
-import { CheckboxError } from "../demos/checkbox/error";
-import { CheckboxNotifications } from "../demos/checkbox/notifications";
-import { CheckboxPreview } from "../demos/checkbox/preview";
-import { CheckboxSelectAll } from "../demos/checkbox/select-all";
-import { CheckboxStates } from "../demos/checkbox/states";
-import { CheckboxTerms } from "../demos/checkbox/terms";
-import { CheckboxUsage } from "../demos/checkbox/usage";
-import { ChipIcons } from "../demos/chip/icons";
-import { ChipJobPost } from "../demos/chip/job-post";
-import { ChipPreview } from "../demos/chip/preview";
-import { ChipProfile } from "../demos/chip/profile";
-import { ChipRepository } from "../demos/chip/repository";
-import { ChipSnippetTags } from "../demos/chip/snippet-tags";
-import { ChipTones } from "../demos/chip/tones";
-import { ChipUsage } from "../demos/chip/usage";
-import { CodeBlockBuildError } from "../demos/code-block/build-error";
-import { CodeBlockChildren } from "../demos/code-block/children";
-import { CodeBlockFileTabs } from "../demos/code-block/file-tabs";
-import { CodeBlockHighlighted } from "../demos/code-block/highlighted";
-import { CodeBlockPreview } from "../demos/code-block/preview";
-import { CodeBlockSaved } from "../demos/code-block/saved";
-import { CodeBlockUsage } from "../demos/code-block/usage";
-import { CodeBlockWalkthrough } from "../demos/code-block/walkthrough";
-import { CollapsibleAdvanced } from "../demos/collapsible/advanced";
-import { CollapsibleFaq } from "../demos/collapsible/faq";
-import { CollapsibleFileTree } from "../demos/collapsible/file-tree";
-import { CollapsibleOpen } from "../demos/collapsible/open";
-import { CollapsiblePreview } from "../demos/collapsible/preview";
-import { CollapsibleShowMore } from "../demos/collapsible/show-more";
-import { CollapsibleUsage } from "../demos/collapsible/usage";
-import { ComboboxClear } from "../demos/combobox/clear";
-import { ComboboxCountry } from "../demos/combobox/country";
-import { ComboboxCreateItems } from "../demos/combobox/create-items";
-import { ComboboxCreateTag } from "../demos/combobox/create-tag";
-import { ComboboxCustomChip } from "../demos/combobox/custom-chip";
-import { ComboboxDisabled } from "../demos/combobox/disabled";
-import { ComboboxGroups } from "../demos/combobox/groups";
-import { ComboboxMultiple } from "../demos/combobox/multiple";
-import { ComboboxNoResults } from "../demos/combobox/no-results";
-import { ComboboxPeople } from "../demos/combobox/people";
-import { ComboboxPreview } from "../demos/combobox/preview";
-import { ComboboxUsage } from "../demos/combobox/usage";
-import { CommandAssignee } from "../demos/command/assignee";
-import { CommandCreateLabel } from "../demos/command/create-label";
-import { CommandGroups } from "../demos/command/groups";
-import { CommandInline } from "../demos/command/inline";
-import { CommandPalette } from "../demos/command/palette";
-import { CommandPreview } from "../demos/command/preview";
-import { CommandUsage } from "../demos/command/usage";
-import { ComposerWithActions } from "../demos/composer/actions";
-import { ComposerCharacterLimit } from "../demos/composer/character-limit";
-import { ComposerCommentThread } from "../demos/composer/comment-thread";
-import { ComposerDisabled } from "../demos/composer/disabled";
-import { ComposerInternalNote } from "../demos/composer/internal-note";
-import { ComposerPreview } from "../demos/composer/preview";
-import { ComposerUsage } from "../demos/composer/usage";
-import { ContextMenuCanvas } from "../demos/context-menu/canvas";
-import { ContextMenuFileRow } from "../demos/context-menu/file-row";
-import { ContextMenuMessage } from "../demos/context-menu/message";
-import { ContextMenuOptions } from "../demos/context-menu/options";
-import { ContextMenuPreview } from "../demos/context-menu/preview";
-import { ContextMenuSubmenu } from "../demos/context-menu/submenu";
-import { ContextMenuUsage } from "../demos/context-menu/usage";
-import { DialogBareFooter } from "../demos/dialog/bare-footer";
-import { DialogControlled } from "../demos/dialog/controlled";
-import { DialogEditProfile } from "../demos/dialog/edit-profile";
-import { DialogFromMenu } from "../demos/dialog/from-menu";
-import { DialogInviteTeammates } from "../demos/dialog/invite-teammates";
-import { DialogNoCloseButton } from "../demos/dialog/no-close-button";
-import { DialogPreview } from "../demos/dialog/preview";
-import { DialogResponsive } from "../demos/dialog/responsive";
-import { DialogScrolling } from "../demos/dialog/scrolling";
-import { DialogUnsavedChanges } from "../demos/dialog/unsaved-changes";
-import { DialogUsage } from "../demos/dialog/usage";
-import { DrawerActionSheet } from "../demos/drawer/action-sheet";
-import { DrawerChatComposer } from "../demos/drawer/chat-composer";
-import { DrawerFilters } from "../demos/drawer/filters";
-import { DrawerInsetSettings } from "../demos/drawer/inset-settings";
-import { DrawerMenuExample } from "../demos/drawer/menu";
-import { DrawerOrderDetails } from "../demos/drawer/order-details";
-import { DrawerPanelExample } from "../demos/drawer/panel";
-import { DrawerPinned } from "../demos/drawer/pinned";
-import { DrawerPositions } from "../demos/drawer/positions";
-import { DrawerPreview } from "../demos/drawer/preview";
-import { DrawerSwipeAreaExample } from "../demos/drawer/swipe-area";
-import { DrawerUsage } from "../demos/drawer/usage";
-import { DrawerVariants } from "../demos/drawer/variants";
-import { EmptyAction } from "../demos/empty/action";
-import { EmptyInvoices } from "../demos/empty/invoices";
-import { EmptyLoadError } from "../demos/empty/load-error";
-import { EmptyMediaVariants } from "../demos/empty/media";
-import { EmptyNotifications } from "../demos/empty/notifications";
-import { EmptyPreview } from "../demos/empty/preview";
-import { EmptySearch } from "../demos/empty/search";
-import { EmptyUsage } from "../demos/empty/usage";
-import { FieldCharacterCount } from "../demos/field/character-count";
-import { FieldDisabled } from "../demos/field/disabled";
-import { FieldErrorExample } from "../demos/field/error";
-import { FieldItemExample } from "../demos/field/item";
-import { FieldNotifications } from "../demos/field/notifications";
-import { FieldPreview } from "../demos/field/preview";
-import { FieldSettingsRow } from "../demos/field/settings-row";
-import { FieldShippingAddress } from "../demos/field/shipping-address";
-import { FieldSignUp } from "../demos/field/sign-up";
-import { FieldUsage } from "../demos/field/usage";
-import { FieldValidate } from "../demos/field/validate";
-import { FieldValidityExample } from "../demos/field/validity";
-import { FieldsetBillingAddress } from "../demos/fieldset/billing-address";
-import { FieldsetCardDetails } from "../demos/fieldset/card-details";
-import { FieldsetCheckboxes } from "../demos/fieldset/checkboxes";
-import { FieldsetPreview } from "../demos/fieldset/preview";
-import { FieldsetRadios } from "../demos/fieldset/radios";
-import { FieldsetSameAsShipping } from "../demos/fieldset/same-as-shipping";
-import { FieldsetUsage } from "../demos/fieldset/usage";
-import { FolderBadgeDemo } from "../demos/folder/badge";
-import { FolderCameraUploads } from "../demos/folder/camera-uploads";
-import { FolderFilesApp } from "../demos/folder/files-app";
-import { FolderItemsDemo } from "../demos/folder/items";
-import { FolderPreview } from "../demos/folder/preview";
-import { FolderShared } from "../demos/folder/shared";
-import { FolderStickerDemo } from "../demos/folder/sticker";
-import { FolderTones } from "../demos/folder/tones";
-import { FolderUsage } from "../demos/folder/usage";
-import { FormBillingContact } from "../demos/form/billing-contact";
-import { FormErrors } from "../demos/form/errors";
-import { FormPreview } from "../demos/form/preview";
-import { FormSupportRequest } from "../demos/form/support-request";
-import { FormUsage } from "../demos/form/usage";
-import { FormWorkspaceUrl } from "../demos/form/workspace-url";
-import { FrameForm } from "../demos/frame/form";
-import { FrameNotifications } from "../demos/frame/notifications";
-import { FramePanels } from "../demos/frame/panels";
-import { FramePreview } from "../demos/frame/preview";
-import { FrameStorage } from "../demos/frame/storage";
-import { FrameUsage } from "../demos/frame/usage";
-import { FrameWebhooks } from "../demos/frame/webhooks";
-
 export const demosCToF = {
-  "card-stack/add-card": CardStackAddCard,
-  "card-stack/boarding-passes": CardStackBoardingPasses,
-  "card-stack/chips": CardStackChips,
-  "card-stack/preview": CardStackPreview,
-  "card-stack/tones": CardStackTones,
-  "card-stack/usage": CardStackUsage,
-  "card-stack/wallet": CardStackWallet,
-  "card/action": CardActionExample,
-  "card/frame": CardFrameExample,
-  "card/notifications": CardNotifications,
-  "card/preview": CardPreview,
-  "card/settings": CardSettings,
-  "card/sign-in": CardSignIn,
-  "card/stat": CardStat,
-  "card/table": CardTableExample,
-  "card/usage": CardUsage,
-  "chat/delivery": ChatDelivery,
-  "chat/direct-message": ChatDirectMessage,
-  "chat/preview": ChatPreview,
-  "chat/read-receipts": ChatReadReceipts,
-  "chat/states": ChatStates,
-  "chat/support-panel": ChatSupportPanel,
-  "chat/team-drawer": ChatTeamDrawer,
-  "chat/usage": ChatUsage,
-  "checkbox-group/cookie-preferences": CheckboxGroupCookiePreferences,
-  "checkbox-group/disabled": CheckboxGroupDisabled,
-  "checkbox-group/export-columns": CheckboxGroupExportColumns,
-  "checkbox-group/parent": CheckboxGroupParent,
-  "checkbox-group/permissions": CheckboxGroupPermissions,
-  "checkbox-group/preview": CheckboxGroupPreview,
-  "checkbox-group/usage": CheckboxGroupUsage,
-  "checkbox/add-ons": CheckboxAddOns,
-  "checkbox/controlled": CheckboxControlled,
-  "checkbox/disabled": CheckboxDisabled,
-  "checkbox/error": CheckboxError,
-  "checkbox/notifications": CheckboxNotifications,
-  "checkbox/preview": CheckboxPreview,
-  "checkbox/select-all": CheckboxSelectAll,
-  "checkbox/states": CheckboxStates,
-  "checkbox/terms": CheckboxTerms,
-  "checkbox/usage": CheckboxUsage,
-  "chip/icons": ChipIcons,
-  "chip/job-post": ChipJobPost,
-  "chip/preview": ChipPreview,
-  "chip/profile": ChipProfile,
-  "chip/repository": ChipRepository,
-  "chip/snippet-tags": ChipSnippetTags,
-  "chip/tones": ChipTones,
-  "chip/usage": ChipUsage,
-  "code-block/build-error": CodeBlockBuildError,
-  "code-block/children": CodeBlockChildren,
-  "code-block/file-tabs": CodeBlockFileTabs,
-  "code-block/highlighted": CodeBlockHighlighted,
-  "code-block/preview": CodeBlockPreview,
-  "code-block/saved": CodeBlockSaved,
-  "code-block/usage": CodeBlockUsage,
-  "code-block/walkthrough": CodeBlockWalkthrough,
-  "collapsible/advanced": CollapsibleAdvanced,
-  "collapsible/faq": CollapsibleFaq,
-  "collapsible/file-tree": CollapsibleFileTree,
-  "collapsible/open": CollapsibleOpen,
-  "collapsible/preview": CollapsiblePreview,
-  "collapsible/show-more": CollapsibleShowMore,
-  "collapsible/usage": CollapsibleUsage,
-  "combobox/clear": ComboboxClear,
-  "combobox/country": ComboboxCountry,
-  "combobox/create-items": ComboboxCreateItems,
-  "combobox/create-tag": ComboboxCreateTag,
-  "combobox/custom-chip": ComboboxCustomChip,
-  "combobox/disabled": ComboboxDisabled,
-  "combobox/groups": ComboboxGroups,
-  "combobox/multiple": ComboboxMultiple,
-  "combobox/no-results": ComboboxNoResults,
-  "combobox/people": ComboboxPeople,
-  "combobox/preview": ComboboxPreview,
-  "combobox/usage": ComboboxUsage,
-  "command/assignee": CommandAssignee,
-  "command/create-label": CommandCreateLabel,
-  "command/groups": CommandGroups,
-  "command/inline": CommandInline,
-  "command/palette": CommandPalette,
-  "command/preview": CommandPreview,
-  "command/usage": CommandUsage,
-  "composer/actions": ComposerWithActions,
-  "composer/character-limit": ComposerCharacterLimit,
-  "composer/comment-thread": ComposerCommentThread,
-  "composer/disabled": ComposerDisabled,
-  "composer/internal-note": ComposerInternalNote,
-  "composer/preview": ComposerPreview,
-  "composer/usage": ComposerUsage,
-  "context-menu/canvas": ContextMenuCanvas,
-  "context-menu/file-row": ContextMenuFileRow,
-  "context-menu/message": ContextMenuMessage,
-  "context-menu/options": ContextMenuOptions,
-  "context-menu/preview": ContextMenuPreview,
-  "context-menu/submenu": ContextMenuSubmenu,
-  "context-menu/usage": ContextMenuUsage,
-  "dialog/bare-footer": DialogBareFooter,
-  "dialog/controlled": DialogControlled,
-  "dialog/edit-profile": DialogEditProfile,
-  "dialog/from-menu": DialogFromMenu,
-  "dialog/invite-teammates": DialogInviteTeammates,
-  "dialog/no-close-button": DialogNoCloseButton,
-  "dialog/preview": DialogPreview,
-  "dialog/responsive": DialogResponsive,
-  "dialog/scrolling": DialogScrolling,
-  "dialog/unsaved-changes": DialogUnsavedChanges,
-  "dialog/usage": DialogUsage,
-  "drawer/action-sheet": DrawerActionSheet,
-  "drawer/chat-composer": DrawerChatComposer,
-  "drawer/filters": DrawerFilters,
-  "drawer/inset-settings": DrawerInsetSettings,
-  "drawer/menu": DrawerMenuExample,
-  "drawer/order-details": DrawerOrderDetails,
-  "drawer/panel": DrawerPanelExample,
-  "drawer/pinned": DrawerPinned,
-  "drawer/positions": DrawerPositions,
-  "drawer/preview": DrawerPreview,
-  "drawer/swipe-area": DrawerSwipeAreaExample,
-  "drawer/usage": DrawerUsage,
-  "drawer/variants": DrawerVariants,
-  "empty/action": EmptyAction,
-  "empty/invoices": EmptyInvoices,
-  "empty/load-error": EmptyLoadError,
-  "empty/media": EmptyMediaVariants,
-  "empty/notifications": EmptyNotifications,
-  "empty/preview": EmptyPreview,
-  "empty/search": EmptySearch,
-  "empty/usage": EmptyUsage,
-  "field/character-count": FieldCharacterCount,
-  "field/disabled": FieldDisabled,
-  "field/error": FieldErrorExample,
-  "field/item": FieldItemExample,
-  "field/notifications": FieldNotifications,
-  "field/preview": FieldPreview,
-  "field/settings-row": FieldSettingsRow,
-  "field/shipping-address": FieldShippingAddress,
-  "field/sign-up": FieldSignUp,
-  "field/usage": FieldUsage,
-  "field/validate": FieldValidate,
-  "field/validity": FieldValidityExample,
-  "fieldset/billing-address": FieldsetBillingAddress,
-  "fieldset/card-details": FieldsetCardDetails,
-  "fieldset/checkboxes": FieldsetCheckboxes,
-  "fieldset/preview": FieldsetPreview,
-  "fieldset/radios": FieldsetRadios,
-  "fieldset/same-as-shipping": FieldsetSameAsShipping,
-  "fieldset/usage": FieldsetUsage,
-  "folder/badge": FolderBadgeDemo,
-  "folder/camera-uploads": FolderCameraUploads,
-  "folder/files-app": FolderFilesApp,
-  "folder/items": FolderItemsDemo,
-  "folder/preview": FolderPreview,
-  "folder/shared": FolderShared,
-  "folder/sticker": FolderStickerDemo,
-  "folder/tones": FolderTones,
-  "folder/usage": FolderUsage,
-  "form/billing-contact": FormBillingContact,
-  "form/errors": FormErrors,
-  "form/preview": FormPreview,
-  "form/support-request": FormSupportRequest,
-  "form/usage": FormUsage,
-  "form/workspace-url": FormWorkspaceUrl,
-  "frame/form": FrameForm,
-  "frame/notifications": FrameNotifications,
-  "frame/panels": FramePanels,
-  "frame/preview": FramePreview,
-  "frame/storage": FrameStorage,
-  "frame/usage": FrameUsage,
-  "frame/webhooks": FrameWebhooks,
+  "card-stack/add-card": dynamic(() => import("../demos/card-stack/add-card").then((module) => module.CardStackAddCard)),
+  "card-stack/boarding-passes": dynamic(() => import("../demos/card-stack/boarding-passes").then((module) => module.CardStackBoardingPasses)),
+  "card-stack/chips": dynamic(() => import("../demos/card-stack/chips").then((module) => module.CardStackChips)),
+  "card-stack/preview": dynamic(() => import("../demos/card-stack/preview").then((module) => module.CardStackPreview)),
+  "card-stack/tones": dynamic(() => import("../demos/card-stack/tones").then((module) => module.CardStackTones)),
+  "card-stack/usage": dynamic(() => import("../demos/card-stack/usage").then((module) => module.CardStackUsage)),
+  "card-stack/wallet": dynamic(() => import("../demos/card-stack/wallet").then((module) => module.CardStackWallet)),
+  "card/action": dynamic(() => import("../demos/card/action").then((module) => module.CardActionExample)),
+  "card/frame": dynamic(() => import("../demos/card/frame").then((module) => module.CardFrameExample)),
+  "card/notifications": dynamic(() => import("../demos/card/notifications").then((module) => module.CardNotifications)),
+  "card/preview": dynamic(() => import("../demos/card/preview").then((module) => module.CardPreview)),
+  "card/settings": dynamic(() => import("../demos/card/settings").then((module) => module.CardSettings)),
+  "card/sign-in": dynamic(() => import("../demos/card/sign-in").then((module) => module.CardSignIn)),
+  "card/stat": dynamic(() => import("../demos/card/stat").then((module) => module.CardStat)),
+  "card/table": dynamic(() => import("../demos/card/table").then((module) => module.CardTableExample)),
+  "card/usage": dynamic(() => import("../demos/card/usage").then((module) => module.CardUsage)),
+  "chat/delivery": dynamic(() => import("../demos/chat/delivery").then((module) => module.ChatDelivery)),
+  "chat/direct-message": dynamic(() => import("../demos/chat/direct-message").then((module) => module.ChatDirectMessage)),
+  "chat/preview": dynamic(() => import("../demos/chat/preview").then((module) => module.ChatPreview)),
+  "chat/read-receipts": dynamic(() => import("../demos/chat/read-receipts").then((module) => module.ChatReadReceipts)),
+  "chat/states": dynamic(() => import("../demos/chat/states").then((module) => module.ChatStates)),
+  "chat/support-panel": dynamic(() => import("../demos/chat/support-panel").then((module) => module.ChatSupportPanel)),
+  "chat/team-drawer": dynamic(() => import("../demos/chat/team-drawer").then((module) => module.ChatTeamDrawer)),
+  "chat/usage": dynamic(() => import("../demos/chat/usage").then((module) => module.ChatUsage)),
+  "checkbox-group/cookie-preferences": dynamic(() => import("../demos/checkbox-group/cookie-preferences").then((module) => module.CheckboxGroupCookiePreferences)),
+  "checkbox-group/disabled": dynamic(() => import("../demos/checkbox-group/disabled").then((module) => module.CheckboxGroupDisabled)),
+  "checkbox-group/export-columns": dynamic(() => import("../demos/checkbox-group/export-columns").then((module) => module.CheckboxGroupExportColumns)),
+  "checkbox-group/parent": dynamic(() => import("../demos/checkbox-group/parent").then((module) => module.CheckboxGroupParent)),
+  "checkbox-group/permissions": dynamic(() => import("../demos/checkbox-group/permissions").then((module) => module.CheckboxGroupPermissions)),
+  "checkbox-group/preview": dynamic(() => import("../demos/checkbox-group/preview").then((module) => module.CheckboxGroupPreview)),
+  "checkbox-group/usage": dynamic(() => import("../demos/checkbox-group/usage").then((module) => module.CheckboxGroupUsage)),
+  "checkbox/add-ons": dynamic(() => import("../demos/checkbox/add-ons").then((module) => module.CheckboxAddOns)),
+  "checkbox/controlled": dynamic(() => import("../demos/checkbox/controlled").then((module) => module.CheckboxControlled)),
+  "checkbox/disabled": dynamic(() => import("../demos/checkbox/disabled").then((module) => module.CheckboxDisabled)),
+  "checkbox/error": dynamic(() => import("../demos/checkbox/error").then((module) => module.CheckboxError)),
+  "checkbox/notifications": dynamic(() => import("../demos/checkbox/notifications").then((module) => module.CheckboxNotifications)),
+  "checkbox/preview": dynamic(() => import("../demos/checkbox/preview").then((module) => module.CheckboxPreview)),
+  "checkbox/select-all": dynamic(() => import("../demos/checkbox/select-all").then((module) => module.CheckboxSelectAll)),
+  "checkbox/states": dynamic(() => import("../demos/checkbox/states").then((module) => module.CheckboxStates)),
+  "checkbox/terms": dynamic(() => import("../demos/checkbox/terms").then((module) => module.CheckboxTerms)),
+  "checkbox/usage": dynamic(() => import("../demos/checkbox/usage").then((module) => module.CheckboxUsage)),
+  "chip/icons": dynamic(() => import("../demos/chip/icons").then((module) => module.ChipIcons)),
+  "chip/job-post": dynamic(() => import("../demos/chip/job-post").then((module) => module.ChipJobPost)),
+  "chip/preview": dynamic(() => import("../demos/chip/preview").then((module) => module.ChipPreview)),
+  "chip/profile": dynamic(() => import("../demos/chip/profile").then((module) => module.ChipProfile)),
+  "chip/repository": dynamic(() => import("../demos/chip/repository").then((module) => module.ChipRepository)),
+  "chip/snippet-tags": dynamic(() => import("../demos/chip/snippet-tags").then((module) => module.ChipSnippetTags)),
+  "chip/tones": dynamic(() => import("../demos/chip/tones").then((module) => module.ChipTones)),
+  "chip/usage": dynamic(() => import("../demos/chip/usage").then((module) => module.ChipUsage)),
+  "code-block/build-error": dynamic(() => import("../demos/code-block/build-error").then((module) => module.CodeBlockBuildError)),
+  "code-block/children": dynamic(() => import("../demos/code-block/children").then((module) => module.CodeBlockChildren)),
+  "code-block/file-tabs": dynamic(() => import("../demos/code-block/file-tabs").then((module) => module.CodeBlockFileTabs)),
+  "code-block/highlighted": dynamic(() => import("../demos/code-block/highlighted").then((module) => module.CodeBlockHighlighted)),
+  "code-block/preview": dynamic(() => import("../demos/code-block/preview").then((module) => module.CodeBlockPreview)),
+  "code-block/saved": dynamic(() => import("../demos/code-block/saved").then((module) => module.CodeBlockSaved)),
+  "code-block/usage": dynamic(() => import("../demos/code-block/usage").then((module) => module.CodeBlockUsage)),
+  "code-block/walkthrough": dynamic(() => import("../demos/code-block/walkthrough").then((module) => module.CodeBlockWalkthrough)),
+  "collapsible/advanced": dynamic(() => import("../demos/collapsible/advanced").then((module) => module.CollapsibleAdvanced)),
+  "collapsible/faq": dynamic(() => import("../demos/collapsible/faq").then((module) => module.CollapsibleFaq)),
+  "collapsible/file-tree": dynamic(() => import("../demos/collapsible/file-tree").then((module) => module.CollapsibleFileTree)),
+  "collapsible/open": dynamic(() => import("../demos/collapsible/open").then((module) => module.CollapsibleOpen)),
+  "collapsible/preview": dynamic(() => import("../demos/collapsible/preview").then((module) => module.CollapsiblePreview)),
+  "collapsible/show-more": dynamic(() => import("../demos/collapsible/show-more").then((module) => module.CollapsibleShowMore)),
+  "collapsible/usage": dynamic(() => import("../demos/collapsible/usage").then((module) => module.CollapsibleUsage)),
+  "combobox/clear": dynamic(() => import("../demos/combobox/clear").then((module) => module.ComboboxClear)),
+  "combobox/country": dynamic(() => import("../demos/combobox/country").then((module) => module.ComboboxCountry)),
+  "combobox/create-items": dynamic(() => import("../demos/combobox/create-items").then((module) => module.ComboboxCreateItems)),
+  "combobox/create-tag": dynamic(() => import("../demos/combobox/create-tag").then((module) => module.ComboboxCreateTag)),
+  "combobox/custom-chip": dynamic(() => import("../demos/combobox/custom-chip").then((module) => module.ComboboxCustomChip)),
+  "combobox/disabled": dynamic(() => import("../demos/combobox/disabled").then((module) => module.ComboboxDisabled)),
+  "combobox/groups": dynamic(() => import("../demos/combobox/groups").then((module) => module.ComboboxGroups)),
+  "combobox/multiple": dynamic(() => import("../demos/combobox/multiple").then((module) => module.ComboboxMultiple)),
+  "combobox/no-results": dynamic(() => import("../demos/combobox/no-results").then((module) => module.ComboboxNoResults)),
+  "combobox/people": dynamic(() => import("../demos/combobox/people").then((module) => module.ComboboxPeople)),
+  "combobox/preview": dynamic(() => import("../demos/combobox/preview").then((module) => module.ComboboxPreview)),
+  "combobox/usage": dynamic(() => import("../demos/combobox/usage").then((module) => module.ComboboxUsage)),
+  "command/assignee": dynamic(() => import("../demos/command/assignee").then((module) => module.CommandAssignee)),
+  "command/create-label": dynamic(() => import("../demos/command/create-label").then((module) => module.CommandCreateLabel)),
+  "command/groups": dynamic(() => import("../demos/command/groups").then((module) => module.CommandGroups)),
+  "command/inline": dynamic(() => import("../demos/command/inline").then((module) => module.CommandInline)),
+  "command/palette": dynamic(() => import("../demos/command/palette").then((module) => module.CommandPalette)),
+  "command/preview": dynamic(() => import("../demos/command/preview").then((module) => module.CommandPreview)),
+  "command/usage": dynamic(() => import("../demos/command/usage").then((module) => module.CommandUsage)),
+  "composer/actions": dynamic(() => import("../demos/composer/actions").then((module) => module.ComposerWithActions)),
+  "composer/character-limit": dynamic(() => import("../demos/composer/character-limit").then((module) => module.ComposerCharacterLimit)),
+  "composer/comment-thread": dynamic(() => import("../demos/composer/comment-thread").then((module) => module.ComposerCommentThread)),
+  "composer/disabled": dynamic(() => import("../demos/composer/disabled").then((module) => module.ComposerDisabled)),
+  "composer/internal-note": dynamic(() => import("../demos/composer/internal-note").then((module) => module.ComposerInternalNote)),
+  "composer/preview": dynamic(() => import("../demos/composer/preview").then((module) => module.ComposerPreview)),
+  "composer/usage": dynamic(() => import("../demos/composer/usage").then((module) => module.ComposerUsage)),
+  "context-menu/canvas": dynamic(() => import("../demos/context-menu/canvas").then((module) => module.ContextMenuCanvas)),
+  "context-menu/file-row": dynamic(() => import("../demos/context-menu/file-row").then((module) => module.ContextMenuFileRow)),
+  "context-menu/message": dynamic(() => import("../demos/context-menu/message").then((module) => module.ContextMenuMessage)),
+  "context-menu/options": dynamic(() => import("../demos/context-menu/options").then((module) => module.ContextMenuOptions)),
+  "context-menu/preview": dynamic(() => import("../demos/context-menu/preview").then((module) => module.ContextMenuPreview)),
+  "context-menu/submenu": dynamic(() => import("../demos/context-menu/submenu").then((module) => module.ContextMenuSubmenu)),
+  "context-menu/usage": dynamic(() => import("../demos/context-menu/usage").then((module) => module.ContextMenuUsage)),
+  "dialog/bare-footer": dynamic(() => import("../demos/dialog/bare-footer").then((module) => module.DialogBareFooter)),
+  "dialog/controlled": dynamic(() => import("../demos/dialog/controlled").then((module) => module.DialogControlled)),
+  "dialog/edit-profile": dynamic(() => import("../demos/dialog/edit-profile").then((module) => module.DialogEditProfile)),
+  "dialog/from-menu": dynamic(() => import("../demos/dialog/from-menu").then((module) => module.DialogFromMenu)),
+  "dialog/invite-teammates": dynamic(() => import("../demos/dialog/invite-teammates").then((module) => module.DialogInviteTeammates)),
+  "dialog/no-close-button": dynamic(() => import("../demos/dialog/no-close-button").then((module) => module.DialogNoCloseButton)),
+  "dialog/preview": dynamic(() => import("../demos/dialog/preview").then((module) => module.DialogPreview)),
+  "dialog/responsive": dynamic(() => import("../demos/dialog/responsive").then((module) => module.DialogResponsive)),
+  "dialog/scrolling": dynamic(() => import("../demos/dialog/scrolling").then((module) => module.DialogScrolling)),
+  "dialog/unsaved-changes": dynamic(() => import("../demos/dialog/unsaved-changes").then((module) => module.DialogUnsavedChanges)),
+  "dialog/usage": dynamic(() => import("../demos/dialog/usage").then((module) => module.DialogUsage)),
+  "drawer/action-sheet": dynamic(() => import("../demos/drawer/action-sheet").then((module) => module.DrawerActionSheet)),
+  "drawer/chat-composer": dynamic(() => import("../demos/drawer/chat-composer").then((module) => module.DrawerChatComposer)),
+  "drawer/filters": dynamic(() => import("../demos/drawer/filters").then((module) => module.DrawerFilters)),
+  "drawer/inset-settings": dynamic(() => import("../demos/drawer/inset-settings").then((module) => module.DrawerInsetSettings)),
+  "drawer/menu": dynamic(() => import("../demos/drawer/menu").then((module) => module.DrawerMenuExample)),
+  "drawer/order-details": dynamic(() => import("../demos/drawer/order-details").then((module) => module.DrawerOrderDetails)),
+  "drawer/panel": dynamic(() => import("../demos/drawer/panel").then((module) => module.DrawerPanelExample)),
+  "drawer/pinned": dynamic(() => import("../demos/drawer/pinned").then((module) => module.DrawerPinned)),
+  "drawer/positions": dynamic(() => import("../demos/drawer/positions").then((module) => module.DrawerPositions)),
+  "drawer/preview": dynamic(() => import("../demos/drawer/preview").then((module) => module.DrawerPreview)),
+  "drawer/swipe-area": dynamic(() => import("../demos/drawer/swipe-area").then((module) => module.DrawerSwipeAreaExample)),
+  "drawer/usage": dynamic(() => import("../demos/drawer/usage").then((module) => module.DrawerUsage)),
+  "drawer/variants": dynamic(() => import("../demos/drawer/variants").then((module) => module.DrawerVariants)),
+  "empty/action": dynamic(() => import("../demos/empty/action").then((module) => module.EmptyAction)),
+  "empty/invoices": dynamic(() => import("../demos/empty/invoices").then((module) => module.EmptyInvoices)),
+  "empty/load-error": dynamic(() => import("../demos/empty/load-error").then((module) => module.EmptyLoadError)),
+  "empty/media": dynamic(() => import("../demos/empty/media").then((module) => module.EmptyMediaVariants)),
+  "empty/notifications": dynamic(() => import("../demos/empty/notifications").then((module) => module.EmptyNotifications)),
+  "empty/preview": dynamic(() => import("../demos/empty/preview").then((module) => module.EmptyPreview)),
+  "empty/search": dynamic(() => import("../demos/empty/search").then((module) => module.EmptySearch)),
+  "empty/usage": dynamic(() => import("../demos/empty/usage").then((module) => module.EmptyUsage)),
+  "field/character-count": dynamic(() => import("../demos/field/character-count").then((module) => module.FieldCharacterCount)),
+  "field/disabled": dynamic(() => import("../demos/field/disabled").then((module) => module.FieldDisabled)),
+  "field/error": dynamic(() => import("../demos/field/error").then((module) => module.FieldErrorExample)),
+  "field/item": dynamic(() => import("../demos/field/item").then((module) => module.FieldItemExample)),
+  "field/notifications": dynamic(() => import("../demos/field/notifications").then((module) => module.FieldNotifications)),
+  "field/preview": dynamic(() => import("../demos/field/preview").then((module) => module.FieldPreview)),
+  "field/settings-row": dynamic(() => import("../demos/field/settings-row").then((module) => module.FieldSettingsRow)),
+  "field/shipping-address": dynamic(() => import("../demos/field/shipping-address").then((module) => module.FieldShippingAddress)),
+  "field/sign-up": dynamic(() => import("../demos/field/sign-up").then((module) => module.FieldSignUp)),
+  "field/usage": dynamic(() => import("../demos/field/usage").then((module) => module.FieldUsage)),
+  "field/validate": dynamic(() => import("../demos/field/validate").then((module) => module.FieldValidate)),
+  "field/validity": dynamic(() => import("../demos/field/validity").then((module) => module.FieldValidityExample)),
+  "fieldset/billing-address": dynamic(() => import("../demos/fieldset/billing-address").then((module) => module.FieldsetBillingAddress)),
+  "fieldset/card-details": dynamic(() => import("../demos/fieldset/card-details").then((module) => module.FieldsetCardDetails)),
+  "fieldset/checkboxes": dynamic(() => import("../demos/fieldset/checkboxes").then((module) => module.FieldsetCheckboxes)),
+  "fieldset/preview": dynamic(() => import("../demos/fieldset/preview").then((module) => module.FieldsetPreview)),
+  "fieldset/radios": dynamic(() => import("../demos/fieldset/radios").then((module) => module.FieldsetRadios)),
+  "fieldset/same-as-shipping": dynamic(() => import("../demos/fieldset/same-as-shipping").then((module) => module.FieldsetSameAsShipping)),
+  "fieldset/usage": dynamic(() => import("../demos/fieldset/usage").then((module) => module.FieldsetUsage)),
+  "folder/badge": dynamic(() => import("../demos/folder/badge").then((module) => module.FolderBadgeDemo)),
+  "folder/camera-uploads": dynamic(() => import("../demos/folder/camera-uploads").then((module) => module.FolderCameraUploads)),
+  "folder/files-app": dynamic(() => import("../demos/folder/files-app").then((module) => module.FolderFilesApp)),
+  "folder/items": dynamic(() => import("../demos/folder/items").then((module) => module.FolderItemsDemo)),
+  "folder/preview": dynamic(() => import("../demos/folder/preview").then((module) => module.FolderPreview)),
+  "folder/shared": dynamic(() => import("../demos/folder/shared").then((module) => module.FolderShared)),
+  "folder/sticker": dynamic(() => import("../demos/folder/sticker").then((module) => module.FolderStickerDemo)),
+  "folder/tones": dynamic(() => import("../demos/folder/tones").then((module) => module.FolderTones)),
+  "folder/usage": dynamic(() => import("../demos/folder/usage").then((module) => module.FolderUsage)),
+  "form/billing-contact": dynamic(() => import("../demos/form/billing-contact").then((module) => module.FormBillingContact)),
+  "form/errors": dynamic(() => import("../demos/form/errors").then((module) => module.FormErrors)),
+  "form/preview": dynamic(() => import("../demos/form/preview").then((module) => module.FormPreview)),
+  "form/support-request": dynamic(() => import("../demos/form/support-request").then((module) => module.FormSupportRequest)),
+  "form/usage": dynamic(() => import("../demos/form/usage").then((module) => module.FormUsage)),
+  "form/workspace-url": dynamic(() => import("../demos/form/workspace-url").then((module) => module.FormWorkspaceUrl)),
+  "frame/form": dynamic(() => import("../demos/frame/form").then((module) => module.FrameForm)),
+  "frame/notifications": dynamic(() => import("../demos/frame/notifications").then((module) => module.FrameNotifications)),
+  "frame/panels": dynamic(() => import("../demos/frame/panels").then((module) => module.FramePanels)),
+  "frame/preview": dynamic(() => import("../demos/frame/preview").then((module) => module.FramePreview)),
+  "frame/storage": dynamic(() => import("../demos/frame/storage").then((module) => module.FrameStorage)),
+  "frame/usage": dynamic(() => import("../demos/frame/usage").then((module) => module.FrameUsage)),
+  "frame/webhooks": dynamic(() => import("../demos/frame/webhooks").then((module) => module.FrameWebhooks)),
 } satisfies Record<string, ComponentType>;

@@ -1,211 +1,108 @@
+import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
-import { TabBarFilledIcon } from "../demos/tab-bar/filled-icon";
-import { TabBarFiveTabs } from "../demos/tab-bar/five-tabs";
-import { TabBarLink } from "../demos/tab-bar/link";
-import { TabBarPhoneApp } from "../demos/tab-bar/phone-app";
-import { TabBarPreview } from "../demos/tab-bar/preview";
-import { TabBarUnreadCounts } from "../demos/tab-bar/unread-counts";
-import { TabBarUsage } from "../demos/tab-bar/usage";
-import { TableBulkActions } from "../demos/table/bulk-actions";
-import { TableCardFrame } from "../demos/table/card-frame";
-import { TableCardVariant } from "../demos/table/card-variant";
-import { TableFooterExample } from "../demos/table/footer";
-import { TableLoadingEmpty } from "../demos/table/loading-empty";
-import { TablePreview } from "../demos/table/preview";
-import { TableSelected } from "../demos/table/selected";
-import { TableSortableOrders } from "../demos/table/sortable-orders";
-import { TableTeamMembers } from "../demos/table/team-members";
-import { TableUsage } from "../demos/table/usage";
-import { TabsAccountSettings } from "../demos/tabs/account-settings";
-import { TabsBillingPeriod } from "../demos/tabs/billing-period";
-import { TabsControlled } from "../demos/tabs/controlled";
-import { TabsDisabled } from "../demos/tabs/disabled";
-import { TabsInstallCommand } from "../demos/tabs/install-command";
-import { TabsPreview } from "../demos/tabs/preview";
-import { TabsPullRequest } from "../demos/tabs/pull-request";
-import { TabsUnderline } from "../demos/tabs/underline";
-import { TabsUsage } from "../demos/tabs/usage";
-import { TabsVertical } from "../demos/tabs/vertical";
-import { TabsViewSwitcher } from "../demos/tabs/view-switcher";
-import { TextareaComment } from "../demos/textarea/comment";
-import { TextareaDisabled } from "../demos/textarea/disabled";
-import { TextareaError } from "../demos/textarea/error";
-import { TextareaFeedback } from "../demos/textarea/feedback";
-import { TextareaIssueDescription } from "../demos/textarea/issue-description";
-import { TextareaPreview } from "../demos/textarea/preview";
-import { TextareaRecoveryCodes } from "../demos/textarea/recovery-codes";
-import { TextareaSizes } from "../demos/textarea/sizes";
-import { TextareaUsage } from "../demos/textarea/usage";
-import { TicketBoardingPass } from "../demos/ticket/boarding-pass";
-import { TicketCheckIn } from "../demos/ticket/check-in";
-import { TicketCoupon } from "../demos/ticket/coupon";
-import { TicketEvent } from "../demos/ticket/event";
-import { TicketMovie } from "../demos/ticket/movie";
-import { TicketPreview } from "../demos/ticket/preview";
-import { TicketTones } from "../demos/ticket/tones";
-import { TicketUsage } from "../demos/ticket/usage";
-import { ToastAction } from "../demos/toast/action";
-import { ToastAnchoredCopy } from "../demos/toast/anchored-copy";
-import { ToastDeduplicatedError } from "../demos/toast/deduplicated-error";
-import { ToastPosition } from "../demos/toast/position";
-import { ToastPreview } from "../demos/toast/preview";
-import { ToastRootProps } from "../demos/toast/root-props";
-import { ToastStacking } from "../demos/toast/stacking";
-import { ToastTimeout } from "../demos/toast/timeout";
-import { ToastTypes } from "../demos/toast/types";
-import { ToastUpload } from "../demos/toast/upload";
-import { ToastUsage } from "../demos/toast/usage";
-import { ToggleGroupDisabled } from "../demos/toggle-group/disabled";
-import { ToggleGroupInboxFilters } from "../demos/toggle-group/inbox-filters";
-import { ToggleGroupMultiple } from "../demos/toggle-group/multiple";
-import { ToggleGroupOutline } from "../demos/toggle-group/outline";
-import { ToggleGroupPreview } from "../demos/toggle-group/preview";
-import { ToggleGroupRepeatDays } from "../demos/toggle-group/repeat-days";
-import { ToggleGroupSeparatorExample } from "../demos/toggle-group/separator";
-import { ToggleGroupSizes } from "../demos/toggle-group/sizes";
-import { ToggleGroupTextFormat } from "../demos/toggle-group/text-format";
-import { ToggleGroupUsage } from "../demos/toggle-group/usage";
-import { ToggleGroupVertical } from "../demos/toggle-group/vertical";
-import { ToggleGroupViewSwitcher } from "../demos/toggle-group/view-switcher";
-import { ToggleCallControls } from "../demos/toggle/call-controls";
-import { ToggleDisabled } from "../demos/toggle/disabled";
-import { ToggleFavorite } from "../demos/toggle/favorite";
-import { ToggleIcons } from "../demos/toggle/icons";
-import { TogglePinnedNotes } from "../demos/toggle/pinned-notes";
-import { TogglePressed } from "../demos/toggle/pressed";
-import { TogglePreview } from "../demos/toggle/preview";
-import { ToggleSizes } from "../demos/toggle/sizes";
-import { ToggleUnreadFilter } from "../demos/toggle/unread-filter";
-import { ToggleUsage } from "../demos/toggle/usage";
-import { ToggleVariants } from "../demos/toggle/variants";
-import { ToolbarCallControls } from "../demos/toolbar/call-controls";
-import { ToolbarDisabled } from "../demos/toolbar/disabled";
-import { ToolbarEditor } from "../demos/toolbar/editor";
-import { ToolbarFileSelection } from "../demos/toolbar/file-selection";
-import { ToolbarInputAndLink } from "../demos/toolbar/input-and-link";
-import { ToolbarInvoices } from "../demos/toolbar/invoices";
-import { ToolbarPreview } from "../demos/toolbar/preview";
-import { ToolbarSizes } from "../demos/toolbar/sizes";
-import { ToolbarUsage } from "../demos/toolbar/usage";
-import { ToolbarVertical } from "../demos/toolbar/vertical";
-import { TooltipCopy } from "../demos/tooltip/copy";
-import { TooltipDisabledReason } from "../demos/tooltip/disabled-reason";
-import { TooltipFileNames } from "../demos/tooltip/file-names";
-import { TooltipIconLabels } from "../demos/tooltip/icon-labels";
-import { TooltipPreview } from "../demos/tooltip/preview";
-import { TooltipSides } from "../demos/tooltip/sides";
-import { TooltipUsage } from "../demos/tooltip/usage";
-import { WindowAppPreview } from "../demos/window/app-preview";
-import { WindowContent } from "../demos/window/content";
-import { WindowLongTitle } from "../demos/window/long-title";
-import { WindowPreview } from "../demos/window/preview";
-import { WindowSignIn } from "../demos/window/sign-in";
-import { WindowTerminal } from "../demos/window/terminal";
-import { WindowUsage } from "../demos/window/usage";
-
 export const demosTToZ = {
-  "tab-bar/filled-icon": TabBarFilledIcon,
-  "tab-bar/five-tabs": TabBarFiveTabs,
-  "tab-bar/link": TabBarLink,
-  "tab-bar/phone-app": TabBarPhoneApp,
-  "tab-bar/preview": TabBarPreview,
-  "tab-bar/unread-counts": TabBarUnreadCounts,
-  "tab-bar/usage": TabBarUsage,
-  "table/bulk-actions": TableBulkActions,
-  "table/card-frame": TableCardFrame,
-  "table/card-variant": TableCardVariant,
-  "table/footer": TableFooterExample,
-  "table/loading-empty": TableLoadingEmpty,
-  "table/preview": TablePreview,
-  "table/selected": TableSelected,
-  "table/sortable-orders": TableSortableOrders,
-  "table/team-members": TableTeamMembers,
-  "table/usage": TableUsage,
-  "tabs/account-settings": TabsAccountSettings,
-  "tabs/billing-period": TabsBillingPeriod,
-  "tabs/controlled": TabsControlled,
-  "tabs/disabled": TabsDisabled,
-  "tabs/install-command": TabsInstallCommand,
-  "tabs/preview": TabsPreview,
-  "tabs/pull-request": TabsPullRequest,
-  "tabs/underline": TabsUnderline,
-  "tabs/usage": TabsUsage,
-  "tabs/vertical": TabsVertical,
-  "tabs/view-switcher": TabsViewSwitcher,
-  "textarea/comment": TextareaComment,
-  "textarea/disabled": TextareaDisabled,
-  "textarea/error": TextareaError,
-  "textarea/feedback": TextareaFeedback,
-  "textarea/issue-description": TextareaIssueDescription,
-  "textarea/preview": TextareaPreview,
-  "textarea/recovery-codes": TextareaRecoveryCodes,
-  "textarea/sizes": TextareaSizes,
-  "textarea/usage": TextareaUsage,
-  "ticket/boarding-pass": TicketBoardingPass,
-  "ticket/check-in": TicketCheckIn,
-  "ticket/coupon": TicketCoupon,
-  "ticket/event": TicketEvent,
-  "ticket/movie": TicketMovie,
-  "ticket/preview": TicketPreview,
-  "ticket/tones": TicketTones,
-  "ticket/usage": TicketUsage,
-  "toast/action": ToastAction,
-  "toast/anchored-copy": ToastAnchoredCopy,
-  "toast/deduplicated-error": ToastDeduplicatedError,
-  "toast/position": ToastPosition,
-  "toast/preview": ToastPreview,
-  "toast/root-props": ToastRootProps,
-  "toast/stacking": ToastStacking,
-  "toast/timeout": ToastTimeout,
-  "toast/types": ToastTypes,
-  "toast/upload": ToastUpload,
-  "toast/usage": ToastUsage,
-  "toggle-group/disabled": ToggleGroupDisabled,
-  "toggle-group/inbox-filters": ToggleGroupInboxFilters,
-  "toggle-group/multiple": ToggleGroupMultiple,
-  "toggle-group/outline": ToggleGroupOutline,
-  "toggle-group/preview": ToggleGroupPreview,
-  "toggle-group/repeat-days": ToggleGroupRepeatDays,
-  "toggle-group/separator": ToggleGroupSeparatorExample,
-  "toggle-group/sizes": ToggleGroupSizes,
-  "toggle-group/text-format": ToggleGroupTextFormat,
-  "toggle-group/usage": ToggleGroupUsage,
-  "toggle-group/vertical": ToggleGroupVertical,
-  "toggle-group/view-switcher": ToggleGroupViewSwitcher,
-  "toggle/call-controls": ToggleCallControls,
-  "toggle/disabled": ToggleDisabled,
-  "toggle/favorite": ToggleFavorite,
-  "toggle/icons": ToggleIcons,
-  "toggle/pinned-notes": TogglePinnedNotes,
-  "toggle/pressed": TogglePressed,
-  "toggle/preview": TogglePreview,
-  "toggle/sizes": ToggleSizes,
-  "toggle/unread-filter": ToggleUnreadFilter,
-  "toggle/usage": ToggleUsage,
-  "toggle/variants": ToggleVariants,
-  "toolbar/call-controls": ToolbarCallControls,
-  "toolbar/disabled": ToolbarDisabled,
-  "toolbar/editor": ToolbarEditor,
-  "toolbar/file-selection": ToolbarFileSelection,
-  "toolbar/input-and-link": ToolbarInputAndLink,
-  "toolbar/invoices": ToolbarInvoices,
-  "toolbar/preview": ToolbarPreview,
-  "toolbar/sizes": ToolbarSizes,
-  "toolbar/usage": ToolbarUsage,
-  "toolbar/vertical": ToolbarVertical,
-  "tooltip/copy": TooltipCopy,
-  "tooltip/disabled-reason": TooltipDisabledReason,
-  "tooltip/file-names": TooltipFileNames,
-  "tooltip/icon-labels": TooltipIconLabels,
-  "tooltip/preview": TooltipPreview,
-  "tooltip/sides": TooltipSides,
-  "tooltip/usage": TooltipUsage,
-  "window/app-preview": WindowAppPreview,
-  "window/content": WindowContent,
-  "window/long-title": WindowLongTitle,
-  "window/preview": WindowPreview,
-  "window/sign-in": WindowSignIn,
-  "window/terminal": WindowTerminal,
-  "window/usage": WindowUsage,
+  "tab-bar/filled-icon": dynamic(() => import("../demos/tab-bar/filled-icon").then((module) => module.TabBarFilledIcon)),
+  "tab-bar/five-tabs": dynamic(() => import("../demos/tab-bar/five-tabs").then((module) => module.TabBarFiveTabs)),
+  "tab-bar/link": dynamic(() => import("../demos/tab-bar/link").then((module) => module.TabBarLink)),
+  "tab-bar/phone-app": dynamic(() => import("../demos/tab-bar/phone-app").then((module) => module.TabBarPhoneApp)),
+  "tab-bar/preview": dynamic(() => import("../demos/tab-bar/preview").then((module) => module.TabBarPreview)),
+  "tab-bar/unread-counts": dynamic(() => import("../demos/tab-bar/unread-counts").then((module) => module.TabBarUnreadCounts)),
+  "tab-bar/usage": dynamic(() => import("../demos/tab-bar/usage").then((module) => module.TabBarUsage)),
+  "table/bulk-actions": dynamic(() => import("../demos/table/bulk-actions").then((module) => module.TableBulkActions)),
+  "table/card-frame": dynamic(() => import("../demos/table/card-frame").then((module) => module.TableCardFrame)),
+  "table/card-variant": dynamic(() => import("../demos/table/card-variant").then((module) => module.TableCardVariant)),
+  "table/footer": dynamic(() => import("../demos/table/footer").then((module) => module.TableFooterExample)),
+  "table/loading-empty": dynamic(() => import("../demos/table/loading-empty").then((module) => module.TableLoadingEmpty)),
+  "table/preview": dynamic(() => import("../demos/table/preview").then((module) => module.TablePreview)),
+  "table/selected": dynamic(() => import("../demos/table/selected").then((module) => module.TableSelected)),
+  "table/sortable-orders": dynamic(() => import("../demos/table/sortable-orders").then((module) => module.TableSortableOrders)),
+  "table/team-members": dynamic(() => import("../demos/table/team-members").then((module) => module.TableTeamMembers)),
+  "table/usage": dynamic(() => import("../demos/table/usage").then((module) => module.TableUsage)),
+  "tabs/account-settings": dynamic(() => import("../demos/tabs/account-settings").then((module) => module.TabsAccountSettings)),
+  "tabs/billing-period": dynamic(() => import("../demos/tabs/billing-period").then((module) => module.TabsBillingPeriod)),
+  "tabs/controlled": dynamic(() => import("../demos/tabs/controlled").then((module) => module.TabsControlled)),
+  "tabs/disabled": dynamic(() => import("../demos/tabs/disabled").then((module) => module.TabsDisabled)),
+  "tabs/install-command": dynamic(() => import("../demos/tabs/install-command").then((module) => module.TabsInstallCommand)),
+  "tabs/preview": dynamic(() => import("../demos/tabs/preview").then((module) => module.TabsPreview)),
+  "tabs/pull-request": dynamic(() => import("../demos/tabs/pull-request").then((module) => module.TabsPullRequest)),
+  "tabs/underline": dynamic(() => import("../demos/tabs/underline").then((module) => module.TabsUnderline)),
+  "tabs/usage": dynamic(() => import("../demos/tabs/usage").then((module) => module.TabsUsage)),
+  "tabs/vertical": dynamic(() => import("../demos/tabs/vertical").then((module) => module.TabsVertical)),
+  "tabs/view-switcher": dynamic(() => import("../demos/tabs/view-switcher").then((module) => module.TabsViewSwitcher)),
+  "textarea/comment": dynamic(() => import("../demos/textarea/comment").then((module) => module.TextareaComment)),
+  "textarea/disabled": dynamic(() => import("../demos/textarea/disabled").then((module) => module.TextareaDisabled)),
+  "textarea/error": dynamic(() => import("../demos/textarea/error").then((module) => module.TextareaError)),
+  "textarea/feedback": dynamic(() => import("../demos/textarea/feedback").then((module) => module.TextareaFeedback)),
+  "textarea/issue-description": dynamic(() => import("../demos/textarea/issue-description").then((module) => module.TextareaIssueDescription)),
+  "textarea/preview": dynamic(() => import("../demos/textarea/preview").then((module) => module.TextareaPreview)),
+  "textarea/recovery-codes": dynamic(() => import("../demos/textarea/recovery-codes").then((module) => module.TextareaRecoveryCodes)),
+  "textarea/sizes": dynamic(() => import("../demos/textarea/sizes").then((module) => module.TextareaSizes)),
+  "textarea/usage": dynamic(() => import("../demos/textarea/usage").then((module) => module.TextareaUsage)),
+  "ticket/boarding-pass": dynamic(() => import("../demos/ticket/boarding-pass").then((module) => module.TicketBoardingPass)),
+  "ticket/check-in": dynamic(() => import("../demos/ticket/check-in").then((module) => module.TicketCheckIn)),
+  "ticket/coupon": dynamic(() => import("../demos/ticket/coupon").then((module) => module.TicketCoupon)),
+  "ticket/event": dynamic(() => import("../demos/ticket/event").then((module) => module.TicketEvent)),
+  "ticket/movie": dynamic(() => import("../demos/ticket/movie").then((module) => module.TicketMovie)),
+  "ticket/preview": dynamic(() => import("../demos/ticket/preview").then((module) => module.TicketPreview)),
+  "ticket/tones": dynamic(() => import("../demos/ticket/tones").then((module) => module.TicketTones)),
+  "ticket/usage": dynamic(() => import("../demos/ticket/usage").then((module) => module.TicketUsage)),
+  "toast/action": dynamic(() => import("../demos/toast/action").then((module) => module.ToastAction)),
+  "toast/anchored-copy": dynamic(() => import("../demos/toast/anchored-copy").then((module) => module.ToastAnchoredCopy)),
+  "toast/deduplicated-error": dynamic(() => import("../demos/toast/deduplicated-error").then((module) => module.ToastDeduplicatedError)),
+  "toast/position": dynamic(() => import("../demos/toast/position").then((module) => module.ToastPosition)),
+  "toast/preview": dynamic(() => import("../demos/toast/preview").then((module) => module.ToastPreview)),
+  "toast/root-props": dynamic(() => import("../demos/toast/root-props").then((module) => module.ToastRootProps)),
+  "toast/stacking": dynamic(() => import("../demos/toast/stacking").then((module) => module.ToastStacking)),
+  "toast/timeout": dynamic(() => import("../demos/toast/timeout").then((module) => module.ToastTimeout)),
+  "toast/types": dynamic(() => import("../demos/toast/types").then((module) => module.ToastTypes)),
+  "toast/upload": dynamic(() => import("../demos/toast/upload").then((module) => module.ToastUpload)),
+  "toast/usage": dynamic(() => import("../demos/toast/usage").then((module) => module.ToastUsage)),
+  "toggle-group/disabled": dynamic(() => import("../demos/toggle-group/disabled").then((module) => module.ToggleGroupDisabled)),
+  "toggle-group/inbox-filters": dynamic(() => import("../demos/toggle-group/inbox-filters").then((module) => module.ToggleGroupInboxFilters)),
+  "toggle-group/multiple": dynamic(() => import("../demos/toggle-group/multiple").then((module) => module.ToggleGroupMultiple)),
+  "toggle-group/outline": dynamic(() => import("../demos/toggle-group/outline").then((module) => module.ToggleGroupOutline)),
+  "toggle-group/preview": dynamic(() => import("../demos/toggle-group/preview").then((module) => module.ToggleGroupPreview)),
+  "toggle-group/repeat-days": dynamic(() => import("../demos/toggle-group/repeat-days").then((module) => module.ToggleGroupRepeatDays)),
+  "toggle-group/separator": dynamic(() => import("../demos/toggle-group/separator").then((module) => module.ToggleGroupSeparatorExample)),
+  "toggle-group/sizes": dynamic(() => import("../demos/toggle-group/sizes").then((module) => module.ToggleGroupSizes)),
+  "toggle-group/text-format": dynamic(() => import("../demos/toggle-group/text-format").then((module) => module.ToggleGroupTextFormat)),
+  "toggle-group/usage": dynamic(() => import("../demos/toggle-group/usage").then((module) => module.ToggleGroupUsage)),
+  "toggle-group/vertical": dynamic(() => import("../demos/toggle-group/vertical").then((module) => module.ToggleGroupVertical)),
+  "toggle-group/view-switcher": dynamic(() => import("../demos/toggle-group/view-switcher").then((module) => module.ToggleGroupViewSwitcher)),
+  "toggle/call-controls": dynamic(() => import("../demos/toggle/call-controls").then((module) => module.ToggleCallControls)),
+  "toggle/disabled": dynamic(() => import("../demos/toggle/disabled").then((module) => module.ToggleDisabled)),
+  "toggle/favorite": dynamic(() => import("../demos/toggle/favorite").then((module) => module.ToggleFavorite)),
+  "toggle/icons": dynamic(() => import("../demos/toggle/icons").then((module) => module.ToggleIcons)),
+  "toggle/pinned-notes": dynamic(() => import("../demos/toggle/pinned-notes").then((module) => module.TogglePinnedNotes)),
+  "toggle/pressed": dynamic(() => import("../demos/toggle/pressed").then((module) => module.TogglePressed)),
+  "toggle/preview": dynamic(() => import("../demos/toggle/preview").then((module) => module.TogglePreview)),
+  "toggle/sizes": dynamic(() => import("../demos/toggle/sizes").then((module) => module.ToggleSizes)),
+  "toggle/unread-filter": dynamic(() => import("../demos/toggle/unread-filter").then((module) => module.ToggleUnreadFilter)),
+  "toggle/usage": dynamic(() => import("../demos/toggle/usage").then((module) => module.ToggleUsage)),
+  "toggle/variants": dynamic(() => import("../demos/toggle/variants").then((module) => module.ToggleVariants)),
+  "toolbar/call-controls": dynamic(() => import("../demos/toolbar/call-controls").then((module) => module.ToolbarCallControls)),
+  "toolbar/disabled": dynamic(() => import("../demos/toolbar/disabled").then((module) => module.ToolbarDisabled)),
+  "toolbar/editor": dynamic(() => import("../demos/toolbar/editor").then((module) => module.ToolbarEditor)),
+  "toolbar/file-selection": dynamic(() => import("../demos/toolbar/file-selection").then((module) => module.ToolbarFileSelection)),
+  "toolbar/input-and-link": dynamic(() => import("../demos/toolbar/input-and-link").then((module) => module.ToolbarInputAndLink)),
+  "toolbar/invoices": dynamic(() => import("../demos/toolbar/invoices").then((module) => module.ToolbarInvoices)),
+  "toolbar/preview": dynamic(() => import("../demos/toolbar/preview").then((module) => module.ToolbarPreview)),
+  "toolbar/sizes": dynamic(() => import("../demos/toolbar/sizes").then((module) => module.ToolbarSizes)),
+  "toolbar/usage": dynamic(() => import("../demos/toolbar/usage").then((module) => module.ToolbarUsage)),
+  "toolbar/vertical": dynamic(() => import("../demos/toolbar/vertical").then((module) => module.ToolbarVertical)),
+  "tooltip/copy": dynamic(() => import("../demos/tooltip/copy").then((module) => module.TooltipCopy)),
+  "tooltip/disabled-reason": dynamic(() => import("../demos/tooltip/disabled-reason").then((module) => module.TooltipDisabledReason)),
+  "tooltip/file-names": dynamic(() => import("../demos/tooltip/file-names").then((module) => module.TooltipFileNames)),
+  "tooltip/icon-labels": dynamic(() => import("../demos/tooltip/icon-labels").then((module) => module.TooltipIconLabels)),
+  "tooltip/preview": dynamic(() => import("../demos/tooltip/preview").then((module) => module.TooltipPreview)),
+  "tooltip/sides": dynamic(() => import("../demos/tooltip/sides").then((module) => module.TooltipSides)),
+  "tooltip/usage": dynamic(() => import("../demos/tooltip/usage").then((module) => module.TooltipUsage)),
+  "window/app-preview": dynamic(() => import("../demos/window/app-preview").then((module) => module.WindowAppPreview)),
+  "window/content": dynamic(() => import("../demos/window/content").then((module) => module.WindowContent)),
+  "window/long-title": dynamic(() => import("../demos/window/long-title").then((module) => module.WindowLongTitle)),
+  "window/preview": dynamic(() => import("../demos/window/preview").then((module) => module.WindowPreview)),
+  "window/sign-in": dynamic(() => import("../demos/window/sign-in").then((module) => module.WindowSignIn)),
+  "window/terminal": dynamic(() => import("../demos/window/terminal").then((module) => module.WindowTerminal)),
+  "window/usage": dynamic(() => import("../demos/window/usage").then((module) => module.WindowUsage)),
 } satisfies Record<string, ComponentType>;

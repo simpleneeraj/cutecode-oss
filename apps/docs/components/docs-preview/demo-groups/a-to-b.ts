@@ -1,205 +1,105 @@
+import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
-import { AccordionDisabled } from "../demos/accordion/disabled";
-import { AccordionFaq } from "../demos/accordion/faq";
-import { AccordionMultiple } from "../demos/accordion/multiple";
-import { AccordionPreview } from "../demos/accordion/preview";
-import { AccordionReleaseNotes } from "../demos/accordion/release-notes";
-import { AccordionSettings } from "../demos/accordion/settings";
-import { AccordionUsage } from "../demos/accordion/usage";
-import { AlertDialogBare } from "../demos/alert-dialog/bare";
-import { AlertDialogControlled } from "../demos/alert-dialog/controlled";
-import { AlertDialogDeleteProject } from "../demos/alert-dialog/delete-project";
-import { AlertDialogFromMenu } from "../demos/alert-dialog/from-menu";
-import { AlertDialogPreview } from "../demos/alert-dialog/preview";
-import { AlertDialogRevokeKey } from "../demos/alert-dialog/revoke-key";
-import { AlertDialogUsage } from "../demos/alert-dialog/usage";
-import { AlertActionExample } from "../demos/alert/action";
-import { AlertBillingIssue } from "../demos/alert/billing-issue";
-import { AlertDismissible } from "../demos/alert/dismissible";
-import { AlertFormErrors } from "../demos/alert/form-errors";
-import { AlertPreview } from "../demos/alert/preview";
-import { AlertTitleOnly } from "../demos/alert/title-only";
-import { AlertUsage } from "../demos/alert/usage";
-import { AlertVariants } from "../demos/alert/variants";
-import { AppIconHomeScreen } from "../demos/app-icon/home-screen";
-import { AppIconLabel } from "../demos/app-icon/label";
-import { AppIconNotificationSettings } from "../demos/app-icon/notification-settings";
-import { AppIconPreview } from "../demos/app-icon/preview";
-import { AppIconShareSheet } from "../demos/app-icon/share-sheet";
-import { AppIconSizes } from "../demos/app-icon/sizes";
-import { AppIconTones } from "../demos/app-icon/tones";
-import { AppIconUsage } from "../demos/app-icon/usage";
-import { AutocompleteAddress } from "../demos/autocomplete/address";
-import { AutocompleteButtons } from "../demos/autocomplete/buttons";
-import { AutocompleteDisabled } from "../demos/autocomplete/disabled";
-import { AutocompleteGroups } from "../demos/autocomplete/groups";
-import { AutocompleteHelpSearch } from "../demos/autocomplete/help-search";
-import { AutocompletePreview } from "../demos/autocomplete/preview";
-import { AutocompleteRecipient } from "../demos/autocomplete/recipient";
-import { AutocompleteSizes } from "../demos/autocomplete/sizes";
-import { AutocompleteTimezone } from "../demos/autocomplete/timezone";
-import { AutocompleteUsage } from "../demos/autocomplete/usage";
-import { AvatarStackEventAttendees } from "../demos/avatar-stack/event-attendees";
-import { AvatarStackPreview } from "../demos/avatar-stack/preview";
-import { AvatarStackProjectList } from "../demos/avatar-stack/project-list";
-import { AvatarStackSharedDocument } from "../demos/avatar-stack/shared-document";
-import { AvatarStackSingle } from "../demos/avatar-stack/single";
-import { AvatarStackTones } from "../demos/avatar-stack/tones";
-import { AvatarStackUsage } from "../demos/avatar-stack/usage";
-import { AvatarComment } from "../demos/avatar/comment";
-import { AvatarDelay } from "../demos/avatar/delay";
-import { AvatarFallbackDemo } from "../demos/avatar/fallback";
-import { AvatarGroupDemo } from "../demos/avatar/group";
-import { AvatarImageFallback } from "../demos/avatar/image-fallback";
-import { AvatarPreview } from "../demos/avatar/preview";
-import { AvatarSizes } from "../demos/avatar/sizes";
-import { AvatarStatus } from "../demos/avatar/status";
-import { AvatarUsage } from "../demos/avatar/usage";
-import { BadgeHeadingLabel } from "../demos/badge/heading-label";
-import { BadgeIcons } from "../demos/badge/icons";
-import { BadgeInvoiceStatus } from "../demos/badge/invoice-status";
-import { BadgeLink } from "../demos/badge/link";
-import { BadgePreview } from "../demos/badge/preview";
-import { BadgeSizes } from "../demos/badge/sizes";
-import { BadgeTabCount } from "../demos/badge/tab-count";
-import { BadgeUsage } from "../demos/badge/usage";
-import { BadgeVariants } from "../demos/badge/variants";
-import { BadgeVerified } from "../demos/badge/verified";
-import { BrandIconBrands } from "../demos/brand-icon/brands";
-import { BrandIconConnectedAccounts } from "../demos/brand-icon/connected-accounts";
-import { BrandIconFooter } from "../demos/brand-icon/footer";
-import { BrandIconPreview } from "../demos/brand-icon/preview";
-import { BrandIconShare } from "../demos/brand-icon/share";
-import { BrandIconSignIn } from "../demos/brand-icon/sign-in";
-import { BrandIconSizes } from "../demos/brand-icon/sizes";
-import { BrandIconUsage } from "../demos/brand-icon/usage";
-import { BreadcrumbCollapsed } from "../demos/breadcrumb/collapsed";
-import { BreadcrumbIcons } from "../demos/breadcrumb/icons";
-import { BreadcrumbNextLink } from "../demos/breadcrumb/link";
-import { BreadcrumbPageHeader } from "../demos/breadcrumb/page-header";
-import { BreadcrumbPreview } from "../demos/breadcrumb/preview";
-import { BreadcrumbSlashSeparator } from "../demos/breadcrumb/slash-separator";
-import { BreadcrumbUsage } from "../demos/breadcrumb/usage";
-import { ButtonPairAppUpdate } from "../demos/button-pair/app-update";
-import { ButtonPairCookieConsent } from "../demos/button-pair/cookie-consent";
-import { ButtonPairIcons } from "../demos/button-pair/icons";
-import { ButtonPairPreview } from "../demos/button-pair/preview";
-import { ButtonPairTeamInvite } from "../demos/button-pair/team-invite";
-import { ButtonPairUnsavedChanges } from "../demos/button-pair/unsaved-changes";
-import { ButtonPairUsage } from "../demos/button-pair/usage";
-import { ButtonDestructiveConfirm } from "../demos/button/destructive-confirm";
-import { ButtonDisabled } from "../demos/button/disabled";
-import { ButtonIcons } from "../demos/button/icons";
-import { ButtonLink } from "../demos/button/link";
-import { ButtonLoading } from "../demos/button/loading";
-import { ButtonPreview } from "../demos/button/preview";
-import { ButtonSignIn } from "../demos/button/sign-in";
-import { ButtonSizes } from "../demos/button/sizes";
-import { ButtonSplit } from "../demos/button/split";
-import { ButtonToolbar } from "../demos/button/toolbar";
-import { ButtonUsage } from "../demos/button/usage";
-import { ButtonVariants } from "../demos/button/variants";
-
 export const demosAToB = {
-  "accordion/disabled": AccordionDisabled,
-  "accordion/faq": AccordionFaq,
-  "accordion/multiple": AccordionMultiple,
-  "accordion/preview": AccordionPreview,
-  "accordion/release-notes": AccordionReleaseNotes,
-  "accordion/settings": AccordionSettings,
-  "accordion/usage": AccordionUsage,
-  "alert-dialog/bare": AlertDialogBare,
-  "alert-dialog/controlled": AlertDialogControlled,
-  "alert-dialog/delete-project": AlertDialogDeleteProject,
-  "alert-dialog/from-menu": AlertDialogFromMenu,
-  "alert-dialog/preview": AlertDialogPreview,
-  "alert-dialog/revoke-key": AlertDialogRevokeKey,
-  "alert-dialog/usage": AlertDialogUsage,
-  "alert/action": AlertActionExample,
-  "alert/billing-issue": AlertBillingIssue,
-  "alert/dismissible": AlertDismissible,
-  "alert/form-errors": AlertFormErrors,
-  "alert/preview": AlertPreview,
-  "alert/title-only": AlertTitleOnly,
-  "alert/usage": AlertUsage,
-  "alert/variants": AlertVariants,
-  "app-icon/home-screen": AppIconHomeScreen,
-  "app-icon/label": AppIconLabel,
-  "app-icon/notification-settings": AppIconNotificationSettings,
-  "app-icon/preview": AppIconPreview,
-  "app-icon/share-sheet": AppIconShareSheet,
-  "app-icon/sizes": AppIconSizes,
-  "app-icon/tones": AppIconTones,
-  "app-icon/usage": AppIconUsage,
-  "autocomplete/address": AutocompleteAddress,
-  "autocomplete/buttons": AutocompleteButtons,
-  "autocomplete/disabled": AutocompleteDisabled,
-  "autocomplete/groups": AutocompleteGroups,
-  "autocomplete/help-search": AutocompleteHelpSearch,
-  "autocomplete/preview": AutocompletePreview,
-  "autocomplete/recipient": AutocompleteRecipient,
-  "autocomplete/sizes": AutocompleteSizes,
-  "autocomplete/timezone": AutocompleteTimezone,
-  "autocomplete/usage": AutocompleteUsage,
-  "avatar-stack/event-attendees": AvatarStackEventAttendees,
-  "avatar-stack/preview": AvatarStackPreview,
-  "avatar-stack/project-list": AvatarStackProjectList,
-  "avatar-stack/shared-document": AvatarStackSharedDocument,
-  "avatar-stack/single": AvatarStackSingle,
-  "avatar-stack/tones": AvatarStackTones,
-  "avatar-stack/usage": AvatarStackUsage,
-  "avatar/comment": AvatarComment,
-  "avatar/delay": AvatarDelay,
-  "avatar/fallback": AvatarFallbackDemo,
-  "avatar/group": AvatarGroupDemo,
-  "avatar/image-fallback": AvatarImageFallback,
-  "avatar/preview": AvatarPreview,
-  "avatar/sizes": AvatarSizes,
-  "avatar/status": AvatarStatus,
-  "avatar/usage": AvatarUsage,
-  "badge/heading-label": BadgeHeadingLabel,
-  "badge/icons": BadgeIcons,
-  "badge/invoice-status": BadgeInvoiceStatus,
-  "badge/link": BadgeLink,
-  "badge/preview": BadgePreview,
-  "badge/sizes": BadgeSizes,
-  "badge/tab-count": BadgeTabCount,
-  "badge/usage": BadgeUsage,
-  "badge/variants": BadgeVariants,
-  "badge/verified": BadgeVerified,
-  "brand-icon/brands": BrandIconBrands,
-  "brand-icon/connected-accounts": BrandIconConnectedAccounts,
-  "brand-icon/footer": BrandIconFooter,
-  "brand-icon/preview": BrandIconPreview,
-  "brand-icon/share": BrandIconShare,
-  "brand-icon/sign-in": BrandIconSignIn,
-  "brand-icon/sizes": BrandIconSizes,
-  "brand-icon/usage": BrandIconUsage,
-  "breadcrumb/collapsed": BreadcrumbCollapsed,
-  "breadcrumb/icons": BreadcrumbIcons,
-  "breadcrumb/link": BreadcrumbNextLink,
-  "breadcrumb/page-header": BreadcrumbPageHeader,
-  "breadcrumb/preview": BreadcrumbPreview,
-  "breadcrumb/slash-separator": BreadcrumbSlashSeparator,
-  "breadcrumb/usage": BreadcrumbUsage,
-  "button-pair/app-update": ButtonPairAppUpdate,
-  "button-pair/cookie-consent": ButtonPairCookieConsent,
-  "button-pair/icons": ButtonPairIcons,
-  "button-pair/preview": ButtonPairPreview,
-  "button-pair/team-invite": ButtonPairTeamInvite,
-  "button-pair/unsaved-changes": ButtonPairUnsavedChanges,
-  "button-pair/usage": ButtonPairUsage,
-  "button/destructive-confirm": ButtonDestructiveConfirm,
-  "button/disabled": ButtonDisabled,
-  "button/icons": ButtonIcons,
-  "button/link": ButtonLink,
-  "button/loading": ButtonLoading,
-  "button/preview": ButtonPreview,
-  "button/sign-in": ButtonSignIn,
-  "button/sizes": ButtonSizes,
-  "button/split": ButtonSplit,
-  "button/toolbar": ButtonToolbar,
-  "button/usage": ButtonUsage,
-  "button/variants": ButtonVariants,
+  "accordion/disabled": dynamic(() => import("../demos/accordion/disabled").then((module) => module.AccordionDisabled)),
+  "accordion/faq": dynamic(() => import("../demos/accordion/faq").then((module) => module.AccordionFaq)),
+  "accordion/multiple": dynamic(() => import("../demos/accordion/multiple").then((module) => module.AccordionMultiple)),
+  "accordion/preview": dynamic(() => import("../demos/accordion/preview").then((module) => module.AccordionPreview)),
+  "accordion/release-notes": dynamic(() => import("../demos/accordion/release-notes").then((module) => module.AccordionReleaseNotes)),
+  "accordion/settings": dynamic(() => import("../demos/accordion/settings").then((module) => module.AccordionSettings)),
+  "accordion/usage": dynamic(() => import("../demos/accordion/usage").then((module) => module.AccordionUsage)),
+  "alert-dialog/bare": dynamic(() => import("../demos/alert-dialog/bare").then((module) => module.AlertDialogBare)),
+  "alert-dialog/controlled": dynamic(() => import("../demos/alert-dialog/controlled").then((module) => module.AlertDialogControlled)),
+  "alert-dialog/delete-project": dynamic(() => import("../demos/alert-dialog/delete-project").then((module) => module.AlertDialogDeleteProject)),
+  "alert-dialog/from-menu": dynamic(() => import("../demos/alert-dialog/from-menu").then((module) => module.AlertDialogFromMenu)),
+  "alert-dialog/preview": dynamic(() => import("../demos/alert-dialog/preview").then((module) => module.AlertDialogPreview)),
+  "alert-dialog/revoke-key": dynamic(() => import("../demos/alert-dialog/revoke-key").then((module) => module.AlertDialogRevokeKey)),
+  "alert-dialog/usage": dynamic(() => import("../demos/alert-dialog/usage").then((module) => module.AlertDialogUsage)),
+  "alert/action": dynamic(() => import("../demos/alert/action").then((module) => module.AlertActionExample)),
+  "alert/billing-issue": dynamic(() => import("../demos/alert/billing-issue").then((module) => module.AlertBillingIssue)),
+  "alert/dismissible": dynamic(() => import("../demos/alert/dismissible").then((module) => module.AlertDismissible)),
+  "alert/form-errors": dynamic(() => import("../demos/alert/form-errors").then((module) => module.AlertFormErrors)),
+  "alert/preview": dynamic(() => import("../demos/alert/preview").then((module) => module.AlertPreview)),
+  "alert/title-only": dynamic(() => import("../demos/alert/title-only").then((module) => module.AlertTitleOnly)),
+  "alert/usage": dynamic(() => import("../demos/alert/usage").then((module) => module.AlertUsage)),
+  "alert/variants": dynamic(() => import("../demos/alert/variants").then((module) => module.AlertVariants)),
+  "app-icon/home-screen": dynamic(() => import("../demos/app-icon/home-screen").then((module) => module.AppIconHomeScreen)),
+  "app-icon/label": dynamic(() => import("../demos/app-icon/label").then((module) => module.AppIconLabel)),
+  "app-icon/notification-settings": dynamic(() => import("../demos/app-icon/notification-settings").then((module) => module.AppIconNotificationSettings)),
+  "app-icon/preview": dynamic(() => import("../demos/app-icon/preview").then((module) => module.AppIconPreview)),
+  "app-icon/share-sheet": dynamic(() => import("../demos/app-icon/share-sheet").then((module) => module.AppIconShareSheet)),
+  "app-icon/sizes": dynamic(() => import("../demos/app-icon/sizes").then((module) => module.AppIconSizes)),
+  "app-icon/tones": dynamic(() => import("../demos/app-icon/tones").then((module) => module.AppIconTones)),
+  "app-icon/usage": dynamic(() => import("../demos/app-icon/usage").then((module) => module.AppIconUsage)),
+  "autocomplete/address": dynamic(() => import("../demos/autocomplete/address").then((module) => module.AutocompleteAddress)),
+  "autocomplete/buttons": dynamic(() => import("../demos/autocomplete/buttons").then((module) => module.AutocompleteButtons)),
+  "autocomplete/disabled": dynamic(() => import("../demos/autocomplete/disabled").then((module) => module.AutocompleteDisabled)),
+  "autocomplete/groups": dynamic(() => import("../demos/autocomplete/groups").then((module) => module.AutocompleteGroups)),
+  "autocomplete/help-search": dynamic(() => import("../demos/autocomplete/help-search").then((module) => module.AutocompleteHelpSearch)),
+  "autocomplete/preview": dynamic(() => import("../demos/autocomplete/preview").then((module) => module.AutocompletePreview)),
+  "autocomplete/recipient": dynamic(() => import("../demos/autocomplete/recipient").then((module) => module.AutocompleteRecipient)),
+  "autocomplete/sizes": dynamic(() => import("../demos/autocomplete/sizes").then((module) => module.AutocompleteSizes)),
+  "autocomplete/timezone": dynamic(() => import("../demos/autocomplete/timezone").then((module) => module.AutocompleteTimezone)),
+  "autocomplete/usage": dynamic(() => import("../demos/autocomplete/usage").then((module) => module.AutocompleteUsage)),
+  "avatar-stack/event-attendees": dynamic(() => import("../demos/avatar-stack/event-attendees").then((module) => module.AvatarStackEventAttendees)),
+  "avatar-stack/preview": dynamic(() => import("../demos/avatar-stack/preview").then((module) => module.AvatarStackPreview)),
+  "avatar-stack/project-list": dynamic(() => import("../demos/avatar-stack/project-list").then((module) => module.AvatarStackProjectList)),
+  "avatar-stack/shared-document": dynamic(() => import("../demos/avatar-stack/shared-document").then((module) => module.AvatarStackSharedDocument)),
+  "avatar-stack/single": dynamic(() => import("../demos/avatar-stack/single").then((module) => module.AvatarStackSingle)),
+  "avatar-stack/tones": dynamic(() => import("../demos/avatar-stack/tones").then((module) => module.AvatarStackTones)),
+  "avatar-stack/usage": dynamic(() => import("../demos/avatar-stack/usage").then((module) => module.AvatarStackUsage)),
+  "avatar/comment": dynamic(() => import("../demos/avatar/comment").then((module) => module.AvatarComment)),
+  "avatar/delay": dynamic(() => import("../demos/avatar/delay").then((module) => module.AvatarDelay)),
+  "avatar/fallback": dynamic(() => import("../demos/avatar/fallback").then((module) => module.AvatarFallbackDemo)),
+  "avatar/group": dynamic(() => import("../demos/avatar/group").then((module) => module.AvatarGroupDemo)),
+  "avatar/image-fallback": dynamic(() => import("../demos/avatar/image-fallback").then((module) => module.AvatarImageFallback)),
+  "avatar/preview": dynamic(() => import("../demos/avatar/preview").then((module) => module.AvatarPreview)),
+  "avatar/sizes": dynamic(() => import("../demos/avatar/sizes").then((module) => module.AvatarSizes)),
+  "avatar/status": dynamic(() => import("../demos/avatar/status").then((module) => module.AvatarStatus)),
+  "avatar/usage": dynamic(() => import("../demos/avatar/usage").then((module) => module.AvatarUsage)),
+  "badge/heading-label": dynamic(() => import("../demos/badge/heading-label").then((module) => module.BadgeHeadingLabel)),
+  "badge/icons": dynamic(() => import("../demos/badge/icons").then((module) => module.BadgeIcons)),
+  "badge/invoice-status": dynamic(() => import("../demos/badge/invoice-status").then((module) => module.BadgeInvoiceStatus)),
+  "badge/link": dynamic(() => import("../demos/badge/link").then((module) => module.BadgeLink)),
+  "badge/preview": dynamic(() => import("../demos/badge/preview").then((module) => module.BadgePreview)),
+  "badge/sizes": dynamic(() => import("../demos/badge/sizes").then((module) => module.BadgeSizes)),
+  "badge/tab-count": dynamic(() => import("../demos/badge/tab-count").then((module) => module.BadgeTabCount)),
+  "badge/usage": dynamic(() => import("../demos/badge/usage").then((module) => module.BadgeUsage)),
+  "badge/variants": dynamic(() => import("../demos/badge/variants").then((module) => module.BadgeVariants)),
+  "badge/verified": dynamic(() => import("../demos/badge/verified").then((module) => module.BadgeVerified)),
+  "brand-icon/brands": dynamic(() => import("../demos/brand-icon/brands").then((module) => module.BrandIconBrands)),
+  "brand-icon/connected-accounts": dynamic(() => import("../demos/brand-icon/connected-accounts").then((module) => module.BrandIconConnectedAccounts)),
+  "brand-icon/footer": dynamic(() => import("../demos/brand-icon/footer").then((module) => module.BrandIconFooter)),
+  "brand-icon/preview": dynamic(() => import("../demos/brand-icon/preview").then((module) => module.BrandIconPreview)),
+  "brand-icon/share": dynamic(() => import("../demos/brand-icon/share").then((module) => module.BrandIconShare)),
+  "brand-icon/sign-in": dynamic(() => import("../demos/brand-icon/sign-in").then((module) => module.BrandIconSignIn)),
+  "brand-icon/sizes": dynamic(() => import("../demos/brand-icon/sizes").then((module) => module.BrandIconSizes)),
+  "brand-icon/usage": dynamic(() => import("../demos/brand-icon/usage").then((module) => module.BrandIconUsage)),
+  "breadcrumb/collapsed": dynamic(() => import("../demos/breadcrumb/collapsed").then((module) => module.BreadcrumbCollapsed)),
+  "breadcrumb/icons": dynamic(() => import("../demos/breadcrumb/icons").then((module) => module.BreadcrumbIcons)),
+  "breadcrumb/link": dynamic(() => import("../demos/breadcrumb/link").then((module) => module.BreadcrumbNextLink)),
+  "breadcrumb/page-header": dynamic(() => import("../demos/breadcrumb/page-header").then((module) => module.BreadcrumbPageHeader)),
+  "breadcrumb/preview": dynamic(() => import("../demos/breadcrumb/preview").then((module) => module.BreadcrumbPreview)),
+  "breadcrumb/slash-separator": dynamic(() => import("../demos/breadcrumb/slash-separator").then((module) => module.BreadcrumbSlashSeparator)),
+  "breadcrumb/usage": dynamic(() => import("../demos/breadcrumb/usage").then((module) => module.BreadcrumbUsage)),
+  "button-pair/app-update": dynamic(() => import("../demos/button-pair/app-update").then((module) => module.ButtonPairAppUpdate)),
+  "button-pair/cookie-consent": dynamic(() => import("../demos/button-pair/cookie-consent").then((module) => module.ButtonPairCookieConsent)),
+  "button-pair/icons": dynamic(() => import("../demos/button-pair/icons").then((module) => module.ButtonPairIcons)),
+  "button-pair/preview": dynamic(() => import("../demos/button-pair/preview").then((module) => module.ButtonPairPreview)),
+  "button-pair/team-invite": dynamic(() => import("../demos/button-pair/team-invite").then((module) => module.ButtonPairTeamInvite)),
+  "button-pair/unsaved-changes": dynamic(() => import("../demos/button-pair/unsaved-changes").then((module) => module.ButtonPairUnsavedChanges)),
+  "button-pair/usage": dynamic(() => import("../demos/button-pair/usage").then((module) => module.ButtonPairUsage)),
+  "button/destructive-confirm": dynamic(() => import("../demos/button/destructive-confirm").then((module) => module.ButtonDestructiveConfirm)),
+  "button/disabled": dynamic(() => import("../demos/button/disabled").then((module) => module.ButtonDisabled)),
+  "button/icons": dynamic(() => import("../demos/button/icons").then((module) => module.ButtonIcons)),
+  "button/link": dynamic(() => import("../demos/button/link").then((module) => module.ButtonLink)),
+  "button/loading": dynamic(() => import("../demos/button/loading").then((module) => module.ButtonLoading)),
+  "button/preview": dynamic(() => import("../demos/button/preview").then((module) => module.ButtonPreview)),
+  "button/sign-in": dynamic(() => import("../demos/button/sign-in").then((module) => module.ButtonSignIn)),
+  "button/sizes": dynamic(() => import("../demos/button/sizes").then((module) => module.ButtonSizes)),
+  "button/split": dynamic(() => import("../demos/button/split").then((module) => module.ButtonSplit)),
+  "button/toolbar": dynamic(() => import("../demos/button/toolbar").then((module) => module.ButtonToolbar)),
+  "button/usage": dynamic(() => import("../demos/button/usage").then((module) => module.ButtonUsage)),
+  "button/variants": dynamic(() => import("../demos/button/variants").then((module) => module.ButtonVariants)),
 } satisfies Record<string, ComponentType>;

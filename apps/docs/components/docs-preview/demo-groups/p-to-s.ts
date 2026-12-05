@@ -1,333 +1,169 @@
+import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
-import { PageControlGallery } from "../demos/page-control/gallery";
-import { PageControlInteractive } from "../demos/page-control/interactive";
-import { PageControlOnboarding } from "../demos/page-control/onboarding";
-import { PageControlPreview } from "../demos/page-control/preview";
-import { PageControlUsage } from "../demos/page-control/usage";
-import { PageControlWeather } from "../demos/page-control/weather";
-import { PaginationCompact } from "../demos/pagination/compact";
-import { PaginationEllipsisPages } from "../demos/pagination/ellipsis";
-import { PaginationJumpToPage } from "../demos/pagination/jump-to-page";
-import { PaginationNextLink } from "../demos/pagination/link";
-import { PaginationPreview } from "../demos/pagination/preview";
-import { PaginationTableFooter } from "../demos/pagination/table-footer";
-import { PaginationUsage } from "../demos/pagination/usage";
-import { PocketCardChips } from "../demos/pocket-card/chips";
-import { PocketCardLearningPaths } from "../demos/pocket-card/learning-paths";
-import { PocketCardNewCollection } from "../demos/pocket-card/new-collection";
-import { PocketCardPreview } from "../demos/pocket-card/preview";
-import { PocketCardSnippetLibrary } from "../demos/pocket-card/snippet-library";
-import { PocketCardTones } from "../demos/pocket-card/tones";
-import { PocketCardUsage } from "../demos/pocket-card/usage";
-import { PopoverCloseDemo } from "../demos/popover/close";
-import { PopoverFeedback } from "../demos/popover/feedback";
-import { PopoverFilters } from "../demos/popover/filters";
-import { PopoverPlacement } from "../demos/popover/placement";
-import { PopoverPreview } from "../demos/popover/preview";
-import { PopoverSnooze } from "../demos/popover/snooze";
-import { PopoverTooltipStyle } from "../demos/popover/tooltip-style";
-import { PopoverUsage } from "../demos/popover/usage";
-import { PreviewCardDelay } from "../demos/preview-card/delay";
-import { PreviewCardDependencies } from "../demos/preview-card/dependencies";
-import { PreviewCardPlacement } from "../demos/preview-card/placement";
-import { PreviewCardPreview } from "../demos/preview-card/preview";
-import { PreviewCardUsage } from "../demos/preview-card/usage";
-import { PreviewCardUser } from "../demos/preview-card/user";
-import { PriceCardCurrentPlan } from "../demos/price-card/current-plan";
-import { PriceCardFeatured } from "../demos/price-card/featured";
-import { PriceCardLink } from "../demos/price-card/link";
-import { PriceCardPreview } from "../demos/price-card/preview";
-import { PriceCardPricingPage } from "../demos/price-card/pricing-page";
-import { PriceCardSeats } from "../demos/price-card/seats";
-import { PriceCardUsage } from "../demos/price-card/usage";
-import { ProgressExport } from "../demos/progress/export";
-import { ProgressFormat } from "../demos/progress/format";
-import { ProgressIndeterminate } from "../demos/progress/indeterminate";
-import { ProgressPreview } from "../demos/progress/preview";
-import { ProgressSetupSteps } from "../demos/progress/setup-steps";
-import { ProgressUploadList } from "../demos/progress/upload-list";
-import { ProgressUsage } from "../demos/progress/usage";
-import { RadioGroupAppearance } from "../demos/radio-group/appearance";
-import { RadioGroupCancelReason } from "../demos/radio-group/cancel-reason";
-import { RadioGroupControlled } from "../demos/radio-group/controlled";
-import { RadioGroupDelivery } from "../demos/radio-group/delivery";
-import { RadioGroupDisabled } from "../demos/radio-group/disabled";
-import { RadioGroupError } from "../demos/radio-group/error";
-import { RadioGroupPlan } from "../demos/radio-group/plan";
-import { RadioGroupPreview } from "../demos/radio-group/preview";
-import { RadioGroupUsage } from "../demos/radio-group/usage";
-import { ScrollAreaChaining } from "../demos/scroll-area/chaining";
-import { ScrollAreaFade } from "../demos/scroll-area/fade";
-import { ScrollAreaFill } from "../demos/scroll-area/fill";
-import { ScrollAreaFilterStrip } from "../demos/scroll-area/filter-strip";
-import { ScrollAreaGutter } from "../demos/scroll-area/gutter";
-import { ScrollAreaNotifications } from "../demos/scroll-area/notifications";
-import { ScrollAreaPreview } from "../demos/scroll-area/preview";
-import { ScrollAreaReleaseNotes } from "../demos/scroll-area/release-notes";
-import { ScrollAreaTerms } from "../demos/scroll-area/terms";
-import { ScrollAreaUsage } from "../demos/scroll-area/usage";
-import { ScrollAreaWide } from "../demos/scroll-area/wide";
-import { SegmentedControlAppearance } from "../demos/segmented-control/appearance";
-import { SegmentedControlBillingPeriod } from "../demos/segmented-control/billing-period";
-import { SegmentedControlChartRange } from "../demos/segmented-control/chart-range";
-import { SegmentedControlDisabled } from "../demos/segmented-control/disabled";
-import { SegmentedControlPreview } from "../demos/segmented-control/preview";
-import { SegmentedControlSizes } from "../demos/segmented-control/sizes";
-import { SegmentedControlUsage } from "../demos/segmented-control/usage";
-import { SegmentedControlView } from "../demos/segmented-control/view";
-import { SelectAssignee } from "../demos/select/assignee";
-import { SelectDisabled } from "../demos/select/disabled";
-import { SelectGroups } from "../demos/select/groups";
-import { SelectInvalid } from "../demos/select/invalid";
-import { SelectLabelExample } from "../demos/select/label";
-import { SelectMultiple } from "../demos/select/multiple";
-import { SelectPlan } from "../demos/select/plan";
-import { SelectPreview } from "../demos/select/preview";
-import { SelectSizes } from "../demos/select/sizes";
-import { SelectSortBy } from "../demos/select/sort-by";
-import { SelectTimezone } from "../demos/select/timezone";
-import { SelectUsage } from "../demos/select/usage";
-import { SeparatorOrderSummary } from "../demos/separator/order-summary";
-import { SeparatorPostMeta } from "../demos/separator/post-meta";
-import { SeparatorPreview } from "../demos/separator/preview";
-import { SeparatorSettingsList } from "../demos/separator/settings-list";
-import { SeparatorSignInDivider } from "../demos/separator/sign-in-divider";
-import { SeparatorUsage } from "../demos/separator/usage";
-import { SeparatorVertical } from "../demos/separator/vertical";
-import { SheetCart } from "../demos/sheet/cart";
-import { SheetFooterExample } from "../demos/sheet/footer";
-import { SheetInset } from "../demos/sheet/inset";
-import { SheetNavigation } from "../demos/sheet/navigation";
-import { SheetNotifications } from "../demos/sheet/notifications";
-import { SheetPreview } from "../demos/sheet/preview";
-import { SheetSides } from "../demos/sheet/sides";
-import { SheetTaskDetails } from "../demos/sheet/task-details";
-import { SheetUsage } from "../demos/sheet/usage";
-import { SidebarAppShell } from "../demos/sidebar/app-shell";
-import { SidebarIcon } from "../demos/sidebar/icon";
-import { SidebarMenuActions } from "../demos/sidebar/menu-actions";
-import { SidebarMobileDrawer } from "../demos/sidebar/mobile-drawer";
-import { SidebarPreview } from "../demos/sidebar/preview";
-import { SidebarSubmenu } from "../demos/sidebar/submenu";
-import { SidebarUsage } from "../demos/sidebar/usage";
-import { SidebarUserMenu } from "../demos/sidebar/user-menu";
-import { SiteToolbarAccount } from "../demos/site-toolbar/account";
-import { SiteToolbarCurrent } from "../demos/site-toolbar/current";
-import { SiteToolbarDocsSite } from "../demos/site-toolbar/docs-site";
-import { SiteToolbarLinkDemo } from "../demos/site-toolbar/link";
-import { SiteToolbarMobileMenu } from "../demos/site-toolbar/mobile-menu";
-import { SiteToolbarPreview } from "../demos/site-toolbar/preview";
-import { SiteToolbarUsage } from "../demos/site-toolbar/usage";
-import { SkeletonFeed } from "../demos/skeleton/feed";
-import { SkeletonPreview } from "../demos/skeleton/preview";
-import { SkeletonProducts } from "../demos/skeleton/products";
-import { SkeletonProfile } from "../demos/skeleton/profile";
-import { SkeletonSettings } from "../demos/skeleton/settings";
-import { SkeletonShapes } from "../demos/skeleton/shapes";
-import { SkeletonUsage } from "../demos/skeleton/usage";
-import { SliderEqualizer } from "../demos/slider/equalizer";
-import { SliderMarks } from "../demos/slider/marks";
-import { SliderPreview } from "../demos/slider/preview";
-import { SliderRange } from "../demos/slider/range";
-import { SliderRtl } from "../demos/slider/rtl";
-import { SliderUsage } from "../demos/slider/usage";
-import { SliderVolume } from "../demos/slider/volume";
-import { SpinnerDeployStatus } from "../demos/spinner/deploy-status";
-import { SpinnerInvoicesRefresh } from "../demos/spinner/invoices-refresh";
-import { SpinnerPending } from "../demos/spinner/pending";
-import { SpinnerPreview } from "../demos/spinner/preview";
-import { SpinnerSizes } from "../demos/spinner/sizes";
-import { SpinnerUsage } from "../demos/spinner/usage";
-import { SpinnerUsernameCheck } from "../demos/spinner/username-check";
-import { StatusBadgeDeployments } from "../demos/status-badge/deployments";
-import { StatusBadgeDomains } from "../demos/status-badge/domains";
-import { StatusBadgeIcons } from "../demos/status-badge/icons";
-import { StatusBadgeOrderTracking } from "../demos/status-badge/order-tracking";
-import { StatusBadgePreview } from "../demos/status-badge/preview";
-import { StatusBadgeServiceStatus } from "../demos/status-badge/service-status";
-import { StatusBadgeTones } from "../demos/status-badge/tones";
-import { StatusBadgeUsage } from "../demos/status-badge/usage";
-import { StickyNoteAddNote } from "../demos/sticky-note/add-note";
-import { StickyNoteChecklist } from "../demos/sticky-note/checklist";
-import { StickyNoteDesignReview } from "../demos/sticky-note/design-review";
-import { StickyNoteLongText } from "../demos/sticky-note/long-text";
-import { StickyNotePreview } from "../demos/sticky-note/preview";
-import { StickyNoteSigned } from "../demos/sticky-note/signed";
-import { StickyNoteUsage } from "../demos/sticky-note/usage";
-import { SwitchAvailability } from "../demos/switch/availability";
-import { SwitchControlled } from "../demos/switch/controlled";
-import { SwitchNotificationSettings } from "../demos/switch/notification-settings";
-import { SwitchPreview } from "../demos/switch/preview";
-import { SwitchSecurityCard } from "../demos/switch/security-card";
-import { SwitchShareForm } from "../demos/switch/share-form";
-import { SwitchSizes } from "../demos/switch/sizes";
-import { SwitchStates } from "../demos/switch/states";
-import { SwitchUsage } from "../demos/switch/usage";
-
 export const demosPToS = {
-  "page-control/gallery": PageControlGallery,
-  "page-control/interactive": PageControlInteractive,
-  "page-control/onboarding": PageControlOnboarding,
-  "page-control/preview": PageControlPreview,
-  "page-control/usage": PageControlUsage,
-  "page-control/weather": PageControlWeather,
-  "pagination/compact": PaginationCompact,
-  "pagination/ellipsis": PaginationEllipsisPages,
-  "pagination/jump-to-page": PaginationJumpToPage,
-  "pagination/link": PaginationNextLink,
-  "pagination/preview": PaginationPreview,
-  "pagination/table-footer": PaginationTableFooter,
-  "pagination/usage": PaginationUsage,
-  "pocket-card/chips": PocketCardChips,
-  "pocket-card/learning-paths": PocketCardLearningPaths,
-  "pocket-card/new-collection": PocketCardNewCollection,
-  "pocket-card/preview": PocketCardPreview,
-  "pocket-card/snippet-library": PocketCardSnippetLibrary,
-  "pocket-card/tones": PocketCardTones,
-  "pocket-card/usage": PocketCardUsage,
-  "popover/close": PopoverCloseDemo,
-  "popover/feedback": PopoverFeedback,
-  "popover/filters": PopoverFilters,
-  "popover/placement": PopoverPlacement,
-  "popover/preview": PopoverPreview,
-  "popover/snooze": PopoverSnooze,
-  "popover/tooltip-style": PopoverTooltipStyle,
-  "popover/usage": PopoverUsage,
-  "preview-card/delay": PreviewCardDelay,
-  "preview-card/dependencies": PreviewCardDependencies,
-  "preview-card/placement": PreviewCardPlacement,
-  "preview-card/preview": PreviewCardPreview,
-  "preview-card/usage": PreviewCardUsage,
-  "preview-card/user": PreviewCardUser,
-  "price-card/current-plan": PriceCardCurrentPlan,
-  "price-card/featured": PriceCardFeatured,
-  "price-card/link": PriceCardLink,
-  "price-card/preview": PriceCardPreview,
-  "price-card/pricing-page": PriceCardPricingPage,
-  "price-card/seats": PriceCardSeats,
-  "price-card/usage": PriceCardUsage,
-  "progress/export": ProgressExport,
-  "progress/format": ProgressFormat,
-  "progress/indeterminate": ProgressIndeterminate,
-  "progress/preview": ProgressPreview,
-  "progress/setup-steps": ProgressSetupSteps,
-  "progress/upload-list": ProgressUploadList,
-  "progress/usage": ProgressUsage,
-  "radio-group/appearance": RadioGroupAppearance,
-  "radio-group/cancel-reason": RadioGroupCancelReason,
-  "radio-group/controlled": RadioGroupControlled,
-  "radio-group/delivery": RadioGroupDelivery,
-  "radio-group/disabled": RadioGroupDisabled,
-  "radio-group/error": RadioGroupError,
-  "radio-group/plan": RadioGroupPlan,
-  "radio-group/preview": RadioGroupPreview,
-  "radio-group/usage": RadioGroupUsage,
-  "scroll-area/chaining": ScrollAreaChaining,
-  "scroll-area/fade": ScrollAreaFade,
-  "scroll-area/fill": ScrollAreaFill,
-  "scroll-area/filter-strip": ScrollAreaFilterStrip,
-  "scroll-area/gutter": ScrollAreaGutter,
-  "scroll-area/notifications": ScrollAreaNotifications,
-  "scroll-area/preview": ScrollAreaPreview,
-  "scroll-area/release-notes": ScrollAreaReleaseNotes,
-  "scroll-area/terms": ScrollAreaTerms,
-  "scroll-area/usage": ScrollAreaUsage,
-  "scroll-area/wide": ScrollAreaWide,
-  "segmented-control/appearance": SegmentedControlAppearance,
-  "segmented-control/billing-period": SegmentedControlBillingPeriod,
-  "segmented-control/chart-range": SegmentedControlChartRange,
-  "segmented-control/disabled": SegmentedControlDisabled,
-  "segmented-control/preview": SegmentedControlPreview,
-  "segmented-control/sizes": SegmentedControlSizes,
-  "segmented-control/usage": SegmentedControlUsage,
-  "segmented-control/view": SegmentedControlView,
-  "select/assignee": SelectAssignee,
-  "select/disabled": SelectDisabled,
-  "select/groups": SelectGroups,
-  "select/invalid": SelectInvalid,
-  "select/label": SelectLabelExample,
-  "select/multiple": SelectMultiple,
-  "select/plan": SelectPlan,
-  "select/preview": SelectPreview,
-  "select/sizes": SelectSizes,
-  "select/sort-by": SelectSortBy,
-  "select/timezone": SelectTimezone,
-  "select/usage": SelectUsage,
-  "separator/order-summary": SeparatorOrderSummary,
-  "separator/post-meta": SeparatorPostMeta,
-  "separator/preview": SeparatorPreview,
-  "separator/settings-list": SeparatorSettingsList,
-  "separator/sign-in-divider": SeparatorSignInDivider,
-  "separator/usage": SeparatorUsage,
-  "separator/vertical": SeparatorVertical,
-  "sheet/cart": SheetCart,
-  "sheet/footer": SheetFooterExample,
-  "sheet/inset": SheetInset,
-  "sheet/navigation": SheetNavigation,
-  "sheet/notifications": SheetNotifications,
-  "sheet/preview": SheetPreview,
-  "sheet/sides": SheetSides,
-  "sheet/task-details": SheetTaskDetails,
-  "sheet/usage": SheetUsage,
-  "sidebar/app-shell": SidebarAppShell,
-  "sidebar/icon": SidebarIcon,
-  "sidebar/menu-actions": SidebarMenuActions,
-  "sidebar/mobile-drawer": SidebarMobileDrawer,
-  "sidebar/preview": SidebarPreview,
-  "sidebar/submenu": SidebarSubmenu,
-  "sidebar/usage": SidebarUsage,
-  "sidebar/user-menu": SidebarUserMenu,
-  "site-toolbar/account": SiteToolbarAccount,
-  "site-toolbar/current": SiteToolbarCurrent,
-  "site-toolbar/docs-site": SiteToolbarDocsSite,
-  "site-toolbar/link": SiteToolbarLinkDemo,
-  "site-toolbar/mobile-menu": SiteToolbarMobileMenu,
-  "site-toolbar/preview": SiteToolbarPreview,
-  "site-toolbar/usage": SiteToolbarUsage,
-  "skeleton/feed": SkeletonFeed,
-  "skeleton/preview": SkeletonPreview,
-  "skeleton/products": SkeletonProducts,
-  "skeleton/profile": SkeletonProfile,
-  "skeleton/settings": SkeletonSettings,
-  "skeleton/shapes": SkeletonShapes,
-  "skeleton/usage": SkeletonUsage,
-  "slider/equalizer": SliderEqualizer,
-  "slider/marks": SliderMarks,
-  "slider/preview": SliderPreview,
-  "slider/range": SliderRange,
-  "slider/rtl": SliderRtl,
-  "slider/usage": SliderUsage,
-  "slider/volume": SliderVolume,
-  "spinner/deploy-status": SpinnerDeployStatus,
-  "spinner/invoices-refresh": SpinnerInvoicesRefresh,
-  "spinner/pending": SpinnerPending,
-  "spinner/preview": SpinnerPreview,
-  "spinner/sizes": SpinnerSizes,
-  "spinner/usage": SpinnerUsage,
-  "spinner/username-check": SpinnerUsernameCheck,
-  "status-badge/deployments": StatusBadgeDeployments,
-  "status-badge/domains": StatusBadgeDomains,
-  "status-badge/icons": StatusBadgeIcons,
-  "status-badge/order-tracking": StatusBadgeOrderTracking,
-  "status-badge/preview": StatusBadgePreview,
-  "status-badge/service-status": StatusBadgeServiceStatus,
-  "status-badge/tones": StatusBadgeTones,
-  "status-badge/usage": StatusBadgeUsage,
-  "sticky-note/add-note": StickyNoteAddNote,
-  "sticky-note/checklist": StickyNoteChecklist,
-  "sticky-note/design-review": StickyNoteDesignReview,
-  "sticky-note/long-text": StickyNoteLongText,
-  "sticky-note/preview": StickyNotePreview,
-  "sticky-note/signed": StickyNoteSigned,
-  "sticky-note/usage": StickyNoteUsage,
-  "switch/availability": SwitchAvailability,
-  "switch/controlled": SwitchControlled,
-  "switch/notification-settings": SwitchNotificationSettings,
-  "switch/preview": SwitchPreview,
-  "switch/security-card": SwitchSecurityCard,
-  "switch/share-form": SwitchShareForm,
-  "switch/sizes": SwitchSizes,
-  "switch/states": SwitchStates,
-  "switch/usage": SwitchUsage,
+  "page-control/gallery": dynamic(() => import("../demos/page-control/gallery").then((module) => module.PageControlGallery)),
+  "page-control/interactive": dynamic(() => import("../demos/page-control/interactive").then((module) => module.PageControlInteractive)),
+  "page-control/onboarding": dynamic(() => import("../demos/page-control/onboarding").then((module) => module.PageControlOnboarding)),
+  "page-control/preview": dynamic(() => import("../demos/page-control/preview").then((module) => module.PageControlPreview)),
+  "page-control/usage": dynamic(() => import("../demos/page-control/usage").then((module) => module.PageControlUsage)),
+  "page-control/weather": dynamic(() => import("../demos/page-control/weather").then((module) => module.PageControlWeather)),
+  "pagination/compact": dynamic(() => import("../demos/pagination/compact").then((module) => module.PaginationCompact)),
+  "pagination/ellipsis": dynamic(() => import("../demos/pagination/ellipsis").then((module) => module.PaginationEllipsisPages)),
+  "pagination/jump-to-page": dynamic(() => import("../demos/pagination/jump-to-page").then((module) => module.PaginationJumpToPage)),
+  "pagination/link": dynamic(() => import("../demos/pagination/link").then((module) => module.PaginationNextLink)),
+  "pagination/preview": dynamic(() => import("../demos/pagination/preview").then((module) => module.PaginationPreview)),
+  "pagination/table-footer": dynamic(() => import("../demos/pagination/table-footer").then((module) => module.PaginationTableFooter)),
+  "pagination/usage": dynamic(() => import("../demos/pagination/usage").then((module) => module.PaginationUsage)),
+  "pocket-card/chips": dynamic(() => import("../demos/pocket-card/chips").then((module) => module.PocketCardChips)),
+  "pocket-card/learning-paths": dynamic(() => import("../demos/pocket-card/learning-paths").then((module) => module.PocketCardLearningPaths)),
+  "pocket-card/new-collection": dynamic(() => import("../demos/pocket-card/new-collection").then((module) => module.PocketCardNewCollection)),
+  "pocket-card/preview": dynamic(() => import("../demos/pocket-card/preview").then((module) => module.PocketCardPreview)),
+  "pocket-card/snippet-library": dynamic(() => import("../demos/pocket-card/snippet-library").then((module) => module.PocketCardSnippetLibrary)),
+  "pocket-card/tones": dynamic(() => import("../demos/pocket-card/tones").then((module) => module.PocketCardTones)),
+  "pocket-card/usage": dynamic(() => import("../demos/pocket-card/usage").then((module) => module.PocketCardUsage)),
+  "popover/close": dynamic(() => import("../demos/popover/close").then((module) => module.PopoverCloseDemo)),
+  "popover/feedback": dynamic(() => import("../demos/popover/feedback").then((module) => module.PopoverFeedback)),
+  "popover/filters": dynamic(() => import("../demos/popover/filters").then((module) => module.PopoverFilters)),
+  "popover/placement": dynamic(() => import("../demos/popover/placement").then((module) => module.PopoverPlacement)),
+  "popover/preview": dynamic(() => import("../demos/popover/preview").then((module) => module.PopoverPreview)),
+  "popover/snooze": dynamic(() => import("../demos/popover/snooze").then((module) => module.PopoverSnooze)),
+  "popover/tooltip-style": dynamic(() => import("../demos/popover/tooltip-style").then((module) => module.PopoverTooltipStyle)),
+  "popover/usage": dynamic(() => import("../demos/popover/usage").then((module) => module.PopoverUsage)),
+  "preview-card/delay": dynamic(() => import("../demos/preview-card/delay").then((module) => module.PreviewCardDelay)),
+  "preview-card/dependencies": dynamic(() => import("../demos/preview-card/dependencies").then((module) => module.PreviewCardDependencies)),
+  "preview-card/placement": dynamic(() => import("../demos/preview-card/placement").then((module) => module.PreviewCardPlacement)),
+  "preview-card/preview": dynamic(() => import("../demos/preview-card/preview").then((module) => module.PreviewCardPreview)),
+  "preview-card/usage": dynamic(() => import("../demos/preview-card/usage").then((module) => module.PreviewCardUsage)),
+  "preview-card/user": dynamic(() => import("../demos/preview-card/user").then((module) => module.PreviewCardUser)),
+  "price-card/current-plan": dynamic(() => import("../demos/price-card/current-plan").then((module) => module.PriceCardCurrentPlan)),
+  "price-card/featured": dynamic(() => import("../demos/price-card/featured").then((module) => module.PriceCardFeatured)),
+  "price-card/link": dynamic(() => import("../demos/price-card/link").then((module) => module.PriceCardLink)),
+  "price-card/preview": dynamic(() => import("../demos/price-card/preview").then((module) => module.PriceCardPreview)),
+  "price-card/pricing-page": dynamic(() => import("../demos/price-card/pricing-page").then((module) => module.PriceCardPricingPage)),
+  "price-card/seats": dynamic(() => import("../demos/price-card/seats").then((module) => module.PriceCardSeats)),
+  "price-card/usage": dynamic(() => import("../demos/price-card/usage").then((module) => module.PriceCardUsage)),
+  "progress/export": dynamic(() => import("../demos/progress/export").then((module) => module.ProgressExport)),
+  "progress/format": dynamic(() => import("../demos/progress/format").then((module) => module.ProgressFormat)),
+  "progress/indeterminate": dynamic(() => import("../demos/progress/indeterminate").then((module) => module.ProgressIndeterminate)),
+  "progress/preview": dynamic(() => import("../demos/progress/preview").then((module) => module.ProgressPreview)),
+  "progress/setup-steps": dynamic(() => import("../demos/progress/setup-steps").then((module) => module.ProgressSetupSteps)),
+  "progress/upload-list": dynamic(() => import("../demos/progress/upload-list").then((module) => module.ProgressUploadList)),
+  "progress/usage": dynamic(() => import("../demos/progress/usage").then((module) => module.ProgressUsage)),
+  "radio-group/appearance": dynamic(() => import("../demos/radio-group/appearance").then((module) => module.RadioGroupAppearance)),
+  "radio-group/cancel-reason": dynamic(() => import("../demos/radio-group/cancel-reason").then((module) => module.RadioGroupCancelReason)),
+  "radio-group/controlled": dynamic(() => import("../demos/radio-group/controlled").then((module) => module.RadioGroupControlled)),
+  "radio-group/delivery": dynamic(() => import("../demos/radio-group/delivery").then((module) => module.RadioGroupDelivery)),
+  "radio-group/disabled": dynamic(() => import("../demos/radio-group/disabled").then((module) => module.RadioGroupDisabled)),
+  "radio-group/error": dynamic(() => import("../demos/radio-group/error").then((module) => module.RadioGroupError)),
+  "radio-group/plan": dynamic(() => import("../demos/radio-group/plan").then((module) => module.RadioGroupPlan)),
+  "radio-group/preview": dynamic(() => import("../demos/radio-group/preview").then((module) => module.RadioGroupPreview)),
+  "radio-group/usage": dynamic(() => import("../demos/radio-group/usage").then((module) => module.RadioGroupUsage)),
+  "scroll-area/chaining": dynamic(() => import("../demos/scroll-area/chaining").then((module) => module.ScrollAreaChaining)),
+  "scroll-area/fade": dynamic(() => import("../demos/scroll-area/fade").then((module) => module.ScrollAreaFade)),
+  "scroll-area/fill": dynamic(() => import("../demos/scroll-area/fill").then((module) => module.ScrollAreaFill)),
+  "scroll-area/filter-strip": dynamic(() => import("../demos/scroll-area/filter-strip").then((module) => module.ScrollAreaFilterStrip)),
+  "scroll-area/gutter": dynamic(() => import("../demos/scroll-area/gutter").then((module) => module.ScrollAreaGutter)),
+  "scroll-area/notifications": dynamic(() => import("../demos/scroll-area/notifications").then((module) => module.ScrollAreaNotifications)),
+  "scroll-area/preview": dynamic(() => import("../demos/scroll-area/preview").then((module) => module.ScrollAreaPreview)),
+  "scroll-area/release-notes": dynamic(() => import("../demos/scroll-area/release-notes").then((module) => module.ScrollAreaReleaseNotes)),
+  "scroll-area/terms": dynamic(() => import("../demos/scroll-area/terms").then((module) => module.ScrollAreaTerms)),
+  "scroll-area/usage": dynamic(() => import("../demos/scroll-area/usage").then((module) => module.ScrollAreaUsage)),
+  "scroll-area/wide": dynamic(() => import("../demos/scroll-area/wide").then((module) => module.ScrollAreaWide)),
+  "segmented-control/appearance": dynamic(() => import("../demos/segmented-control/appearance").then((module) => module.SegmentedControlAppearance)),
+  "segmented-control/billing-period": dynamic(() => import("../demos/segmented-control/billing-period").then((module) => module.SegmentedControlBillingPeriod)),
+  "segmented-control/chart-range": dynamic(() => import("../demos/segmented-control/chart-range").then((module) => module.SegmentedControlChartRange)),
+  "segmented-control/disabled": dynamic(() => import("../demos/segmented-control/disabled").then((module) => module.SegmentedControlDisabled)),
+  "segmented-control/preview": dynamic(() => import("../demos/segmented-control/preview").then((module) => module.SegmentedControlPreview)),
+  "segmented-control/sizes": dynamic(() => import("../demos/segmented-control/sizes").then((module) => module.SegmentedControlSizes)),
+  "segmented-control/usage": dynamic(() => import("../demos/segmented-control/usage").then((module) => module.SegmentedControlUsage)),
+  "segmented-control/view": dynamic(() => import("../demos/segmented-control/view").then((module) => module.SegmentedControlView)),
+  "select/assignee": dynamic(() => import("../demos/select/assignee").then((module) => module.SelectAssignee)),
+  "select/disabled": dynamic(() => import("../demos/select/disabled").then((module) => module.SelectDisabled)),
+  "select/groups": dynamic(() => import("../demos/select/groups").then((module) => module.SelectGroups)),
+  "select/invalid": dynamic(() => import("../demos/select/invalid").then((module) => module.SelectInvalid)),
+  "select/label": dynamic(() => import("../demos/select/label").then((module) => module.SelectLabelExample)),
+  "select/multiple": dynamic(() => import("../demos/select/multiple").then((module) => module.SelectMultiple)),
+  "select/plan": dynamic(() => import("../demos/select/plan").then((module) => module.SelectPlan)),
+  "select/preview": dynamic(() => import("../demos/select/preview").then((module) => module.SelectPreview)),
+  "select/sizes": dynamic(() => import("../demos/select/sizes").then((module) => module.SelectSizes)),
+  "select/sort-by": dynamic(() => import("../demos/select/sort-by").then((module) => module.SelectSortBy)),
+  "select/timezone": dynamic(() => import("../demos/select/timezone").then((module) => module.SelectTimezone)),
+  "select/usage": dynamic(() => import("../demos/select/usage").then((module) => module.SelectUsage)),
+  "separator/order-summary": dynamic(() => import("../demos/separator/order-summary").then((module) => module.SeparatorOrderSummary)),
+  "separator/post-meta": dynamic(() => import("../demos/separator/post-meta").then((module) => module.SeparatorPostMeta)),
+  "separator/preview": dynamic(() => import("../demos/separator/preview").then((module) => module.SeparatorPreview)),
+  "separator/settings-list": dynamic(() => import("../demos/separator/settings-list").then((module) => module.SeparatorSettingsList)),
+  "separator/sign-in-divider": dynamic(() => import("../demos/separator/sign-in-divider").then((module) => module.SeparatorSignInDivider)),
+  "separator/usage": dynamic(() => import("../demos/separator/usage").then((module) => module.SeparatorUsage)),
+  "separator/vertical": dynamic(() => import("../demos/separator/vertical").then((module) => module.SeparatorVertical)),
+  "sheet/cart": dynamic(() => import("../demos/sheet/cart").then((module) => module.SheetCart)),
+  "sheet/footer": dynamic(() => import("../demos/sheet/footer").then((module) => module.SheetFooterExample)),
+  "sheet/inset": dynamic(() => import("../demos/sheet/inset").then((module) => module.SheetInset)),
+  "sheet/navigation": dynamic(() => import("../demos/sheet/navigation").then((module) => module.SheetNavigation)),
+  "sheet/notifications": dynamic(() => import("../demos/sheet/notifications").then((module) => module.SheetNotifications)),
+  "sheet/preview": dynamic(() => import("../demos/sheet/preview").then((module) => module.SheetPreview)),
+  "sheet/sides": dynamic(() => import("../demos/sheet/sides").then((module) => module.SheetSides)),
+  "sheet/task-details": dynamic(() => import("../demos/sheet/task-details").then((module) => module.SheetTaskDetails)),
+  "sheet/usage": dynamic(() => import("../demos/sheet/usage").then((module) => module.SheetUsage)),
+  "sidebar/app-shell": dynamic(() => import("../demos/sidebar/app-shell").then((module) => module.SidebarAppShell)),
+  "sidebar/icon": dynamic(() => import("../demos/sidebar/icon").then((module) => module.SidebarIcon)),
+  "sidebar/menu-actions": dynamic(() => import("../demos/sidebar/menu-actions").then((module) => module.SidebarMenuActions)),
+  "sidebar/mobile-drawer": dynamic(() => import("../demos/sidebar/mobile-drawer").then((module) => module.SidebarMobileDrawer)),
+  "sidebar/preview": dynamic(() => import("../demos/sidebar/preview").then((module) => module.SidebarPreview)),
+  "sidebar/submenu": dynamic(() => import("../demos/sidebar/submenu").then((module) => module.SidebarSubmenu)),
+  "sidebar/usage": dynamic(() => import("../demos/sidebar/usage").then((module) => module.SidebarUsage)),
+  "sidebar/user-menu": dynamic(() => import("../demos/sidebar/user-menu").then((module) => module.SidebarUserMenu)),
+  "site-toolbar/account": dynamic(() => import("../demos/site-toolbar/account").then((module) => module.SiteToolbarAccount)),
+  "site-toolbar/current": dynamic(() => import("../demos/site-toolbar/current").then((module) => module.SiteToolbarCurrent)),
+  "site-toolbar/docs-site": dynamic(() => import("../demos/site-toolbar/docs-site").then((module) => module.SiteToolbarDocsSite)),
+  "site-toolbar/link": dynamic(() => import("../demos/site-toolbar/link").then((module) => module.SiteToolbarLinkDemo)),
+  "site-toolbar/mobile-menu": dynamic(() => import("../demos/site-toolbar/mobile-menu").then((module) => module.SiteToolbarMobileMenu)),
+  "site-toolbar/preview": dynamic(() => import("../demos/site-toolbar/preview").then((module) => module.SiteToolbarPreview)),
+  "site-toolbar/usage": dynamic(() => import("../demos/site-toolbar/usage").then((module) => module.SiteToolbarUsage)),
+  "skeleton/feed": dynamic(() => import("../demos/skeleton/feed").then((module) => module.SkeletonFeed)),
+  "skeleton/preview": dynamic(() => import("../demos/skeleton/preview").then((module) => module.SkeletonPreview)),
+  "skeleton/products": dynamic(() => import("../demos/skeleton/products").then((module) => module.SkeletonProducts)),
+  "skeleton/profile": dynamic(() => import("../demos/skeleton/profile").then((module) => module.SkeletonProfile)),
+  "skeleton/settings": dynamic(() => import("../demos/skeleton/settings").then((module) => module.SkeletonSettings)),
+  "skeleton/shapes": dynamic(() => import("../demos/skeleton/shapes").then((module) => module.SkeletonShapes)),
+  "skeleton/usage": dynamic(() => import("../demos/skeleton/usage").then((module) => module.SkeletonUsage)),
+  "slider/equalizer": dynamic(() => import("../demos/slider/equalizer").then((module) => module.SliderEqualizer)),
+  "slider/marks": dynamic(() => import("../demos/slider/marks").then((module) => module.SliderMarks)),
+  "slider/preview": dynamic(() => import("../demos/slider/preview").then((module) => module.SliderPreview)),
+  "slider/range": dynamic(() => import("../demos/slider/range").then((module) => module.SliderRange)),
+  "slider/rtl": dynamic(() => import("../demos/slider/rtl").then((module) => module.SliderRtl)),
+  "slider/usage": dynamic(() => import("../demos/slider/usage").then((module) => module.SliderUsage)),
+  "slider/volume": dynamic(() => import("../demos/slider/volume").then((module) => module.SliderVolume)),
+  "spinner/deploy-status": dynamic(() => import("../demos/spinner/deploy-status").then((module) => module.SpinnerDeployStatus)),
+  "spinner/invoices-refresh": dynamic(() => import("../demos/spinner/invoices-refresh").then((module) => module.SpinnerInvoicesRefresh)),
+  "spinner/pending": dynamic(() => import("../demos/spinner/pending").then((module) => module.SpinnerPending)),
+  "spinner/preview": dynamic(() => import("../demos/spinner/preview").then((module) => module.SpinnerPreview)),
+  "spinner/sizes": dynamic(() => import("../demos/spinner/sizes").then((module) => module.SpinnerSizes)),
+  "spinner/usage": dynamic(() => import("../demos/spinner/usage").then((module) => module.SpinnerUsage)),
+  "spinner/username-check": dynamic(() => import("../demos/spinner/username-check").then((module) => module.SpinnerUsernameCheck)),
+  "status-badge/deployments": dynamic(() => import("../demos/status-badge/deployments").then((module) => module.StatusBadgeDeployments)),
+  "status-badge/domains": dynamic(() => import("../demos/status-badge/domains").then((module) => module.StatusBadgeDomains)),
+  "status-badge/icons": dynamic(() => import("../demos/status-badge/icons").then((module) => module.StatusBadgeIcons)),
+  "status-badge/order-tracking": dynamic(() => import("../demos/status-badge/order-tracking").then((module) => module.StatusBadgeOrderTracking)),
+  "status-badge/preview": dynamic(() => import("../demos/status-badge/preview").then((module) => module.StatusBadgePreview)),
+  "status-badge/service-status": dynamic(() => import("../demos/status-badge/service-status").then((module) => module.StatusBadgeServiceStatus)),
+  "status-badge/tones": dynamic(() => import("../demos/status-badge/tones").then((module) => module.StatusBadgeTones)),
+  "status-badge/usage": dynamic(() => import("../demos/status-badge/usage").then((module) => module.StatusBadgeUsage)),
+  "sticky-note/add-note": dynamic(() => import("../demos/sticky-note/add-note").then((module) => module.StickyNoteAddNote)),
+  "sticky-note/checklist": dynamic(() => import("../demos/sticky-note/checklist").then((module) => module.StickyNoteChecklist)),
+  "sticky-note/design-review": dynamic(() => import("../demos/sticky-note/design-review").then((module) => module.StickyNoteDesignReview)),
+  "sticky-note/long-text": dynamic(() => import("../demos/sticky-note/long-text").then((module) => module.StickyNoteLongText)),
+  "sticky-note/preview": dynamic(() => import("../demos/sticky-note/preview").then((module) => module.StickyNotePreview)),
+  "sticky-note/signed": dynamic(() => import("../demos/sticky-note/signed").then((module) => module.StickyNoteSigned)),
+  "sticky-note/usage": dynamic(() => import("../demos/sticky-note/usage").then((module) => module.StickyNoteUsage)),
+  "switch/availability": dynamic(() => import("../demos/switch/availability").then((module) => module.SwitchAvailability)),
+  "switch/controlled": dynamic(() => import("../demos/switch/controlled").then((module) => module.SwitchControlled)),
+  "switch/notification-settings": dynamic(() => import("../demos/switch/notification-settings").then((module) => module.SwitchNotificationSettings)),
+  "switch/preview": dynamic(() => import("../demos/switch/preview").then((module) => module.SwitchPreview)),
+  "switch/security-card": dynamic(() => import("../demos/switch/security-card").then((module) => module.SwitchSecurityCard)),
+  "switch/share-form": dynamic(() => import("../demos/switch/share-form").then((module) => module.SwitchShareForm)),
+  "switch/sizes": dynamic(() => import("../demos/switch/sizes").then((module) => module.SwitchSizes)),
+  "switch/states": dynamic(() => import("../demos/switch/states").then((module) => module.SwitchStates)),
+  "switch/usage": dynamic(() => import("../demos/switch/usage").then((module) => module.SwitchUsage)),
 } satisfies Record<string, ComponentType>;

@@ -1,4 +1,4 @@
-import { readdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { type InferPageType, llms } from "fumadocs-core/source";
 
@@ -23,7 +23,6 @@ enum BlockTag {
 }
 
 const paths = {
-  demoGroups: path.join(process.cwd(), "components/docs-preview/demo-groups"),
   demos: path.join(process.cwd(), "components/docs-preview/demos"),
 };
 
@@ -33,8 +32,6 @@ const patterns = {
   calloutOpen: /^<Callout\b([^>]*)>(.*)$/,
   calloutClose: "</Callout>",
   codeSpan: /(`+[^`]*`+)/,
-  demoImport: /import \{ (\w+) \} from "\.\.\/demos\/([^"]+)";/g,
-  demoEntry: /^\s+"?([\w/-]+)"?: (\w+),$/gm,
   keyGroup: /<KbdGroup>(.*?)<\/KbdGroup>/g,
   key: /<Kbd>(.*?)<\/Kbd>/g,
   proBadge: /<ProBadge\s*\/>/g,
@@ -46,22 +43,6 @@ const patterns = {
 };
 
 const componentsPrefix = "/docs/components/";
-
-async function readDemoFiles() {
-  const groupFiles = await readdir(paths.demoGroups);
-  const groups = await Promise.all(groupFiles.map((file) => readFile(path.join(paths.demoGroups, file), "utf8")));
-  const files = new Map<string, string>();
-  for (const group of groups) {
-    const importPaths = new Map(Array.from(group.matchAll(patterns.demoImport), ([, name, file]) => [name, file]));
-    for (const [, demoName, componentName] of group.matchAll(patterns.demoEntry)) {
-      const file = importPaths.get(componentName ?? "");
-      if (demoName !== undefined && file !== undefined) {
-        files.set(demoName, file);
-      }
-    }
-  }
-  return files;
-}
 
 function attributeOf(attributes: string, name: string) {
   return new RegExp(`${name}="([^"]*)"`).exec(attributes)?.[1] ?? "";
@@ -81,13 +62,11 @@ function fenced(code: string, language: string) {
 }
 
 async function renderDemoSource(attributes: string) {
-  const name = attributeOf(attributes, "name");
-  const file = (await readDemoFiles()).get(name);
-  const isMissing = file === undefined;
-  if (isMissing) {
-    throw new Error(`Unknown demo "${name}" in docs Markdown`);
+  const file = attributeOf(attributes, "name");
+  const code = await readFile(path.join(paths.demos, `${file}.tsx`), "utf8").catch(() => undefined);
+  if (code === undefined) {
+    throw new Error(`Unknown demo "${file}" in docs Markdown`);
   }
-  const code = await readFile(path.join(paths.demos, `${file}.tsx`), "utf8");
   const styleFile = `${path.basename(file)}.style.ts`;
   const styleCode = await readFile(path.join(paths.demos, `${file}.style.ts`), "utf8").catch(() => undefined);
   if (styleCode === undefined) {
